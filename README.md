@@ -33,3 +33,24 @@ $ docker-compose run --rm wpcli theme install storefront
 ```
 
 Note: If wpcli errors out, try running the command a second or third time or restarting containers.
+
+### Build plugin zip:
+
+From /trunk...
+
+```
+$ npm version pre
+$ npm run plugin-zip
+```
+
+To open folder with plugin...
+
+```
+$ open .
+```
+
+### Commit
+
+$ git add .
+$ git commit -m "note"
+$ git push original {branch name}

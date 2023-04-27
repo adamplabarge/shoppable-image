@@ -1,6 +1,12 @@
 window.ShoppableImage = (function ($) {
 	function init() {
-		console.log("Shoppable Image init.");
+		console.log("Shoppable Image init. Two?");
+
+		function getIsAboveViewPort(el) {
+			const rect = el.getBoundingClientRect();
+			return rect.top >= 0;
+		}
+
 		// Calculate width of tooltip
 		const shpimgElements = document.getElementsByClassName("shpimg");
 		const updateWidth = debounce(function () {
@@ -26,6 +32,12 @@ window.ShoppableImage = (function ($) {
 					// Get xPos and yPos from tooltip data attribute data-xPos
 					const xPos = parseInt(tooltip.getAttribute("data-xpos"), 10);
 					const yPos = parseInt(tooltip.getAttribute("data-ypos"), 10);
+
+					const isAboveViewPort = getIsAboveViewPort(tooltip);
+
+					if (isAboveViewPort) {
+						//
+					}
 
 					// Calc preferred tooltipWidth
 					let tooltipWidth = imgWidth - imgWidth * (xPos / 100);
@@ -107,14 +119,38 @@ window.ShoppableImage = (function ($) {
 					const shpblImgWrap = ".shpimg__dot-wrap";
 					const shpblImgDot = ".shpimg__dot";
 					const shpblImgActive = "shpimg__dot-wrap--active";
+					const shpblToolTip = "shpimg__tooltip";
 
 					$(shpblImgDot).click(function (e) {
+						var tooltips = $(".shpimg__tooltip");
+						tooltips.css("opacity", "");
+						tooltips.css("visibility", "");
+
 						e.stopPropagation();
 						if ($(this).parent(shpblImgWrap).hasClass(shpblImgActive)) {
 							$(this).parent(shpblImgWrap).removeClass(shpblImgActive);
+							$(this)
+								.siblings("." + shpblToolTip)
+								.css({
+									opacity: "0",
+									visibility: "hidden",
+								});
 						} else {
 							$(shpblImgWrap).removeClass(shpblImgActive);
 							$(this).parent(shpblImgWrap).addClass(shpblImgActive);
+							$(this)
+								.siblings("." + shpblToolTip)
+								.css({
+									opacity: "1",
+									visibility: "visible",
+								});
+
+							var tooltip = $(this).parent().find(".shpimg__tooltip");
+
+							$(tooltip).get(0).scrollIntoView({
+								behavior: "smooth",
+								block: "center",
+							});
 						}
 					});
 				});
@@ -125,6 +161,15 @@ window.ShoppableImage = (function ($) {
 
 					if (!container.is(e.target) && container.has(e.target).length === 0) {
 						container.removeClass("shpimg__dot-wrap--active");
+						var tooltip = $(".shpimg__tooltip");
+						tooltip.css("opacity", "");
+						tooltip.css("visibility", "");
+						/* if (tooltip.css("opacity") === "1") {
+							tooltip.css("opacity", "");
+						}
+						if (tooltip.css("visibility") === "visible") {
+							tooltip.css("visibility", "");
+						} */
 					}
 				});
 			};
@@ -138,6 +183,33 @@ window.ShoppableImage = (function ($) {
 					$(this).removeClass("shpimg__dot-wrap--active", 30);
 				}
 			);
+
+			// Get all select elements within .shpimg__dot-wrap
+			const selectElements = document.querySelectorAll(
+				".shpimg__dot-wrap select"
+			);
+
+			// Add mousedown event listener to each select element
+			selectElements.forEach((selectElement) => {
+				selectElement.addEventListener("mousedown", () => {
+					// Get non-direct parent element
+					const dotWrapElement = selectElement.closest(".shpimg__dot-wrap");
+
+					// Add .shpimg__dot-wrap--active class to dotWrapElement
+					//dotWrapElement.classList.add("shpimg__dot-wrap--active");
+
+					// Log a message to the console
+					console.log(
+						`Select element clicked. Adding .shpimg__dot-wrap--active class to parent element.`
+					);
+
+					// Delay the class change slightly to ensure the console message appears
+					setTimeout(() => {
+						// Add .shpimg__dot-wrap--active class to dotWrapElement
+						dotWrapElement.classList.add("shpimg__dot-wrap--active");
+					}, 20);
+				});
+			});
 		}
 
 		// Debounce
@@ -165,6 +237,22 @@ window.ShoppableImage = (function ($) {
 			});
 			observer.observe(resetVariation, { attributes: true });
 		});
+		//const child = document.querySelector(".shpimg__tooltip");
+		//child.scrollIntoView({ block: "center" });
+		// Center tooltip on mobile
+		/* if (/Mobi/.test(navigator.userAgent)) {
+			const observer = new MutationObserver((mutations) => {
+				mutations.forEach((mutation) => {
+					if (mutation.attributeName === "class") {
+						const parent = document.querySelector(".shpimg__dot-wrap--active");
+						const child = parent.querySelector(".shpimg__tooltip");
+						child.scrollIntoView({ block: "center" });
+					}
+				});
+			});
+
+			observer.observe(document.body, { attributes: true });
+		} */
 	}
 
 	return {
