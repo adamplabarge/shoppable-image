@@ -53,4 +53,4 @@ $ open .
 
 $ git add .
 $ git commit -m "note"
-$ git push original {branch name}
+$ git push origin {branch name}

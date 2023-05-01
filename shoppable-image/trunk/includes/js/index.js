@@ -207,7 +207,7 @@ window.ShoppableImage = (function ($) {
 					setTimeout(() => {
 						// Add .shpimg__dot-wrap--active class to dotWrapElement
 						dotWrapElement.classList.add("shpimg__dot-wrap--active");
-					}, 20);
+					}, 50);
 				});
 			});
 		}
