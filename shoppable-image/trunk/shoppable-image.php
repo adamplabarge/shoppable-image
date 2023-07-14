@@ -44,7 +44,7 @@ class shpi_ShoppableImage {
 		) );
 	}
 
-	public function find_blocks( array $blocks, string $type = 'shoppable-image/shoppable-image' ) : array {
+	public function find_blocks( array $blocks, string $type = 'wp-plugz/shoppable-image' ) : array {
 		$matches = [];
 	
 		foreach( $blocks as $block ) {
@@ -136,7 +136,7 @@ class shpi_ShoppableImage {
 			'show_in_rest' => true,
 			'template_lock' => 'all',
 			'template' => array(
-					array( 'shoppable-image/shoppable-image', array(
+					array( 'wp-plugz/shoppable-image', array(
 							'placeholder' => 'Shoppable Image',
 					) ),
 			)
