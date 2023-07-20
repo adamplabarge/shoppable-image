@@ -5,7 +5,7 @@
  * Requires at least: 6.1
  * Requires PHP:      7.0
  * Version:           0.1.0
- * Author:            Adam LaBarge and David Lovern
+ * Author:            WP-Plugz, LLC
  * License:           
  * License URI:       
  * Text Domain:       shoppable-image
