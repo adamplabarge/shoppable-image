@@ -92,7 +92,7 @@ class shpi_ShoppableImage {
 		}
 
 		ob_start();
-		include 'blocks/shoppable-image.php';
+		include 'templates/shoppable-image.php';
 		(string) $output = ob_get_clean();
 
 		if ( $output === '' ) {
