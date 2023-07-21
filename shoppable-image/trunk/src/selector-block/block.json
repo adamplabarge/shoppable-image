@@ -1,9 +1,9 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 2,
-	"name": "wp-plugz/shoppable-image",
+	"name": "wp-plugz/selector-block",
 	"version": "0.1.0",
-	"title": "Shoppable Image",
+	"title": "Shoppable Image - Selector",
 	"category": "widgets",
 	"icon": "smiley",
 	"description": "",
