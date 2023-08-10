@@ -100,7 +100,7 @@ global $product;
               ?>
 
                 <li class="shpimg__dot-wrap shpble-img__dot--<?php echo $id; ?>" style="top: <?php echo $yPosCalc; ?>; left: <?php echo $xPosCalc; ?>">
-                  <a href="" class="shpimg__dot pub__pulse--white"></a>
+                  <a href="" class="shpimg__dot pub__pulse--white shpimg__dot--circle shpimg__dot--circle-point"></a>
                   <div data-xpos="<?php echo $xPos; ?>" data-ypos="<?php echo $yPos; ?>" class="shpimg__tooltip">
                     
                   

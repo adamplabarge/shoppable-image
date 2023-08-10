@@ -17,7 +17,7 @@ From the project root, using a terminal, run:
 $ docker-compose up
 ```
 
-Build/Watch Gutenberg plugin, run:
+Build/Watch Gutenberg plugin, run from /shoppable-image/trunk/
 
 ```
 $ npm start
@@ -40,7 +40,7 @@ From /trunk...
 
 ```
 $ npm version pre
-$ npm run plugin-zip
+$ npm run plugin-zipdo
 ```
 
 To open folder with plugin...
