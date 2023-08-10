@@ -9,11 +9,11 @@ import "./style.scss";
 /**
  * Internal dependencies
  */
-import Edit from "./components/Edit";
+import Edit from "../components/Edit";
 import metadata from "./block.json";
 
 registerBlockType(metadata.name, {
-	title: "Shoppable Image",
+	title: metadata.title,
 	attributes: {
 		// the post id of the selected Shoppable-Image
 		shoppableImagePostId: {

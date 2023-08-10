@@ -5,7 +5,7 @@
  * Requires at least: 6.1
  * Requires PHP:      7.0
  * Version:           0.1.0
- * Author:            Adam LaBarge and David Lovern
+ * Author:            WP-Plugz, LLC
  * License:           
  * License URI:       
  * Text Domain:       shoppable-image
@@ -24,10 +24,23 @@ class shpi_ShoppableImage {
 		$content = json_decode($content,true);
 		$this->version = $content['version'];
 
+		// block init
 		add_action( 'init', array($this, 'block_init') );
+
+		// shoppable image custom post type
 		add_action( 'init', array($this, 'add_post_type' ) );
+
+		// enquue front-end jquery scripts for shoppable image
 		add_action( 'wp_enqueue_scripts', array($this, 'enqueue_scripts'));
+
+		// util to add shoppable images to search results
 		add_filter( 'rest_product_query', array($this, 'rest_meta_key_query'), 10, 2 );
+		
+		// admin settings page
+		add_action( 'init', array($this, 'admin_register_settings'), 10 );
+		add_action( 'admin_menu', array($this, 'admin_settings_page'), 10 );
+		add_action( 'admin_enqueue_scripts', array($this, 'admin_scripts'), 10 );
+
 	}
 
 	public function rest_meta_key_query ( array $args, object $request ){
@@ -39,12 +52,16 @@ class shpi_ShoppableImage {
 	}
 
 	public function block_init() {
-		register_block_type( __DIR__ . '/build', array(
+		register_block_type( __DIR__ . '/build/selector-block', array(
+		) );
+
+		register_block_type( __DIR__ . '/build/editor-block', array(
 			'render_callback' => array($this, 'render_callback_dynamic')
 		) );
+
 	}
 
-	public function find_blocks( array $blocks, string $type = 'shoppable-image/shoppable-image' ) : array {
+	public function find_blocks( array $blocks, string $type = 'wp-plugz/editor-block' ) : array {
 		$matches = [];
 	
 		foreach( $blocks as $block ) {
@@ -75,7 +92,7 @@ class shpi_ShoppableImage {
 		}
 
 		ob_start();
-		include 'blocks/shoppable-image.php';
+		include 'templates/shoppable-image.php';
 		(string) $output = ob_get_clean();
 
 		if ( $output === '' ) {
@@ -136,7 +153,7 @@ class shpi_ShoppableImage {
 			'show_in_rest' => true,
 			'template_lock' => 'all',
 			'template' => array(
-					array( 'shoppable-image/shoppable-image', array(
+					array( 'wp-plugz/editor-block', array(
 							'placeholder' => 'Shoppable Image',
 					) ),
 			)
@@ -161,6 +178,60 @@ class shpi_ShoppableImage {
 			$this->version,
 			true
 		);
+	}
+
+	public function admin_register_settings() {
+		register_setting(
+				'wpplugz_shoppable_image_plugin_settings',
+				'wpplugz_shoppable_image_plugin_dot_select',
+				[
+						'default'      => '',
+						'show_in_rest' => true,
+						'type'         => 'string',
+				]
+		);
+	}
+
+	public function admin_settings_page() {
+			add_options_page(
+					__( 'Shoppable Image Plugin Settings', 'shoppable-image-plugin' ),
+					__( 'Shoppable Image Plugin Settings', 'shoppable-image-plugin' ),
+					'manage_options',
+					'shoppable_image_plugin',
+					function() {
+							?>
+							<div id="shoppable-image-settings"></div>
+							<?php
+					},
+			);
+	}
+	
+	public function admin_scripts() {
+			$dir = __DIR__;
+		
+			$script_asset_path = "$dir/build/admin.asset.php";
+			if ( ! file_exists( $script_asset_path ) ) {
+					throw new Error(
+							'You need to run `npm start` or `npm run build` for the "wholesomecode/wholesome-plugin" block first.'
+					);
+			}
+			$admin_js     = 'build/admin.js';
+			$script_asset = require( $script_asset_path );
+			wp_enqueue_script(
+					'wpplugz-shoppable-image-plugin-admin-editor',
+					plugins_url( $admin_js, __FILE__ ),
+					$script_asset['dependencies'],
+					$script_asset['version']
+			);
+			wp_set_script_translations( 'wpplugz-shoppable-image-plugin-block-editor', 'wholesome-plugin' );
+		
+			$admin_css = 'build/admin.css';
+			wp_enqueue_style(
+					'wpplugz-shoppable-image-plugin-admin',
+					plugins_url( $admin_css, __FILE__ ),
+					['wp-components'],
+					filemtime( "$dir/$admin_css" )
+			);
 	}
 	
 }
