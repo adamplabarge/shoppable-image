@@ -11,6 +11,7 @@ import Search from '../Search';
 import './selector.scss'
 
 const Selector = (props) => {
+  console.log(props)
   const { attributes, setAttributes } = props
   const {
     shoppableImagePostId = 0

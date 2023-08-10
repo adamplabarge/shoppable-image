@@ -1,19 +1,17 @@
-/**
- * Registers a new block provided a unique name and an object defining its behavior.
- *
- * @see https://developer.wordpress.org/block-editor/reference-guides/block-api/block-registration/
- */
 import { registerBlockType } from "@wordpress/blocks";
 import "./style.scss";
 
-/**
- * Internal dependencies
- */
+import Selector from "../components/Selector";
 import metadata from "./block.json";
 
 registerBlockType(metadata.name, {
 	title: metadata.title,
 	attributes: {
+		// the post id of the selected Shoppable-Image
+		shoppableImagePostId: {
+			type: "number",
+			default: 0,
+		},
 	},
 	icon: {
 		src: (
@@ -22,13 +20,5 @@ registerBlockType(metadata.name, {
 			</svg>
 		),
 	},
-	/**
-	 * @see ./edit.js
-	 */
-	edit: function () {
-		return <div>Test Selector block - Edit</div>
-	},
-	save: function () {
-		return <div>Test Selector block - Edit</div>
-	},
+	edit: Selector,
 });
