@@ -17,7 +17,7 @@ From the project root, using a terminal, run:
 $ docker-compose up
 ```
 
-Build/Watch Gutenberg plugin, run:
+Build/Watch Gutenberg plugin, run from /shoppable-image/trunk/
 
 ```
 $ npm start
@@ -33,3 +33,24 @@ $ docker-compose run --rm wpcli theme install storefront
 ```
 
 Note: If wpcli errors out, try running the command a second or third time or restarting containers.
+
+### Build plugin zip:
+
+From /trunk...
+
+```
+$ npm version pre
+$ npm run plugin-zipdo
+```
+
+To open folder with plugin...
+
+```
+$ open .
+```
+
+### Commit
+
+$ git add .
+$ git commit -m "note"
+$ git push origin {branch name}

@@ -16,7 +16,7 @@ global $product;
 				<span class="shpimg__aspect" style="padding-bottom: <?php echo $block_attributes['mediaPaddingBottom']; ?>%">
 					<?php
 						$shpble_img_id = $block_attributes['mediaId'];
-						echo wp_get_attachment_image($shpble_img_id, 'woocommerce_thumbnail'); 
+						echo wp_get_attachment_image($shpble_img_id, 'full'); 
 					?>
 				</span>
 			</a>
@@ -57,6 +57,13 @@ global $product;
                   $product_name = $product->get_name();
               }
 
+              // Image
+              // set class
+              $showImageClass = ' shpimg__no-image';
+              if ($showImage) {
+                $showImageClass = ' shpimg__show-image';
+              }
+
               // Get SKU
               $product_sku = $product->get_sku();
 
@@ -75,7 +82,7 @@ global $product;
               // Check if on sale
               $sale = false;
               if ( $product->is_on_sale() )  {
-                  $sale = true;
+                $sale = true;
               }
 
               // Rating
@@ -87,40 +94,49 @@ global $product;
               $yPosCalc = 'calc('.$yPos.'% - 1rem)';
               $xPosCalc = 'calc('.$xPos.'% - 1rem)';
 
+              // Product Link
+              $product_link = get_permalink( $product_id );
+
               ?>
 
                 <li class="shpimg__dot-wrap shpble-img__dot--<?php echo $id; ?>" style="top: <?php echo $yPosCalc; ?>; left: <?php echo $xPosCalc; ?>">
-                  <a href="" class="shpimg__dot pub__pulse--white"></a>
+                  <a href="" class="shpimg__dot pub__pulse--white shpimg__dot--circle shpimg__dot--circle-point"></a>
                   <div data-xpos="<?php echo $xPos; ?>" data-ypos="<?php echo $yPos; ?>" class="shpimg__tooltip">
-                    <a class="shpimg__tooltip--link" href="<?php echo $product->get_slug(); ?>"> <!-- link to product page -->
                     
-                      <?php
+                  
+                      <a class="shpimg__tooltip--link" href="<?php echo $product_link; ?>"> <!-- link to product page -->
+                      
+                        <?php
                         // Sale
                         if ( $sale ) {
                             echo '<div class="shpimg__sale">On Sale</div>';
                         }
 
-                        // Image
-                        if ( $showImage ) {
-                            // shpimg__tooltip--content-wrap opens here and is needed to use grid when there's an image.
-                            // Another if($img) statement is below to close this opening div after closing div for shpimg__tooltip--content.
-                            ?>
-                            <div class="shpimg__tooltip--content-wrap">
-                                <div class="shpimg__tooltip--image"><?php echo $image; ?></div>
-                            <?php
-                        }
-                      ?>
+                        // Open shpimg__tooltip--content
+                        ?>
 
-                      <div class="shpimg__tooltip--content">
-                        <div class="shpimg__tooltip--name"><?php echo $product_name; ?><br />short: <?php echo $short_name; ?></div>
-                        
+                        <div class="shpimg__tooltip--content<?php echo $showImageClass; ?>">
+
                           <?php
-                          // Rating - TODO
-                          if ( $rating_count > 0 ){
+                          // Image
+                          if ( $showImage ) {
                               ?>
-                              <div class="shpimg__tooltip--rating"><?php echo wc_get_rating_html( $average, $rating_count ); ?></div>
+                              <div class="shpimg__tooltip--image"><?php echo $image; ?></div>
                               <?php
                           }
+
+                          // Product Name
+                          ?>
+                          <div class="shpimg__tooltip--name"><?php echo $product_name; ?></div>
+                          <?php
+
+                          // Rating - TODO -- adding this will affect the grid css on shpimg__tooltip--content
+                          if ( $rating_count > 0 ){
+                              ?>
+                              <!--<div class="shpimg__tooltip--rating"><?php echo wc_get_rating_html( $average, $rating_count ); ?></div>-->
+                              <?php
+                          }
+
                           // SKU
                           if ($showSku && $product_sku) {
                               ?>
@@ -128,28 +144,23 @@ global $product;
                               <?php
                             }
                             // Brand - TODO
-                          ?>
-                        <div class="shpimg__tooltip--price"><?php echo $price; ?></div>
-                      </div>
+                            ?>
+                          <div class="shpimg__tooltip--price"><?php echo $price; ?></div>
+
+                        <?php // Close shpimg__tooltip--content ?>
+                        </div>
+
+                      </a>
 
                       <?php
-                        // Close shpimg__tooltip--content-wrap when there's an image.
-                        if ($showImage) {
-                            echo '</div>';
+                        if ($showDescription) {
+                          ?>
+                            <div class="shpimg__tooltip--description"><?php echo $short_desc; ?></div>
+                          <?php
                         }
                       ?>
-                  </a>
-
-                  <?php
-                    if ($showDescription) {
-                      ?>
-                        <div class="shpimg__tooltip--description"><?php echo $short_desc; ?></div>
-                      <?php
-                    }
-                  ?>
-                  
-                  <div class="shpimg__tooltip--cart"><?php woocommerce_template_single_add_to_cart(); ?></div>
-                  
+                      <div class="shpimg__tooltip--cart"><?php woocommerce_template_single_add_to_cart(); ?></div>
+                  </div>
                 </li>
               <?php
             }

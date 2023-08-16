@@ -1,4 +1,5 @@
-import "./view.scss";
+//import "./view.scss";
+import "../../scss/styles.scss";
 
 const View = React.forwardRef((props, ref) => {
 	const { mediaUrl, onClick, mediaPaddingBottom, dots } = props;
