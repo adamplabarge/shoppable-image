@@ -30,7 +30,7 @@ class shpi_ShoppableImage {
 		// shoppable image custom post type
 		add_action( 'init', array($this, 'add_post_type' ) );
 
-		// enquue front-end jquery scripts for shoppable image
+		// enqueue front-end jquery scripts for shoppable image
 		add_action( 'wp_enqueue_scripts', array($this, 'enqueue_scripts'));
 
 		// util to add shoppable images to search results
@@ -53,6 +53,7 @@ class shpi_ShoppableImage {
 
 	public function block_init() {
 		register_block_type( __DIR__ . '/build/selector-block', array(
+			'render_callback' => array($this, 'render_callback_dynamic')
 		) );
 
 		register_block_type( __DIR__ . '/build/editor-block', array(
@@ -166,7 +167,7 @@ class shpi_ShoppableImage {
 	
 		wp_enqueue_style(
 			'shpimg',
-			plugins_url( 'build/index.css', __FILE__ ),
+			plugins_url( 'build/editor-block/index.css', __FILE__ ),
 			false,
 			$this->version
 		);
@@ -210,13 +211,16 @@ class shpi_ShoppableImage {
 			$dir = __DIR__;
 		
 			$script_asset_path = "$dir/build/admin.asset.php";
+			
 			if ( ! file_exists( $script_asset_path ) ) {
 					throw new Error(
 							'You need to run `npm start` or `npm run build` for the "wholesomecode/wholesome-plugin" block first.'
 					);
 			}
+			
 			$admin_js     = 'build/admin.js';
 			$script_asset = require( $script_asset_path );
+
 			wp_enqueue_script(
 					'wpplugz-shoppable-image-plugin-admin-editor',
 					plugins_url( $admin_js, __FILE__ ),
@@ -226,6 +230,7 @@ class shpi_ShoppableImage {
 			wp_set_script_translations( 'wpplugz-shoppable-image-plugin-block-editor', 'wholesome-plugin' );
 		
 			$admin_css = 'build/admin.css';
+
 			wp_enqueue_style(
 					'wpplugz-shoppable-image-plugin-admin',
 					plugins_url( $admin_css, __FILE__ ),

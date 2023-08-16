@@ -12,6 +12,10 @@ registerBlockType(metadata.name, {
 			type: "number",
 			default: 0,
 		},
+		shoppableImageMediaId: {
+			type: "number",
+			default: 0
+		},
 	},
 	icon: {
 		src: (
