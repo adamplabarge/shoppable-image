@@ -1,13 +1,13 @@
 import { useState } from 'react'
-import { useSelect } from '@wordpress/data';
-import { useBlockProps } from '@wordpress/block-editor';
-import { SHOPPABLE_IMAGE_POST_TYPE } from '../../constants';
-import { Spinner, Icon, Tooltip } from '@wordpress/components';
-import { store as coreDataStore } from '@wordpress/core-data';
-import { parse } from "@wordpress/block-serialization-default-parser";
+import { useSelect } from '@wordpress/data'
+import { useBlockProps } from '@wordpress/block-editor'
+import { SHOPPABLE_IMAGE_POST_TYPE } from '../../constants'
+import { Spinner, Icon, Tooltip } from '@wordpress/components'
+import { store as coreDataStore } from '@wordpress/core-data'
+import { parse } from "@wordpress/block-serialization-default-parser"
 import { __ } from '@wordpress/i18n'
-import { TEXT_DOMAIN } from "../../constants";
-import Search from '../Search';
+import { TEXT_DOMAIN } from "../../constants"
+import Search from '../Search'
 import './selector.scss'
 
 const Selector = (props) => {
@@ -20,7 +20,7 @@ const Selector = (props) => {
 
   const handleSelect = (page) => {
     const id = page?.id
-    const [ parsed ] = parse(page?.content?.raw);
+    const [ parsed ] = parse(page?.content?.raw)
     const { attrs } = parsed 
 
     setAttributes({
@@ -31,7 +31,7 @@ const Selector = (props) => {
     setShowSearch(false)
   }
 
-  const [searchTerm, setSearchTerm] = useState('');
+  const [searchTerm, setSearchTerm] = useState('')
   // if image there is a selected postId, set to false as default
   const [showSearch, setShowSearch] = useState(!Boolean(shoppableImagePostId))
 
@@ -43,11 +43,11 @@ const Selector = (props) => {
           hasResolved: false
         }
       }
-      const query = {};
+      const query = {}
       if (searchTerm) {
-        query.search = searchTerm;
+        query.search = searchTerm
       }
-      const selectorArgs = ['postType', SHOPPABLE_IMAGE_POST_TYPE, query];
+      const selectorArgs = ['postType', SHOPPABLE_IMAGE_POST_TYPE, query]
       return {
         shoppableImages: select(coreDataStore).getEntityRecords(
           ...selectorArgs
@@ -56,10 +56,10 @@ const Selector = (props) => {
           'getEntityRecords',
           selectorArgs
         ),
-      };
+      }
     },
     [searchTerm]
-  );
+  )
 
   const { shoppableImage, hasResolved: shoppableImageHasResolved, shoppableImageMedia } = useSelect(
     (select) => {
@@ -70,7 +70,7 @@ const Selector = (props) => {
           hasResolved: false
         }
 
-      const selectorArgs = ['postType', SHOPPABLE_IMAGE_POST_TYPE, shoppableImagePostId];
+      const selectorArgs = ['postType', SHOPPABLE_IMAGE_POST_TYPE, shoppableImagePostId]
       return {
         shoppableImage: select(coreDataStore).getEntityRecord(
           ...selectorArgs
@@ -83,13 +83,13 @@ const Selector = (props) => {
       }
     },
     [shoppableImagePostId]
-  );
+  )
 
   const handleToggleSearch = () => {
     setShowSearch(!showSearch)
   }
 
-  const blockProps = useBlockProps();
+  const blockProps = useBlockProps()
   
   if (shoppableImagePostId && !shoppableImage) {
     return <>
@@ -138,7 +138,7 @@ const Selector = (props) => {
         }
       </div>
     </div>
-  );
+  )
 }
 
 export default Selector

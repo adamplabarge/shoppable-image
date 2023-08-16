@@ -1,7 +1,7 @@
 import { registerBlockType } from "@wordpress/blocks";
 import "./style.scss";
 
-import Selector from "../components/Selector";
+import SelectorModal from "../components/SelectorModal";
 import metadata from "./block.json";
 
 registerBlockType(metadata.name, {
@@ -24,5 +24,5 @@ registerBlockType(metadata.name, {
 			</svg>
 		),
 	},
-	edit: Selector,
+	edit: SelectorModal,
 });
