@@ -11,6 +11,7 @@ import "./editor.scss";
 
 
 const Editor = (props) => {
+	console.log(props)
 	const {
 		attributes: { mediaPaddingBottom, mediaId, dots = [] },
 		setAttributes,

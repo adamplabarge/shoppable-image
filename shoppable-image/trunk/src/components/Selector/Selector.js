@@ -11,9 +11,11 @@ import Search from '../Search';
 import './selector.scss'
 
 const Selector = (props) => {
+ 
   const { attributes, setAttributes } = props
   const {
-    shoppableImagePostId = 0
+    shoppableImagePostId = 0,
+    shoppableImageMediaId = 0
   } = attributes
 
   const handleSelect = (page) => {
@@ -22,8 +24,8 @@ const Selector = (props) => {
     const { attrs } = parsed 
 
     setAttributes({
-      ...attrs,
-      shoppableImagePostId: parseInt(id)
+      shoppableImagePostId: parseInt(id),
+      shoppableImageMediaId: parseInt(attrs.mediaId)
     })
 
     setShowSearch(false)
@@ -59,7 +61,7 @@ const Selector = (props) => {
     [searchTerm]
   );
 
-  const { shoppableImage, hasResolved: shoppableImageHasResolved } = useSelect(
+  const { shoppableImage, hasResolved: shoppableImageHasResolved, shoppableImageMedia } = useSelect(
     (select) => {
 
       if (!shoppableImagePostId)
@@ -77,6 +79,7 @@ const Selector = (props) => {
           'getEntityRecords',
           selectorArgs
         ),
+        shoppableImageMedia: select(coreDataStore).getMedia(shoppableImageMediaId)
       }
     },
     [shoppableImagePostId]
@@ -91,12 +94,12 @@ const Selector = (props) => {
   if (shoppableImagePostId && !shoppableImage) {
     return <>
       <div {...blockProps}>
-        <div>Shoppable Image</div>
+        <div>{__("Shoppable Image", TEXT_DOMAIN)}</div>
         <div><Spinner /></div>
       </div>
     </>
   }
-  
+
   const showSelectedImage = !showSearch && shoppableImagePostId && shoppableImage
 
   return (
@@ -117,7 +120,7 @@ const Selector = (props) => {
                 </Tooltip>
               </div>
               <div className="shpimg__selected-post-img">
-                <img src={attributes?.mediaUrl} alt={`${shoppableImage?.title?.raw} selected Shoppable Image`} />
+                <img className={`wp-image-${shoppableImageMediaId}`} src={shoppableImageMedia?.source_url} alt={`${shoppableImage?.title?.raw} selected Shoppable Image`} />
               </div>
             </div>
           </> : <>

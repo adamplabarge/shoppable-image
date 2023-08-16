@@ -1,26 +1,12 @@
-/**
- * Registers a new block provided a unique name and an object defining its behavior.
- *
- * @see https://developer.wordpress.org/block-editor/reference-guides/block-api/block-registration/
- */
 import { registerBlockType } from "@wordpress/blocks";
 import "./style.scss";
 
-/**
- * Internal dependencies
- */
-import Edit from "../components/Edit";
+import Editor from "../components/Editor";
 import metadata from "./block.json";
 
 registerBlockType(metadata.name, {
 	title: metadata.title,
 	attributes: {
-		// the post id of the selected Shoppable-Image
-		shoppableImagePostId: {
-			type: "number",
-			default: 0,
-		},
-		// the Shoppable-Image overlay dots
 		dots: [
 			{
 				id: {
@@ -54,15 +40,9 @@ registerBlockType(metadata.name, {
 				},
 			},
 		],
-		// the Shoppable-Image media id
 		mediaId: {
 			type: "number",
 			default: 0,
-		},
-		// the Shoppable-Image media url
-		mediaUrl: {
-			type: "string",
-			default: "",
 		},
 		mediaPaddingBottom: {
 			type: "number",
@@ -76,8 +56,5 @@ registerBlockType(metadata.name, {
 			</svg>
 		),
 	},
-	/**
-	 * @see ./edit.js
-	 */
-	edit: Edit,
+	edit: Editor,
 });
