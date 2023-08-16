@@ -5,7 +5,7 @@ import { useBlockProps } from '@wordpress/block-editor'
 import { store as coreDataStore } from '@wordpress/core-data'
 import { parse } from "@wordpress/block-serialization-default-parser"
 import { __ } from '@wordpress/i18n'
-import { Button, Modal, Spinner, Flex, FlexItem } from '@wordpress/components'
+import { Button, Modal, Spinner, Flex, FlexItem, Placeholder } from '@wordpress/components'
 import Card from '../Card'
 
 const SelectorModal = () => {
@@ -36,61 +36,63 @@ const SelectorModal = () => {
     }
   })
 
-  return <div { ...useBlockProps() } style={{border: '1px solid rgb(30, 30, 30)', padding: 16}}>
-    <Flex>
-      <FlexItem>
-        <h2>{__("Select Shoppable Image", TEXT_DOMAIN)}</h2>
-      </FlexItem>
-    </Flex>
-    <Flex>
-      <FlexItem>
-        <Button
-          variant="primary"
-          onClick={handleOpenModal}
-        >
-          {__("Select Shoppable Image", TEXT_DOMAIN)}
-        </Button>
-      </FlexItem>
-    </Flex>
-    {
-      isModalOpen && (
-        <Modal title={__("Select Shoppable Image", TEXT_DOMAIN)} onRequestClose={handleCloseModal}>
-          <div style={{ width: `calc(100vw - 100px)` }}>
-            {!hasResolved ? <Spinner /> :
-              (
-                <Flex justify="flex-start">
-                  {
-                    posts?.map(post => {
-                      const [parsed] = parse(post?.content?.raw)
-                      const { attrs } = parsed
-                     
-                      return (
-                        <FlexItem key={post?.id}>
-                          <Card 
-                            title={post?.title?.rendered}
-                            mediaId={attrs?.mediaId}
+  return (
+    <Placeholder
+      {...useBlockProps()}
+      label={__("Select Shoppable Image", TEXT_DOMAIN)}
+      instructions={__("Instructions in case this isn't obvious what to do.", TEXT_DOMAIN)}
+    >
+      <Flex justify="flex-start">
+        <FlexItem>
+          <br />
+          <Button
+            variant="primary"
+            onClick={handleOpenModal}
+          >
+            {__("Select Shoppable Image", TEXT_DOMAIN)}
+          </Button>
+        </FlexItem>
+      </Flex>
+      {
+        isModalOpen && (
+          <Modal title={__("Select Shoppable Image", TEXT_DOMAIN)} onRequestClose={handleCloseModal}>
+            <div style={{ width: `calc(100vw - 100px)` }}>
+              {!hasResolved ? <Spinner /> :
+                (
+                  <Flex justify="flex-start">
+                    {
+                      posts?.map(post => {
+                        const [parsed] = parse(post?.content?.raw)
+                        const { attrs } = parsed
 
-                          />
-                        </FlexItem>
-                      )
-                    })
-                  }
-                </Flex>
-              )}
+                        return (
+                          <FlexItem key={post?.id}>
+                            <Card
+                              title={post?.title?.rendered}
+                              mediaId={attrs?.mediaId}
 
-          </div>
-          <hr />
-          <Flex justify="flex-end">
-            <FlexItem>
-              <Button variant="secondary" onClick={handleCloseModal}>
-                {__("Close", TEXT_DOMAIN)}
-              </Button>
-            </FlexItem>
-          </Flex>
-        </Modal>
-      )
-    }
-  </div>
+                            />
+                          </FlexItem>
+                        )
+                      })
+                    }
+                  </Flex>
+                )}
+
+            </div>
+            <hr />
+            <Flex justify="flex-end">
+              <FlexItem>
+                <Button variant="secondary" onClick={handleCloseModal}>
+                  {__("Close", TEXT_DOMAIN)}
+                </Button>
+              </FlexItem>
+            </Flex>
+          </Modal>
+        )
+      }
+    </Placeholder>
+  )
 }
 
 export default SelectorModal
