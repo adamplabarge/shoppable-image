@@ -36,13 +36,22 @@ const SelectorModal = () => {
     }
   })
 
-  return <>
-    <Button
-      variant="primary"
-      onClick={handleOpenModal}
-    >
-      {__("Select Shoppable Image", TEXT_DOMAIN)}
-    </Button>
+  return <div { ...useBlockProps() } style={{border: '1px solid rgb(30, 30, 30)', padding: 16}}>
+    <Flex>
+      <FlexItem>
+        <h2>{__("Select Shoppable Image", TEXT_DOMAIN)}</h2>
+      </FlexItem>
+    </Flex>
+    <Flex>
+      <FlexItem>
+        <Button
+          variant="primary"
+          onClick={handleOpenModal}
+        >
+          {__("Select Shoppable Image", TEXT_DOMAIN)}
+        </Button>
+      </FlexItem>
+    </Flex>
     {
       isModalOpen && (
         <Modal title={__("Select Shoppable Image", TEXT_DOMAIN)} onRequestClose={handleCloseModal}>
@@ -81,7 +90,7 @@ const SelectorModal = () => {
         </Modal>
       )
     }
-  </>
+  </div>
 }
 
 export default SelectorModal

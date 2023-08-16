@@ -38,7 +38,7 @@ const Card = ({
             <p>{title}</p>
           </FlexItem>
         </Flex>
-        <Flex justify="flex-end">
+        <Flex justify="center">
           <FlexItem>
             <Button
               variant="secondary"
