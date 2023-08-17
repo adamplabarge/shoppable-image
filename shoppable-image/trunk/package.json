@@ -1,8 +1,8 @@
 {
 	"name": "shoppable-image",
-	"version": "0.1.0-13",
+	"version": "1.0.0",
 	"description": "",
-	"author": "Adam LaBarge & David Lovern",
+	"author": "WP Plugz, LLC",
 	"license": "",
 	"scripts": {
 		"build": "wp-scripts build",

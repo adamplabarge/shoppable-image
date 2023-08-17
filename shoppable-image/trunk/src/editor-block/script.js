@@ -4,7 +4,7 @@
 
 window.ShoppableImage = (function () {
 
-	const VERSION = 0.1
+	const VERSION = '1.0.0'
 	const UPDATE_TOOLTIP_DEBOUNCE_TIME = 250
 
 	// Debounce
@@ -235,8 +235,6 @@ window.ShoppableImage = (function () {
 	}
 
 	function init () {
-		console.log("Init Shoppable Image")
-
 		addEventListeners();
 
 		if (isTouchEnabled()) {

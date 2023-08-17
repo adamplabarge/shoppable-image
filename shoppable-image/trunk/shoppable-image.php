@@ -4,7 +4,7 @@
  * Description:       
  * Requires at least: 6.1
  * Requires PHP:      7.0
- * Version:           0.1.0
+ * Version:           1.0.0
  * Author:            WP-Plugz, LLC
  * License:           
  * License URI:       
