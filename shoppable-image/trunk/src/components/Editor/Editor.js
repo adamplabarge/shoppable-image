@@ -5,13 +5,13 @@ import View from "../View";
 import ProductSelector from "./ProductSelector";
 import { TEXT_DOMAIN, ALLOWED_MEDIA_TYPES, DOT } from "../../constants";
 import { __ } from '@wordpress/i18n'
-import { Button, Spinner } from '@wordpress/components';
+import { Button, Spinner, Placeholder, Flex, FlexItem } from '@wordpress/components';
 import { MediaUpload, MediaUploadCheck } from '@wordpress/blockEditor';
 import "./editor.scss";
 
 
 const Editor = (props) => {
-	
+
 	const {
 		attributes: { mediaPaddingBottom, mediaId, dots = [] },
 		setAttributes,
@@ -59,7 +59,7 @@ const Editor = (props) => {
 	const createDotIndex = () => {
 		if (!dots.length)
 			return 1
-		
+
 		return Math.max(...dots.map(({ id }) => id)) + 1;
 	}
 
@@ -88,7 +88,7 @@ const Editor = (props) => {
 
 	const handleOnProductRemove = (removeId) => {
 		const nextDots = dots.filter(({ id }) => id !== removeId)
-		
+
 		setAttributes({
 			dots: nextDots
 		})
@@ -115,20 +115,22 @@ const Editor = (props) => {
 
 			createNewDot(x, y);
 			setAddingDot(false);
-			
+
 		}
 	};
 
 	const blockProps = useBlockProps();
 
 	return (
-		<div {...blockProps}>
-				<div className="shpimg__label">
-					{__("Shoppable Image", TEXT_DOMAIN)}
-					{!hasResolved && <Spinner />}	
-				</div>
-				<div className="shpimg-wrap">
-					{media == undefined && (
+		<Placeholder
+			{...blockProps}
+			label={__("Shoppable Image", TEXT_DOMAIN)}
+			instructions={__("Instructions in case this is not obvious.", TEXT_DOMAIN)}
+		>
+			{!hasResolved && <Spinner />}
+			{media == undefined && (
+				<Flex>
+					<FlexItem>
 						<MediaUploadCheck>
 							<MediaUpload
 								onSelect={onSelectMedia}
@@ -136,6 +138,7 @@ const Editor = (props) => {
 								allowedTypes={ALLOWED_MEDIA_TYPES}
 								render={({ open }) => (
 									<Button
+										variant="primary"
 										className={
 											mediaId === 0
 												? "editor-post-featured-image__toggle"
@@ -148,51 +151,46 @@ const Editor = (props) => {
 								)}
 							/>
 						</MediaUploadCheck>
-					)}
-					{media !== undefined && (
-						<div className="shpimg__layout--row">
-							<div className="shpimg__layout--col shpimg-layout">
-								<div className="shpimg-add-dot">
-									<Button
-										onClick={handleAddDot}
-										variant="primary"
-										disabled={addingDot}
-									>
-										{__("Add Dot", TEXT_DOMAIN)}
-									</Button>
-								</div>
-								<View
-									ref={imgRef}
-									onClick={handleOnImageClick}
-									mediaUrl={media.source_url}
-									mediaPaddingBottom={mediaPaddingBottom}
-									dots={dots}
+					</FlexItem>
+				</Flex>
+			)}
+			{media !== undefined && (
+				<Flex>
+					<FlexItem style={{flex: 1}}>
+						<Button
+							onClick={handleAddDot}
+							variant="primary"
+							disabled={addingDot}
+						>
+							{__("Add Dot", TEXT_DOMAIN)}
+						</Button>
+						<View
+							ref={imgRef}
+							onClick={handleOnImageClick}
+							mediaUrl={media.source_url}
+							mediaPaddingBottom={mediaPaddingBottom}
+							dots={dots}
+						/>
+					</FlexItem>
+					<FlexItem style={{width: 200, height: '100%'}}>
+						<h4 style={{ margin: 0 }} className="">{__("Dots", TEXT_DOMAIN)}</h4>
+						<Flex direction="column" justify="flex-start">
+							{dots.map((dot) => (
+								<ProductSelector
+									key={dot.id}
+									{...dot}
+									onChange={handleProductSelector}
+									onRemove={handleOnProductRemove}
 								/>
-							</div>
-							<div className="shpimg__layout--col shpimg-editor">
-								<div className="">
-									<div className="">
-										<h4 style={{margin: 0}} className="">{__("Dots", TEXT_DOMAIN)}</h4>
-									</div>
-								</div>
-								<div className="">
-									<div className="">
-										<ul className="shpimg__product-selector">
-											{dots.map((dot) => (
-												<ProductSelector
-													key={dot.id}
-													{...dot}
-													onChange={handleProductSelector}
-													onRemove={handleOnProductRemove}
-												/>
-											))}
-										</ul>
-									</div>
-								</div>
-							</div>
-						</div>
-					)}
-					{mediaId !== 0 && (
+							))}
+						</Flex>
+					</FlexItem>
+
+				</Flex>
+			)}
+			{mediaId !== 0 && (
+				<Flex>
+					<FlexItem>
 						<MediaUploadCheck>
 							<MediaUpload
 								title={__("Replace image", TEXT_DOMAIN)}
@@ -210,9 +208,10 @@ const Editor = (props) => {
 								)}
 							/>
 						</MediaUploadCheck>
-					)}
-				</div>
-		</div>
+					</FlexItem>
+				</Flex>
+			)}
+		</Placeholder>
 	);
 };
 
