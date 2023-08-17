@@ -6,7 +6,6 @@ import { store as coreDataStore } from '@wordpress/core-data';
 import { __ } from '@wordpress/i18n'
 import { TEXT_DOMAIN } from "../../constants";
 import Search from '../Search';
-import "./productSelector.scss";
 
 const ProductSelector = (props) => {
 

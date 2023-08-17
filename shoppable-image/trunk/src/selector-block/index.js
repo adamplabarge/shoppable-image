@@ -1,5 +1,6 @@
 import { registerBlockType } from "@wordpress/blocks";
 import "./style.scss";
+import "./index.scss"
 
 import SelectorModal from "../components/SelectorModal";
 import metadata from "./block.json";

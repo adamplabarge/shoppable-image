@@ -1,4 +1,8 @@
-window.ShoppableImage = (function ($) {
+// Default is to load in Admin and Front-end.
+// wp_dequeue_script('wp-plugz-editor-block-script') in admin.
+// Does not load for admin.
+
+window.ShoppableImage = (function () {
 
 	const VERSION = 0.1
 	const UPDATE_TOOLTIP_DEBOUNCE_TIME = 250
@@ -115,23 +119,23 @@ window.ShoppableImage = (function ($) {
 				});
 
 			// Control toggle on mobile through clicking the dot
-			$(document).ready(function () {
+			jQuery(document).ready(function () {
 				const shpblImgWrap = ".shpimg__dot-wrap";
 				const shpblImgDot = ".shpimg__dot";
 				const shpblImgActive = "shpimg__dot-wrap--active";
 				const shpblToolTip = "shpimg__tooltip";
 
-				$(shpblImgDot).click(function (e) {
+				jQuery(shpblImgDot).click(function (e) {
 					e.stopPropagation();
 
-					const hasActiveClass = $(this).parent(shpblImgWrap).hasClass(shpblImgActive)
-					const tooltips = $(".shpimg__tooltip");
+					const hasActiveClass = jQuery(this).parent(shpblImgWrap).hasClass(shpblImgActive)
+					const tooltips = jQuery(".shpimg__tooltip");
 					tooltips.css("opacity", "");
 					tooltips.css("visibility", "");
 
 					const handleRemoveActiveClass = () => {
-						$(this).parent(shpblImgWrap).removeClass(shpblImgActive);
-						$(this)
+						jQuery(this).parent(shpblImgWrap).removeClass(shpblImgActive);
+						jQuery(this)
 							.siblings("." + shpblToolTip)
 							.css({
 								opacity: "0",
@@ -140,18 +144,18 @@ window.ShoppableImage = (function ($) {
 					}
 
 					const handleAddActiveClass = () => {
-						$(shpblImgWrap).removeClass(shpblImgActive);
-						$(this).parent(shpblImgWrap).addClass(shpblImgActive);
-						$(this)
+						jQuery(shpblImgWrap).removeClass(shpblImgActive);
+						jQuery(this).parent(shpblImgWrap).addClass(shpblImgActive);
+						jQuery(this)
 							.siblings("." + shpblToolTip)
 							.css({
 								opacity: "1",
 								visibility: "visible",
 							});
 						
-						const tooltip = $(this).parent().find(".shpimg__tooltip");
+						const tooltip = jQuery(this).parent().find(".shpimg__tooltip");
 
-						$(tooltip).get(0).scrollIntoView({
+						jQuery(tooltip).get(0).scrollIntoView({
 							behavior: "smooth",
 							block: "center",
 						});
@@ -166,13 +170,13 @@ window.ShoppableImage = (function ($) {
 			});
 			// If user clicks anywhere outside the currently active tooltip, close it
 			// by removing shpimg__dot-wrap--active
-			$(document).mouseup(function (e) {
-				const shpimgs = $(".shpimg__dot-wrap");
+			jQuery(document).mouseup(function (e) {
+				const shpimgs = jQuery(".shpimg__dot-wrap");
 				const isTargetInsideTooltip = Boolean(shpimgs.has(e.target).length)
 
 				if (!isTargetInsideTooltip) {
 					shpimgs.removeClass("shpimg__dot-wrap--active");
-					const tooltip = $(".shpimg__tooltip");
+					const tooltip = jQuery(".shpimg__tooltip");
 					tooltip.css("opacity", "");
 					tooltip.css("visibility", "");
 				}
@@ -182,12 +186,12 @@ window.ShoppableImage = (function ($) {
 
 	function initDesktop () {
 		// Control toggle on desktop
-		$(".shpimg__dot-wrap").hover(
+		jQuery(".shpimg__dot-wrap").hover(
 			function () {
-				$(this).addClass("shpimg__dot-wrap--active", 30);
+				jQuery(this).addClass("shpimg__dot-wrap--active", 30);
 			},
 			function () {
-				$(this).removeClass("shpimg__dot-wrap--active", 30);
+				jQuery(this).removeClass("shpimg__dot-wrap--active", 30);
 			}
 		);
 
@@ -231,6 +235,8 @@ window.ShoppableImage = (function ($) {
 	}
 
 	function init () {
+		console.log("Init Shoppable Image")
+
 		addEventListeners();
 
 		if (isTouchEnabled()) {
@@ -248,4 +254,5 @@ window.ShoppableImage = (function ($) {
 		init: init,
 		version: VERSION,
 	};
-})(jQuery);
+})();
+

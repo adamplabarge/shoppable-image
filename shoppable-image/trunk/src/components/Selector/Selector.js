@@ -8,7 +8,6 @@ import { parse } from "@wordpress/block-serialization-default-parser"
 import { __ } from '@wordpress/i18n'
 import { TEXT_DOMAIN } from "../../constants"
 import Search from '../Search'
-import './selector.scss'
 
 const Selector = (props) => {
  

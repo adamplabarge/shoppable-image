@@ -7,8 +7,6 @@ import { TEXT_DOMAIN, ALLOWED_MEDIA_TYPES, DOT } from "../../constants";
 import { __ } from '@wordpress/i18n'
 import { Button, Spinner, Placeholder, Flex, FlexItem } from '@wordpress/components';
 import { MediaUpload, MediaUploadCheck } from '@wordpress/blockEditor';
-import "./editor.scss";
-
 
 const Editor = (props) => {
 

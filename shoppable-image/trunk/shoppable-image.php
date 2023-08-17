@@ -30,9 +30,6 @@ class shpi_ShoppableImage {
 		// shoppable image custom post type
 		add_action( 'init', array($this, 'add_post_type' ) );
 
-		// enqueue front-end jquery scripts for shoppable image
-		add_action( 'wp_enqueue_scripts', array($this, 'enqueue_scripts'));
-
 		// util to add shoppable images to search results
 		add_filter( 'rest_product_query', array($this, 'rest_meta_key_query'), 10, 2 );
 		
@@ -163,24 +160,6 @@ class shpi_ShoppableImage {
 		register_post_type('shoppable_image', $args);
 	}
 
-	public function enqueue_scripts() {
-	
-		wp_enqueue_style(
-			'shpimg',
-			plugins_url( 'build/editor-block/index.css', __FILE__ ),
-			false,
-			$this->version
-		);
-		
-		wp_enqueue_script( 
-			'shpimg',
-			plugins_url( 'includes/js/index.js', __FILE__ ),
-			array( 'jquery' ),
-			$this->version,
-			true
-		);
-	}
-
 	public function admin_register_settings() {
 		register_setting(
 				'wpplugz_shoppable_image_plugin_settings',
@@ -237,12 +216,15 @@ class shpi_ShoppableImage {
 					['wp-components'],
 					filemtime( "$dir/$admin_css" )
 			);
+			
+			wp_dequeue_script('wp-plugz-editor-block-script');
 	}
 	
 }
 
 add_action('plugins_loaded', 'shpi_Activate');
 function shpi_Activate() {
+	
   $shpi_ShoppableImage = new shpi_ShoppableImage();
   $shpi_ShoppableImage->init();
 }
