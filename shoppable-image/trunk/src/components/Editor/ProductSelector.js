@@ -1,12 +1,11 @@
 import { useState, useEffect } from 'react'
 import { useSelect } from "@wordpress/data";
-import { Spinner, Tooltip, TextControl, Icon } from '@wordpress/components';
+import { Spinner, Tooltip, FlexItem, Icon, Flex } from '@wordpress/components';
 import { WOO_COMMERCE_POST_TYPE } from '../../constants';
 import { store as coreDataStore } from '@wordpress/core-data';
 import { __ } from '@wordpress/i18n'
 import { TEXT_DOMAIN } from "../../constants";
 import Search from '../Search';
-import "./productSelector.scss";
 
 const ProductSelector = (props) => {
 
@@ -21,24 +20,15 @@ const ProductSelector = (props) => {
   const [searchTerm, setSearchTerm] = useState('')
   const [productTitle, setProductTitle] = useState('')
   const [showSearch, setShowSearch] = useState(productId ? false : true)
-  const [localShortName, setLocalShortName] = useState(shortName)
-
-  const handleShortNameChange = (value) => {
-    setLocalShortName(value)
-  }
-
-  const handleOnBlur = () => {
-    onChange(id, productId, localShortName)
-  }
 
   const handleSelectProduct = (item) => {
-    const { 
-      id: selectedItemId, 
+    const {
+      id: selectedItemId,
       title: {
         raw: selectedItemTitleRaw
       }
     } = item
-    
+
     onChange(id, selectedItemId, shortName)
     setProductTitle(selectedItemTitleRaw)
     setShowSearch(false)
@@ -126,41 +116,33 @@ const ProductSelector = (props) => {
   const combinedResults = products && skus ? [...products, ...skus] : []
 
   return (
-    <li className="shpimg__dot-list-item">
-      <div className="shpimg__dot-item">
-        {
-          showSearch ? (<>
-            <Search
-              className="shpimg__dot-item-search"
-              onChange={handleOnSearchChange}
-              term={searchTerm || productTitle}
-              hasResolved={hasResolved && skushasResolved}
-              data={combinedResults}
-              onClick={handleSelectProduct}
-              placeholder={__("Search by product name or skew", TEXT_DOMAIN)}
-            />
-          </>) : (
-            <div className="shpimg__dot-item-item" style={{position: 'relative'}} id={productId}>
-              <div className="shpimg__dot-item-remove-dot-icon">
-                <Tooltip text={__("Remove Dot", TEXT_DOMAIN)}>
-                  <Icon style={{cursor: 'pointer'}} icon="no-alt" onClick={() => onRemove(id)} />
-                </Tooltip>
-              </div>
-              <div>
-                <label className="shpimg__dot-item-search-label">{__("Product Dot", TEXT_DOMAIN)} {id}</label>
-                {productHasResolved ? <p className="shpimg__dot-item-product-label">{productTitle}</p> : <Spinner />}
-              </div>
-              <TextControl
-                onChange={handleShortNameChange}
-                onBlur={handleOnBlur}
-                value={localShortName}
-                label={__("Shortname", TEXT_DOMAIN)}
-              />
-            </div>
-          )
-        }
-      </div>
-    </li>
+    <FlexItem>
+      {
+        showSearch ? (
+          <Search
+            className="shpimg__dot-item-search"
+            onChange={handleOnSearchChange}
+            term={searchTerm || productTitle}
+            hasResolved={hasResolved && skushasResolved}
+            data={combinedResults}
+            onClick={handleSelectProduct}
+            placeholder={__("Search by product name or skew", TEXT_DOMAIN)}
+          />
+        ) : (
+          <Flex direction="row">
+            <FlexItem>
+              <div className="shpimg__dot-item-search-label">{__("Product Dot", TEXT_DOMAIN)} {id}</div>
+              {productHasResolved ? <p className="shpimg__dot-item-product-label">{productTitle}</p> : <Spinner />}
+            </FlexItem>
+            <FlexItem>
+              <Tooltip text={__("Remove Dot", TEXT_DOMAIN)}>
+                <Icon style={{ cursor: 'pointer' }} icon="no-alt" onClick={() => onRemove(id)} />
+              </Tooltip>
+            </FlexItem>
+          </Flex>
+        )
+      }
+    </FlexItem>
   );
 }
 

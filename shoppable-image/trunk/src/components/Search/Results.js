@@ -2,8 +2,6 @@ import { __ } from '@wordpress/i18n'
 import { TEXT_DOMAIN } from "../../constants";
 import { Spinner } from '@wordpress/components';
 import { decodeEntities } from '@wordpress/html-entities';
-import './search.scss'
-
 
 const Results = ({ term, hasResolved, data, onClick }) => {
   if (term && !hasResolved) {

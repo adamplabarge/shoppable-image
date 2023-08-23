@@ -1,6 +1,3 @@
-//import "./view.scss";
-import "../../scss/styles.scss";
-
 const View = React.forwardRef((props, ref) => {
 	const { mediaUrl, onClick, mediaPaddingBottom, dots } = props;
 
@@ -11,7 +8,7 @@ const View = React.forwardRef((props, ref) => {
 					className="shpimg__aspect"
 					style={{ paddingBottom: `${mediaPaddingBottom}%` }}
 				>
-					<img clasName={`wp-image`} ref={ref} onClick={onClick} src={mediaUrl} />
+					<img className={`wp-image`} ref={ref} onClick={onClick} src={mediaUrl} />
 				</span>
 			</span>
 			<div
