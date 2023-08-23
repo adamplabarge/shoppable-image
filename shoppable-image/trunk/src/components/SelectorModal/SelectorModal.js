@@ -8,7 +8,13 @@ import { __ } from '@wordpress/i18n'
 import { Button, Modal, Spinner, Flex, FlexItem, Placeholder } from '@wordpress/components'
 import Card from '../Card'
 
-const SelectorModal = () => {
+const SelectorModal = (props) => {
+
+  const { attributes, setAttributes } = props
+  const {
+    shoppableImagePostId = 0,
+    shoppableImageMediaId = 0
+  } = attributes
 
   const [isModalOpen, setIsModalOpen] = useState(false)
 
@@ -18,6 +24,14 @@ const SelectorModal = () => {
 
   const handleCloseModal = () => {
     setIsModalOpen(false)
+  }
+
+  const handleOnSelect = (postId, mediaId) => {
+    handleCloseModal()
+    setAttributes({
+      shoppableImagePostId: parseInt(postId),
+      shoppableImageMediaId: parseInt(mediaId)
+    })
   }
 
   const { posts, hasResolved } = useSelect(select => {
@@ -36,6 +50,25 @@ const SelectorModal = () => {
     }
   })
 
+  const { shoppableImagePost, hasResolved: shoppableImageHasResolved, shoppableImageMedia } = useSelect(
+    (select) => {
+
+      const selectorArgs = ['postType', SHOPPABLE_IMAGE_POST_TYPE, shoppableImagePostId]
+      
+      return {
+        shoppableImagePost: select(coreDataStore).getEntityRecord(
+          ...selectorArgs
+        ),
+        hasResolved: select(coreDataStore).hasFinishedResolution(
+          'getMedia',
+          [shoppableImageMediaId]
+        ),
+        shoppableImageMedia: select(coreDataStore).getMedia(shoppableImageMediaId)
+      }
+    },
+    [shoppableImagePostId, shoppableImageMediaId]
+  )
+
   return (
     <Placeholder
       {...useBlockProps()}
@@ -44,12 +77,22 @@ const SelectorModal = () => {
     >
       <Flex justify="flex-start">
         <FlexItem>
+          {
+            Boolean(shoppableImageMediaId) && !shoppableImageHasResolved && <Spinner />
+          }
+          {
+            Boolean(shoppableImageMedia) && <img className={`wp-image-${shoppableImageMediaId}`} src={shoppableImageMedia?.source_url} alt={`${shoppableImagePost?.title?.raw} selected Shoppable Image`} />
+          }
+        </FlexItem>
+      </Flex>
+      <Flex justify="flex-start">
+        <FlexItem>
           <br />
           <Button
             variant="primary"
             onClick={handleOpenModal}
           >
-            {__("Select Shoppable Image", TEXT_DOMAIN)}
+            {Boolean(shoppableImageMedia) ? __("Change Shoppable Image", TEXT_DOMAIN) : __("Select Shoppable Image", TEXT_DOMAIN)}
           </Button>
         </FlexItem>
       </Flex>
@@ -70,7 +113,8 @@ const SelectorModal = () => {
                             <Card
                               title={post?.title?.rendered}
                               mediaId={attrs?.mediaId}
-
+                              postId={post?.id}
+                              onSelect={handleOnSelect}
                             />
                           </FlexItem>
                         )

@@ -7,7 +7,9 @@ import { __ } from '@wordpress/i18n'
 
 const Card = ({
   title,
-  mediaId
+  mediaId,
+  postId,
+  onSelect
 }) => {
 
   const { media } = useSelect(
@@ -20,7 +22,7 @@ const Card = ({
   )
 
   const handleSelect = () => {
-
+    onSelect(postId, mediaId)
   }
 
   return (
