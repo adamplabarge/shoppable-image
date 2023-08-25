@@ -3,9 +3,8 @@
 // Does not load for admin.
 
 window.ShoppableImage = (function () {
-
-	const VERSION = '1.0.0'
-	const UPDATE_TOOLTIP_DEBOUNCE_TIME = 250
+	const VERSION = "1.0.0";
+	const UPDATE_TOOLTIP_DEBOUNCE_TIME = 250;
 
 	// Debounce
 	function debounce(fn, ms) {
@@ -16,7 +15,7 @@ window.ShoppableImage = (function () {
 		};
 	}
 
-	// Todo: change to getIsOutSideViewPort() 
+	// Todo: change to getIsOutSideViewPort()
 	// return { top: bool, right: bool, bottom: bool, left: bool }
 	// https://github.com/adamplabarge/shoppable-image/issues/1
 	function getIsAboveViewPort(el) {
@@ -35,10 +34,9 @@ window.ShoppableImage = (function () {
 
 	// Calculate width of tooltip
 	const updateTooltipWidth = debounce(function () {
-		
 		// Get all shpimg elements on the page
 		const shpimgs = document.querySelectorAll(".shpimg");
-		
+
 		shpimgs.forEach(function (shpimg) {
 			const imgWidth = shpimg.offsetWidth;
 
@@ -85,22 +83,22 @@ window.ShoppableImage = (function () {
 				}
 
 				let translateY = "1.2rem";
-				
+
 				if (yPos > 50) {
 					translateY = "calc(-100% - 1.2rem)";
 				}
-				
-				tooltip.style.transform = "translate(" + translateX + ", " + translateY + ")";
 
+				tooltip.style.transform =
+					"translate(" + translateX + ", " + translateY + ")";
 			});
 		});
 	}, UPDATE_TOOLTIP_DEBOUNCE_TIME);
 
-	function addEventListeners () {
+	function addEventListeners() {
 		window.addEventListener("resize", updateTooltipWidth);
 	}
 
-	function initMobile () {
+	function initMobile() {
 		window.onload = function () {
 			const shpblImgDot = ".shpimg__dot";
 
@@ -128,7 +126,9 @@ window.ShoppableImage = (function () {
 				jQuery(shpblImgDot).click(function (e) {
 					e.stopPropagation();
 
-					const hasActiveClass = jQuery(this).parent(shpblImgWrap).hasClass(shpblImgActive)
+					const hasActiveClass = jQuery(this)
+						.parent(shpblImgWrap)
+						.hasClass(shpblImgActive);
 					const tooltips = jQuery(".shpimg__tooltip");
 					tooltips.css("opacity", "");
 					tooltips.css("visibility", "");
@@ -141,7 +141,7 @@ window.ShoppableImage = (function () {
 								opacity: "0",
 								visibility: "hidden",
 							});
-					}
+					};
 
 					const handleAddActiveClass = () => {
 						jQuery(shpblImgWrap).removeClass(shpblImgActive);
@@ -152,14 +152,14 @@ window.ShoppableImage = (function () {
 								opacity: "1",
 								visibility: "visible",
 							});
-						
+
 						const tooltip = jQuery(this).parent().find(".shpimg__tooltip");
 
 						jQuery(tooltip).get(0).scrollIntoView({
 							behavior: "smooth",
 							block: "center",
 						});
-					}
+					};
 
 					if (hasActiveClass) {
 						handleRemoveActiveClass();
@@ -172,7 +172,7 @@ window.ShoppableImage = (function () {
 			// by removing shpimg__dot-wrap--active
 			jQuery(document).mouseup(function (e) {
 				const shpimgs = jQuery(".shpimg__dot-wrap");
-				const isTargetInsideTooltip = Boolean(shpimgs.has(e.target).length)
+				const isTargetInsideTooltip = Boolean(shpimgs.has(e.target).length);
 
 				if (!isTargetInsideTooltip) {
 					shpimgs.removeClass("shpimg__dot-wrap--active");
@@ -184,7 +184,7 @@ window.ShoppableImage = (function () {
 		};
 	}
 
-	function initDesktop () {
+	function initDesktop() {
 		// Control toggle on desktop
 		jQuery(".shpimg__dot-wrap").hover(
 			function () {
@@ -215,7 +215,7 @@ window.ShoppableImage = (function () {
 		});
 	}
 
-	function handleWooCommerceResetVariations () {
+	function handleWooCommerceResetVariations() {
 		// WooCommerce sets an inline visibility:visible to a.reset_variations - the 'clear' link -  once an attribute is selected for a variable product. If the user closes the tooltip a.reset_variations retains visibility:visible. Though not actually visible on screen, this visibility triggers the hover for the tooltip when the mouse hovers where the 'clear' link would appear in the tooltip, opening the tooltip when the mouse is not over the dot. This watches for any a.reset_variations that changes to visibility:visible and changes it to visibility:inherit.
 		const resetVariations = document.querySelectorAll("a.reset_variations");
 		resetVariations.forEach((resetVariation) => {
@@ -234,7 +234,7 @@ window.ShoppableImage = (function () {
 		});
 	}
 
-	function init () {
+	function init() {
 		addEventListeners();
 
 		if (isTouchEnabled()) {
@@ -253,4 +253,3 @@ window.ShoppableImage = (function () {
 		version: VERSION,
 	};
 })();
-
