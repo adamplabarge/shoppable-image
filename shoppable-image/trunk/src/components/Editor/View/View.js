@@ -1,5 +1,7 @@
-const View = React.forwardRef((props, ref) => {
-	const { mediaUrl, onClick, mediaPaddingBottom, dots } = props;
+import { Popover } from '@wordpress/components';
+import { useState } from '@wordpress/element';
+
+const View = React.forwardRef(({ mediaUrl, onClick, mediaPaddingBottom, dots }, ref) => {
 
 	return (
 		<div className="shpimg shpimg-editor shpimg-editor-view">
@@ -28,11 +30,19 @@ const View = React.forwardRef((props, ref) => {
 export default View;
 
 const Dot = ({ id, x, y }) => {
+
+	const [ isVisible, setIsVisible ] = useState( false );
+	const toggleVisible = () => {
+			setIsVisible( ( state ) => ! state );
+	};
+
 	const className = `shpimg__dot-wrap shpble-img__dot--${id}`;
 
 	return (
 		<>
+			{ isVisible && <Popover>Popover is toggled!</Popover> }
 			<li
+				onClick={ toggleVisible }
 				className={className}
 				style={{
 					top: `calc(${y * 100}% - 1rem)`,

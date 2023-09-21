@@ -5,7 +5,6 @@ export const ALLOWED_MEDIA_TYPES = ['image']
 export const DOT = {
   id: 1,
   productId: '',
-  shortName: '',
   x: 0,
   y: 0
 }

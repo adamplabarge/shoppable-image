@@ -31,7 +31,6 @@ global $product;
               $dot = (object) $d;
               $id = property_exists($dot, 'id') ? $dot->id : null;
               $product_id = property_exists($dot, 'productId') ? $dot->productId : null;
-              $short_name = property_exists($dot, 'shortName') ? $dot->shortName : null;
               $xPos = property_exists($dot, 'x') ? floatval($dot->x) * 100 : 0;
               $yPos = property_exists($dot, 'y') ? floatval($dot->y) * 100 : 0;
               $showImage = property_exists($dot, 'showImage') ? $dot->showImage : true;
@@ -49,13 +48,9 @@ global $product;
               // WooCommerce product              
               $product = wc_get_product( $product_id );
 
-              // Use product name or short name
-              $product_name = '';
-              if ( $short_name ) {
-                  $product_name = $short_name;
-              } else {
-                  $product_name = $product->get_name();
-              }
+              // Use product name
+              $product_name = $product->get_name();
+              
 
               // Image
               // set class

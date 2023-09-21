@@ -26,15 +26,15 @@ const Card = ({
   }
 
   return (
-    <CardBase style={{width: 250}}>
-      <CardMedia>
+    <CardBase style={{width: 150, height: 300}}>
+      <CardMedia style={{display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
         {
-          !Boolean(media) ? <Spinner /> : (
-            <img style={{maxWidth: 250, height: 'auto'}} className={`wp-image-${mediaId} thumbnail`} src={media?.media_details?.sizes?.thumbnail?.source_url} />
+          !Boolean(media) ? <div style={{width: 150, height: 150, display: 'flex', alignItems: 'center', justifyContent: 'center'}}><Spinner /></div> : (
+            <img style={{maxWidth: 150, height: 'auto'}} className={`wp-image-${mediaId} thumbnail`} src={media?.media_details?.sizes?.thumbnail?.source_url} />
           )
         }
       </CardMedia>
-      <CardBody style={{marginBottom: 16}}>
+      <CardBody style={{marginBottom: 16, display: 'flex', flexDirection: 'column', height: 150, justifyContent: 'space-between'}}>
         <Flex>
           <FlexItem>
             <p>{title}</p>

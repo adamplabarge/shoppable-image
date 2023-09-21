@@ -1,12 +1,12 @@
 import { useState, useRef } from "react";
 import { useSelect } from "@wordpress/data";
 import { useBlockProps } from '@wordpress/block-editor';
-import View from "../View";
-import ProductSelector from "./ProductSelector";
-import { TEXT_DOMAIN, ALLOWED_MEDIA_TYPES, DOT } from "../../constants";
+import { TEXT_DOMAIN, ALLOWED_MEDIA_TYPES, DOT, WOO_COMMERCE_POST_TYPE } from "../../constants";
 import { __ } from '@wordpress/i18n'
 import { Button, Spinner, Placeholder, Flex, FlexItem } from '@wordpress/components';
 import { MediaUpload, MediaUploadCheck } from '@wordpress/blockEditor';
+import SearchModal from "../SearchModal";
+import View from "./View";
 
 const Editor = (props) => {
 
@@ -17,6 +17,9 @@ const Editor = (props) => {
 
 	const imgRef = useRef(null);
 
+	const [addingDot, setAddingDot] = useState(false);
+	const [showSearch, setShowSearch] = useState(false)
+
 	const { media, hasResolved } = useSelect((select) => {
 
 		const mediaId = [props.attributes.mediaId]
@@ -26,9 +29,6 @@ const Editor = (props) => {
 		}
 	});
 
-
-	const [addingDot, setAddingDot] = useState(false);
-
 	const onSelectMedia = ({ id, url, height, width }) => {
 		setAttributes({
 			mediaId: id,
@@ -37,13 +37,12 @@ const Editor = (props) => {
 		});
 	};
 
-	const handleProductSelector = (id, productId, shortName) => {
+	const handleOnSearchSelect = ({ id }) => {
 		const nextDots = dots.map((dot) => {
-			if (dot.id === id) {
+			if (dot.productId === '') {
 				return {
 					...dot,
-					productId,
-					shortName,
+					productId: id,
 				};
 			}
 			return dot;
@@ -69,10 +68,6 @@ const Editor = (props) => {
 			x,
 			y,
 			id,
-			shortName: '',
-			showImage: true,
-			showDescription: false,
-			showSku: false
 		};
 
 		setAttributes({
@@ -92,7 +87,7 @@ const Editor = (props) => {
 		})
 	}
 
-	const handleOnImageClick = (e) => {
+	const handleAddNewProductDot = (e) => {
 		e.preventDefault();
 		e.stopPropagation();
 
@@ -113,7 +108,7 @@ const Editor = (props) => {
 
 			createNewDot(x, y);
 			setAddingDot(false);
-
+			setShowSearch(true)
 		}
 	};
 
@@ -164,26 +159,12 @@ const Editor = (props) => {
 						</Button>
 						<View
 							ref={imgRef}
-							onClick={handleOnImageClick}
+							onClick={handleAddNewProductDot}
 							mediaUrl={media.source_url}
 							mediaPaddingBottom={mediaPaddingBottom}
 							dots={dots}
 						/>
 					</FlexItem>
-					<FlexItem style={{width: 200, height: '100%'}}>
-						<h4 style={{ margin: 0 }} className="">{__("Dots", TEXT_DOMAIN)}</h4>
-						<Flex direction="column" justify="flex-start">
-							{dots.map((dot) => (
-								<ProductSelector
-									key={dot.id}
-									{...dot}
-									onChange={handleProductSelector}
-									onRemove={handleOnProductRemove}
-								/>
-							))}
-						</Flex>
-					</FlexItem>
-
 				</Flex>
 			)}
 			{mediaId !== 0 && (
@@ -209,6 +190,13 @@ const Editor = (props) => {
 					</FlexItem>
 				</Flex>
 			)}
+			<SearchModal
+				isOpen={showSearch}
+				onSelect={handleOnSearchSelect}
+				onClose={setShowSearch}
+				postType={WOO_COMMERCE_POST_TYPE}
+				title={__("Select Product", TEXT_DOMAIN)}
+			/>
 		</Placeholder>
 	);
 };
