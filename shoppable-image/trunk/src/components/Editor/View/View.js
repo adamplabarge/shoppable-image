@@ -40,7 +40,6 @@ const Dot = ({ id, x, y }) => {
 
 	return (
 		<>
-			{ isVisible && <Popover>Popover is toggled!</Popover> }
 			<li
 				onClick={ toggleVisible }
 				className={className}
@@ -48,7 +47,8 @@ const Dot = ({ id, x, y }) => {
 					top: `calc(${y * 100}% - 1rem)`,
 					left: `calc(${x * 100}% - 1rem)`,
 				}}
-			>
+				>
+				{ isVisible && <Popover>Popover is toggled!</Popover> }
 				<span className="shpimg__dot shpimg__editor-dot">
 					<span
 						className="shpimg__dot-number"
