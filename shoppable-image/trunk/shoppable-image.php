@@ -37,6 +37,8 @@ class shpi_ShoppableImage {
 		add_action( 'init', array($this, 'admin_register_settings'), 10 );
 		add_action( 'admin_menu', array($this, 'admin_settings_page'), 10 );
 		add_action( 'admin_enqueue_scripts', array($this, 'admin_scripts'), 10 );
+		add_action( 'plugin_action_links_' . plugin_basename(__FILE__), array($this, 'settings_link'), 10 );
+
 
 	}
 
@@ -163,7 +165,7 @@ class shpi_ShoppableImage {
 	public function admin_register_settings() {
 		register_setting(
 				'wpplugz_shoppable_image_plugin_settings',
-				'wpplugz_shoppable_image_plugin_dot_select',
+				'wpplugz_shoppable_image_plugin_dot_type',
 				[
 						'default'      => '',
 						'show_in_rest' => true,
@@ -174,8 +176,8 @@ class shpi_ShoppableImage {
 
 	public function admin_settings_page() {
 			add_options_page(
-					__( 'Shoppable Image Plugin Settings', 'shoppable-image-plugin' ),
-					__( 'Shoppable Image Plugin Settings', 'shoppable-image-plugin' ),
+					__( 'Shoppable Image', 'shoppable-image-plugin' ),
+					__( 'Shoppable Image', 'shoppable-image-plugin' ),
 					'manage_options',
 					'shoppable_image_plugin',
 					function() {
@@ -184,6 +186,18 @@ class shpi_ShoppableImage {
 							<?php
 					},
 			);
+	}
+
+	public function settings_link( $actions ) : array {
+		$label = esc_html__( 'Settings', 'shoppable-image-plugin' );
+
+		$mylinks = array(
+				'<a href="' . admin_url( 'options-general.php?page=shoppable_image_plugin' ) . '">' . $label . '</a>',
+		);
+		
+		$actions = array_merge( $actions, $mylinks );
+		
+		return $actions;
 	}
 	
 	public function admin_scripts() {
