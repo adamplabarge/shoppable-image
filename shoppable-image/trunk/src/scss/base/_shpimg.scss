@@ -10,8 +10,12 @@
 
 // Other
 
-//* Wrapping element
+.shpimg-dot-color {
+	fill: red;
+}
+//* Main wrapping element
 .shpimg {
+	//*
 	container: cont__shpble-img / inline-size;
 
 	position: relative;
@@ -22,7 +26,7 @@
 	font-size: 1rem;
 
 	//* <a> tag wrapping .shpimg__aspect wrapping img
-	//* Links to image attachment page.
+	//* Links to image attachment page on pro version.
 	.shpimg__image {
 		position: relative;
 
@@ -80,35 +84,72 @@
 				list-style-type: none !important;
 
 				.shpimg__dot {
+					position: relative;
+
 					display: flex;
 					align-items: center;
 					justify-content: center;
 					height: 2em;
 					width: 2em;
 
-					transition: all 300ms; // Only used in paid?
+					box-shadow: 1px 1px 5px rgba(0, 0, 0, 0.4);
 
+					// Dot shape
 					&--circle {
-						position: relative;
-
 						border-radius: 50%;
-
-						background-color: var(--clr-white);
-
-						&-point {
-							position: relative;
-						}
-						&-plus {
-						}
-						&-x {
-						}
 					}
+					&--square {
+						border-radius: 2px;
+					}
+					&--diamond {
+						border-radius: 2px;
+						transform: rotate(45deg);
+					}
+
+					// Dot color
+					&--white {
+						background-color: var(--clr-white);
+					}
+
+					// Icon
+					&--icon-point {
+						mask: var(--svg-point);
+						-webkit-mask-repeat: no-repeat round;
+						height: 1rem;
+						width: 1rem;
+					}
+					&--icon-plus {
+						mask: var(--svg-plus);
+						-webkit-mask-repeat: no-repeat round;
+						height: 1.2rem;
+						width: 1rem;
+					}
+					&--icon-x {
+						mask: var(--svg-x);
+						-webkit-mask-repeat: no-repeat round;
+						height: 1.3rem;
+						width: 1rem;
+					}
+					&--icon-star {
+						mask: var(--svg-star);
+						-webkit-mask-repeat: no-repeat round;
+						height: 1rem;
+						width: 1.2rem;
+					}
+					&--icon-heart {
+						mask: var(--svg-heart);
+						-webkit-mask-repeat: no-repeat round;
+						height: 1rem;
+						width: 1rem;
+					}
+
+					// Icon Color
 				}
 				.shpimg__tooltip {
 					container: cont__shpimg-tooltip / inline-size;
 
 					position: absolute;
-					top: 1em;
+					top: 2em; // to 1 em on hover
 					left: 1em;
 					z-index: 1;
 
@@ -116,7 +157,7 @@
 					visibility: hidden;
 					padding: 16px;
 					border-radius: 3px;
-					box-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+					box-shadow: 1px 1px 5px rgba(0, 0, 0, 0.6);
 
 					color: var(--clr-black);
 					background-color: var(--clr-white);
@@ -133,6 +174,7 @@
 					.shpimg__tooltip {
 						opacity: 1;
 						visibility: visible;
+						top: 1em;
 					}
 				}
 			}

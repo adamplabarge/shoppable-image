@@ -8,6 +8,12 @@
 global $product;
 
 ?>
+<style>
+.shpimg__dot--icon {
+  /* The hex code should be set by dynamic var based on user's color picker selection. */
+  background-color: #555555; 
+}
+</style>
 
 <div>
 	<div>
@@ -49,6 +55,7 @@ global $product;
               // WooCommerce product              
               $product = wc_get_product( $product_id );
 
+              //* PRO ONLY
               // Use product name or short name
               $product_name = '';
               if ( $short_name ) {
@@ -57,6 +64,7 @@ global $product;
                   $product_name = $product->get_name();
               }
 
+              //* PRO ONLY - IMAGE SHOWS BY DEFAULT IN FREE
               // Image
               // set class
               $showImageClass = ' shpimg__no-image';
@@ -76,15 +84,18 @@ global $product;
               // Get image
               $image = $product->get_image('woocommerce_single');
 
+              //* PRO ONLY
               // Get short description
               $short_desc = $product->get_short_description();
 
+              //* PRO ONLY
               // Check if on sale
               $sale = false;
               if ( $product->is_on_sale() )  {
                 $sale = true;
               }
 
+              //* PRO ONLY
               // Rating
               $rating_count = $product->get_rating_count();
               $review_count = $product->get_review_count();
@@ -100,17 +111,20 @@ global $product;
               ?>
 
                 <li class="shpimg__dot-wrap shpble-img__dot--<?php echo $id; ?>" style="top: <?php echo $yPosCalc; ?>; left: <?php echo $xPosCalc; ?>">
-                  <a href="" class="shpimg__dot pub__pulse--white shpimg__dot--circle shpimg__dot--circle-point"></a>
+                  <a href="" class="shpimg__dot shpimg__dot--circle shpimg__dot--white">
+                    <div class="shpimg__dot--icon shpimg__dot--icon-heart"></div>
+                  </a>
                   <div data-xpos="<?php echo $xPos; ?>" data-ypos="<?php echo $yPos; ?>" class="shpimg__tooltip">
                     
                   
                       <a class="shpimg__tooltip--link" href="<?php echo $product_link; ?>"> <!-- link to product page -->
                       
                         <?php
+                        //* PRO ONLY
                         // Sale
-                        if ( $sale ) {
+/*                         if ( $sale ) {
                             echo '<div class="shpimg__sale">On Sale</div>';
-                        }
+                        } */
 
                         // Open shpimg__tooltip--content
                         ?>
