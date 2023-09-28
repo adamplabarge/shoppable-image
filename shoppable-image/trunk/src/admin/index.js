@@ -10,9 +10,10 @@ import {
     Spinner,
     TextControl,
     ToggleControl,
-    RadioControl 
+    ColorPicker,
+    RadioControl
 } from '@wordpress/components'
-import { render , useState, useEffect } from '@wordpress/element'
+import { render, useState, useEffect } from '@wordpress/element'
 import { __ } from '@wordpress/i18n'
 import "./admin.scss"
 
@@ -20,8 +21,13 @@ const ShoppableImageAdminPage = () => {
 
     const settings = new api.models.Settings()
 
-    const [ option, setOption ] = useState( 'one' )
-    const [ isLoading, setIsLoading ] = useState(false)
+    const [dot, setDotOption] = useState('one')
+    const [icon, setIconOption] = useState('one')
+
+    const [dotColor, setDotColor] = useState('##fff')
+    const [iconColor, setIconColor] = useState('#000')
+
+    const [isLoading, setIsLoading] = useState(false)
 
     const getOptions = () => {
 
@@ -29,12 +35,16 @@ const ShoppableImageAdminPage = () => {
 
         settings.fetch()
             .then((res) => {
-                const selectedDotType = res['wpplugz_shoppable_image_plugin_dot_type']
+                const selectedDot = res['wpplugz_shoppable_image_dot_global']
+                const selectedIcon = res['wpplugz_shoppable_image_dot_icon_global']
+                const selectedDotColor = res['wpplugz_shoppable_image_dot_color_global']
+                const selectedIconColor = res['wpplugz_shoppable_image_dot_icon_color_global']
 
-                if (selectedDotType) {
-                    setOption(selectedDotType)
-                }
-                
+                setDotOption(selectedDot)
+                setIconOption(selectedIcon)
+                setDotColor(selectedDotColor)
+                setIconColor(selectedIconColor)
+
                 setIsLoading(false)
             })
             .catch(console.error)
@@ -43,12 +53,15 @@ const ShoppableImageAdminPage = () => {
     const handleSaveOptions = () => {
 
         const settings = new api.models.Settings({
-            [ 'wpplugz_shoppable_image_plugin_dot_type' ]: option,
+            ['wpplugz_shoppable_image_dot_global']: dot,
+            ['wpplugz_shoppable_image_dot_icon_global']: icon,
+            ['wpplugz_shoppable_image_dot_color_global']: dotColor,
+            ['wpplugz_shoppable_image_dot_icon_color_global']: iconColor,
         })
-        
+
         settings.save()
     }
-    
+
     useEffect(() => {
         getOptions()
     }, [])
@@ -62,25 +75,54 @@ const ShoppableImageAdminPage = () => {
                     </div>
                 </div>
             </div>
-            <div className="shoppable-image-plugin__main">
-                <RadioControl
-                    label="Dot type"
-                    help="Select the dot type"
-                    selected={ option }
-                    options={ isLoading ? [
-                        { label: <Spinner />, value: null }
-                    ] : [
-                        { label: 'Option One', value: 'one' },
-                        { label: 'Option Two', value: 'two' },
-                        { label: 'Option Three', value: 'three' },
-                    ] }
-                    onChange={ ( value ) => setOption( value ) }
-                />
-                <hr />
-                <Button variant="primary" onClick={handleSaveOptions}>
-                    {__('Save', 'shoppable-image')}
-                </Button>
-            </div>
+            {
+                isLoading ? <Spinner /> : (
+                    
+                        <div className="shoppable-image-plugin__main">
+                            <RadioControl
+                                label="Dot type"
+                                help="Select the dot type"
+                                selected={dot}
+                                options={[
+                                    { label: 'Option One', value: 'one' },
+                                    { label: 'Option Two', value: 'two' },
+                                    { label: 'Option Three', value: 'three' },
+                                ]}
+                                onChange={setDotOption}
+                            />
+                            <hr />
+                            <RadioControl
+                                label="Icon type"
+                                help="Select the icon type"
+                                selected={icon}
+                                options={[
+                                    { label: 'Option One', value: 'one' },
+                                    { label: 'Option Two', value: 'two' },
+                                    { label: 'Option Three', value: 'three' },
+                                ]}
+                                onChange={setIconOption}
+                            />
+                            <hr />
+                            <ColorPicker
+                                color={dotColor}
+                                onChange={setDotColor}
+                                enableAlpha
+                                defaultValue={dotColor}
+                            />
+                            <hr />
+                            <ColorPicker
+                                color={iconColor}
+                                onChange={setIconColor}
+                                enableAlpha
+                                defaultValue={iconColor}
+                            />
+                            <hr />
+                            <Button variant="primary" onClick={handleSaveOptions}>
+                                {__('Save', 'shoppable-image')}
+                            </Button>
+                        </div>
+                        )
+            }
         </>
     )
 }

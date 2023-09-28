@@ -165,13 +165,45 @@ class shpi_ShoppableImage {
 	public function admin_register_settings() {
 		register_setting(
 				'wpplugz_shoppable_image_plugin_settings',
-				'wpplugz_shoppable_image_plugin_dot_type',
+				'wpplugz_shoppable_image_dot_global',
 				[
-						'default'      => '',
+						'default'      => 'one',
 						'show_in_rest' => true,
 						'type'         => 'string',
 				]
 		);
+
+		register_setting(
+			'wpplugz_shoppable_image_plugin_settings',
+			'wpplugz_shoppable_image_dot_icon_global',
+			[
+					'default'      => 'one',
+					'show_in_rest' => true,
+					'type'         => 'string',
+			]
+		);
+
+		register_setting(
+			'wpplugz_shoppable_image_plugin_settings',
+			'wpplugz_shoppable_image_dot_color_global',
+			[
+					'default'      => '#fff',
+					'show_in_rest' => true,
+					'type'         => 'string',
+			]
+		);
+
+		register_setting(
+			'wpplugz_shoppable_image_plugin_settings',
+			'wpplugz_shoppable_image_dot_icon_color_global',
+			[
+					'default'      => '#000',
+					'show_in_rest' => true,
+					'type'         => 'string',
+			]
+		);
+
+
 	}
 
 	public function admin_settings_page() {
