@@ -39,6 +39,7 @@ global $product;
               $showDescription = true;
               $showSku = true;
               $showImage = true;
+              $dotType = get_option('wpplugz_shoppable_image_plugin_dot_type');
               
               // if no product id, skip iteration
               if (!$product_id) {
@@ -94,7 +95,7 @@ global $product;
 
               ?>
 
-                <li class="shpimg__dot-wrap shpble-img__dot--<?php echo $id; ?>" style="top: <?php echo $yPosCalc; ?>; left: <?php echo $xPosCalc; ?>">
+                <li class="shpimg__dot-wrap shpble-img__dot--<?php echo $id; ?> dot-type-<?php echo $dotType; ?>" style="top: <?php echo $yPosCalc; ?>; left: <?php echo $xPosCalc; ?>">
                   <a href="" class="shpimg__dot pub__pulse--white shpimg__dot--circle shpimg__dot--circle-point"></a>
                   <div data-xpos="<?php echo $xPos; ?>" data-ypos="<?php echo $yPos; ?>" class="shpimg__tooltip">
                     
