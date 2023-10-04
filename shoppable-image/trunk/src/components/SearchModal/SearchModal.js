@@ -4,7 +4,7 @@ import { useSelect } from '@wordpress/data'
 import { store as coreDataStore } from '@wordpress/core-data'
 import { parse } from "@wordpress/block-serialization-default-parser"
 import { __ } from '@wordpress/i18n'
-import { Button, Modal, Spinner, Flex, FlexItem } from '@wordpress/components'
+import { Button, Modal, Spinner, Flex, FlexItem, SearchControl } from '@wordpress/components'
 import Card from '../Card'
 
 const SelectorModal = React.memo( function SelectorModal ({ isOpen, onSelect, onClose, postType, title}) {
@@ -44,39 +44,62 @@ const SelectorModal = React.memo( function SelectorModal ({ isOpen, onSelect, on
             onRequestClose={handleCloseModal}
             isFullScreen
           >
-            <div>
-              {!hasResolved ? <Spinner /> :
-                (
-                  <Flex justify="flex-start" style={{flexWrap: 'wrap', justifyContent: 'center'}}>
-                    {
-                      posts?.map(post => {
+            <Flex style={{flexDirection: 'column'}}>
 
-                        const [parsed] = parse(post?.content?.raw)
-                        const { attrs } = parsed
-
-                        return (
-                          <FlexItem key={post?.id}>
-                            <Card
-                              title={post?.title?.rendered}
-                              mediaId={post?._embedded['wp:featuredmedia'][0].id}
-                              postId={post?.id}
-                              onSelect={() =>handleOnSelect(post)}
-                            />
-                          </FlexItem>
-                        )
-                      })
-                    }
-                  </Flex>
-                )}
-
-            </div>
-            <hr />
-            <Flex justify="flex-end">
-              <FlexItem>
-                <Button variant="secondary" onClick={handleCloseModal}>
-                  {__("Close", TEXT_DOMAIN)}
-                </Button>
+              <FlexItem style={{
+                width: '100%',
+                padding: '0 8px'
+              }}>
+                <SearchControl
+                  onChange={() => {}}
+                  value={''}
+                  placeholder={'Search for WooCommerce Product'}
+                />
               </FlexItem>
+
+              <FlexItem>
+                {!hasResolved ? <Spinner /> :
+                  (
+                    <Flex justify="flex-start" style={{flexWrap: 'wrap', justifyContent: 'center'}}>
+                      {
+                        posts?.map(post => {
+
+                          const [parsed] = parse(post?.content?.raw)
+                          const { attrs } = parsed
+
+                          return (
+                            <FlexItem key={post?.id}>
+                              <Card
+                                title={post?.title?.rendered}
+                                mediaId={post?._embedded['wp:featuredmedia'][0].id}
+                                postId={post?.id}
+                                onSelect={() =>handleOnSelect(post)}
+                              />
+                            </FlexItem>
+                          )
+                        })
+                      }
+                    </Flex>
+                  )}
+              </FlexItem>
+              
+              <FlexItem style={{
+                position: 'fixed',
+                bottom: 0,
+                right: 0,
+                padding: '20px 40px',
+                backgroundColor: '#FFF',
+                borderTop: '1px solid #dddddd',
+                width: '100%',
+                textAlign: 'right'
+              }}>
+                <FlexItem>
+                  <Button variant="secondary" onClick={handleCloseModal}>
+                    {__("Close", TEXT_DOMAIN)}
+                  </Button>
+                </FlexItem>
+              </FlexItem>
+
             </Flex>
           </Modal>
         )

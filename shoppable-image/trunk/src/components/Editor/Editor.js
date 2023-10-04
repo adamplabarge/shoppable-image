@@ -121,7 +121,7 @@ const Editor = (props) => {
 			instructions={__("Instructions in case this is not obvious.", TEXT_DOMAIN)}
 		>
 			{!hasResolved && <Spinner />}
-			{media == undefined && (
+			{(media == undefined && hasResolved) && (
 				<Flex>
 					<FlexItem>
 						<MediaUploadCheck>
@@ -167,7 +167,7 @@ const Editor = (props) => {
 					</FlexItem>
 				</Flex>
 			)}
-			{mediaId !== 0 && (
+			{(mediaId !== 0 && hasResolved) && (
 				<Flex>
 					<FlexItem>
 						<MediaUploadCheck>
