@@ -207,9 +207,10 @@ class shpi_ShoppableImage {
 	}
 
 	public function admin_settings_page() {
-			add_options_page(
-					__( 'Shoppable Image', 'shoppable-image-plugin' ),
-					__( 'Shoppable Image', 'shoppable-image-plugin' ),
+			add_submenu_page(
+					'edit.php?post_type=shoppable_image',
+					__( 'Settings', 'shoppable-image-plugin' ),
+					__( 'Settings', 'shoppable-image-plugin' ),
 					'manage_options',
 					'shoppable_image_plugin',
 					function() {
@@ -224,7 +225,7 @@ class shpi_ShoppableImage {
 		$label = esc_html__( 'Settings', 'shoppable-image-plugin' );
 
 		$mylinks = array(
-				'<a href="' . admin_url( 'options-general.php?page=shoppable_image_plugin' ) . '">' . $label . '</a>',
+				'<a href="' . admin_url( 'edit.php?post_type=shoppable_image&page=shoppable_image_plugin' ) . '">' . $label . '</a>',
 		);
 		
 		$actions = array_merge( $actions, $mylinks );
