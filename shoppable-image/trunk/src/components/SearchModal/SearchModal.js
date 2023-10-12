@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState, useCallback, useEffect } from 'react'
 import { TEXT_DOMAIN } from "../../constants"
 import { useSelect } from '@wordpress/data'
 import { store as coreDataStore } from '@wordpress/core-data'
@@ -6,8 +6,13 @@ import { parse } from "@wordpress/block-serialization-default-parser"
 import { __ } from '@wordpress/i18n'
 import { Button, Modal, Spinner, Flex, FlexItem, SearchControl } from '@wordpress/components'
 import Card from '../Card'
+import { getPosts } from '../../utils'
+import { useDebounce } from '../../hooks'
 
 const SelectorModal = React.memo( function SelectorModal ({ isOpen, onSelect, onClose, postType, title}) {
+
+  const [searchValue, setSearchValue] = useState()
+  const debouncedSearchValue = useDebounce(searchValue, 500)
 
   const handleCloseModal = () => {
     onClose(false)
@@ -35,6 +40,34 @@ const SelectorModal = React.memo( function SelectorModal ({ isOpen, onSelect, on
     }
   })
 
+  const handleOnSearch = (value) => {
+    setSearchValue(value)
+  }
+  
+  const search = useCallback(async () => {
+    if (debouncedSearchValue) {
+      const res = await handleRequest()
+  
+      console.log(res)
+    }
+  }, [debouncedSearchValue])
+
+  useEffect(() => {
+    search()
+  }, [debouncedSearchValue, search])
+  
+  const handleRequest = async () => {
+    const requestArguments = {
+      per_page: 10,
+			type: 'product',
+			search: searchValue,
+			page: 1,
+      restBase: 'product'
+    }
+    
+    return getPosts(requestArguments)
+  }
+  
   return (
       <>
       {
@@ -51,8 +84,8 @@ const SelectorModal = React.memo( function SelectorModal ({ isOpen, onSelect, on
                 padding: '0 8px'
               }}>
                 <SearchControl
-                  onChange={() => {}}
-                  value={''}
+                  onChange={handleOnSearch}
+                  value={searchValue}
                   placeholder={'Search for WooCommerce Product'}
                 />
               </FlexItem>
