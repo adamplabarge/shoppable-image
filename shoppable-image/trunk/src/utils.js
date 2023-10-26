@@ -15,9 +15,9 @@ export const getPostTypes = () => axios.get('/wp-json/wp/v2/types');
  * @returns {AxiosPromise<any>}
  */
 export const getPosts = ({ restBase = false, ...args }) => {
-	const queryString = Object.keys(args).map(arg => `${arg}=${args[arg]}`).join('&');
+	const queryString = Object.keys(args).map(arg => `${arg}=${args[arg]}`).join('&')
 
-	return axios.get(`/wp-json/wp/v2/${restBase}?${queryString}&_embed`);
+	return axios.get(`/wp-json/wp/v2/${restBase}?${queryString}&_embed`).catch(error => error)
 }
 
 export function serialize (obj, prefix) {
