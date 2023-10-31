@@ -1,41 +1,20 @@
-import React, { useState, useCallback, useEffect, useRef } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { TEXT_DOMAIN } from "../../constants"
-import { useSelect } from '@wordpress/data'
-import { store as coreDataStore } from '@wordpress/core-data'
-import { parse } from "@wordpress/block-serialization-default-parser"
 import { __ } from '@wordpress/i18n'
 import { Button, Modal, Spinner, Flex, FlexItem, SearchControl } from '@wordpress/components'
 import Card from '../Card'
 import { getPosts } from '../../utils'
-import { useDebounce } from '../../hooks'
 
 const SelectorModal = React.memo(function SelectorModal({ isOpen, onSelect, onClose, postType, title }) {
 
-  const per_page = 10
+  const per_page = 50
 
-  const persist = useRef({ page: 1, value: '' })
+  const persist = useRef({ page: 1, searchValue: '' })
   const observerTarget = useRef(null)
 
-  const [isLoadingSearch, setIsLoadingSearch] = useState(false)
+  const [isLoading, setIsLoadingSearch] = useState(false)
   const [searchResults, setSearchResults] = useState([])
-  const [searchValue, setSearchValue] = useState('')
-
-  const { posts, hasResolved } = useSelect(select => {
-    const selectorArgs = ['postType', postType, {
-      per_page: 100,
-      order: "asc",
-      order_by: "menu_order",
-      _embed: true
-    }]
-
-    return {
-      posts: select(coreDataStore).getEntityRecords(...selectorArgs),
-      hasResolved: select(coreDataStore).hasFinishedResolution(
-        'getEntityRecords',
-        selectorArgs
-      ),
-    }
-  })
+  const [searchInputValue, setSearchInputValue] = useState('')
 
   const handleCloseModal = () => {
     onClose(false)
@@ -46,53 +25,59 @@ const SelectorModal = React.memo(function SelectorModal({ isOpen, onSelect, onCl
     onSelect(post)
   }
 
-  const search = async (where) => {
+  const incrementPersistPage = () => persist.current.page += 1
+  const resetPersistPage = () => persist.current.page = 1
+  const setPersistSearchValue = (value) => persist.current.searchValue = value
+
+  const search = async () => {
     setIsLoadingSearch(true)
 
+    const res = await handleRequest()
+
+    if (res instanceof Error) {
+      persist.current.page = false
+    } else if (res.data.length) {
+      setSearchResults((results) => [...results, ...res.data])
+      incrementPersistPage()
+    } else {
+      // handle no results
+    }
+
+    setIsLoadingSearch(false)
+  }
+
+  const handleRequest = async () => {
     const requestArguments = {
       per_page,
       type: postType,
-      search: persist.current.value,
+      search: persist.current.searchValue,
       page: persist.current.page,
       restBase: postType,
       order: "asc",
       order_by: "menu_order",
     }
 
-    const res = await getPosts(requestArguments)
-
-    if (res instanceof Error) {
-      persist.current.page = false
-    } else {
-      const { headers, data } = res
-
-      setSearchResults((results) => [...results, ...data])
-      persist.current.page += 1
-
-    }
-
-    setIsLoadingSearch(false)
+    return getPosts(requestArguments)
   }
 
-  const handleOnSearch = async (value = '') => {
+  const handleOnSearch = (value = '') => {
     const trimmed = value.trim()
 
-    if (searchValue !== trimmed) {
+    if (searchInputValue !== trimmed) {
       setSearchResults([])
-      setSearchValue(trimmed)
-      persist.current.page = 1
-      persist.current.value = trimmed
+      resetPersistPage()
+      setSearchInputValue(trimmed)
+      setPersistSearchValue(trimmed)
     }
   }
 
-  const observerTargetCurrent = observerTarget?.current
   useEffect(() => {
     const observer = new IntersectionObserver(
       entries => {
         if (entries[0].isIntersecting) {
-          setTimeout(async () => {
-            if (persist.current.page !== false && !isLoadingSearch)
-              search('IntersectionObserver')
+          setTimeout(() => {
+            if (persist.current.page !== false && !isLoading)
+              search()
           }, 1000)
         }
       },
@@ -108,10 +93,12 @@ const SelectorModal = React.memo(function SelectorModal({ isOpen, onSelect, onCl
         observer.unobserve(observerTarget.current)
       }
     };
-  }, [observerTargetCurrent])
+  }, [observerTarget?.current])
 
-  const showLoading = searchValue ? isLoadingSearch : !hasResolved
-  const postsToShow = searchValue ? searchResults : posts
+  useEffect(() => {
+    if (searchResults.length === 0)
+      search()
+  }, [])
 
   return (
     <>
@@ -130,7 +117,7 @@ const SelectorModal = React.memo(function SelectorModal({ isOpen, onSelect, onCl
               }}>
                 <SearchControl
                   onChange={handleOnSearch}
-                  value={searchValue}
+                  value={searchInputValue}
                   placeholder={'Search for WooCommerce Product'}
                 />
               </FlexItem>
@@ -138,7 +125,7 @@ const SelectorModal = React.memo(function SelectorModal({ isOpen, onSelect, onCl
               <FlexItem style={{ paddingBottom: 100 }}>
                 <Flex justify="flex-start" style={{ flexWrap: 'wrap', justifyContent: 'center', marginBottom: 200 }}>
                   {
-                    postsToShow.map(post => {
+                    searchResults.map(post => {
                       return (
                         <FlexItem key={post?.id}>
                           <Card
@@ -152,8 +139,11 @@ const SelectorModal = React.memo(function SelectorModal({ isOpen, onSelect, onCl
                     })
                   }
                 </Flex>
-                {searchValue && <Flex style={{ justifyContent: 'center' }}><div ref={observerTarget}></div></Flex>}
-                {showLoading && <Flex style={{ justifyContent: 'center' }}><Spinner /></Flex>}
+
+                {searchInputValue && <Flex style={{ justifyContent: 'center' }}><div ref={observerTarget}></div></Flex>}
+
+                {isLoading && <Flex style={{ justifyContent: 'center' }}><Spinner /></Flex>}
+
               </FlexItem>
 
               <FlexItem style={{
