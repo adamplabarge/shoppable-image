@@ -9,18 +9,16 @@ import Card from '../Card'
 import { getPosts } from '../../utils'
 import { useDebounce } from '../../hooks'
 
-const SelectorModal = React.memo( function SelectorModal ({ isOpen, onSelect, onClose, postType, title}) {
+const SelectorModal = React.memo(function SelectorModal({ isOpen, onSelect, onClose, postType, title }) {
 
   const per_page = 10
-  const observerTarget = useRef(null)
-  const presistent = useRef({ page: 1, totalPages: 1, totalPosts: 0 })
 
-  const [totalPages, setTotalPages] = useState(1)
+  const persist = useRef({ page: 1, value: '' })
+  const observerTarget = useRef(null)
+
   const [isLoadingSearch, setIsLoadingSearch] = useState(false)
   const [searchResults, setSearchResults] = useState([])
-  const [searchValue, setSearchValue] = useState()
-  const debouncedSearchValue = useDebounce(searchValue, 500)
-
+  const [searchValue, setSearchValue] = useState('')
 
   const { posts, hasResolved } = useSelect(select => {
     const selectorArgs = ['postType', postType, {
@@ -48,67 +46,63 @@ const SelectorModal = React.memo( function SelectorModal ({ isOpen, onSelect, on
     onSelect(post)
   }
 
-  const handleOnSearch = (value) => {
-    setSearchValue(value)
-  }
-  
-  const search = useCallback(async () => {
-    if (debouncedSearchValue) {
-      setIsLoadingSearch(true)
-
-      
-      const res = await handleRequest()
-      
-      if (res instanceof Error)
-        presistent.current.page = false
-
-      const { headers, data } = res
-      presistent.current.totalPages = headers['x-wp-totalpages']
-      presistent.current.totalPosts = headers['x-wp-total']
-
-      setSearchResults((results) => [...results, ...data])
-      setIsLoadingSearch(false)
-    }
-  }, [debouncedSearchValue])
-  
-  const handleRequest = async () => {
-    const { page = 1 } = presistent?.current
+  const search = async (where) => {
+    setIsLoadingSearch(true)
 
     const requestArguments = {
       per_page,
-			type: 'product',
-			search: searchValue,
-			page,
-      restBase: 'product'
+      type: postType,
+      search: persist.current.value,
+      page: persist.current.page,
+      restBase: postType,
+      order: "asc",
+      order_by: "menu_order",
     }
 
-    return getPosts(requestArguments)
+    const res = await getPosts(requestArguments)
+
+    if (res instanceof Error) {
+      persist.current.page = false
+    } else {
+      const { headers, data } = res
+
+      setSearchResults((results) => [...results, ...data])
+      persist.current.page += 1
+
+    }
+
+    setIsLoadingSearch(false)
   }
 
-  useEffect(() => {
-    search()
-  }, [debouncedSearchValue, search])
+  const handleOnSearch = async (value = '') => {
+    const trimmed = value.trim()
+
+    if (searchValue !== trimmed) {
+      setSearchResults([])
+      setSearchValue(trimmed)
+      persist.current.page = 1
+      persist.current.value = trimmed
+    }
+  }
 
   const observerTargetCurrent = observerTarget?.current
   useEffect(() => {
     const observer = new IntersectionObserver(
       entries => {
         if (entries[0].isIntersecting) {
-          setTimeout(() => {
-            if (presistent.current.page !== false) {
-              presistent.current.page += 1
-              search()
-            }
-          }, 500)
+          setTimeout(async () => {
+            if (persist.current.page !== false && !isLoadingSearch)
+              search('IntersectionObserver')
+          }, 1000)
         }
       },
       { threshold: 1 }
     );
-  
+
     if (observerTarget.current) {
       observer.observe(observerTarget.current)
     }
-  
+
     return () => {
       if (observerTarget.current) {
         observer.unobserve(observerTarget.current)
@@ -120,15 +114,15 @@ const SelectorModal = React.memo( function SelectorModal ({ isOpen, onSelect, on
   const postsToShow = searchValue ? searchResults : posts
 
   return (
-      <>
+    <>
       {
         isOpen && (
-          <Modal 
-            title={title} 
+          <Modal
+            title={title}
             onRequestClose={handleCloseModal}
             isFullScreen
           >
-            <Flex style={{flexDirection: 'column'}}>
+            <Flex style={{ flexDirection: 'column' }}>
 
               <FlexItem style={{
                 width: '100%',
@@ -141,27 +135,27 @@ const SelectorModal = React.memo( function SelectorModal ({ isOpen, onSelect, on
                 />
               </FlexItem>
 
-              <FlexItem>
-                <Flex justify="flex-start" style={{flexWrap: 'wrap', justifyContent: 'center', marginBottom: 200}}>
+              <FlexItem style={{ paddingBottom: 100 }}>
+                <Flex justify="flex-start" style={{ flexWrap: 'wrap', justifyContent: 'center', marginBottom: 200 }}>
                   {
-                    postsToShow?.map(post => {
+                    postsToShow.map(post => {
                       return (
                         <FlexItem key={post?.id}>
                           <Card
                             title={post?.title?.rendered}
                             mediaId={post?._embedded['wp:featuredmedia'][0].id}
                             postId={post?.id}
-                            onSelect={() =>handleOnSelect(post)}
+                            onSelect={() => handleOnSelect(post)}
                           />
                         </FlexItem>
                       )
                     })
                   }
                 </Flex>
-                {  showLoading && <Spinner /> }
-                { searchValue && <div ref={observerTarget}></div> }
+                {searchValue && <Flex style={{ justifyContent: 'center' }}><div ref={observerTarget}></div></Flex>}
+                {showLoading && <Flex style={{ justifyContent: 'center' }}><Spinner /></Flex>}
               </FlexItem>
-              
+
               <FlexItem style={{
                 position: 'fixed',
                 bottom: 0,
