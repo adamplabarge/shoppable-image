@@ -112,6 +112,19 @@ const Editor = (props) => {
 		}
 	};
 
+	const cleanUpDots = () => {
+		const nextDots = dots.filter(dot => dot?.productId)
+
+		setAttributes({
+			dots: nextDots
+		});
+	}
+
+	const handleOnModelClose = () => {
+		setShowSearch(false)
+		cleanUpDots()
+	}
+
 	const blockProps = useBlockProps();
 
 	return (
@@ -193,7 +206,7 @@ const Editor = (props) => {
 			<SearchModal
 				isOpen={showSearch}
 				onSelect={handleOnSearchSelect}
-				onClose={setShowSearch}
+				onClose={handleOnModelClose}
 				postType={WOO_COMMERCE_POST_TYPE}
 				title={__("Select Product", TEXT_DOMAIN)}
 			/>

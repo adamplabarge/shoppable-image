@@ -14,7 +14,7 @@ const SelectorModal = React.memo(function SelectorModal({ isOpen, onSelect, onCl
 
   const [isLoading, setIsLoadingSearch] = useState(false)
   const [searchResults, setSearchResults] = useState([])
-  const [searchInputValue, setSearchInputValue] = useState('')
+  const [searchValue, setSearchValue] = useState('')
 
   const handleCloseModal = () => {
     onClose(false)
@@ -36,6 +36,7 @@ const SelectorModal = React.memo(function SelectorModal({ isOpen, onSelect, onCl
 
     if (res instanceof Error) {
       persist.current.page = false
+      // handle error
     } else if (res.data.length) {
       setSearchResults((results) => [...results, ...res.data])
       incrementPersistPage()
@@ -63,10 +64,10 @@ const SelectorModal = React.memo(function SelectorModal({ isOpen, onSelect, onCl
   const handleOnSearch = (value = '') => {
     const trimmed = value.trim()
 
-    if (searchInputValue !== trimmed) {
+    if (searchValue !== trimmed) {
       setSearchResults([])
       resetPersistPage()
-      setSearchInputValue(trimmed)
+      setSearchValue(trimmed)
       setPersistSearchValue(trimmed)
     }
   }
@@ -78,7 +79,7 @@ const SelectorModal = React.memo(function SelectorModal({ isOpen, onSelect, onCl
           setTimeout(() => {
             if (persist.current.page !== false && !isLoading)
               search()
-          }, 1000)
+          }, 10)
         }
       },
       { threshold: 1 }
@@ -96,9 +97,11 @@ const SelectorModal = React.memo(function SelectorModal({ isOpen, onSelect, onCl
   }, [observerTarget?.current])
 
   useEffect(() => {
-    if (searchResults.length === 0)
+    if (!Boolean(searchValue) && searchResults.length === 0)
       search()
-  }, [])
+  }, [searchValue, searchResults])
+
+  const showNoResults = Boolean(searchValue) && searchResults.length === 0 && !isLoading
 
   return (
     <>
@@ -117,7 +120,7 @@ const SelectorModal = React.memo(function SelectorModal({ isOpen, onSelect, onCl
               }}>
                 <SearchControl
                   onChange={handleOnSearch}
-                  value={searchInputValue}
+                  value={searchValue}
                   placeholder={'Search for WooCommerce Product'}
                 />
               </FlexItem>
@@ -140,7 +143,9 @@ const SelectorModal = React.memo(function SelectorModal({ isOpen, onSelect, onCl
                   }
                 </Flex>
 
-                {searchInputValue && <Flex style={{ justifyContent: 'center' }}><div ref={observerTarget}></div></Flex>}
+                {showNoResults && <Flex style={{ justifyContent: 'center' }}><div>No Results Found</div></Flex>}
+
+                <Flex style={{ justifyContent: 'center' }}><div ref={observerTarget}></div></Flex>
 
                 {isLoading && <Flex style={{ justifyContent: 'center' }}><Spinner /></Flex>}
 
