@@ -4,7 +4,7 @@ import { getPosts } from '../../../utils'
 import Card from '../../Card'
 
 const View = React.forwardRef(({ mediaUrl, onClick, mediaPaddingBottom, dots, onRemove }, ref) => {
-	console.log(dots)
+	
 	return (
 		<div className="shpimg shpimg-editor shpimg-editor-view">
 			<span className="shpimg__image">
