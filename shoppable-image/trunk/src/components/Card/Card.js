@@ -1,57 +1,58 @@
-import { Card as CardBase, CardBody, CardMedia } from '@wordpress/components'
-import { TEXT_DOMAIN } from "../../constants"
-import { useSelect } from '@wordpress/data'
-import { store as coreDataStore } from '@wordpress/core-data'
-import { Button, Spinner, Flex, FlexItem } from '@wordpress/components'
+import { getWpJson } from '../../hooks/useFetch'
 import { __ } from '@wordpress/i18n'
+import { TEXT_DOMAIN } from "../../constants"
+import { Card as CardBase, CardBody, CardMedia, Spinner } from '@wordpress/components'
+import { Button, Flex, FlexItem } from '@wordpress/components'
+import Media from '../Media'
+import { useCallback } from 'react'
+import { getPostMediaId, getPostRenderedTitle } from '../../utils'
 
 const Card = ({
-  title,
-  mediaId,
   postId,
-  onClick,
-  text = 'Select'
+  action,
+  actionText = 'Select'
 }) => {
 
-  const { media } = useSelect(
-    (select) => {
-      return {
-        media: select(coreDataStore).getMedia(mediaId),
-      }
-    },
-    [mediaId]
-  )
-
-  const handleOnClick = () => {
-    onClick(postId, mediaId)
+  const requestArguments = {
+    include: [postId],
+    restBase: 'product',
   }
 
+  // ToDo: Handle error path with non 200 status codes
+  const [results = [], isLoading = true, statusCode] = getWpJson({ start: true, ...requestArguments})
+
+  const handleOnClick = useCallback(() => {
+    action(postId, getPostMediaId(results[0]))
+  }, [results, postId])
+
   return (
-    <CardBase style={{width: 150, height: 300}}>
-      <CardMedia style={{display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-        {
-          !Boolean(media) ? <div style={{width: 150, height: 150, display: 'flex', alignItems: 'center', justifyContent: 'center'}}><Spinner /></div> : (
-            <img style={{maxWidth: 150, height: 'auto'}} className={`wp-image-${mediaId} thumbnail`} src={media?.media_details?.sizes?.thumbnail?.source_url} />
-          )
-        }
-      </CardMedia>
-      <CardBody style={{marginBottom: 16, display: 'flex', flexDirection: 'column', height: 150, justifyContent: 'space-between'}}>
-        <Flex>
-          <FlexItem>
-            <p>{title}</p>
-          </FlexItem>
-        </Flex>
-        <Flex justify="center">
-          <FlexItem>
-            <Button
-              variant="secondary"
-              onClick={handleOnClick}
-            >
-              {__(text, TEXT_DOMAIN)}
-            </Button>
-          </FlexItem>
-        </Flex>
-      </CardBody>
+    <CardBase style={{ width: 150, height: 300 }}>
+      {
+        isLoading
+          ? <Flex style={{ alignItems: 'center', justifyContent: 'center', height: 300 }}><Spinner /></Flex>
+          : <>
+            <CardMedia style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <Media id={getPostMediaId(results[0])} />
+            </CardMedia>
+            <CardBody style={{ marginBottom: 16, display: 'flex', flexDirection: 'column', height: 150, justifyContent: 'space-between' }}>
+              <Flex>
+                <FlexItem>
+                  <p>{getPostRenderedTitle(results[0])}</p>
+                </FlexItem>
+              </Flex>
+              <Flex justify="center">
+                <FlexItem>
+                  <Button
+                    variant="secondary"
+                    onClick={handleOnClick}
+                  >
+                    {__(actionText, TEXT_DOMAIN)}
+                  </Button>
+                </FlexItem>
+              </Flex>
+            </CardBody>
+          </>
+      }
     </CardBase>
   )
 }

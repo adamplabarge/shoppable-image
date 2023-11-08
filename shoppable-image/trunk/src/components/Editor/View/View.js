@@ -1,6 +1,6 @@
 import { useState, useEffect } from '@wordpress/element'
 import { Popover, Spinner } from '@wordpress/components'
-import { getPosts } from '../../../utils'
+import { getPosts, getPostMediaId } from '../../../utils'
 import Card from '../../Card'
 
 const View = React.forwardRef(({ mediaUrl, onClick, mediaPaddingBottom, dots, onRemove }, ref) => {
@@ -75,44 +75,16 @@ const DotPopover = ({
 	onRemove,
 	productId
 }) => {
-
-	const [post, setPost] = useState(null)
-	const [isLoading, setIsLoading] = useState(true)
-
-	const getPost = async () => {
-    const requestArguments = {
-      include: [productId],
-      restBase: 'product',
-    }
-
-    const { data } = await getPosts(requestArguments)
-		// need to handle not found and error paths
-		setPost(data[0])
-		setIsLoading(false)
-  }
-
-	useEffect(() => {
-		if (!post)
-			getPost()
-	}, [])
 	
 	return (
 		<Popover
 			placement="top"
 		>
-			{
-				isLoading ? <Spinner /> : <div>
-					<div>
-						<Card
-							title={post.title.rendered}
-							mediaId={post?._embedded['wp:featuredmedia'][0].id}
-							postId={productId}
-							onClick={onRemove}
-							text="Remove"
-						/>
-					</div>
-				</div>
-			}
+			<Card
+				postId={productId}
+				action={onRemove}
+				actionText="Remove"
+			/>
 		</Popover>
 	)
 }

@@ -12,14 +12,22 @@ export const getPostTypes = () => axios.get('/wp-json/wp/v2/types');
  *
  * @param {string|boolean} restBase - rest base for the query.
  * @param {object} args
- * @returns {AxiosPromise<any>}
+ * @returns {AxiosPromise}
  */
 export const getPosts = ({ restBase = false, ...args }) => {
 	const queryString = Object.keys(args).map(arg => `${arg}=${args[arg]}`).join('&')
 
-	return axios.get(`/wp-json/wp/v2/${restBase}?${queryString}&_embed`).catch(error => error)
+	return axios
+    .get(`/wp-json/wp/v2/${restBase}?${queryString}&_embed`)
+    .catch(error => error)
 }
 
+/**
+ * 
+ * @param {*} obj 
+ * @param {*} prefix 
+ * @returns 
+ */
 export function serialize (obj, prefix) {
   var str = [],
     p;
@@ -35,4 +43,19 @@ export function serialize (obj, prefix) {
   return str.join("&");
 }
 
+/**
+ * 
+ * @param {*} str 
+ * @returns 
+ */
 export const replaceNewBlankSpaceChar = (str = '') => str.replace(/&nbsp;/g, ' ')
+
+/**
+ * Get the featured media Id from the post object.
+ * @param {{WordPress Post Object}} post 
+ * @param {number} index
+ * @returns {number}
+ */
+export const getPostMediaId = (post, index = 0) => post?._embedded['wp:featuredmedia'][index].id
+
+export const getPostRenderedTitle = (post) => post?.title?.rendered
