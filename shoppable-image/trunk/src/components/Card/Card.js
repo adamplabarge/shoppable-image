@@ -9,7 +9,8 @@ const Card = ({
   title,
   mediaId,
   postId,
-  onSelect
+  onClick,
+  text = 'Select'
 }) => {
 
   const { media } = useSelect(
@@ -21,8 +22,8 @@ const Card = ({
     [mediaId]
   )
 
-  const handleSelect = () => {
-    onSelect(postId, mediaId)
+  const handleOnClick = () => {
+    onClick(postId, mediaId)
   }
 
   return (
@@ -44,9 +45,9 @@ const Card = ({
           <FlexItem>
             <Button
               variant="secondary"
-              onClick={handleSelect}
+              onClick={handleOnClick}
             >
-              {__("Select", TEXT_DOMAIN)}
+              {__(text, TEXT_DOMAIN)}
             </Button>
           </FlexItem>
         </Flex>

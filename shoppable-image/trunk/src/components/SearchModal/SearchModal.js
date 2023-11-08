@@ -135,7 +135,7 @@ const SelectorModal = React.memo(function SelectorModal({ isOpen, onSelect, onCl
                             title={post?.title?.rendered}
                             mediaId={post?._embedded['wp:featuredmedia'][0].id}
                             postId={post?.id}
-                            onSelect={() => handleOnSelect(post)}
+                            onClick={() => handleOnSelect(post)}
                           />
                         </FlexItem>
                       )

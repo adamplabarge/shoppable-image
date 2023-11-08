@@ -79,7 +79,7 @@ const Editor = (props) => {
 		setAddingDot(!addingDot);
 	};
 
-	const handleOnProductRemove = (removeId) => {
+	const handleOnRemove = (removeId) => {
 		const nextDots = dots.filter(({ id }) => id !== removeId)
 
 		setAttributes({
@@ -176,6 +176,7 @@ const Editor = (props) => {
 							mediaUrl={media.source_url}
 							mediaPaddingBottom={mediaPaddingBottom}
 							dots={dots}
+							onRemove={handleOnRemove}
 						/>
 					</FlexItem>
 				</Flex>
