@@ -18,7 +18,6 @@ registerBlockType(metadata.name, {
 					type: "number",
 					default: 0,
 				},
-				shortName: "string",
 				x: {
 					type: "number",
 					default: 0,
