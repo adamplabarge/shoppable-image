@@ -1,9 +1,10 @@
-import React, { useState, useEffect, useRef } from 'react'
+import React from 'react'
+import { useState, useEffect, useRef } from '@wordpress/element'
 import { TEXT_DOMAIN } from "../../constants"
 import { __ } from '@wordpress/i18n'
 import { Button, Modal, Spinner, Flex, FlexItem, SearchControl } from '@wordpress/components'
 import Card from '../Card'
-import { getPosts, getPostMediaId } from '../../utils'
+import { getPosts, getPostMediaId, getPostRenderedTitle } from '../../utils'
 
 const SelectorModal = React.memo(function SelectorModal({ isOpen, onSelect, onClose, postType, title }) {
 
@@ -132,8 +133,9 @@ const SelectorModal = React.memo(function SelectorModal({ isOpen, onSelect, onCl
                       return (
                         <FlexItem key={post?.id}>
                           <Card
-                            postId={post?.id}
-                            action={() => handleOnSelect(post)}
+                            mediaId={getPostMediaId(post)}
+                            title={getPostRenderedTitle(post)}
+                            onClick={() => handleOnSelect(post)}
                           />
                         </FlexItem>
                       )

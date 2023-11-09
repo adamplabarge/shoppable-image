@@ -1,14 +1,15 @@
 import { useState } from '@wordpress/element'
 import { Popover } from '@wordpress/components'
-import Card from '../../Card'
+import PopoverCard from '../PopoverCard'
 
 const PopoverDot = ({ id, x, y, onRemove, productId }) => {
-
+	
 	const [isVisible, setIsVisible] = useState(false)
+
 	const toggleVisible = () => {
 		setIsVisible((state) => !state)
 	}
-
+	
 	const className = `shpimg__dot-wrap shpble-img__dot--${id}`
 
 	return (
@@ -24,11 +25,7 @@ const PopoverDot = ({ id, x, y, onRemove, productId }) => {
 				<Popover
 					placement="top"
 				>
-					<Card
-						postId={productId}
-						action={() => onRemove(id)}
-						actionText="Remove"
-					/>
+					<PopoverCard id={productId} onRemove={() => onRemove(id)} />
 				</Popover>
 			)
 			}
