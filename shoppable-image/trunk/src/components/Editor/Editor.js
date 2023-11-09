@@ -79,6 +79,12 @@ const Editor = (props) => {
 		setAddingDot(!addingDot);
 	};
 
+	const handleCancelAddDot = () => {
+		setShowSearch(false)
+		cleanUpDots()
+		setAddingDot(!addingDot)
+	}
+
 	const handleOnRemove = (removeId) => {
 		const nextDots = dots.filter(({ id }) => id !== removeId)
 
@@ -164,11 +170,10 @@ const Editor = (props) => {
 				<Flex>
 					<FlexItem style={{flex: 1}}>
 						<Button
-							onClick={handleAddDot}
-							variant="primary"
-							disabled={addingDot}
+							onClick={addingDot ? handleCancelAddDot : handleAddDot}
+							variant={addingDot ? 'secondary' : 'primary'}
 						>
-							{__("Add Dot", TEXT_DOMAIN)}
+							{addingDot ? __("Cancel", TEXT_DOMAIN) : __("Add Dot", TEXT_DOMAIN)}
 						</Button>
 						<View
 							ref={imgRef}
@@ -177,6 +182,8 @@ const Editor = (props) => {
 							mediaPaddingBottom={mediaPaddingBottom}
 							dots={dots}
 							onRemove={handleOnRemove}
+							showOverlay={addingDot}
+							overlayText={"Some instructions."}
 						/>
 					</FlexItem>
 				</Flex>
