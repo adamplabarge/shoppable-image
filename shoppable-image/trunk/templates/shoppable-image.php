@@ -7,15 +7,18 @@
 
 global $product;
 
+$shoppableImageMedia = wp_get_attachment_image_src( get_post_thumbnail_id( $shoppableImagePostId ), 'full' );
+$shoppableImageMediaUrl = $shoppableImageMedia[0];
+
 ?>
 
 <div>
 	<div>
-		<div class="shpimg shpimgID--<?php echo $block_attributes['mediaId']; ?>" data-shpimg="">
+		<div class="shpimg shpimgID--<?php echo 'replace with featured_media_id'; ?>" data-shpimg="">
 			<a class="shpimg__image" href="#image-page">
 				<span class="shpimg__aspect" style="padding-bottom: <?php echo $block_attributes['mediaPaddingBottom']; ?>%">
 					<?php
-						$shpble_img_id = $block_attributes['mediaId'];
+						$shpble_img_id = 58;
 						echo wp_get_attachment_image($shpble_img_id, 'full'); 
 					?>
 				</span>

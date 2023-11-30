@@ -1,15 +1,18 @@
 import PopoverDot from "../PopoverDot"
 
 const View = React.forwardRef(({ 
-	mediaUrl, 
+	media, 
 	onClick, 
-	mediaPaddingBottom, 
 	dots, 
 	onRemove,
 	showOverlay,
 	overlayText
 }, ref) => {
 
+	const { height, width } = media
+	const mediaPaddingBottom = ((height - width) / width + 1) * 100
+	const url = media?.source_url || media?.url
+	 
 	return (
 		<div className="shpimg shpimg-editor shpimg-editor-view">
 			<span className="shpimg__image">
@@ -36,7 +39,7 @@ const View = React.forwardRef(({
 							</span>
 						)
 					}
-					<img className={`wp-image`} ref={ref} onClick={onClick} src={mediaUrl} />
+					<img className={`wp-image`} ref={ref} onClick={onClick} src={url} />
 				</span>
 			</span>
 			<div
