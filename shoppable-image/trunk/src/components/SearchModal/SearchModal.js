@@ -6,7 +6,7 @@ import { Button, Modal, Spinner, Flex, FlexItem, SearchControl } from '@wordpres
 import Card from '../Card'
 import { getPosts, getPostMediaId, getPostRenderedTitle } from '../../utils'
 
-const SelectorModal = React.memo(function SelectorModal({ isOpen, onSelect, onClose, postType, title }) {
+const SelectorModal = React.memo(function SelectorModal({ isOpen, onSelect, onClose, postType, title, placeholder }) {
 
   const per_page = 50
 
@@ -122,7 +122,7 @@ const SelectorModal = React.memo(function SelectorModal({ isOpen, onSelect, onCl
                 <SearchControl
                   onChange={handleOnSearch}
                   value={searchValue}
-                  placeholder={'Search for WooCommerce Product'}
+                  placeholder={placeholder}
                 />
               </FlexItem>
 

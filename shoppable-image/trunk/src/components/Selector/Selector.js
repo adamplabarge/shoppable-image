@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useContext } from 'react'
 import { TEXT_DOMAIN, SHOPPABLE_IMAGE_POST_TYPE } from "../../constants"
 import { useSelect } from '@wordpress/data'
 import { useBlockProps } from '@wordpress/block-editor'
@@ -8,6 +8,7 @@ import { __ } from '@wordpress/i18n'
 import { Button, Modal, Spinner, Flex, FlexItem, Placeholder } from '@wordpress/components'
 import Card from '../Card'
 import SearchModal from '../SearchModal'
+import { MediaContext } from './MediaProvider'
 
 const SelectorModal = (props) => {
 
@@ -16,19 +17,23 @@ const SelectorModal = (props) => {
     shoppableImagePostId = 0,
   } = attributes
 
+  const { hasResolved, currentMedia } = useContext(MediaContext)
+
   const [showSearch, setShowSearch] = useState(false)
 
   const handleSelectShoppableImage = () => {
     setShowSearch(true)
   }
 
-  const handleOnSearchSelect = () => {
-
+  const handleOnSearchSelect = (post) => {
+    setAttributes({ shoppableImagePostId: post?.id})
   }
 
   const handleOnModelClose = () => {
     setShowSearch(false)
   }
+
+  console.log(currentMedia)
 
   return (
     <Placeholder
@@ -50,6 +55,7 @@ const SelectorModal = (props) => {
 				onClose={handleOnModelClose}
 				postType={SHOPPABLE_IMAGE_POST_TYPE}
 				title={__("Select Shoppable Image", TEXT_DOMAIN)}
+        placeholder={__("Search for Shoppable Image", TEXT_DOMAIN)}
 			/>
     </Placeholder>
   )

@@ -2,7 +2,7 @@ import { __ } from '@wordpress/i18n'
 import { TEXT_DOMAIN } from "../../constants"
 import { Card as CardBase, CardBody, CardMedia } from '@wordpress/components'
 import { Button, Flex, FlexItem } from '@wordpress/components'
-import Media from '../Media'
+import Media from './Media'
 
 const Card = ({
   mediaId,

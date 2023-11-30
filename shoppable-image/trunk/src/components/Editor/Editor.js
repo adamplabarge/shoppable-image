@@ -209,6 +209,7 @@ const Editor = (props) => {
 				onClose={handleOnModelClose}
 				postType={WOO_COMMERCE_POST_TYPE}
 				title={__("Select Product", TEXT_DOMAIN)}
+				placeholder={__("Search for WooCommerce Product", TEXT_DOMAIN)}
 			/>
 		</Placeholder>
 	)
