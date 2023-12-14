@@ -1,0 +1,372 @@
+:root {
+	--clr-text-hs: 0, 0%;
+	--clr-text-l: 0%;
+	--clr-text-heading: hsl(var(--clr-text-hs), var(--clr-text-l));
+	--clr-text-reading: hsl(var(--clr-text-hs), calc(var(--clr-text-l) + 40%));
+
+	--clr-white: hsl(0, 0%, 100%);
+
+	--clr-futv-red: #ce2b1b;
+
+	--clr-sale-bg: #de690b;
+	--clr-sale-txt: #fff;
+
+	--tooltip-content-bottom-margin: 8px;
+}
+
+.pub {
+	&__pulse--white {
+		box-shadow: 0 0 0 0 rgba(255, 255, 255, 1);
+		animation: pulse-white 2s infinite;
+		&:hover {
+			animation: none;
+		}
+	}
+}
+
+.shpimg {
+	//container: cont__shpble-img / inline-size;
+	font-size: 16px;
+	box-sizing: border-box;
+	position: relative;
+	//z-index: 9999;
+	height: 100%;
+	.shpimg__image {
+		height: 100%;
+		position: relative;
+		display: block;
+		background: transparent;
+		&:focus {
+			outline: none;
+		}
+		img {
+			position: absolute !important;
+			top: 0 !important;
+			left: 0 !important;
+			height: 100% !important;
+			width: 100% !important;
+			object-fit: cover !important;
+		}
+	}
+	.shpimg__aspect {
+		height: 100%;
+		width: 100%;
+		position: relative;
+		display: block;
+	}
+	.shpimg__dots-list {
+		position: absolute;
+		top: 0;
+		//height: 100%;
+		width: 100%;
+		pointer-events: none;
+		background: none;
+		ul {
+			list-style-type: none !important;
+			margin: 0 !important;
+			padding: 0 !important;
+			pointer-events: initial !important;
+			li {
+				position: absolute;
+				list-style-type: none !important;
+			}
+		}
+	}
+	.shpimg__tooltip {
+		container: cont__shpimg-tooltip / inline-size;
+		color: var(--clr-text-heading);
+		line-height: 1.2;
+		position: absolute;
+		top: 1em;
+		left: 1em;
+		opacity: 0;
+		visibility: hidden;
+		background-color: var(--clr-white);
+		padding: 14px 16px;
+		border-radius: 3px;
+		box-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+		transition: all 300ms;
+		font-size: 1em;
+		z-index: 1;
+		//overflow: hidden;
+		/* .shpimg__tooltip--content-wrap {
+			display: grid;
+			gap: 1em;
+			grid-template-columns: 1fr 1fr;
+			@container cont__shpimg-tooltip (max-width: 250px) {
+				//display: block;
+				grid-template-columns: 1fr 3fr;
+				.shpimg__tooltip--image {
+					margin-bottom: 8px;
+				}
+			}
+			.shpimg__tooltip--image {
+				padding: 0;
+			}
+		} */
+		.shpimg__tooltip--content {
+			display: grid;
+			column-gap: 1em;
+			&.shpimg__show-image {
+				grid-template-columns: 1fr 1fr;
+				.shpimg__tooltip--image {
+					grid-column: 1;
+					grid-row: 1 / 5;
+				}
+				.shpimg__tooltip--name {
+					grid-column: 2;
+					grid-row: 1;
+				}
+				.shpimg__tooltip--sku {
+					grid-column: 2;
+					grid-row: 2;
+				}
+				.shpimg__tooltip--price {
+					grid-column: 2;
+					grid-row: 3;
+				}
+				@container cont__shpimg-tooltip (max-width: 250px) {
+					grid-template-columns: 1fr 1fr 1fr 1fr;
+					.shpimg__tooltip--image {
+						grid-column: 1;
+						grid-row: 1;
+					}
+					.shpimg__tooltip--name {
+						grid-column: 2 / 5;
+						grid-row: 1;
+					}
+					.shpimg__tooltip--sku {
+						grid-column: 1 / 5;
+						grid-row: 2;
+					}
+					.shpimg__tooltip--price {
+						grid-column: 1 / 5;
+						grid-row: 3;
+					}
+				}
+			}
+		}
+		.shpimg__tooltip--image {
+			padding: 0 0 1em 0;
+		}
+		.shpimg__tooltip--name {
+			font-weight: 700;
+			margin-bottom: var(--tooltip-content-bottom-margin);
+		}
+		.shpimg__tooltip--sku {
+			font-size: 0.875em;
+			margin-bottom: var(--tooltip-content-bottom-margin);
+		}
+		.shpimg__tooltip--brand {
+			font-size: 0.875em;
+			margin-bottom: var(--tooltip-content-bottom-margin);
+		}
+		.shpimg__tooltip--description {
+			font-size: 0.875em;
+			color: var(--clr-text-reading);
+			margin-bottom: var(--tooltip-content-bottom-margin);
+		}
+		.shpimg__tooltip--price,
+		.woocommerce-variation-price {
+			color: var(--clr-futv-red);
+			font-weight: 700;
+			font-size: 1.125em;
+			line-height: 1.1;
+			del {
+				color: var(--clr-text-reading);
+				font-weight: 400;
+				font-size: 0.875em;
+			}
+			ins {
+				font-weight: 700;
+			}
+		}
+		.shpimg__tooltip--cart {
+			form.cart {
+				margin-bottom: 0;
+				.single_add_to_cart_button {
+					background-color: var(--clr-futv-red);
+				}
+			}
+			form.cart:not(.variations_form) {
+				display: grid;
+				grid-template-columns: 1fr 1fr;
+				align-items: center;
+				gap: 2px;
+				@container cont__shpimg-tooltip (max-width: 250px) {
+					display: block;
+					input.qty,
+					button {
+						width: 100%;
+					}
+				}
+			}
+			.variations_form {
+				table.variations {
+					margin-bottom: 0;
+					th,
+					td {
+						display: block;
+						padding: 0;
+						background-color: transparent;
+					}
+					td {
+						margin-bottom: var(--tooltip-content-bottom-margin);
+					}
+				}
+				.reset_variations {
+					color: var(--clr-text-reading);
+					font-size: 0.875em;
+				}
+				.woocommerce-variation-add-to-cart {
+					display: grid;
+					grid-template-columns: 1fr 1fr;
+					align-items: center;
+					gap: 2px;
+					@container cont__shpimg-tooltip (max-width: 250px) {
+						display: block;
+						input.qty,
+						button {
+							width: 100%;
+						}
+					}
+					// Woocommerce sets this to hidden until a variation item is selected, when it is
+					// set to visiible. This visibility becomes a target area that triggers the hover
+					// even though the mouse is not on the dot, it is on the place where the clear
+					// function will appear.
+					.reset_variations {
+						visibility: inherit !important;
+					}
+				}
+			}
+		}
+		.shpimg__tooltip--link {
+			display: block;
+			color: var(--clr-black);
+			text-decoration: none !important;
+			margin-bottom: var(--tooltip-content-bottom-margin);
+		}
+	}
+	.shpimg__dot-wrap {
+		list-style-type: none !important;
+		&--active {
+			.shpimg__dot {
+				background-color: rgba(0, 0, 0, 0.4);
+				border: 2px solid rgba(255, 255, 255, 0.2);
+				&::after {
+					background-color: var(--clr-futv-red);
+					width: 0.5em;
+					height: 0.5em;
+					border: 2px solid #fff;
+					box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+				}
+			}
+			.shpimg__tooltip {
+				opacity: 1;
+				visibility: visible;
+				//display: block;
+				//transform: translate(2.5em, -3em);
+			}
+		}
+		&:hover {
+			.pub__pulse--white {
+				animation: none;
+			}
+		}
+	}
+	.shpimg__dot {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background-color: rgba(0, 0, 0, 0.2);
+		border: 2px solid rgba(255, 255, 255, 0.4);
+		border-radius: 50%;
+		height: 2em;
+		width: 2em;
+		transition: all 300ms;
+		&::before {
+			content: "";
+			position: absolute;
+			top: -0.5em;
+			left: -0.5em;
+			right: -0.5em;
+			bottom: -0.5em;
+			display: block;
+			border-radius: 50%;
+		}
+		// Use SVG shaped like a gear?
+		&::after {
+			content: "";
+			position: relative;
+			display: block;
+			background-color: var(--clr-white);
+			width: 0.5em;
+			height: 0.5em;
+			border-radius: 50%;
+			transition: all 300ms;
+			border: 2px solid #fff;
+			box-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+		}
+		&:focus {
+			outline: 1px dotted var(--clr-futv-red);
+		}
+	}
+	.shpimg__sale {
+		background: var(--clr-sale-bg);
+		position: relative;
+		top: -14px !important;
+		left: -16px !important;
+		right: auto !important;
+		width: 115px;
+		height: 20px;
+		padding: 2px 0 2px 20px;
+		color: #fff;
+		font-size: 12px;
+		border-radius: 5px 0 0 0;
+		text-transform: uppercase;
+		text-align: center;
+		font-weight: 700;
+		margin: 0 !important;
+		&::before {
+			content: url(https://www.fueledutv.com/wp-content/themes/monochrome-pro/images/icon-price-tags2.svg);
+			padding: 4px 4px 0 3px;
+			position: absolute;
+			height: 20px;
+			width: 20px;
+			top: 0;
+			left: 0;
+			background-color: #000;
+			fill: #fff;
+			border-top-left-radius: 3px;
+		}
+		&::after {
+			content: "";
+			position: absolute;
+			background: inherit;
+			width: 20px;
+			height: 20px;
+			top: 0;
+			right: -19px;
+			clip-path: polygon(0 0, 100% 0, 100% 25%, 0 100%);
+		}
+	}
+}
+
+@keyframes pulse-white {
+	0% {
+		transform: scale(0.9);
+		box-shadow: 0 0 0 0 rgba(255, 255, 255, 1);
+	}
+
+	70% {
+		transform: scale(1);
+		box-shadow: 0 0 0 4px rgba(255, 255, 255, 0);
+	}
+
+	100% {
+		transform: scale(0.9);
+		box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+	}
+}
+
+//* Fueled Specific

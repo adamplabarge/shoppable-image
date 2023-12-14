@@ -14,6 +14,12 @@ $mediaWidth = $shoppableImageMedia[1];
 $mediaHeight = $shoppableImageMedia[2];
 $mediaPaddingBottom = (($mediaHeight - $mediaWidth) / $mediaWidth + 1) * 100;
 ?>
+<style>
+.shpimg__dot--icon {
+  /* The hex code should be set by dynamic var based on user's color picker selection. */
+  background-color: #555555; 
+}
+</style>
 
 <div>
 	<div>
@@ -46,7 +52,12 @@ $mediaPaddingBottom = (($mediaHeight - $mediaWidth) / $mediaWidth + 1) * 100;
               $showDescription = true;
               $showSku = true;
               $showImage = true;
-              $dotType = get_option('wpplugz_shoppable_image_plugin_dot_type');
+              $dotType = 'shpimg__dot--'.get_option('wpplugz_shoppable_image_dot_global');
+              $dotClr = 'background-color: '.get_option('wpplugz_shoppable_image_dot_color_global');
+              $iconType = 'shpimg__dot--'.get_option('wpplugz_shoppable_image_dot_icon_global');
+              $iconClr = 'background-color: '.get_option('wpplugz_shoppable_image_dot_icon_color_global');
+              //$diTypeVars = 'shpimg__dot--'.$dotType.' shpimg__dot--'.$iconType;
+              //$diClrVars = 'background-color: '.$dotClr;
               
               // if no product id, skip iteration
               if (!$product_id) {
@@ -59,12 +70,12 @@ $mediaPaddingBottom = (($mediaHeight - $mediaWidth) / $mediaWidth + 1) * 100;
               // Use product name
               $product_name = $product->get_name();
               
-
+              //* PRO ONLY - IMAGE SHOWS BY DEFAULT IN FREE
               // Image
               // set class
-              $showImageClass = ' shpimg__no-image';
+              $showImageClass = ' shpimg__tooltip--no-image';
               if ($showImage) {
-                $showImageClass = ' shpimg__show-image';
+                $showImageClass = ' shpimg__tooltip--show-image';
               }
 
               // Get SKU
@@ -79,15 +90,18 @@ $mediaPaddingBottom = (($mediaHeight - $mediaWidth) / $mediaWidth + 1) * 100;
               // Get image
               $image = $product->get_image('woocommerce_single');
 
+              //* PRO ONLY
               // Get short description
               $short_desc = $product->get_short_description();
 
+              //* PRO ONLY
               // Check if on sale
               $sale = false;
               if ( $product->is_on_sale() )  {
                 $sale = true;
               }
 
+              //* PRO ONLY
               // Rating
               $rating_count = $product->get_rating_count();
               $review_count = $product->get_review_count();
@@ -102,18 +116,21 @@ $mediaPaddingBottom = (($mediaHeight - $mediaWidth) / $mediaWidth + 1) * 100;
 
               ?>
 
-                <li class="shpimg__dot-wrap shpble-img__dot--<?php echo $id; ?> dot-type-<?php echo $dotType; ?>" style="top: <?php echo $yPosCalc; ?>; left: <?php echo $xPosCalc; ?>">
-                  <a href="" class="shpimg__dot pub__pulse--white shpimg__dot--circle shpimg__dot--circle-point"></a>
+                <li class="shpimg__dot-wrap shpble-img__dot--<?php echo $id; ?>" style="top: <?php echo $yPosCalc; ?>; left: <?php echo $xPosCalc; ?>">
+                  <a href="" class="shpimg__dot <?php echo $dotType; ?>" style="<?php echo $dotClr; ?>">
+                    <div class="<?php echo $iconType; ?>" style="<?php echo $iconClr; ?>"></div>
+                  </a>
                   <div data-xpos="<?php echo $xPos; ?>" data-ypos="<?php echo $yPos; ?>" class="shpimg__tooltip">
                     
                   
-                      <a class="shpimg__tooltip--link" href="<?php echo $product_link; ?>"> <!-- link to product page -->
+                      <!--<a class="shpimg__tooltip--link" href="<?php echo $product_link; ?>">--> <!-- link to product page -->
                       
                         <?php
+                        //* PRO ONLY
                         // Sale
-                        if ( $sale ) {
+/*                         if ( $sale ) {
                             echo '<div class="shpimg__sale">On Sale</div>';
-                        }
+                        } */
 
                         // Open shpimg__tooltip--content
                         ?>
@@ -124,13 +141,21 @@ $mediaPaddingBottom = (($mediaHeight - $mediaWidth) / $mediaWidth + 1) * 100;
                           // Image
                           if ( $showImage ) {
                               ?>
-                              <div class="shpimg__tooltip--image"><?php echo $image; ?></div>
+                              <div class="shpimg__tooltip--image">
+                                <a class="shpimg__tooltip--link" href="<?php echo $product_link; ?>">
+                                  <?php echo $image; ?>
+                                </a>
+                              </div>
                               <?php
                           }
 
                           // Product Name
                           ?>
-                          <div class="shpimg__tooltip--name"><?php echo $product_name; ?></div>
+                           <div class="shpimg__tooltip--name">
+                            <a class="shpimg__tooltip--link" href="<?php echo $product_link; ?>">
+                              <?php echo $product_name; ?>
+                            </a>
+                          </div>
                           <?php
 
                           // Rating - TODO -- adding this will affect the grid css on shpimg__tooltip--content
@@ -153,7 +178,7 @@ $mediaPaddingBottom = (($mediaHeight - $mediaWidth) / $mediaWidth + 1) * 100;
                         <?php // Close shpimg__tooltip--content ?>
                         </div>
 
-                      </a>
+                      <!--</a>-->
 
                       <?php
                         if ($showDescription) {
