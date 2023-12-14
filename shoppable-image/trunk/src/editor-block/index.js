@@ -39,15 +39,7 @@ registerBlockType(metadata.name, {
 					default: false,
 				},
 			},
-		],
-		mediaId: {
-			type: "number",
-			default: 0,
-		},
-		mediaPaddingBottom: {
-			type: "number",
-			default: 0,
-		},
+		]
 	},
 	icon: {
 		src: (

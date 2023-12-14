@@ -1,11 +1,12 @@
-import React, { useState, useEffect, useRef } from 'react'
+import React from 'react'
+import { useState, useEffect, useRef } from '@wordpress/element'
 import { TEXT_DOMAIN } from "../../constants"
 import { __ } from '@wordpress/i18n'
 import { Button, Modal, Spinner, Flex, FlexItem, SearchControl } from '@wordpress/components'
 import Card from '../Card'
-import { getPosts } from '../../utils'
+import { getPosts, getPostMediaId, getPostRenderedTitle } from '../../utils'
 
-const SelectorModal = React.memo(function SelectorModal({ isOpen, onSelect, onClose, postType, title }) {
+const SelectorModal = React.memo(function SelectorModal({ isOpen, onSelect, onClose, postType, title, placeholder }) {
 
   const per_page = 50
 
@@ -121,7 +122,7 @@ const SelectorModal = React.memo(function SelectorModal({ isOpen, onSelect, onCl
                 <SearchControl
                   onChange={handleOnSearch}
                   value={searchValue}
-                  placeholder={'Search for WooCommerce Product'}
+                  placeholder={placeholder}
                 />
               </FlexItem>
 
@@ -132,9 +133,8 @@ const SelectorModal = React.memo(function SelectorModal({ isOpen, onSelect, onCl
                       return (
                         <FlexItem key={post?.id}>
                           <Card
-                            title={post?.title?.rendered}
-                            mediaId={post?._embedded['wp:featuredmedia'][0].id}
-                            postId={post?.id}
+                            mediaId={getPostMediaId(post)}
+                            title={getPostRenderedTitle(post)}
                             onClick={() => handleOnSelect(post)}
                           />
                         </FlexItem>

@@ -15,6 +15,16 @@
 
 defined( 'ABSPATH' ) || exit;
 
+if ( ! function_exists('write_log')) {
+	function write_log ( $log )  {
+		 if ( is_array( $log ) || is_object( $log ) ) {
+				error_log( print_r( $log, true ) );
+		 } else {
+				error_log( $log );
+		 }
+	}
+}
+
 class shpi_ShoppableImage {
 	
 	private $version;
@@ -29,6 +39,7 @@ class shpi_ShoppableImage {
 
 		// shoppable image custom post type
 		add_action( 'init', array($this, 'add_post_type' ) );
+		add_action('save_post', array($this, 'force_featured_image'));
 
 		// util to add shoppable images to search results
 		add_filter( 'rest_product_query', array($this, 'rest_meta_key_query'), 10, 2 );
@@ -38,8 +49,27 @@ class shpi_ShoppableImage {
 		add_action( 'admin_menu', array($this, 'admin_settings_page'), 10 );
 		add_action( 'admin_enqueue_scripts', array($this, 'admin_scripts'), 10 );
 		add_action( 'plugin_action_links_' . plugin_basename(__FILE__), array($this, 'settings_link'), 10 );
+	
+		add_filter('allowed_block_types_all', array($this, 'remove_blocks_type'), 25, 2);
+	}
+
+	public function remove_blocks_type($allowed_block_types, $editor_context) {
+    $blocks = WP_Block_Type_Registry::get_instance()->get_all_registered();
+
+		unset( $blocks[ 'wp-plugz/editor-block' ] );
+
+		return array_keys( $blocks );
+	}
 
 
+	public function force_featured_image( $post_id ){
+		//set the featured image
+		$body = file_get_contents('php://input');
+		$json = json_decode(sanitize_text_field($body));
+		
+		if ($json != NULL && property_exists($json, 'featured_media')) {
+			set_post_thumbnail( $post_id, $json->featured_media );
+		}
 	}
 
 	public function rest_meta_key_query ( array $args, object $request ){
@@ -71,7 +101,7 @@ class shpi_ShoppableImage {
 			if( count( $block['innerBlocks'] ) ) {
 				$matches = array_merge(
 					$matches,
-					find_blocks( $block['innerBlocks'], $type )
+					$this->find_blocks( $block['innerBlocks'], $type )
 				);
 			}
 		}
@@ -87,8 +117,13 @@ class shpi_ShoppableImage {
 		if ($shoppableImagePostId) {
 			$post = (object) get_post($shoppableImagePostId);
 			$blocks = (array) $this->find_blocks(parse_blocks($post->post_content));
-			$block = (array) array_key_exists(0, $blocks) ? $blocks[0] : array();
-			$block_attributes = (array) array_key_exists('attrs', $block) ? $block['attrs'] : $block_attributes;
+			if (is_array($blocks)) {
+				$block = (array) array_key_exists(0, $blocks) ? $blocks[0] : array();
+				$block_attributes = (array) array_key_exists('attrs', $block) ? $block['attrs'] : $block_attributes;
+			} else {
+				return '';
+			}
+
 		}
 
 		ob_start();
@@ -136,7 +171,7 @@ class shpi_ShoppableImage {
 			'label'                 => __('Shoppable Image', 'text_domain'),
 			'description'           => __('Shoppable Image Description', 'text_domain'),
 			'labels'                => $labels,
-			// 'supports'              => false,
+			// 'supports'              => array('thumbnail'),
 			'taxonomies'            => array('category'),
 			'hierarchical'          => false,
 			'public'                => true,
@@ -202,8 +237,6 @@ class shpi_ShoppableImage {
 					'type'         => 'string',
 			]
 		);
-
-
 	}
 
 	public function admin_settings_page() {
@@ -237,12 +270,6 @@ class shpi_ShoppableImage {
 			$dir = __DIR__;
 		
 			$script_asset_path = "$dir/build/admin.asset.php";
-			
-			if ( ! file_exists( $script_asset_path ) ) {
-					throw new Error(
-							'You need to run `npm start` or `npm run build` for the "wholesomecode/wholesome-plugin" block first.'
-					);
-			}
 			
 			$admin_js     = 'build/admin.js';
 			$script_asset = require( $script_asset_path );
