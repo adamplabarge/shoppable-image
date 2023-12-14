@@ -46,7 +46,12 @@ global $product;
               $showDescription = true;
               $showSku = true;
               $showImage = true;
-              $dotType = get_option('wpplugz_shoppable_image_plugin_dot_type');
+              $dotType = 'shpimg__dot--'.get_option('wpplugz_shoppable_image_dot_global');
+              $dotClr = 'background-color: '.get_option('wpplugz_shoppable_image_dot_color_global');
+              $iconType = 'shpimg__dot--'.get_option('wpplugz_shoppable_image_dot_icon_global');
+              $iconClr = 'background-color: '.get_option('wpplugz_shoppable_image_dot_icon_color_global');
+              //$diTypeVars = 'shpimg__dot--'.$dotType.' shpimg__dot--'.$iconType;
+              //$diClrVars = 'background-color: '.$dotClr;
               
               // if no product id, skip iteration
               if (!$product_id) {
@@ -68,9 +73,9 @@ global $product;
               //* PRO ONLY - IMAGE SHOWS BY DEFAULT IN FREE
               // Image
               // set class
-              $showImageClass = ' shpimg__no-image';
+              $showImageClass = ' shpimg__tooltip--no-image';
               if ($showImage) {
-                $showImageClass = ' shpimg__show-image';
+                $showImageClass = ' shpimg__tooltip--show-image';
               }
 
               // Get SKU
@@ -111,12 +116,14 @@ global $product;
 
               ?>
 
-                <li class="shpimg__dot-wrap shpble-img__dot--<?php echo $id; ?> dot-type-<?php echo $dotType; ?>" style="top: <?php echo $yPosCalc; ?>; left: <?php echo $xPosCalc; ?>">
-                  <a href="" class="shpimg__dot pub__pulse--white shpimg__dot--circle shpimg__dot--circle-point"></a>
+                <li class="shpimg__dot-wrap shpble-img__dot--<?php echo $id; ?>" style="top: <?php echo $yPosCalc; ?>; left: <?php echo $xPosCalc; ?>">
+                  <a href="" class="shpimg__dot <?php echo $dotType; ?>" style="<?php echo $dotClr; ?>">
+                    <div class="<?php echo $iconType; ?>" style="<?php echo $iconClr; ?>"></div>
+                  </a>
                   <div data-xpos="<?php echo $xPos; ?>" data-ypos="<?php echo $yPos; ?>" class="shpimg__tooltip">
                     
                   
-                      <a class="shpimg__tooltip--link" href="<?php echo $product_link; ?>"> <!-- link to product page -->
+                      <!--<a class="shpimg__tooltip--link" href="<?php echo $product_link; ?>">--> <!-- link to product page -->
                       
                         <?php
                         //* PRO ONLY
@@ -134,13 +141,21 @@ global $product;
                           // Image
                           if ( $showImage ) {
                               ?>
-                              <div class="shpimg__tooltip--image"><?php echo $image; ?></div>
+                              <div class="shpimg__tooltip--image">
+                                <a class="shpimg__tooltip--link" href="<?php echo $product_link; ?>">
+                                  <?php echo $image; ?>
+                                </a>
+                              </div>
                               <?php
                           }
 
                           // Product Name
                           ?>
-                          <div class="shpimg__tooltip--name"><?php echo $product_name; ?></div>
+                           <div class="shpimg__tooltip--name">
+                            <a class="shpimg__tooltip--link" href="<?php echo $product_link; ?>">
+                              <?php echo $product_name; ?>
+                            </a>
+                          </div>
                           <?php
 
                           // Rating - TODO -- adding this will affect the grid css on shpimg__tooltip--content
@@ -163,7 +178,7 @@ global $product;
                         <?php // Close shpimg__tooltip--content ?>
                         </div>
 
-                      </a>
+                      <!--</a>-->
 
                       <?php
                         if ($showDescription) {

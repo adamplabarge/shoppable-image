@@ -1,18 +1,3 @@
-@use "../utilities/_vars" as var;
-
-// Positioning
-
-// Display & Box Model
-
-// Color
-
-// Text
-
-// Other
-
-.shpimg-dot-color {
-	fill: red;
-}
 //* Main wrapping element
 .shpimg {
 	//*
@@ -24,6 +9,8 @@
 	height: 100%;
 
 	font-size: 1rem;
+
+	z-index: 999999;
 
 	//* <a> tag wrapping .shpimg__aspect wrapping img
 	//* Links to image attachment page on pro version.
@@ -106,44 +93,42 @@
 						transform: rotate(45deg);
 					}
 
-					// Dot color
-					&--white {
-						background-color: var(--clr-white);
-					}
-
-					// Icon
+					// Dot Icon
 					&--icon-point {
 						mask: var(--svg-point);
+						mask-repeat: no-repeat round;
 						-webkit-mask-repeat: no-repeat round;
 						height: 1rem;
 						width: 1rem;
 					}
 					&--icon-plus {
 						mask: var(--svg-plus);
+						mask-repeat: no-repeat round;
 						-webkit-mask-repeat: no-repeat round;
 						height: 1.2rem;
 						width: 1rem;
 					}
 					&--icon-x {
 						mask: var(--svg-x);
+						mask-repeat: no-repeat round;
 						-webkit-mask-repeat: no-repeat round;
 						height: 1.3rem;
 						width: 1rem;
 					}
 					&--icon-star {
 						mask: var(--svg-star);
+						mask-repeat: no-repeat round;
 						-webkit-mask-repeat: no-repeat round;
 						height: 1rem;
 						width: 1.2rem;
 					}
 					&--icon-heart {
 						mask: var(--svg-heart);
+						mask-repeat: no-repeat round;
 						-webkit-mask-repeat: no-repeat round;
 						height: 1rem;
 						width: 1rem;
 					}
-
-					// Icon Color
 				}
 				.shpimg__tooltip {
 					container: cont__shpimg-tooltip / inline-size;
@@ -159,18 +144,146 @@
 					border-radius: 3px;
 					box-shadow: 1px 1px 5px rgba(0, 0, 0, 0.6);
 
-					color: var(--clr-black);
-					background-color: var(--clr-white);
+					color: var(--clr-tooltip-text);
+					background-color: var(--clr-tooltip-bg);
 
 					font-size: 1rem;
 					line-height: 1.2;
 
 					transition: all 300ms;
+					&--link {
+						text-decoration: none;
+						&:hover {
+							text-decoration: none;
+						}
+					}
+					&--content {
+						display: grid;
+						column-gap: 1em;
+					}
+					&--show-image {
+						grid-template-columns: 1fr 1fr;
+						.shpimg__tooltip--image {
+							grid-column: 1;
+							grid-row: 1 / 5;
+						}
+						.shpimg__tooltip--name {
+							grid-column: 2;
+							grid-row: 1;
+						}
+						.shpimg__tooltip--sku {
+							grid-column: 2;
+							grid-row: 2;
+						}
+						.shpimg__tooltip--price {
+							grid-column: 2;
+							grid-row: 3;
+						}
+						@container cont__shpimg-tooltip (max-width: 250px) {
+							grid-template-columns: 1fr 1fr 1fr 1fr;
+							.shpimg__tooltip--image {
+								grid-column: 1;
+								grid-row: 1;
+							}
+							.shpimg__tooltip--name {
+								grid-column: 2 / 5;
+								grid-row: 1;
+							}
+							.shpimg__tooltip--sku {
+								grid-column: 1 / 5;
+								grid-row: 2;
+							}
+							.shpimg__tooltip--price {
+								grid-column: 1 / 5;
+								grid-row: 3;
+							}
+						}
+					}
+					&--name {
+						font-size: 1.2rem;
+						font-weight: 700;
+						margin-bottom: var(--tooltip-content-bottom-margin);
+					}
+					&--sku {
+						font-size: 0.875rem;
+						margin-bottom: var(--tooltip-content-bottom-margin);
+					}
+					&--price,
+					.woocommerce-variation-price {
+						font-weight: 700;
+						font-size: 1.125em;
+						line-height: 1.1;
+						color: var(--clr-tooltip-price);
+						del {
+							font-weight: 400;
+							font-size: 0.875em;
+							opacity: 0.5;
+						}
+						ins {
+							font-weight: 700;
+						}
+					}
+					&--description {
+						font-size: 0.875em;
+						margin-bottom: var(--tooltip-content-bottom-margin);
+					}
+					&--cart {
+						form.cart {
+							margin-bottom: 0;
+						}
+						form.cart:not(.variations_form) {
+							display: grid;
+							grid-template-columns: 1fr 1fr;
+							align-items: center;
+							gap: 2px;
+							@container cont__shpimg-tooltip (max-width: 250px) {
+								display: block;
+								input.qty,
+								button {
+									width: 100%;
+								}
+							}
+						}
+						.variations_form {
+							table.variations {
+								margin-bottom: 0;
+								th,
+								td {
+									display: block;
+									padding: 0;
+									background-color: transparent;
+								}
+								td {
+									margin-bottom: var(--tooltip-content-bottom-margin);
+								}
+							}
+							.reset_variations {
+								font-size: 0.875em;
+							}
+							.woocommerce-variation-add-to-cart {
+								display: grid;
+								grid-template-columns: 1fr 1fr;
+								align-items: center;
+								gap: 2px;
+								@container cont__shpimg-tooltip (max-width: 250px) {
+									display: block;
+									input.qty,
+									button {
+										width: 100%;
+									}
+								}
+								// Woocommerce sets this to hidden until a variation item is selected, when it is
+								// set to visiible. This visibility becomes a target area that triggers the hover
+								// even though the mouse is not on the dot, it is on the place where the clear
+								// function will appear.
+								.reset_variations {
+									visibility: inherit !important;
+								}
+							}
+						}
+					}
 				}
 				&--active {
-					.shpimg_dot {
-						// do we allow a hover change on free such as background-color?
-					}
 					.shpimg__tooltip {
 						opacity: 1;
 						visibility: visible;
