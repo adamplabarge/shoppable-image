@@ -87,6 +87,7 @@ const Editor = (props) => {
 	}
 
 	const handleAddNewProductDot = (e) => {
+		console.log(e)
 		e.preventDefault()
 		e.stopPropagation()
 
