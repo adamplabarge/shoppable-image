@@ -1,9 +1,9 @@
-import { registerBlockType } from "@wordpress/blocks";
-import "./style.scss";
+import { registerBlockType } from "@wordpress/blocks"
+import "./style.scss"
 import "./index.scss"
 
-import SelectorModal from "../components/SelectorModal";
-import metadata from "./block.json";
+import Selector from "../components/Selector"
+import metadata from "./block.json"
 
 registerBlockType(metadata.name, {
 	title: metadata.title,
@@ -12,11 +12,7 @@ registerBlockType(metadata.name, {
 		shoppableImagePostId: {
 			type: "number",
 			default: 0,
-		},
-		shoppableImageMediaId: {
-			type: "number",
-			default: 0
-		},
+		}
 	},
 	icon: {
 		src: (
@@ -25,5 +21,5 @@ registerBlockType(metadata.name, {
 			</svg>
 		),
 	},
-	edit: SelectorModal,
-});
+	edit: Selector,
+})

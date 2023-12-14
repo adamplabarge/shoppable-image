@@ -7,6 +7,12 @@
 
 global $product;
 
+$shoppableImageMedia = wp_get_attachment_image_src( get_post_thumbnail_id( $shoppableImagePostId ), 'full' );
+$shoppableImageMediaUrl = $shoppableImageMedia[0];
+write_log(get_post_thumbnail_id( $shoppableImagePostId ));
+$mediaWidth = $shoppableImageMedia[1];
+$mediaHeight = $shoppableImageMedia[2];
+$mediaPaddingBottom = (($mediaHeight - $mediaWidth) / $mediaWidth + 1) * 100;
 ?>
 <style>
 .shpimg__dot--icon {
@@ -17,27 +23,27 @@ global $product;
 
 <div>
 	<div>
-		<div class="shpimg shpimgID--<?php echo $block_attributes['mediaId']; ?>" data-shpimg="">
+		<div class="shpimg shpimgID--<?php echo 'replace with featured_media_id'; ?>" data-shpimg="">
 			<a class="shpimg__image" href="#image-page">
-				<span class="shpimg__aspect" style="padding-bottom: <?php echo $block_attributes['mediaPaddingBottom']; ?>%">
+				<span class="shpimg__aspect" style="padding-bottom: <?php echo $mediaPaddingBottom; ?>%">
 					<?php
-						$shpble_img_id = $block_attributes['mediaId'];
+						$shpble_img_id = get_post_thumbnail_id( $shoppableImagePostId );
 						echo wp_get_attachment_image($shpble_img_id, 'full'); 
 					?>
 				</span>
 			</a>
-			<div class="shpimg__dots-list"  style="padding-bottom: <?php echo $block_attributes['mediaPaddingBottom']; ?>%">
+			<div class="shpimg__dots-list"  style="padding-bottom: <?php echo $mediaPaddingBottom; ?>%">
 				<ul>
 					<?php
 
           $dots = array_key_exists('dots', $block_attributes) ? $block_attributes['dots'] : null;
+          
           if ($dots) {
             
             foreach($dots as $key => $d) {
               $dot = (object) $d;
               $id = property_exists($dot, 'id') ? $dot->id : null;
               $product_id = property_exists($dot, 'productId') ? $dot->productId : null;
-              $short_name = property_exists($dot, 'shortName') ? $dot->shortName : null;
               $xPos = property_exists($dot, 'x') ? floatval($dot->x) * 100 : 0;
               $yPos = property_exists($dot, 'y') ? floatval($dot->y) * 100 : 0;
               $showImage = property_exists($dot, 'showImage') ? $dot->showImage : true;
@@ -61,15 +67,9 @@ global $product;
               // WooCommerce product              
               $product = wc_get_product( $product_id );
 
-              //* PRO ONLY
-              // Use product name or short name
-              $product_name = '';
-              if ( $short_name ) {
-                  $product_name = $short_name;
-              } else {
-                  $product_name = $product->get_name();
-              }
-
+              // Use product name
+              $product_name = $product->get_name();
+              
               //* PRO ONLY - IMAGE SHOWS BY DEFAULT IN FREE
               // Image
               // set class

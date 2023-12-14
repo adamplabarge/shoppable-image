@@ -18,7 +18,6 @@ registerBlockType(metadata.name, {
 					type: "number",
 					default: 0,
 				},
-				shortName: "string",
 				x: {
 					type: "number",
 					default: 0,
@@ -40,15 +39,7 @@ registerBlockType(metadata.name, {
 					default: false,
 				},
 			},
-		],
-		mediaId: {
-			type: "number",
-			default: 0,
-		},
-		mediaPaddingBottom: {
-			type: "number",
-			default: 0,
-		},
+		]
 	},
 	icon: {
 		src: (

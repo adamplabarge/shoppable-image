@@ -1,64 +1,56 @@
-import { useState, useRef } from "react";
-import { useSelect } from "@wordpress/data";
-import { useBlockProps } from '@wordpress/block-editor';
-import View from "../View";
-import ProductSelector from "./ProductSelector";
-import { TEXT_DOMAIN, ALLOWED_MEDIA_TYPES, DOT } from "../../constants";
+import { useState, useRef, useContext } from "react"
+import { useBlockProps } from '@wordpress/block-editor'
+import { TEXT_DOMAIN, ALLOWED_MEDIA_TYPES, DOT, WOO_COMMERCE_POST_TYPE } from "../../constants"
 import { __ } from '@wordpress/i18n'
-import { Button, Spinner, Placeholder, Flex, FlexItem } from '@wordpress/components';
-import { MediaUpload, MediaUploadCheck } from '@wordpress/blockEditor';
+import { Button, Spinner, Placeholder, Flex, FlexItem } from '@wordpress/components'
+import { MediaUpload, MediaUploadCheck } from '@wordpress/blockEditor'
+import SearchModal from "../SearchModal"
+import View from "./View"
+import { MediaContext } from "./MediaProvider"
 
 const Editor = (props) => {
 
 	const {
-		attributes: { mediaPaddingBottom, mediaId, dots = [] },
+		attributes: { dots = [] },
 		setAttributes,
-	} = props;
+	} = props
 
-	const imgRef = useRef(null);
+	const imgRef = useRef(null)
 
-	const { media, hasResolved } = useSelect((select) => {
+	const { hasResolved, currentMedia, setCurrentMedia } = useContext(MediaContext)
 
-		const mediaId = [props.attributes.mediaId]
-		return {
-			media: select('core').getMedia(...mediaId),
-			hasResolved: select('core').hasFinishedResolution('getMedia', mediaId),
-		}
-	});
+	const [addingDot, setAddingDot] = useState(false)
+	const [showSearch, setShowSearch] = useState(false)
 
+	const onSelectMedia = (media) => {
+		const { id } = media
+		
+		setCurrentMedia(media)
+		
+		wp.data.dispatch( 'core/editor' ).editPost({ featured_media: id })
+	}
 
-	const [addingDot, setAddingDot] = useState(false);
-
-	const onSelectMedia = ({ id, url, height, width }) => {
-		setAttributes({
-			mediaId: id,
-			mediaUrl: url,
-			mediaPaddingBottom: ((height - width) / width + 1) * 100,
-		});
-	};
-
-	const handleProductSelector = (id, productId, shortName) => {
+	const handleOnSearchSelect = ({ id }) => {
 		const nextDots = dots.map((dot) => {
-			if (dot.id === id) {
+			if (dot.productId === '') {
 				return {
 					...dot,
-					productId,
-					shortName,
-				};
+					productId: id,
+				}
 			}
-			return dot;
-		});
+			return dot
+		})
 
 		setAttributes({
 			dots: nextDots,
-		});
-	};
+		})
+	}
 
 	const createDotIndex = () => {
 		if (!dots.length)
 			return 1
 
-		return Math.max(...dots.map(({ id }) => id)) + 1;
+		return Math.max(...dots.map(({ id }) => id)) + 1
 	}
 
 	const createNewDot = (x, y) => {
@@ -69,22 +61,24 @@ const Editor = (props) => {
 			x,
 			y,
 			id,
-			shortName: '',
-			showImage: true,
-			showDescription: false,
-			showSku: false
-		};
+		}
 
 		setAttributes({
 			dots: [...dots, dot],
-		});
-	};
+		})
+	}
 
 	const handleAddDot = () => {
-		setAddingDot(!addingDot);
-	};
+		setAddingDot(!addingDot)
+	}
 
-	const handleOnProductRemove = (removeId) => {
+	const handleCancelAddDot = () => {
+		setShowSearch(false)
+		cleanUpDots()
+		setAddingDot(!addingDot)
+	}
+
+	const handleOnRemove = (removeId) => {
 		const nextDots = dots.filter(({ id }) => id !== removeId)
 
 		setAttributes({
@@ -92,32 +86,46 @@ const Editor = (props) => {
 		})
 	}
 
-	const handleOnImageClick = (e) => {
-		e.preventDefault();
-		e.stopPropagation();
+	const handleAddNewProductDot = (e) => {
+		console.log(e)
+		e.preventDefault()
+		e.stopPropagation()
 
 		if (addingDot && imgRef && imgRef.current) {
-			const { current } = imgRef;
+			const { current } = imgRef
 
-			const rect = current.getBoundingClientRect();
+			const rect = current.getBoundingClientRect()
 			const offset = {
 				top: rect.top + window.scrollY,
 				left: rect.left + window.scrollX,
-			};
+			}
 
-			const xOffset = e.pageX - offset.left;
-			const yOffset = e.pageY - offset.top;
+			const xOffset = e.pageX - offset.left
+			const yOffset = e.pageY - offset.top
 
-			const x = (xOffset / rect.width).toFixed(2);
-			const y = (yOffset / rect.height).toFixed(2);
+			const x = (xOffset / rect.width).toFixed(2)
+			const y = (yOffset / rect.height).toFixed(2)
 
-			createNewDot(x, y);
-			setAddingDot(false);
-
+			createNewDot(x, y)
+			setAddingDot(false)
+			setShowSearch(true)
 		}
-	};
+	}
 
-	const blockProps = useBlockProps();
+	const cleanUpDots = () => {
+		const nextDots = dots.filter(dot => dot?.productId)
+
+		setAttributes({
+			dots: nextDots
+		})
+	}
+
+	const handleOnModelClose = () => {
+		setShowSearch(false)
+		cleanUpDots()
+	}
+
+	const blockProps = useBlockProps()
 
 	return (
 		<Placeholder
@@ -126,25 +134,25 @@ const Editor = (props) => {
 			instructions={__("Instructions in case this is not obvious.", TEXT_DOMAIN)}
 		>
 			{!hasResolved && <Spinner />}
-			{media == undefined && (
+			{(!currentMedia && hasResolved) && (
 				<Flex>
 					<FlexItem>
 						<MediaUploadCheck>
 							<MediaUpload
 								onSelect={onSelectMedia}
-								value={mediaId}
+								value={currentMedia?.id}
 								allowedTypes={ALLOWED_MEDIA_TYPES}
 								render={({ open }) => (
 									<Button
 										variant="primary"
 										className={
-											mediaId === 0
+											!currentMedia?.id
 												? "editor-post-featured-image__toggle"
 												: "editor-post-featured-image__preview"
 										}
 										onClick={open}
 									>
-										{mediaId === 0 && __("Choose an image", TEXT_DOMAIN)}
+										{__("Choose an image", TEXT_DOMAIN)}
 									</Button>
 								)}
 							/>
@@ -152,47 +160,34 @@ const Editor = (props) => {
 					</FlexItem>
 				</Flex>
 			)}
-			{media !== undefined && (
+			{currentMedia && (
 				<Flex>
 					<FlexItem style={{flex: 1}}>
 						<Button
-							onClick={handleAddDot}
-							variant="primary"
-							disabled={addingDot}
+							onClick={addingDot ? handleCancelAddDot : handleAddDot}
+							variant={addingDot ? 'secondary' : 'primary'}
 						>
-							{__("Add Dot", TEXT_DOMAIN)}
+							{addingDot ? __("Cancel", TEXT_DOMAIN) : __("Add Dot", TEXT_DOMAIN)}
 						</Button>
 						<View
 							ref={imgRef}
-							onClick={handleOnImageClick}
-							mediaUrl={media.source_url}
-							mediaPaddingBottom={mediaPaddingBottom}
+							onClick={handleAddNewProductDot}
+							media={currentMedia}
 							dots={dots}
+							onRemove={handleOnRemove}
+							showOverlay={addingDot}
+							overlayText={"Some instructions."}
 						/>
 					</FlexItem>
-					<FlexItem style={{width: 200, height: '100%'}}>
-						<h4 style={{ margin: 0 }} className="">{__("Dots", TEXT_DOMAIN)}</h4>
-						<Flex direction="column" justify="flex-start">
-							{dots.map((dot) => (
-								<ProductSelector
-									key={dot.id}
-									{...dot}
-									onChange={handleProductSelector}
-									onRemove={handleOnProductRemove}
-								/>
-							))}
-						</Flex>
-					</FlexItem>
-
 				</Flex>
 			)}
-			{mediaId !== 0 && (
+			{currentMedia && (
 				<Flex>
 					<FlexItem>
 						<MediaUploadCheck>
 							<MediaUpload
 								title={__("Replace image", TEXT_DOMAIN)}
-								value={mediaId}
+								value={currentMedia?.id}
 								onSelect={onSelectMedia}
 								allowedTypes={["image"]}
 								render={({ open }) => (
@@ -209,8 +204,16 @@ const Editor = (props) => {
 					</FlexItem>
 				</Flex>
 			)}
+			<SearchModal
+				isOpen={showSearch}
+				onSelect={handleOnSearchSelect}
+				onClose={handleOnModelClose}
+				postType={WOO_COMMERCE_POST_TYPE}
+				title={__("Select Product", TEXT_DOMAIN)}
+				placeholder={__("Search for WooCommerce Product", TEXT_DOMAIN)}
+			/>
 		</Placeholder>
-	);
-};
+	)
+}
 
-export default Editor;
+export default Editor
