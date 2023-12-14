@@ -12,7 +12,7 @@ const View = React.forwardRef(({
 	const { height, width } = media
 	const mediaPaddingBottom = ((height - width) / width + 1) * 100
 	const url = media?.source_url || media?.url
-	 
+	 console.log(url)
 	return (
 		<div className="shpimg shpimg-editor shpimg-editor-view">
 			<span className="shpimg__image">

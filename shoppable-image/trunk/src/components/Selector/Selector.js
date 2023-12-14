@@ -33,14 +33,18 @@ const SelectorModal = (props) => {
     setShowSearch(false)
   }
 
-  console.log(currentMedia)
-
   return (
     <Placeholder
       {...useBlockProps()}
       label={__("Select Shoppable Image", TEXT_DOMAIN)}
       instructions={__("Instructions in case this isn't obvious what to do.", TEXT_DOMAIN)}
     >
+      {
+        currentMedia?.source_url && <div style={{paddingBottom: 10}}>
+          <img src={currentMedia?.source_url} alt="" />
+        </div>
+      }
+
       <Button
 				variant="primary"
 				className=""
