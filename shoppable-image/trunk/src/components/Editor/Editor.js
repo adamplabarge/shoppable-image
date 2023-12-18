@@ -175,8 +175,6 @@ const Editor = (props) => {
 							media={currentMedia}
 							dots={dots}
 							onRemove={handleOnRemove}
-							showOverlay={addingDot}
-							overlayText={"Some instructions."}
 						/>
 					</FlexItem>
 				</Flex>

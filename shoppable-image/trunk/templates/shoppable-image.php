@@ -24,14 +24,14 @@ $mediaPaddingBottom = (($mediaHeight - $mediaWidth) / $mediaWidth + 1) * 100;
 <div>
 	<div>
 		<div class="shpimg shpimgID--<?php echo 'replace with featured_media_id'; ?>" data-shpimg="">
-			<a class="shpimg__image" href="#image-page">
+			<div class="shpimg__image">
 				<span class="shpimg__aspect" style="padding-bottom: <?php echo $mediaPaddingBottom; ?>%">
 					<?php
 						$shpble_img_id = get_post_thumbnail_id( $shoppableImagePostId );
 						echo wp_get_attachment_image($shpble_img_id, 'full'); 
 					?>
 				</span>
-			</a>
+      </div>
 			<div class="shpimg__dots-list"  style="padding-bottom: <?php echo $mediaPaddingBottom; ?>%">
 				<ul>
 					<?php

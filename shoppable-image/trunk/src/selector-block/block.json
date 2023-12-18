@@ -3,7 +3,7 @@
 	"apiVersion": 2,
 	"name": "wp-plugz/selector-block",
 	"version": "1.0.0",
-	"title": "Shoppable Image - Selector",
+	"title": "Shoppable Image",
 	"category": "widgets",
 	"icon": "smiley",
 	"description": "",
