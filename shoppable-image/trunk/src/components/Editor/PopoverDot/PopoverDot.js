@@ -14,7 +14,8 @@ const PopoverDot = ({ id, x, y, onRemove, productId }) => {
 
 	return (
 		<li
-			onClick={() => toggleVisible(v => !v)}
+			onMouseEnter={() => toggleVisible(true)}
+			onMouseLeave={() => toggleVisible(false)}
 			className={className}
 			style={{
 				top: `calc(${y * 100}% - 1rem)`,
