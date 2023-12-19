@@ -1,5 +1,5 @@
 import { default as SelectorComponent } from './Selector'
-import { MediaProvider } from './MediaProvider'
+import { ShoppableImageProvider } from './ShoppableImageProvider'
 
 const Selector = (props) => {
   const { attributes } = props
@@ -8,9 +8,9 @@ const Selector = (props) => {
   } = attributes
   
   return (
-    <MediaProvider shoppableImagePostId={shoppableImagePostId}>
+    <ShoppableImageProvider shoppableImagePostId={shoppableImagePostId}>
       <SelectorComponent {...props} />
-    </MediaProvider>
+    </ShoppableImageProvider>
   )
 }
 

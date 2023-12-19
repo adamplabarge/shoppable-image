@@ -1,16 +1,18 @@
 import { useState, useContext } from 'react'
 import { TEXT_DOMAIN, SHOPPABLE_IMAGE_POST_TYPE } from "../../constants"
-import { useBlockProps } from '@wordpress/block-editor'
 import { __ } from '@wordpress/i18n'
-import { Button, Placeholder } from '@wordpress/components'
+import { Button, Placeholder, Spinner, Flex, FlexItem } from '@wordpress/components'
 import SearchModal from '../SearchModal'
-import { MediaContext } from './MediaProvider'
+import { ShoppableImageContext } from './ShoppableImageProvider'
+import View from '../View'
 
 const SelectorModal = (props) => {
 
-  const { setAttributes } = props
+  const {
+    setAttributes,
+  } = props
 
-  const { __, currentMedia } = useContext(MediaContext)
+  const { hasResolved, media, dots } = useContext(ShoppableImageContext)
 
   const [showSearch, setShowSearch] = useState(false)
 
@@ -19,41 +21,54 @@ const SelectorModal = (props) => {
   }
 
   const handleOnSearchSelect = (post) => {
-    setAttributes({ shoppableImagePostId: post?.id})
+    setAttributes({ shoppableImagePostId: post?.id })
   }
 
   const handleOnModelClose = () => {
     setShowSearch(false)
   }
 
+  const hasCurrentMedia = Boolean(media)
+
   return (
     <Placeholder
-      {...useBlockProps()}
       label={__("Shoppable Image", TEXT_DOMAIN)}
-      instructions={__("Instructions in case this isn't obvious what to do.", TEXT_DOMAIN)}
     >
+      <Flex>
+        <FlexItem style={{ flex: 1 }}>
+          <View
+            ref={null}
+            media={media}
+            dots={dots}
+          />
+        </FlexItem>
+      </Flex>
       {
-        currentMedia?.source_url && <div style={{paddingBottom: 10}}>
-          <img src={currentMedia?.source_url} alt="" />
-        </div>
+        !hasResolved ? <Spinner /> : <>
+          <Flex>
+            <FlexItem style={{ flex: 1, paddingTop: 8 }}>
+              <Button
+                variant={hasCurrentMedia ? "secondary" : "primary"}
+                className=""
+                onClick={handleSelectShoppableImage}
+              >
+                {
+                  hasCurrentMedia ? __("Replace Shoppable Image", TEXT_DOMAIN) : __("Choose a Shoppable Image", TEXT_DOMAIN)
+                }
+              </Button>
+            </FlexItem>
+          </Flex>
+        </>
       }
 
-      <Button
-				variant="primary"
-				className=""
-				onClick={handleSelectShoppableImage}
-			>
-				{__("Choose a Shoppable Image", TEXT_DOMAIN)}
-			</Button>
-
       <SearchModal
-				isOpen={showSearch}
-				onSelect={handleOnSearchSelect}
-				onClose={handleOnModelClose}
-				postType={SHOPPABLE_IMAGE_POST_TYPE}
-				title={__("Select Shoppable Image", TEXT_DOMAIN)}
-        placeholder={__("Search for Shoppable Image", TEXT_DOMAIN)}
-			/>
+        isOpen={showSearch}
+        onSelect={handleOnSearchSelect}
+        onClose={handleOnModelClose}
+        postType={SHOPPABLE_IMAGE_POST_TYPE}
+        title={__("Select Shoppable Image", TEXT_DOMAIN)}
+        placeholder={__("Search for a Shoppable Image", TEXT_DOMAIN)}
+      />
     </Placeholder>
   )
 }
