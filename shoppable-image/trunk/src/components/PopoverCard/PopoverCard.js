@@ -1,6 +1,6 @@
-import { getWpJson } from '../../../hooks/useFetch'
-import Card from '../../Card'
-import { getPostMediaId, getPostRenderedTitle } from '../../../utils'
+import { getWpJson } from '../../hooks/useFetch'
+import Card from '../Card'
+import { getPostMediaId, getPostRenderedTitle } from '../../utils'
 
 const PopoverCard = ({
 	id,

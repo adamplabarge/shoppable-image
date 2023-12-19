@@ -5,7 +5,7 @@ import { __ } from '@wordpress/i18n'
 import { Button, Spinner, Placeholder, Flex, FlexItem } from '@wordpress/components'
 import { MediaUpload, MediaUploadCheck } from '@wordpress/blockEditor'
 import SearchModal from "../SearchModal"
-import View from "./View"
+import View from "../View"
 import { MediaContext } from "./MediaProvider"
 
 const Editor = (props) => {

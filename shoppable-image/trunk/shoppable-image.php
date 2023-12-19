@@ -185,8 +185,8 @@ class shpi_ShoppableImage {
 			'exclude_from_search'   => false,
 			'publicly_queryable'    => true,
 			'capability_type'       => 'post',
-			'show_in_rest' => true,
-			'template_lock' => 'all',
+			'show_in_rest' 					=> true,
+			'template_lock' 				=> 'all',
 			'template' => array(
 					array( 'wp-plugz/editor-block', array(
 							'placeholder' => 'Shoppable Image',
@@ -298,7 +298,6 @@ class shpi_ShoppableImage {
 
 add_action('plugins_loaded', 'shpi_Activate');
 function shpi_Activate() {
-	
   $shpi_ShoppableImage = new shpi_ShoppableImage();
   $shpi_ShoppableImage->init();
 }

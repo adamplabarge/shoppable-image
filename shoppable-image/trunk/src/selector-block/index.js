@@ -1,4 +1,9 @@
-import { registerBlockType } from "@wordpress/blocks"
+import { registerBlockType } from '@wordpress/blocks'
+import {
+    useBlockProps,
+    AlignmentToolbar,
+    BlockControls,
+} from '@wordpress/block-editor'
 import "./style.scss"
 import "./index.scss"
 
@@ -21,5 +26,26 @@ registerBlockType(metadata.name, {
 			</svg>
 		),
 	},
-	edit: Selector,
+	edit: (props) => {
+
+		const { attributes, setAttributes } = props
+
+		const onChangeAlignment = ( newAlignment ) => {
+			setAttributes( {
+					alignment: newAlignment === undefined ? 'none' : newAlignment,
+			})
+		}
+
+		return (
+			<div {...useBlockProps()}>
+				<BlockControls>
+					<AlignmentToolbar
+						value={ attributes.alignment }
+						onChange={ onChangeAlignment }
+					/>
+				</BlockControls>
+				<Selector {...props} />
+			</div>
+		)	
+	},
 })

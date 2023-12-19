@@ -1,19 +1,21 @@
 import PopoverDot from "../PopoverDot"
 
 const View = React.forwardRef(({ 
-	media, 
-	onClick, 
-	dots, 
-	onRemove,
+	media = {}, 
+	dots = [], 
+	onClick = () => {}, 
+	onRemove = () => {},
 }, ref) => {
 
+	if (!media) return <></>
+	
 	const {
 		media_details = {}
 	} = media
 	const { height = 1, width = 1 } = media_details
 	const mediaPaddingBottom = ((height - width) / width + 1) * 100
 	const url = media?.source_url || media?.url
-	 
+
 	return (
 		<div className="shpimg shpimg-editor shpimg-editor-view">
 			<span className="shpimg__image">
