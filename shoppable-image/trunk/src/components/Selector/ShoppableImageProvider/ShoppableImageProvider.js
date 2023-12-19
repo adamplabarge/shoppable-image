@@ -6,6 +6,7 @@ import { SHOPPABLE_IMAGE_POST_TYPE } from '../../../constants'
 const ShoppableImageContext = createContext({ media: null }, () => ({ media: null }))
 
 const ShoppableImageProvider = ({ shoppableImagePostId, children }) => {	
+	
 	const { hasResolved, records } = useEntityRecords( 'postType', SHOPPABLE_IMAGE_POST_TYPE, { 
 		include: [ shoppableImagePostId ],
 		_embed: true,
@@ -14,12 +15,14 @@ const ShoppableImageProvider = ({ shoppableImagePostId, children }) => {
 	const post = Array.isArray(records) && records.length ? records[0] : null
 	const media = post ? getPostMedia(post) : null
 	const dots = post ? parseFor(post?.content?.raw, 'dots') : []
+	const postNotFound = Array.isArray(records) && records.length === 0
 	
   return (
     <ShoppableImageContext.Provider value={{ 
 			hasResolved, 
 			media,
-			dots
+			dots,
+			postNotFound
 		}}>
       {children}
     </ShoppableImageContext.Provider>

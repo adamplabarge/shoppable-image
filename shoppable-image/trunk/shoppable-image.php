@@ -112,29 +112,33 @@ class shpi_ShoppableImage {
 	public function render_callback_dynamic (array $block_attributes, string $content) : string {
 		
 		$attributes = (object) $block_attributes;
-		$shoppableImagePostId = (int) property_exists($attributes, 'shoppableImagePostId') ? $attributes->shoppableImagePostId : 0;
+		$postId = (int) property_exists($attributes, 'shoppableImagePostId') ? $attributes->shoppableImagePostId : 0;
 
-		if ($shoppableImagePostId) {
-			$post = (object) get_post($shoppableImagePostId);
+		// make sure the shoppable image post actually exists
+		$post = get_post($postId);
+
+		if ($post) {
+			$post = (object) get_post($postId);
 			$blocks = (array) $this->find_blocks(parse_blocks($post->post_content));
 			if (is_array($blocks)) {
-				$block = (array) array_key_exists(0, $blocks) ? $blocks[0] : array();
+				$block = (array) array_key_exists(0, $blocks) ? ($blocks[0] === null ? array() : $blocks[0]) : array();
 				$block_attributes = (array) array_key_exists('attrs', $block) ? $block['attrs'] : $block_attributes;
 			} else {
 				return '';
 			}
 
+			ob_start();
+			include 'templates/shoppable-image.php';
+			(string) $output = ob_get_clean();
+	
+			if ( $output === '' ) {
+				$output = (string) $content;
+			}
+	
+			return $output;
 		}
 
-		ob_start();
-		include 'templates/shoppable-image.php';
-		(string) $output = ob_get_clean();
-
-		if ( $output === '' ) {
-			$output = (string) $content;
-		}
-
-		return $output;
+		return '';
 	}
 
 	public function add_post_type() {
