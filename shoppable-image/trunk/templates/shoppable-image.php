@@ -8,11 +8,11 @@
 global $product;
 
 $shoppableImageMedia = wp_get_attachment_image_src( get_post_thumbnail_id( $shoppableImagePostId ), 'full' );
-$shoppableImageMediaUrl = $shoppableImageMedia[0];
-write_log(get_post_thumbnail_id( $shoppableImagePostId ));
-$mediaWidth = $shoppableImageMedia[1];
-$mediaHeight = $shoppableImageMedia[2];
+$shoppableImageMediaUrl = $shoppableImageMedia[0] || '';
+$mediaWidth = $shoppableImageMedia[1] || 1;
+$mediaHeight = $shoppableImageMedia[2] || 1;
 $mediaPaddingBottom = (($mediaHeight - $mediaWidth) / $mediaWidth + 1) * 100;
+
 ?>
 <style>
 .shpimg__dot--icon {

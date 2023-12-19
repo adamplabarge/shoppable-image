@@ -12,7 +12,7 @@ const SelectorModal = (props) => {
     setAttributes,
   } = props
 
-  const { hasResolved, media, dots } = useContext(ShoppableImageContext)
+  const { hasResolved, media, dots, postNotFound } = useContext(ShoppableImageContext)
 
   const [showSearch, setShowSearch] = useState(false)
 
@@ -33,6 +33,7 @@ const SelectorModal = (props) => {
   return (
     <Placeholder
       label={__("Shoppable Image", TEXT_DOMAIN)}
+      instructions={postNotFound ? __("Could not find previously selected Shoppable Image. Please choose a new Shoppable Image.", TEXT_DOMAIN) : ''}
     >
       <Flex>
         <FlexItem style={{ flex: 1 }}>
