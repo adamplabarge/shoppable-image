@@ -1,11 +1,12 @@
-import axios from 'axios';
+import axios from 'axios'
+import { parse } from "@wordpress/block-serialization-default-parser"
 
 /**
  * Makes a get request to the PostTypes endpoint.
  *
  * @returns {AxiosPromise<any>}
  */
-export const getPostTypes = () => axios.get('/wp-json/wp/v2/types');
+export const getPostTypes = () => axios.get('/wp-json/wp/v2/types')
 
 /**
  * Makes a get request to the desired post type and builds the query string based on an object.
@@ -30,17 +31,17 @@ export const getPosts = ({ restBase = false, ...args }) => {
  */
 export function serialize (obj, prefix) {
   var str = [],
-    p;
+    p
   for (p in obj) {
     if (obj.hasOwnProperty(p)) {
       var k = prefix ? prefix + "[" + p + "]" : p,
-        v = obj[p];
+        v = obj[p]
       str.push((v !== null && typeof v === "object") ?
         serialize(v, k) :
-        encodeURIComponent(k) + "=" + encodeURIComponent(v));
+        encodeURIComponent(k) + "=" + encodeURIComponent(v))
     }
   }
-  return str.join("&");
+  return str.join("&")
 }
 
 /**
@@ -48,7 +49,7 @@ export function serialize (obj, prefix) {
  * @param {*} str 
  * @returns 
  */
-export const replaceNewBlankSpaceChar = (str = '') => str.replace(/&nbsp;/g, ' ')
+export const replaceNewBlankSpaceChar = (str = '') => str.replace(/&nbsp/g, ' ')
 
 /**
  * Get the featured media from the post object.
@@ -76,4 +77,29 @@ export const getPostMediaId = (post = {}, index = 0) => {
   return undefined
 }
 
+/**
+ * 
+ * @param {*} post 
+ * @returns 
+ */
 export const getPostRenderedTitle = (post) => post?.title?.rendered
+
+/**
+ * 
+ * @param {*} raw 
+ * @param {*} attr 
+ * @returns 
+ */
+export const parseFor = (raw, attr, all = false) => {
+	if (!raw || !attr) 
+		return null
+  try {
+		const parsed = parse(raw)
+    if (all)
+      return parsed
+    
+		return parsed[0].attrs[attr]
+	} catch(e) {
+		console.error(e)
+	}
+}
