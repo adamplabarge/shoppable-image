@@ -1,4 +1,4 @@
-import { useState, useRef, useContext } from "react"
+import { useState, useRef, useContext, useCallback } from "react"
 import { useBlockProps } from '@wordpress/block-editor'
 import { TEXT_DOMAIN, ALLOWED_MEDIA_TYPES, DOT, WOO_COMMERCE_POST_TYPE } from "../../constants"
 import { __ } from '@wordpress/i18n'
@@ -21,6 +21,7 @@ const Editor = (props) => {
 
 	const [addingDot, setAddingDot] = useState(false)
 	const [showSearch, setShowSearch] = useState(false)
+	const [replacingId, setReplacingId] = useState(null)
 
 	const onSelectMedia = (media) => {
 		const { id } = media
@@ -30,9 +31,9 @@ const Editor = (props) => {
 		wp.data.dispatch( 'core/editor' ).editPost({ featured_media: id })
 	}
 
-	const handleOnSearchSelect = ({ id }) => {
+	const handleOnSearchSelect = useCallback(({ id }) => {
 		const nextDots = dots.map((dot) => {
-			if (dot.productId === '') {
+			if (dot.productId === '' || dot.id === replacingId) {
 				return {
 					...dot,
 					productId: id,
@@ -41,10 +42,14 @@ const Editor = (props) => {
 			return dot
 		})
 
+		if (replacingId) {
+			setReplacingId(null)
+		}
+
 		setAttributes({
 			dots: nextDots,
 		})
-	}
+	}, [replacingId])
 
 	const createDotIndex = () => {
 		if (!dots.length)
@@ -86,8 +91,12 @@ const Editor = (props) => {
 		})
 	}
 
+	const handleOnChange = (id) => {
+		setReplacingId(id)
+		setShowSearch(true)
+	}
+
 	const handleAddNewProductDot = (e) => {
-		console.log(e)
 		e.preventDefault()
 		e.stopPropagation()
 
@@ -145,11 +154,6 @@ const Editor = (props) => {
 								render={({ open }) => (
 									<Button
 										variant="primary"
-										className={
-											!currentMedia?.id
-												? "editor-post-featured-image__toggle"
-												: "editor-post-featured-image__preview"
-										}
 										onClick={open}
 									>
 										{__("Choose an image", TEXT_DOMAIN)}
@@ -175,6 +179,8 @@ const Editor = (props) => {
 							media={currentMedia}
 							dots={dots}
 							onRemove={handleOnRemove}
+							onChange={handleOnChange}
+							editable
 						/>
 					</FlexItem>
 				</Flex>

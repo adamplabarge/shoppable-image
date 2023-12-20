@@ -27,7 +27,7 @@ const Media = ({ id }) => {
         isLoading 
           ? <Spinner /> 
           : <img 
-            style={{maxWidth: 150, height: 'auto'}} 
+            style={{maxWidth: 150, height: 'auto', boxShadow: 'rgba(0, 0, 0, 0.1) 0px 0px 0px 1px'}} 
             className={`wp-image-${id} thumbnail`} 
             src={media?.media_details?.sizes?.thumbnail?.source_url} 
           />

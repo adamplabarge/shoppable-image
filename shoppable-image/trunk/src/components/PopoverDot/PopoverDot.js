@@ -2,7 +2,15 @@ import { useState } from '@wordpress/element'
 import { Popover } from '@wordpress/components'
 import PopoverCard from '../PopoverCard'
 
-const PopoverDot = ({ id, x, y, onRemove, productId }) => {
+const PopoverDot = ({ 
+	id = 0, 
+	x = 0, 
+	y = 0, 
+	productId = 0,
+	onRemove,
+	onChange,
+	editable = false
+}) => {
 	
 	const [isVisible, setIsVisible] = useState(false)
 
@@ -26,7 +34,12 @@ const PopoverDot = ({ id, x, y, onRemove, productId }) => {
 				<Popover
 					placement="top"
 				>
-					<PopoverCard id={productId} onRemove={() => onRemove(id)} />
+					<PopoverCard 
+						id={productId} 
+						onRemove={() => onRemove(id)}
+						onChange={() => onChange(id)}
+						editable={editable}
+					/>
 				</Popover>
 			)
 			}

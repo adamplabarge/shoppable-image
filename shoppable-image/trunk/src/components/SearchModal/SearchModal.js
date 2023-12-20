@@ -135,7 +135,8 @@ const SelectorModal = React.memo(function SelectorModal({ isOpen, onSelect, onCl
                           <Card
                             mediaId={getPostMediaId(post)}
                             title={getPostRenderedTitle(post)}
-                            onClick={() => handleOnSelect(post)}
+                            onSelect={() => handleOnSelect(post)}
+                            editable
                           />
                         </FlexItem>
                       )
