@@ -1,4 +1,4 @@
-import { useState, useRef, useContext } from "react"
+import { useState, useRef, useContext, useCallback } from "react"
 import { useBlockProps } from '@wordpress/block-editor'
 import { TEXT_DOMAIN, ALLOWED_MEDIA_TYPES, DOT, WOO_COMMERCE_POST_TYPE } from "../../constants"
 import { __ } from '@wordpress/i18n'
@@ -21,31 +21,32 @@ const Editor = (props) => {
 
 	const [addingDot, setAddingDot] = useState(false)
 	const [showSearch, setShowSearch] = useState(false)
+	const [replacingId, setReplacingId] = useState(null)
 
-	const onSelectMedia = (media) => {
-		const { id } = media
-		
-		setCurrentMedia(media)
-		
-		wp.data.dispatch( 'core/editor' ).editPost({ featured_media: id })
+	/**
+	 * A util to handle setting the dots attributes.
+	 * Can either be a single dot or all dots.
+	 * 
+	 * @param {object || obect[]} dot 
+	 */
+	const setDotAttribute = (args) => {
+		if (args instanceof Array) {
+			setAttributes({
+				dots: args
+			})
+		} else if (args instanceof Object) {
+			setAttributes({
+				dots: [...dots, args],
+			})
+		}
 	}
 
-	const handleOnSearchSelect = ({ id }) => {
-		const nextDots = dots.map((dot) => {
-			if (dot.productId === '') {
-				return {
-					...dot,
-					productId: id,
-				}
-			}
-			return dot
-		})
-
-		setAttributes({
-			dots: nextDots,
-		})
-	}
-
+	/**
+	 * A util to create the new dot id. If dots has lenght, 
+	 * it only counts those with a product id.
+	 *
+	 * @returns {number}
+	 */
 	const createDotIndex = () => {
 		if (!dots.length)
 			return 1
@@ -53,6 +54,12 @@ const Editor = (props) => {
 		return Math.max(...dots.map(({ id }) => id)) + 1
 	}
 
+	/**
+	 * A util to create a new dot object with id.
+	 * 
+	 * @param {number} x 
+	 * @param {number} y 
+	 */
 	const createNewDot = (x, y) => {
 		const id = createDotIndex()
 
@@ -63,55 +70,56 @@ const Editor = (props) => {
 			id,
 		}
 
-		setAttributes({
-			dots: [...dots, dot],
-		})
+		return dot
 	}
 
-	const handleAddDot = () => {
-		setAddingDot(!addingDot)
+	/**
+	 * A util to get the click x y coordinates.
+	 * 
+	 * @param {document#event:onClick} e
+	 * @returns {number[]}
+	 */
+	const getClickXY = (e) => {
+		const { current } = imgRef
+
+		const rect = current.getBoundingClientRect()
+		
+		const offset = {
+			top: rect.top + window.scrollY,
+			left: rect.left + window.scrollX,
+		}
+		
+		const xOffset = e.pageX - offset.left
+		const yOffset = e.pageY - offset.top
+		const x = (xOffset / rect.width).toFixed(2)
+		const y = (yOffset / rect.height).toFixed(2)
+
+		return [x, y]
 	}
 
-	const handleCancelAddDot = () => {
-		setShowSearch(false)
-		cleanUpDots()
-		setAddingDot(!addingDot)
-	}
-
-	const handleOnRemove = (removeId) => {
-		const nextDots = dots.filter(({ id }) => id !== removeId)
-
-		setAttributes({
-			dots: nextDots
-		})
-	}
-
+	/**
+	 * The core logic flow of adding a dot.
+	 * 
+	 * @param {document#event:onClick} e 
+	 */
 	const handleAddNewProductDot = (e) => {
-		console.log(e)
 		e.preventDefault()
 		e.stopPropagation()
 
-		if (addingDot && imgRef && imgRef.current) {
-			const { current } = imgRef
+		if (addingDot && imgRef && imgRef?.current) {
+			const [x, y] = getClickXY(e)
 
-			const rect = current.getBoundingClientRect()
-			const offset = {
-				top: rect.top + window.scrollY,
-				left: rect.left + window.scrollX,
-			}
+			const dot = createNewDot(x, y)
 
-			const xOffset = e.pageX - offset.left
-			const yOffset = e.pageY - offset.top
-
-			const x = (xOffset / rect.width).toFixed(2)
-			const y = (yOffset / rect.height).toFixed(2)
-
-			createNewDot(x, y)
+			setDotAttribute(dot)
 			setAddingDot(false)
 			setShowSearch(true)
 		}
 	}
 
+	/**
+	 * A util to remove any dots without a product.
+	 */
 	const cleanUpDots = () => {
 		const nextDots = dots.filter(dot => dot?.productId)
 
@@ -120,9 +128,86 @@ const Editor = (props) => {
 		})
 	}
 
-	const handleOnModelClose = () => {
+	/**
+	 * Event handler for the media select from the WordPress add media modal.
+	 * 
+	 * @param {object} media 
+	 */
+	const handleOnSelectMedia = (media) => {
+		const { id } = media
+		
+		setCurrentMedia(media)
+		
+		wp.data.dispatch( 'core/editor' ).editPost({ featured_media: id })
+	}
+
+	/**
+	 * Event handler for selecting a search result. In this case, a WooCommerce product.
+	 * ReplacingId is used to know if a dot exist and the product is being replaced.
+	 * 
+	 * @type {(param:object) => void}
+	 */
+	const handleOnSearchSelect = useCallback(({ id }) => {
+		const nextDots = dots.map((dot) => {
+			// a new dot is '' and replacing dot has an id
+			if (dot?.productId === '' || dot?.id === replacingId) {
+				return {
+					...dot,
+					productId: id,
+				}
+			}
+			return dot
+		})
+
+		setDotAttribute(nextDots)
+
+		if (replacingId) {
+			setReplacingId(null)
+		}
+
+	}, [replacingId, dots])
+
+	/**
+	 * Event handler for closing the search modal.
+	 */
+	const handleOnSearchClose = () => {
 		setShowSearch(false)
 		cleanUpDots()
+	}
+
+	/**
+	 * Event handler which sets the Editor component into adding dot mode.
+	 */
+	const handleAddDot = () => {
+		setAddingDot(!addingDot)
+	}
+
+	/**
+	 * Event to handle cancel add dot mode.
+	 */
+	const handleCancelAddDot = () => {
+		setShowSearch(false)
+		cleanUpDots()
+		setAddingDot(!addingDot)
+	}
+
+	/**
+	 * Event handler to remove a dot from dots.
+	 * @param {number} removeId 
+	 */
+	const handleOnRemove = (removeId) => {
+		const nextDots = dots.filter(({ id }) => id !== removeId)
+
+		setDotAttribute(nextDots)
+	}
+
+	/**
+	 * Event handler to change the product associated with a dot.
+	 * @param {number} id 
+	 */
+	const handleOnChange = (id) => {
+		setReplacingId(id)
+		setShowSearch(true)
 	}
 
 	const blockProps = useBlockProps()
@@ -139,17 +224,12 @@ const Editor = (props) => {
 					<FlexItem>
 						<MediaUploadCheck>
 							<MediaUpload
-								onSelect={onSelectMedia}
+								onSelect={handleOnSelectMedia}
 								value={currentMedia?.id}
 								allowedTypes={ALLOWED_MEDIA_TYPES}
 								render={({ open }) => (
 									<Button
 										variant="primary"
-										className={
-											!currentMedia?.id
-												? "editor-post-featured-image__toggle"
-												: "editor-post-featured-image__preview"
-										}
 										onClick={open}
 									>
 										{__("Choose an image", TEXT_DOMAIN)}
@@ -175,6 +255,8 @@ const Editor = (props) => {
 							media={currentMedia}
 							dots={dots}
 							onRemove={handleOnRemove}
+							onChange={handleOnChange}
+							editable
 						/>
 					</FlexItem>
 				</Flex>
@@ -186,7 +268,7 @@ const Editor = (props) => {
 							<MediaUpload
 								title={__("Replace image", TEXT_DOMAIN)}
 								value={currentMedia?.id}
-								onSelect={onSelectMedia}
+								onSelect={handleOnSelectMedia}
 								allowedTypes={["image"]}
 								render={({ open }) => (
 									<Button
@@ -205,7 +287,7 @@ const Editor = (props) => {
 			<SearchModal
 				isOpen={showSearch}
 				onSelect={handleOnSearchSelect}
-				onClose={handleOnModelClose}
+				onClose={handleOnSearchClose}
 				postType={WOO_COMMERCE_POST_TYPE}
 				title={__("Select Product", TEXT_DOMAIN)}
 				placeholder={__("Search for WooCommerce Product", TEXT_DOMAIN)}

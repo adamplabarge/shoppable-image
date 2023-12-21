@@ -3,8 +3,10 @@ import PopoverDot from "../PopoverDot"
 const View = React.forwardRef(({ 
 	media = {}, 
 	dots = [], 
-	onClick = () => {}, 
-	onRemove = () => {},
+	onClick, 
+	onRemove,
+	onChange,
+	editable = false
 }, ref) => {
 
 	if (!media) return <></>
@@ -16,6 +18,11 @@ const View = React.forwardRef(({
 	const mediaPaddingBottom = ((height - width) / width + 1) * 100
 	const url = media?.source_url || media?.url
 
+	const editableProps = {
+		ref,
+		onClick
+	}
+
 	return (
 		<div className="shpimg shpimg-editor shpimg-editor-view">
 			<span className="shpimg__image">
@@ -23,7 +30,13 @@ const View = React.forwardRef(({
 					className="shpimg__aspect"
 					style={{ paddingBottom: `${mediaPaddingBottom}%`, overflow: 'hidden' }}
 				>
-					<img className={`wp-image`} ref={ref} onClick={onClick} src={url} width={width} height={height}/>
+					<img 
+						className={`wp-image`}  
+						src={url} 
+						width={width} 
+						height={height}
+						{...editable && editableProps }
+					/>	
 				</span>
 			</span>
 			<div
@@ -32,7 +45,13 @@ const View = React.forwardRef(({
 			>
 				<ul>
 					{dots.map((dot) => (
-						<PopoverDot key={dot.id} {...dot} onRemove={onRemove} />
+						<PopoverDot 
+							key={dot.id} 
+							{...dot} 
+							onRemove={onRemove}
+							onChange={onChange} 
+							editable={editable}
+						/>
 					))}
 				</ul>
 			</div>

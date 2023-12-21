@@ -3,8 +3,10 @@ import Card from '../Card'
 import { getPostMediaId, getPostRenderedTitle } from '../../utils'
 
 const PopoverCard = ({
-	id,
-	onRemove
+	id = 0,
+	onRemove,
+	onChange,
+	editable = false
 }) => {
 
 	const requestArguments = {
@@ -18,8 +20,9 @@ const PopoverCard = ({
 	return <Card
 		mediaId={getPostMediaId(results[0])}
 		title={getPostRenderedTitle(results[0])}
-		onClick={onRemove}
-		onClickText="Remove"
+		onRemove={onRemove}
+		onChange={onChange}
+		editable={editable}
 	/> 
 
 }
