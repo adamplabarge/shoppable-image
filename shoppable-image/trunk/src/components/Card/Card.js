@@ -13,8 +13,8 @@ const Card = ({
   editable = false
 }) => {
 
-  const showEditControls = editable && typeof(onRemove) === 'function' && typeof(onChange) === 'function'
-  const showSelectControls = editable && typeof(onSelect) === 'function'
+  const showEditControls = editable && onRemove instanceof Function && onChange instanceof Function
+  const showSelectControls = editable && onSelect instanceof Function
 
   return (
     <CardBase style={{ width: 180, height: 300 }}>

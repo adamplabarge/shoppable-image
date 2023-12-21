@@ -33,7 +33,7 @@ const Editor = (props) => {
 
 	const handleOnSearchSelect = useCallback(({ id }) => {
 		const nextDots = dots.map((dot) => {
-			if (dot.productId === '' || dot.id === replacingId) {
+			if (dot?.productId === '' || dot?.id === replacingId) {
 				return {
 					...dot,
 					productId: id,
@@ -49,7 +49,7 @@ const Editor = (props) => {
 		setAttributes({
 			dots: nextDots,
 		})
-	}, [replacingId])
+	}, [replacingId, dots])
 
 	const createDotIndex = () => {
 		if (!dots.length)
