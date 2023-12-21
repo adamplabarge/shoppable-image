@@ -1,4 +1,4 @@
-import { useState, useRef, useContext, useCallback } from "react"
+import { useState, useRef, useContext } from "react"
 import { useBlockProps } from '@wordpress/block-editor'
 import { TEXT_DOMAIN, ALLOWED_MEDIA_TYPES, DOT, WOO_COMMERCE_POST_TYPE } from "../../constants"
 import { __ } from '@wordpress/i18n'
@@ -16,12 +16,11 @@ const Editor = (props) => {
 	} = props
 
 	const imgRef = useRef(null)
-
+	
 	const { hasResolved, currentMedia, setCurrentMedia } = useContext(MediaContext)
-
+	
 	const [addingDot, setAddingDot] = useState(false)
 	const [showSearch, setShowSearch] = useState(false)
-	const [replacingId, setReplacingId] = useState(null)
 
 	/**
 	 * A util to handle setting the dots attributes.
@@ -29,14 +28,14 @@ const Editor = (props) => {
 	 * 
 	 * @param {object || obect[]} dot 
 	 */
-	const setDotAttribute = (args) => {
-		if (args instanceof Array) {
+	const setDotAttribute = (data) => {
+		if (data instanceof Array) {
 			setAttributes({
-				dots: args
+				dots: data
 			})
-		} else if (args instanceof Object) {
+		} else if (data instanceof Object) {
 			setAttributes({
-				dots: [...dots, args],
+				dots: [...dots, data],
 			})
 		}
 	}
@@ -59,14 +58,16 @@ const Editor = (props) => {
 	 * 
 	 * @param {number} x 
 	 * @param {number} y 
+	 * @param {number} productId 
 	 */
-	const createNewDot = (x, y) => {
+	const createNewDot = (x, y, productId) => {
 		const id = createDotIndex()
 
 		const dot = {
 			...DOT,
 			x,
 			y,
+			productId,
 			id,
 		}
 
@@ -102,19 +103,14 @@ const Editor = (props) => {
 	 * 
 	 * @param {document#event:onClick} e 
 	 */
-	const handleAddNewProductDot = (e) => {
+	const handleAddNewDot = (e) => {
 		e.preventDefault()
 		e.stopPropagation()
 
-		if (addingDot && imgRef && imgRef?.current) {
-			const [x, y] = getClickXY(e)
+		const next = nextBuildStep()
+		presistentStorage.current.buildDot = next(e)
 
-			const dot = createNewDot(x, y)
-
-			setDotAttribute(dot)
-			setAddingDot(false)
-			setShowSearch(true)
-		}
+		setShowSearch(true)
 	}
 
 	/**
@@ -126,6 +122,55 @@ const Editor = (props) => {
 		setAttributes({
 			dots: nextDots
 		})
+	}
+
+	/**
+	 * 
+	 * @param {document#event:onClick | null} e 
+	 * @param {string} productId
+	 * @returns 
+	 */
+	const buildDot = (e) => (productId) => {
+		const [x, y] = !presistentStorage.current.updatingDot 
+			? getClickXY(e) 
+			: [
+					presistentStorage.current.updatingDot.x,
+					presistentStorage.current.updatingDot.y
+				]
+		
+		if (presistentStorage.current.updatingDot) {
+			const foundDot = dots.find(d => d.id === presistentStorage.current.updatingDot.id)
+			const dot = {
+				...foundDot,
+				productId
+			}
+			presistentStorage.current.updatingDot = null
+			setDotAttribute(dot)
+
+		} else {
+			const dot = createNewDot(x, y, productId)
+			setDotAttribute(dot)
+			setAddingDot(false)
+		}
+	}
+
+	/**
+	 * 
+	 */
+	const presistentStorage = useRef({
+		buildDot
+	})
+	
+	/**
+	 * 
+	 */
+	const nextBuildStep = () => presistentStorage.current.buildDot || buildDot
+
+	/**
+	 * 
+	 */
+	const cancelBuildDot = () => {
+		presistentStorage.current.buildDot = buildDot
 	}
 
 	/**
@@ -145,41 +190,29 @@ const Editor = (props) => {
 	 * Event handler for selecting a search result. In this case, a WooCommerce product.
 	 * ReplacingId is used to know if a dot exist and the product is being replaced.
 	 * 
-	 * @type {(param:object) => void}
+	 * @param {{id: number}} id
 	 */
-	const handleOnSearchSelect = useCallback(({ id }) => {
-		const nextDots = dots.map((dot) => {
-			// a new dot is '' and replacing dot has an id
-			if (dot?.productId === '' || dot?.id === replacingId) {
-				return {
-					...dot,
-					productId: id,
-				}
-			}
-			return dot
-		})
-
-		setDotAttribute(nextDots)
-
-		if (replacingId) {
-			setReplacingId(null)
-		}
-
-	}, [replacingId, dots])
+	const handleOnSearchSelect = ({ id }) => {
+		const next = nextBuildStep()
+		presistentStorage.current.buildDot = next(id)
+	}
 
 	/**
 	 * Event handler for closing the search modal.
 	 */
 	const handleOnSearchClose = () => {
 		setShowSearch(false)
-		cleanUpDots()
 	}
 
 	/**
 	 * Event handler which sets the Editor component into adding dot mode.
 	 */
 	const handleAddDot = () => {
-		setAddingDot(!addingDot)
+		const nextState = !addingDot 
+		setAddingDot(nextState)
+
+		if (nextState === false)
+			cancelBuildDot()
 	}
 
 	/**
@@ -203,10 +236,14 @@ const Editor = (props) => {
 
 	/**
 	 * Event handler to change the product associated with a dot.
-	 * @param {number} id 
+	 * @param {object} dot 
 	 */
-	const handleOnChange = (id) => {
-		setReplacingId(id)
+	const handleOnChange = (dot) => {
+		presistentStorage.current.updatingDot = dot
+
+		const next = nextBuildStep()
+		presistentStorage.current.buildDot = next(null)
+
 		setShowSearch(true)
 	}
 
@@ -251,11 +288,12 @@ const Editor = (props) => {
 						</Button>
 						<View
 							ref={imgRef}
-							onClick={handleAddNewProductDot}
+							onClick={handleAddNewDot}
 							media={currentMedia}
 							dots={dots}
 							onRemove={handleOnRemove}
 							onChange={handleOnChange}
+							hidePopovers={showSearch}
 							editable
 						/>
 					</FlexItem>

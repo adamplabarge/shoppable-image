@@ -6,7 +6,8 @@ const View = React.forwardRef(({
 	onClick, 
 	onRemove,
 	onChange,
-	editable = false
+	editable = false,
+	hidePopovers = false
 }, ref) => {
 
 	if (!media) return <></>
@@ -44,12 +45,12 @@ const View = React.forwardRef(({
 				style={{ paddingBottom: `${mediaPaddingBottom}%` }}
 			>
 				<ul>
-					{dots.map((dot) => (
+					{!hidePopovers && dots.map((dot) => (
 						<PopoverDot 
 							key={dot.id} 
 							{...dot} 
-							onRemove={onRemove}
-							onChange={onChange} 
+							onRemove={() => onRemove(dot)}
+							onChange={() => onChange(dot)} 
 							editable={editable}
 						/>
 					))}

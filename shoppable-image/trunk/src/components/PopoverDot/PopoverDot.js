@@ -9,9 +9,8 @@ const PopoverDot = ({
 	productId = 0,
 	onRemove,
 	onChange,
-	editable = false
+	editable = false,
 }) => {
-	
 	const [isVisible, setIsVisible] = useState(false)
 
 	const toggleVisible = () => {
@@ -36,8 +35,8 @@ const PopoverDot = ({
 				>
 					<PopoverCard 
 						id={productId} 
-						onRemove={() => onRemove(id)}
-						onChange={() => onChange(id)}
+						onRemove={onRemove}
+						onChange={onChange}
 						editable={editable}
 					/>
 				</Popover>
