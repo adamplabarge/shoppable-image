@@ -2,7 +2,7 @@ import { useState, useRef, useContext } from "react"
 import { useBlockProps } from '@wordpress/block-editor'
 import { TEXT_DOMAIN, ALLOWED_MEDIA_TYPES, DOT, WOO_COMMERCE_POST_TYPE } from "../../constants"
 import { __ } from '@wordpress/i18n'
-import { Button, Spinner, Placeholder, Flex, FlexItem } from '@wordpress/components'
+import { Button, Spinner, Placeholder, Flex, FlexItem, Notice } from '@wordpress/components'
 import { MediaUpload, MediaUploadCheck } from '@wordpress/blockEditor'
 import SearchModal from "../SearchModal"
 import View from "../View"
@@ -16,9 +16,9 @@ const Editor = (props) => {
 	} = props
 
 	const imgRef = useRef(null)
-	
+
 	const { hasResolved, currentMedia, setCurrentMedia } = useContext(MediaContext)
-	
+
 	const [addingDot, setAddingDot] = useState(false)
 	const [showSearch, setShowSearch] = useState(false)
 
@@ -84,12 +84,12 @@ const Editor = (props) => {
 		const { current } = imgRef
 
 		const rect = current.getBoundingClientRect()
-		
+
 		const offset = {
 			top: rect.top + window.scrollY,
 			left: rect.left + window.scrollX,
 		}
-		
+
 		const xOffset = e.pageX - offset.left
 		const yOffset = e.pageY - offset.top
 		const x = (xOffset / rect.width).toFixed(2)
@@ -131,13 +131,13 @@ const Editor = (props) => {
 	 * @returns 
 	 */
 	const buildDot = (e) => (productId) => {
-		const [x, y] = !presistentStorage.current.updatingDot 
-			? getClickXY(e) 
+		const [x, y] = !presistentStorage.current.updatingDot
+			? getClickXY(e)
 			: [
-					presistentStorage.current.updatingDot.x,
-					presistentStorage.current.updatingDot.y
-				]
-		
+				presistentStorage.current.updatingDot.x,
+				presistentStorage.current.updatingDot.y
+			]
+
 		if (presistentStorage.current.updatingDot) {
 			const foundDot = dots.find(d => d.id === presistentStorage.current.updatingDot.id)
 			const dot = {
@@ -160,7 +160,7 @@ const Editor = (props) => {
 	const presistentStorage = useRef({
 		buildDot
 	})
-	
+
 	/**
 	 * 
 	 */
@@ -180,10 +180,10 @@ const Editor = (props) => {
 	 */
 	const handleOnSelectMedia = (media) => {
 		const { id } = media
-		
+
 		setCurrentMedia(media)
-		
-		wp.data.dispatch( 'core/editor' ).editPost({ featured_media: id })
+
+		wp.data.dispatch('core/editor').editPost({ featured_media: id })
 	}
 
 	/**
@@ -208,7 +208,7 @@ const Editor = (props) => {
 	 * Event handler which sets the Editor component into adding dot mode.
 	 */
 	const handleAddDot = () => {
-		const nextState = !addingDot 
+		const nextState = !addingDot
 		setAddingDot(nextState)
 
 		if (nextState === false)
@@ -253,7 +253,6 @@ const Editor = (props) => {
 		<Placeholder
 			{...blockProps}
 			label={__("Shoppable Image", TEXT_DOMAIN)}
-			instructions={__("Instructions in case this is not obvious.", TEXT_DOMAIN)}
 		>
 			{!hasResolved && <Spinner />}
 			{(!currentMedia && hasResolved) && (
@@ -277,15 +276,33 @@ const Editor = (props) => {
 					</FlexItem>
 				</Flex>
 			)}
-			{currentMedia && (
+			{currentMedia && (<>
+				<Flex justify="flex-start" align="center" style={{height: 50, marginBottom: 10}}>
+					<FlexItem>
+						<div style={{paddingTop: 5}}>
+							<Button
+								onClick={addingDot ? handleCancelAddDot : handleAddDot}
+								variant={addingDot ? 'secondary' : 'primary'}
+							>
+								{addingDot ? __("Cancel", TEXT_DOMAIN) : __("Add Dot", TEXT_DOMAIN)}
+							</Button>
+						</div>
+					</FlexItem>
+					<FlexItem style={{width: '100%'}}>
+						<div>
+							{
+								addingDot && <>
+									<Notice status="info" isDismissible={false}>
+										{ __("Click on the image to where dot should be located.", TEXT_DOMAIN) }
+									</Notice>
+								</>
+									
+							}
+						</div>
+					</FlexItem>
+				</Flex>
 				<Flex>
-					<FlexItem style={{flex: 1}}>
-						<Button
-							onClick={addingDot ? handleCancelAddDot : handleAddDot}
-							variant={addingDot ? 'secondary' : 'primary'}
-						>
-							{addingDot ? __("Cancel", TEXT_DOMAIN) : __("Add Dot", TEXT_DOMAIN)}
-						</Button>
+					<FlexItem style={{ flex: 1 }}>
 						<View
 							ref={imgRef}
 							onClick={handleAddNewDot}
@@ -298,27 +315,28 @@ const Editor = (props) => {
 						/>
 					</FlexItem>
 				</Flex>
-			)}
+			</>)}
 			{currentMedia && (
 				<Flex>
 					<FlexItem>
-						<MediaUploadCheck>
-							<MediaUpload
-								title={__("Replace image", TEXT_DOMAIN)}
-								value={currentMedia?.id}
-								onSelect={handleOnSelectMedia}
-								allowedTypes={["image"]}
-								render={({ open }) => (
-									<Button
-										style={{ marginTop: 10 }}
-										onClick={open}
-										variant="secondary"
-									>
-										{__("Replace image", TEXT_DOMAIN)}
-									</Button>
-								)}
-							/>
-						</MediaUploadCheck>
+						<div style={{ paddingTop: 10 }}>
+							<MediaUploadCheck>
+								<MediaUpload
+									title={__("Replace image", TEXT_DOMAIN)}
+									value={currentMedia?.id}
+									onSelect={handleOnSelectMedia}
+									allowedTypes={["image"]}
+									render={({ open }) => (
+										<Button
+											onClick={open}
+											variant="secondary"
+										>
+											{__("Replace image", TEXT_DOMAIN)}
+										</Button>
+									)}
+								/>
+							</MediaUploadCheck>
+						</div>
 					</FlexItem>
 				</Flex>
 			)}

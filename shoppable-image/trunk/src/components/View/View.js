@@ -49,7 +49,7 @@ const View = React.forwardRef(({
 						<PopoverDot 
 							key={dot.id} 
 							{...dot} 
-							onRemove={() => onRemove(dot)}
+							onRemove={() => onRemove(dot.id)}
 							onChange={() => onChange(dot)} 
 							editable={editable}
 						/>
