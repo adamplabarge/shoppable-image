@@ -14,7 +14,7 @@ registerBlockType(metadata.name, {
 	title: metadata.title,
 	attributes: {
 		// the post id of the selected Shoppable-Image
-		shoppableImagePostId: {
+		'shoppable_image_post_id': {
 			type: "number",
 			default: 0,
 		}

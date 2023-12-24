@@ -2,7 +2,7 @@
 # docker build -t wpphpcs .
 
 # run container (from Power Shell if on windows)
-# docker run -it --rm -v ${PWD}:/data wpphpcs /data/shoppable-image.php
+# docker run -it --rm -v ${PWD}:/data wpphpcs /data/{file}.php
 
 ARG PHP_IMG_TAG=7.4-alpine
 

@@ -29,7 +29,7 @@ class ShoppableImage {
 	 * @var ShoppableImage
 	 * @since 1.0.0
 	 */
-	protected static $_instance = null;
+	protected static $instance = null;
 
 	/**
 	 * Main WooCommerce Instance.
@@ -41,63 +41,44 @@ class ShoppableImage {
 	 * @return ShoppableImage - Main instance.
 	 */
 	public static function instance() {
-		if ( is_null( self::$_instance ) ) {
-			self::$_instance = new self();
+		if ( is_null( self::$instance ) ) {
+			self::$instance = new self();
 		}
-		return self::$_instance;
+		return self::$instance;
 	}
 
 	/**
 	 * Init handles all the class setup and actions/filter hooks.
+	 *
+	 * @since 1.0.0
 	 */
 	public function init() {
 
-		// block init
+		// Initialize the Gutenberg blocks.
 		add_action( 'init', array( $this, 'block_init' ) );
 
-		// shoppable image custom post type
+		// Create the shoppable-image custom post type and handle a Feature Media save.
 		add_action( 'init', array( $this, 'add_post_type' ) );
 		add_action( 'save_post', array( $this, 'force_featured_image' ) );
 
-		// util to add shoppable images to search results
+		// Util to add meta key and value to REST request.
 		add_filter( 'rest_product_query', array( $this, 'rest_meta_key_query' ), 10, 2 );
 
-		// admin settings page
+		// Admin page actions and scripts.
 		add_action( 'init', array( $this, 'admin_register_settings' ), 10 );
 		add_action( 'admin_menu', array( $this, 'admin_settings_page' ), 10 );
 		add_action( 'admin_enqueue_scripts', array( $this, 'admin_scripts' ), 10 );
 		add_action( 'plugin_action_links_' . plugin_basename( __FILE__ ), array( $this, 'settings_link' ), 10 );
 
+		// Remove blocks from admin.
 		add_filter( 'allowed_block_types_all', array( $this, 'remove_blocks_type' ), 25, 2 );
 	}
 
-	public function remove_blocks_type( $allowed_block_types, $editor_context ) {
-		$blocks = WP_Block_Type_Registry::get_instance()->get_all_registered();
-
-		unset( $blocks['wp-plugz/editor-block'] );
-
-		return array_keys( $blocks );
-	}
-
-
-	public function force_featured_image( $post_id ) {
-		// set the featured image
-		$body = file_get_contents( 'php://input' );
-		$json = json_decode( sanitize_text_field( $body ) );
-
-		if ( $json != null && property_exists( $json, 'featured_media' ) ) {
-			set_post_thumbnail( $post_id, $json->featured_media );
-		}
-	}
-
-	public function rest_meta_key_query( array $args, object $request ) {
-		if ( $meta_key = $request->get_param( 'metaKey' ) ) {
-			$args['meta_key']   = $meta_key;
-			$args['meta_value'] = $request->get_param( 'metaValue' );
-		}
-		return $args;
-	}
-
+	/**
+	 * Initialize the Selector and Editor blocks.
+	 *
+	 * @since 1.0.0
+	 */
 	public function block_init() {
 		register_block_type(
 			__DIR__ . '/build/selector-block',
@@ -115,18 +96,75 @@ class ShoppableImage {
 
 	}
 
-	public function find_blocks( array $blocks, string $type = 'wp-plugz/editor-block' ) : array {
+	/**
+	 * Remove the Shoppable Image Editor Block from admin blocks.
+	 *
+	 * @since 1.0.0
+	 */
+	public function remove_blocks_type() {
+		$blocks = WP_Block_Type_Registry::get_instance()->get_all_registered();
+
+		unset( $blocks['wp-plugz/editor-block'] );
+
+		return array_keys( $blocks );
+	}
+
+	/**
+	 * There does not seem to be a good way to set a Featured Media via React/JS in Gutenberg.
+	 * This sets the Feature Media on the save hook.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @param number $post_id   The Shoppable Image post id.
+	 */
+	public function force_featured_image( $post_id ) {
+		$body = file_get_contents( 'php://input' );
+		$json = json_decode( sanitize_text_field( $body ) );
+
+		if ( null !== $json && property_exists( $json, 'featured_media' ) ) {
+			set_post_thumbnail( $post_id, $json->featured_media );
+		}
+	}
+
+	/**
+	 * Add a way to do a meta_key and meta_value query from REST.
+	 * For Shoppable Image is enables search WooCommerce product by SKU.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @param array  $args      Meta query args for WP_Query.
+	 * @param object $request POST request object.
+	 */
+	public function rest_meta_key_query( $args, $request ) {
+		if ( null !== $request->get_param( 'metaKey' ) ) {
+			$meta_key           = $request->get_param( 'metaKey' );
+			$args['meta_key']   = $meta_key;
+			$args['meta_value'] = $request->get_param( 'metaValue' );
+		}
+		return $args;
+	}
+
+	/**
+	 * A util to find a particular block in a block list.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @param array  $blocks     Array of blocks used in a post.
+	 * @param string $target    The target block to find. Default to editor-block.
+	 * @return array
+	 */
+	public function find_blocks( $blocks, $target = 'wp-plugz/editor-block' ) {
 		$matches = array();
 
 		foreach ( $blocks as $block ) {
-			if ( $block['blockName'] === $type ) {
+			if ( $block['blockName'] === $target ) {
 				$matches[] = $block;
 			}
 
 			if ( count( $block['innerBlocks'] ) ) {
 				$matches = array_merge(
 					$matches,
-					$this->find_blocks( $block['innerBlocks'], $type )
+					$this->find_blocks( $block['innerBlocks'], $target )
 				);
 			}
 		}
@@ -134,40 +172,63 @@ class ShoppableImage {
 		return $matches;
 	}
 
-	public function render_callback_dynamic( array $block_attributes, string $content ) : string {
+	/**
+	 * This handls the php template rendering of the shoppable image block.
+	 * What is rendered on the front-end of the post using the block.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @param array  $block_attributes From the block.
+	 * @param string $content               Output of render content.
+	 * @return string
+	 */
+	public function render_callback_dynamic( $block_attributes, $content ) {
 
 		$attributes = (object) $block_attributes;
-		$postId     = (int) property_exists( $attributes, 'shoppableImagePostId' ) ? $attributes->shoppableImagePostId : 0;
+		$post_id    = (int) property_exists( $attributes, 'shoppable_image_post_id' ) ? $attributes->shoppable_image_post_id : 0;
 
-		// make sure the shoppable image post actually exists
-		$post = get_post( $postId );
+		// Make sure the Shoppable Image post actually exists.
+		$post = get_post( $post_id );
 
 		if ( $post ) {
-			$post   = (object) get_post( $postId );
+			// If there are Shoppable Image blocks in post_content, array $blocks will have length.
 			$blocks = (array) $this->find_blocks( parse_blocks( $post->post_content ) );
-			if ( is_array( $blocks ) ) {
-				$block            = (array) array_key_exists( 0, $blocks ) ? ( $blocks[0] === null ? array() : $blocks[0] ) : array();
+
+			// If Shoppable Image blocks are found.
+			if ( is_array( $blocks ) && count( $blocks ) !== 0 ) {
+				// There has to be a better way to do all this type safety checking!
+				$block = (array) array_key_exists( 0, $blocks ) ? ( null === $blocks[0] ? array() : $blocks[0] ) : array();
+
+				// Get the attributes from the block, this is used by the render template.
 				$block_attributes = (array) array_key_exists( 'attrs', $block ) ? $block['attrs'] : $block_attributes;
 			} else {
 				return '';
 			}
 
+			// Capture the template output.
 			ob_start();
 			include 'templates/shoppable-image.php';
-			(string) $output = ob_get_clean();
+			$output = ob_get_clean();
 
-			if ( $output === '' ) {
-				$output = (string) $content;
+			if ( '' === $output ) {
+				$output = $content;
 			}
 
 			return $output;
 		}
 
+		// If there is no Shoppable Image post, return empty.
 		return '';
 	}
 
+	/**
+	 * Add the Shoppable Image custom post type and it's configs.
+	 * Notice the template to force a template in the admin UI.
+	 *
+	 * @since 1.0.0
+	 */
 	public function add_post_type() {
-		(array) $labels = array(
+		$labels = array(
 			'name'                  => _x( 'Shoppable Images', 'Post Type General Name', 'text_domain' ),
 			'singular_name'         => _x( 'Shoppable', 'Post Type Singular Name', 'text_domain' ),
 			'menu_name'             => __( 'Shoppable Images', 'text_domain' ),
@@ -196,11 +257,10 @@ class ShoppableImage {
 			'items_list_navigation' => __( 'Shoppable Images list navigation', 'text_domain' ),
 			'filter_items_list'     => __( 'Filter items list', 'text_domain' ),
 		);
-		(array) $args   = array(
+		$args   = array(
 			'label'               => __( 'Shoppable Image', 'text_domain' ),
 			'description'         => __( 'Shoppable Image Description', 'text_domain' ),
 			'labels'              => $labels,
-			// 'supports'              => array('thumbnail'),
 			'taxonomies'          => array( 'category' ),
 			'hierarchical'        => false,
 			'public'              => true,
@@ -230,12 +290,20 @@ class ShoppableImage {
 		register_post_type( 'shoppable_image', $args );
 	}
 
+	/**
+	 * Register all the configuration settings for the plugin.
+	 * Also sets setting defaults.
+	 *
+	 * Admin Settings Page
+	 *
+	 * @since 1.0.0
+	 */
 	public function admin_register_settings() {
 		register_setting(
 			'wpplugz_shoppable_image_plugin_settings',
 			'wpplugz_shoppable_image_dot_global',
 			array(
-				'default'      => 'one',
+				'default'      => 'circle',
 				'show_in_rest' => true,
 				'type'         => 'string',
 			)
@@ -245,7 +313,7 @@ class ShoppableImage {
 			'wpplugz_shoppable_image_plugin_settings',
 			'wpplugz_shoppable_image_dot_icon_global',
 			array(
-				'default'      => 'one',
+				'default'      => 'icon-point',
 				'show_in_rest' => true,
 				'type'         => 'string',
 			)
@@ -272,6 +340,13 @@ class ShoppableImage {
 		);
 	}
 
+	/**
+	 * Create the settings page. It is a React app.
+	 *
+	 * Admin Settings Page
+	 *
+	 * @since 1.0.0
+	 */
 	public function admin_settings_page() {
 		add_submenu_page(
 			'edit.php?post_type=shoppable_image',
@@ -287,18 +362,13 @@ class ShoppableImage {
 		);
 	}
 
-	public function settings_link( $actions ) : array {
-		$label = esc_html__( 'Settings', 'shoppable-image-plugin' );
-
-		$mylinks = array(
-			'<a href="' . admin_url( 'edit.php?post_type=shoppable_image&page=shoppable_image_plugin' ) . '">' . $label . '</a>',
-		);
-
-		$actions = array_merge( $actions, $mylinks );
-
-		return $actions;
-	}
-
+	/**
+	 * Handle loading the built React app and CSS for Shoppable Image admin page.
+	 *
+	 * Admin Settings Page
+	 *
+	 * @since 1.0.0
+	 */
 	public function admin_scripts() {
 		$dir = __DIR__;
 
@@ -311,7 +381,8 @@ class ShoppableImage {
 			'wpplugz-shoppable-image-plugin-admin-editor',
 			plugins_url( $admin_js, __FILE__ ),
 			$script_asset['dependencies'],
-			$script_asset['version']
+			$script_asset['version'],
+			false
 		);
 		wp_set_script_translations( 'wpplugz-shoppable-image-plugin-block-editor', 'wholesome-plugin' );
 
@@ -327,4 +398,23 @@ class ShoppableImage {
 		wp_dequeue_script( 'wp-plugz-editor-block-script' );
 	}
 
+	/**
+	 * Add custom action links to the plugin activation card.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @param array $actions    Actions from plugins activation card.
+	 * @return array                    Merged all actions.
+	 */
+	public function settings_link( $actions ) : array {
+		$label = esc_html__( 'Settings', 'shoppable-image-plugin' );
+
+		$mylinks = array(
+			'<a href="' . admin_url( 'edit.php?post_type=shoppable_image&page=shoppable_image_plugin' ) . '">' . $label . '</a>',
+		);
+
+		$actions = array_merge( $actions, $mylinks );
+
+		return $actions;
+	}
 }

@@ -6,12 +6,13 @@
  */
 
 global $product;
-
-$shoppableImageMedia = wp_get_attachment_image_src( get_post_thumbnail_id( $shoppableImagePostId ), 'full' );
-$shoppableImageMediaUrl = $shoppableImageMedia[0] || '';
-$mediaWidth = $shoppableImageMedia[1] || 1;
-$mediaHeight = $shoppableImageMedia[2] || 1;
-$mediaPaddingBottom = (($mediaHeight - $mediaWidth) / $mediaWidth + 1) * 100;
+$shoppable_image_post_id              = $attributes->shoppable_image_post_id;
+$shoppable_image_media_id             = get_post_thumbnail_id( $shoppable_image_post_id );
+$shoppable_image_media                = wp_get_attachment_image_src( $shoppable_image_media_id, 'full' );
+$shoppable_image_media_url            = $shoppable_image_media[0] || '';
+$shoppable_image_media_width          = $shoppable_image_media[1] || 1;
+$shoppable_image_media_height         = $shoppable_image_media[2] || 1;
+$shoppable_image_media_padding_bottom = ( ( $shoppable_image_media_height - $shoppable_image_media_width ) / $shoppable_image_media_width + 1 ) * 100;
 
 ?>
 <style>
@@ -23,176 +24,172 @@ $mediaPaddingBottom = (($mediaHeight - $mediaWidth) / $mediaWidth + 1) * 100;
 
 <div>
 	<div>
-		<div class="shpimg shpimgID--<?php echo 'replace with featured_media_id'; ?>" data-shpimg="">
+		<div class="shpimg shpimg_id--<?php echo $shoppable_image_media_id; ?>" data-shpimg="">
 			<div class="shpimg__image">
-				<span class="shpimg__aspect" style="padding-bottom: <?php echo $mediaPaddingBottom; ?>%">
+				<span class="shpimg__aspect" style="padding-bottom: <?php echo $shoppable_image_media_padding_bottom; ?>%">
 					<?php
-						$shpble_img_id = get_post_thumbnail_id( $shoppableImagePostId );
-						echo wp_get_attachment_image($shpble_img_id, 'full'); 
+						$shpble_img_id = get_post_thumbnail_id( $shoppable_image_post_id );
+						echo wp_get_attachment_image( $shpble_img_id, 'full' );
 					?>
 				</span>
-      </div>
-			<div class="shpimg__dots-list"  style="padding-bottom: <?php echo $mediaPaddingBottom; ?>%">
+	  </div>
+			<div class="shpimg__dots-list"  style="padding-bottom: <?php echo $shoppable_image_media_padding_bottom; ?>%">
 				<ul>
 					<?php
 
-          $dots = array_key_exists('dots', $block_attributes) ? $block_attributes['dots'] : null;
-          
-          if ($dots) {
-            
-            foreach($dots as $key => $d) {
-              $dot = (object) $d;
-              $id = property_exists($dot, 'id') ? $dot->id : null;
-              $product_id = property_exists($dot, 'productId') ? $dot->productId : null;
-              $xPos = property_exists($dot, 'x') ? floatval($dot->x) * 100 : 0;
-              $yPos = property_exists($dot, 'y') ? floatval($dot->y) * 100 : 0;
-              $showImage = property_exists($dot, 'showImage') ? $dot->showImage : true;
-              $showDescription = property_exists($dot, 'showImage') ? $dot->showDescription : false;
-              $showSku = property_exists($dot, 'showImage') ? $dot->showSku : false;
-              $showDescription = true;
-              $showSku = true;
-              $showImage = true;
-              $dotType = 'shpimg__dot--'.get_option('wpplugz_shoppable_image_dot_global');
-              $dotClr = 'background-color: '.get_option('wpplugz_shoppable_image_dot_color_global');
-              $iconType = 'shpimg__dot--'.get_option('wpplugz_shoppable_image_dot_icon_global');
-              $iconClr = 'background-color: '.get_option('wpplugz_shoppable_image_dot_icon_color_global');
-              //$diTypeVars = 'shpimg__dot--'.$dotType.' shpimg__dot--'.$iconType;
-              //$diClrVars = 'background-color: '.$dotClr;
-              
-              // if no product id, skip iteration
-              if (!$product_id) {
-                continue;
-              }
-              
-              // WooCommerce product              
-              $product = wc_get_product( $product_id );
+					$dots = array_key_exists( 'dots', $block_attributes ) ? $block_attributes['dots'] : null;
 
-              // Use product name
-              $product_name = $product->get_name();
-              
-              //* PRO ONLY - IMAGE SHOWS BY DEFAULT IN FREE
-              // Image
-              // set class
-              $showImageClass = ' shpimg__tooltip--no-image';
-              if ($showImage) {
-                $showImageClass = ' shpimg__tooltip--show-image';
-              }
+					if ( $dots ) {
 
-              // Get SKU
-              $product_sku = $product->get_sku();
+						foreach ( $dots as $key => $d ) {
+							$dot              = (object) $d;
+							$id               = property_exists( $dot, 'id' ) ? $dot->id : null;
+							$product_id       = property_exists( $dot, 'productId' ) ? $dot->productId : null;
+							$x_pos            = property_exists( $dot, 'x' ) ? floatval( $dot->x ) * 100 : 0;
+							$y_pos            = property_exists( $dot, 'y' ) ? floatval( $dot->y ) * 100 : 0;
+							$show_image       = property_exists( $dot, 'show_image' ) ? $dot->show_image : true;
+							$show_description = property_exists( $dot, 'show_description' ) ? $dot->show_description : false;
+							$show_sku         = property_exists( $dot, 'show_sku' ) ? $dot->show_sku : false;
+							$dot_type         = 'shpimg__dot--' . get_option( 'wpplugz_shoppable_image_dot_global' );
+							$dot_color        = 'background-color: ' . get_option( 'wpplugz_shoppable_image_dot_color_global' );
+							$icon_type        = 'shpimg__dot--' . get_option( 'wpplugz_shoppable_image_dot_icon_global' );
+							$icon_color       = 'background-color: ' . get_option( 'wpplugz_shoppable_image_dot_icon_color_global' );
 
-              // Get permalink    
-              $permalink = get_permalink($product_id);
+							// if no product id, skip iteration
+							if ( ! $product_id ) {
+									  continue;
+							}
 
-              // Get price
-              $price = $product->get_price_html();
+							// WooCommerce product
+							$product = wc_get_product( $product_id );
 
-              // Get image
-              $image = $product->get_image('woocommerce_single');
+							// Use product name
+							$product_name = $product->get_name();
 
-              //* PRO ONLY
-              // Get short description
-              $short_desc = $product->get_short_description();
+							// * PRO ONLY - IMAGE SHOWS BY DEFAULT IN FREE
+							// Image
+							// set class
+							$show_image_class = ' shpimg__tooltip--no-image';
+							if ( $show_image ) {
+								  $show_image_class = ' shpimg__tooltip--show-image';
+							}
 
-              //* PRO ONLY
-              // Check if on sale
-              $sale = false;
-              if ( $product->is_on_sale() )  {
-                $sale = true;
-              }
+							// Get SKU
+							$product_sku = $product->get_sku();
 
-              //* PRO ONLY
-              // Rating
-              $rating_count = $product->get_rating_count();
-              $review_count = $product->get_review_count();
-              $average = $product->get_average_rating();
+							// Get permalink
+							$permalink = get_permalink( $product_id );
 
-              // Reposition Dot by -1rem to center 2rem diamter dot on xy
-              $yPosCalc = 'calc('.$yPos.'% - 1rem)';
-              $xPosCalc = 'calc('.$xPos.'% - 1rem)';
+							// Get price
+							$price = $product->get_price_html();
 
-              // Product Link
-              $product_link = get_permalink( $product_id );
+							// Get image
+							$image = $product->get_image( 'woocommerce_single' );
 
-              ?>
+							// * PRO ONLY
+							// Get short description
+							$short_desc = $product->get_short_description();
 
-                <li class="shpimg__dot-wrap shpble-img__dot--<?php echo $id; ?>" style="top: <?php echo $yPosCalc; ?>; left: <?php echo $xPosCalc; ?>">
-                  <a href="" class="shpimg__dot <?php echo $dotType; ?>" style="<?php echo $dotClr; ?>">
-                    <div class="<?php echo $iconType; ?>" style="<?php echo $iconClr; ?>"></div>
-                  </a>
-                  <div data-xpos="<?php echo $xPos; ?>" data-ypos="<?php echo $yPos; ?>" class="shpimg__tooltip">
-                    
-                  
-                      <!--<a class="shpimg__tooltip--link" href="<?php echo $product_link; ?>">--> <!-- link to product page -->
-                      
-                        <?php
-                        //* PRO ONLY
-                        // Sale
-/*                         if ( $sale ) {
-                            echo '<div class="shpimg__sale">On Sale</div>';
-                        } */
+							// * PRO ONLY
+							// Check if on sale
+							$sale = false;
+							if ( $product->is_on_sale() ) {
+										$sale = true;
+							}
 
-                        // Open shpimg__tooltip--content
-                        ?>
+							// * PRO ONLY
+							// Rating
+							$rating_count = $product->get_rating_count();
+							$review_count = $product->get_review_count();
+							$average      = $product->get_average_rating();
 
-                        <div class="shpimg__tooltip--content<?php echo $showImageClass; ?>">
+							// Reposition Dot by -1rem to center 2rem diamter dot on xy
+							$y_pos_calc = 'calc(' . $y_pos . '% - 1rem)';
+							$x_pos_calc = 'calc(' . $x_pos . '% - 1rem)';
 
-                          <?php
-                          // Image
-                          if ( $showImage ) {
-                              ?>
-                              <div class="shpimg__tooltip--image">
-                                <a class="shpimg__tooltip--link" href="<?php echo $product_link; ?>">
-                                  <?php echo $image; ?>
-                                </a>
-                              </div>
-                              <?php
-                          }
+							// Product Link
+							$product_link = get_permalink( $product_id );
 
-                          // Product Name
-                          ?>
-                           <div class="shpimg__tooltip--name">
-                            <a class="shpimg__tooltip--link" href="<?php echo $product_link; ?>">
-                              <?php echo $product_name; ?>
-                            </a>
-                          </div>
-                          <?php
+							?>
 
-                          // Rating - TODO -- adding this will affect the grid css on shpimg__tooltip--content
-                          if ( $rating_count > 0 ){
-                              ?>
-                              <!--<div class="shpimg__tooltip--rating"><?php echo wc_get_rating_html( $average, $rating_count ); ?></div>-->
-                              <?php
-                          }
+				<li class="shpimg__dot-wrap shpble-img__dot--<?php echo $id; ?>" style="top: <?php echo $y_pos_calc; ?>; left: <?php echo $x_pos_calc; ?>">
+				  <a href="" class="shpimg__dot <?php echo $dot_type; ?>" style="<?php echo $dot_color; ?>">
+					<div class="<?php echo $icon_type; ?>" style="<?php echo $icon_color; ?>"></div>
+				  </a>
+				  <div data-xpos="<?php echo $x_pos; ?>" data-ypos="<?php echo $y_pos; ?>" class="shpimg__tooltip">
+					
+				   
+					  <!--<a class="shpimg__tooltip--link" href="<?php echo $product_link; ?>">--> <!-- link to product page -->
+					   
+							<?php
+							// * PRO ONLY
+							// Sale
+							/*
+													 if ( $sale ) {
+							echo '<div class="shpimg__sale">On Sale</div>';
+							} */
 
-                          // SKU
-                          if ($showSku && $product_sku) {
-                              ?>
-                              <div class="shpimg__tooltip--sku">SKU: <?php echo $product_sku; ?></div>
-                              <?php
-                            }
-                            // Brand - TODO
-                            ?>
-                          <div class="shpimg__tooltip--price"><?php echo $price; ?></div>
+							// Open shpimg__tooltip--content
+							?>
 
-                        <?php // Close shpimg__tooltip--content ?>
-                        </div>
+						<div class="shpimg__tooltip--content<?php echo $show_image_class; ?>">
 
-                      <!--</a>-->
+							<?php
+							// Image
+							if ( $show_image ) {
+								?>
+							  <div class="shpimg__tooltip--image">
+								<a class="shpimg__tooltip--link" href="<?php echo $product_link; ?>">
+								  <?php echo $image; ?>
+								</a>
+							  </div>
+								<?php
+							}
 
-                      <?php
-                        if ($showDescription) {
-                          ?>
-                            <div class="shpimg__tooltip--description"><?php echo $short_desc; ?></div>
-                          <?php
-                        }
-                      ?>
-                      <div class="shpimg__tooltip--cart"><?php woocommerce_template_single_add_to_cart(); ?></div>
-                  </div>
-                </li>
-              <?php
-            }
-          }
+							// Product Name
+							?>
+						   <div class="shpimg__tooltip--name">
+							<a class="shpimg__tooltip--link" href="<?php echo $product_link; ?>">
+							  <?php echo $product_name; ?>
+							</a>
+						  </div>
+							<?php
+
+							// Rating - TODO -- adding this will affect the grid css on shpimg__tooltip--content
+							if ( $rating_count > 0 ) {
+								?>
+							  <!--<div class="shpimg__tooltip--rating"><?php echo wc_get_rating_html( $average, $rating_count ); ?></div>-->
+								<?php
+							}
+
+							// SKU
+							if ( $show_sku && $product_sku ) {
+								?>
+							  <div class="shpimg__tooltip--sku">SKU: <?php echo $product_sku; ?></div>
+								<?php
+							}
+							// Brand - TODO
+							?>
+						  <div class="shpimg__tooltip--price"><?php echo $price; ?></div>
+
+							<?php // Close shpimg__tooltip--content ?>
+						</div>
+
+					  <!--</a>-->
+
+							<?php
+							if ( $show_description ) {
+								?>
+							<div class="shpimg__tooltip--description"><?php echo $short_desc; ?></div>
+								<?php
+							}
+							?>
+					  <div class="shpimg__tooltip--cart"><?php woocommerce_template_single_add_to_cart(); ?></div>
+				  </div>
+				</li>
+							<?php
+						}
+					}
 					?>
 				</ul>
 			</div>
@@ -201,8 +198,8 @@ $mediaPaddingBottom = (($mediaHeight - $mediaWidth) / $mediaWidth + 1) * 100;
 </div>
 <script>
   (function ($) {
-    $(document).ready(function () {
-      ShoppableImage.init();
-    })
+	$(document).ready(function () {
+	  WPPlugzShoppableImage.init();
+	})
   })(jQuery)
 </script>

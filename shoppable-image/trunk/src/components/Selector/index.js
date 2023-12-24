@@ -4,11 +4,11 @@ import { ShoppableImageProvider } from './ShoppableImageProvider'
 const Selector = (props) => {
   const { attributes } = props
   const {
-    shoppableImagePostId = 0,
+    shoppable_image_post_id = 0,
   } = attributes
   
   return (
-    <ShoppableImageProvider shoppableImagePostId={shoppableImagePostId}>
+    <ShoppableImageProvider shoppable_image_post_id={shoppable_image_post_id}>
       <SelectorComponent {...props} />
     </ShoppableImageProvider>
   )

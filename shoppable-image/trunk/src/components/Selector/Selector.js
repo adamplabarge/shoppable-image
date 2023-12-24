@@ -21,7 +21,7 @@ const SelectorModal = (props) => {
   }
 
   const handleOnSearchSelect = (post) => {
-    setAttributes({ shoppableImagePostId: post?.id })
+    setAttributes({ shoppable_image_post_id: post?.id })
   }
 
   const handleOnModelClose = () => {
