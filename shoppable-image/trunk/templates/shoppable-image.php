@@ -6,7 +6,7 @@
  */
 
 global $product;
-$shoppable_image_post_id              = $attributes->shoppable_image_post_id;
+$shoppable_image_post_id              = $attributes['shoppable_image_post_id'];
 $shoppable_image_media_id             = get_post_thumbnail_id( $shoppable_image_post_id );
 $shoppable_image_media                = wp_get_attachment_image_src( $shoppable_image_media_id, 'full' );
 $shoppable_image_media_url            = $shoppable_image_media[0] || '';
