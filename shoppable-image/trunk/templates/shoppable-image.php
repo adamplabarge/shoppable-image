@@ -11,7 +11,7 @@
 global $product;
 
 // Setup Shoppable Image Featured Media.
-$shoppable_image_post_id      = $attributes['shoppable_image_post_id'];
+$shoppable_image_post_id      = $block_attributes['shoppable_image_post_id'];
 $shoppable_image_media_id     = get_post_thumbnail_id( $shoppable_image_post_id );
 $shoppable_image_media        = wp_get_attachment_image_src( $shoppable_image_media_id, 'full' );
 $shoppable_image_media_url    = $shoppable_image_media[0] || '';
@@ -22,12 +22,6 @@ $shoppable_image_media_height = $shoppable_image_media[2] || 1;
 $shoppable_image_media_padding_bottom = ( ( $shoppable_image_media_height - $shoppable_image_media_width ) / $shoppable_image_media_width + 1 ) * 100;
 
 ?>
-<style>
-.shpimg__dot--icon {
-  /* The hex code should be set by dynamic var based on user's color picker selection. */
-  background-color: #555555; 
-}
-</style>
 
 <div>
 	<div class="shpimg shpimg_id--<?php echo esc_attr( $shoppable_image_media_id ); ?>" data-shpimg="">
@@ -85,6 +79,9 @@ $shoppable_image_media_padding_bottom = ( ( $shoppable_image_media_height - $sho
 						// Get product description.
 						$short_desc = $product->get_short_description();
 
+						// Get product sku.
+						$sku = $product->get_sku();
+
 						// Reposition dot by -1rem to center 2rem diamter dot on x and y.
 						$y_pos_calc = 'calc(' . $y_pos . '% - 1rem)';
 						$x_pos_calc = 'calc(' . $x_pos . '% - 1rem)';
@@ -97,16 +94,13 @@ $shoppable_image_media_padding_bottom = ( ( $shoppable_image_media_height - $sho
 									
 								<div data-xpos="<?php echo esc_attr( $x_pos ); ?>" data-ypos="<?php echo esc_attr( $y_pos ); ?>" class="shpimg__tooltip">
 						
-								<?php // Link to the product page. ?>
-								<!--<a class="shpimg__tooltip--link" href="<?php // echo esc_url($product_link); ?>">-->
-								<!--</a>--> 
 								<div class="shpimg__tooltip--content<?php echo esc_attr( $show_image_class ); ?>">
 									<?php
 										if ( $show_image ) {
 											?>
 												<div class="shpimg__tooltip--image">
 													<a class="shpimg__tooltip--link" href="<?php echo esc_url( $product_link ); ?>">
-												<?php echo esc_html( $image ); ?>
+														<?php echo esc_html( $image ); ?>
 													</a>
 												</div>
 											<?php
@@ -117,6 +111,14 @@ $shoppable_image_media_padding_bottom = ( ( $shoppable_image_media_height - $sho
 										<a class="shpimg__tooltip--link" href="<?php echo esc_attr( $product_link ); ?>">
 											<?php echo esc_attr( $product_name ); ?>
 										</a>
+									</div>
+
+									<div class="shopimg__tooltip--desc">
+										<?php echo esc_attr( $sku ); ?>
+									</div>
+
+									<div class="shopimg__tooltip--desc">
+										<?php echo esc_html( $short_desc ); ?>
 									</div>
 
 									<div class="shpimg__tooltip--price">
@@ -131,7 +133,7 @@ $shoppable_image_media_padding_bottom = ( ( $shoppable_image_media_height - $sho
 							</li>
 						<?php
 					}
-				} ?>// End if $dots.
+				} // End if $dots. ?>
 			</ul>
 		</div>
 	</div>
@@ -141,7 +143,7 @@ $shoppable_image_media_padding_bottom = ( ( $shoppable_image_media_height - $sho
   (function ($) {
 		// Initialize the Shoppable Image front-end.
 		$(document).ready(function () {
-			WPPlugzShoppableImage.init();
+			WPPlugzShoppableImage.init(<?php echo $shoppable_image_post_id; ?>);
 		})
   })(jQuery)
 </script>
