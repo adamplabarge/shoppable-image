@@ -2,9 +2,10 @@ import { useState, useEffect, createContext } from 'react'
 import { useEntityRecords } from '@wordpress/core-data'
 import { getPostMedia } from '../../../utils'
 
-const MediaContext = createContext({ media: null }, () => ({ media: null }))
+const EditorContext = createContext({ media: null }, () => ({ media: null }))
 
-const MediaProvider = ({ children }) => {
+const EditorProvider = ({ children }) => {
+
   const { id, status, type } = wp.data.select('core/editor').getCurrentPost()
 	
 	const { hasResolved, records } = useEntityRecords( 'postType', type, { 
@@ -23,11 +24,17 @@ const MediaProvider = ({ children }) => {
 			setCurrentMedia(media)
 	}, [media])
 
+	const contextValue = { 
+		hasResolved, 
+		currentMedia, 
+		setCurrentMedia
+	}
+
   return (
-    <MediaContext.Provider value={{ hasResolved, currentMedia, setCurrentMedia }}>
+    <EditorContext.Provider value={contextValue}>
       {children}
-    </MediaContext.Provider>
+    </EditorContext.Provider>
   )
 }
 
-export { MediaContext, MediaProvider }
+export { EditorContext, EditorProvider }

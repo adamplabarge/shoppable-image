@@ -15,6 +15,16 @@
 
 defined( 'ABSPATH' ) || exit;
 
+if ( ! function_exists('write_log')) {
+	function write_log ( $log )  {
+		 if ( is_array( $log ) || is_object( $log ) ) {
+				error_log( print_r( $log, true ) );
+		 } else {
+				error_log( $log );
+		 }
+	}
+}
+
 if ( ! defined( 'WPPLUGZ_PLUGIN_FILE' ) ) {
 	define( 'WPPLUGZ_PLUGIN_FILE', __FILE__ );
 }

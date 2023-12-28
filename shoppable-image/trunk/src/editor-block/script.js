@@ -1,7 +1,3 @@
-// Default is to load in Admin and Front-end.
-// wp_dequeue_script('wp-plugz-editor-block-script') in admin.
-// Does not load for admin.
-
 window.WPPlugzShoppableImage = (function () {
 	const VERSION = "1.0.0";
 	const UPDATE_TOOLTIP_DEBOUNCE_TIME = 250;
@@ -129,6 +125,7 @@ window.WPPlugzShoppableImage = (function () {
 					const hasActiveClass = jQuery(this)
 						.parent(shpblImgWrap)
 						.hasClass(shpblImgActive);
+
 					const tooltips = jQuery(".shpimg__tooltip");
 					tooltips.css("opacity", "");
 					tooltips.css("visibility", "");
@@ -168,6 +165,7 @@ window.WPPlugzShoppableImage = (function () {
 					}
 				});
 			});
+
 			// If user clicks anywhere outside the currently active tooltip, close it
 			// by removing shpimg__dot-wrap--active
 			jQuery(document).mouseup(function (e) {

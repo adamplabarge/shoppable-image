@@ -10,7 +10,14 @@ const PopoverDot = ({
 	onRemove,
 	onChange,
 	editable = false,
+	dotStyle = {
+		type: 'circle',
+		icon: 'icon-point',
+		color: '#fff',
+		iconColor: '#000'
+	}
 }) => {
+
 	const [isVisible, setIsVisible] = useState(false)
 
 	const toggleVisible = () => {
