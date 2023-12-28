@@ -58,16 +58,16 @@ const Editor = (props) => {
 	 * 
 	 * @param {number} x 
 	 * @param {number} y 
-	 * @param {number} productId 
+	 * @param {number} product_id 
 	 */
-	const createNewDot = (x, y, productId) => {
+	const createNewDot = (x, y, product_id) => {
 		const id = createDotIndex()
 
 		const dot = {
 			...DOT,
 			x,
 			y,
-			productId,
+			product_id,
 			id,
 		}
 

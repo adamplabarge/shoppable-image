@@ -5,10 +5,10 @@ import { SHOPPABLE_IMAGE_POST_TYPE } from '../../../constants'
 
 const ShoppableImageContext = createContext({ media: null }, () => ({ media: null }))
 
-const ShoppableImageProvider = ({ shoppableImagePostId, children }) => {	
+const ShoppableImageProvider = ({ shoppable_image_post_id, children }) => {	
 	
 	const { hasResolved, records } = useEntityRecords( 'postType', SHOPPABLE_IMAGE_POST_TYPE, { 
-		include: [ shoppableImagePostId ],
+		include: [ shoppable_image_post_id ],
 		_embed: true,
 	});
 

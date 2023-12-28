@@ -2,7 +2,7 @@
 // wp_dequeue_script('wp-plugz-editor-block-script') in admin.
 // Does not load for admin.
 
-window.ShoppableImage = (function () {
+window.WPPlugzShoppableImage = (function () {
 	const VERSION = "1.0.0";
 	const UPDATE_TOOLTIP_DEBOUNCE_TIME = 250;
 
