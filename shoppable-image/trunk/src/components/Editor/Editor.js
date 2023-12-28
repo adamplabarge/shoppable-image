@@ -1,12 +1,11 @@
 import { useState, useRef, useContext } from "react"
-import { useBlockProps } from '@wordpress/block-editor'
-import { TEXT_DOMAIN, ALLOWED_MEDIA_TYPES, DOT, WOO_COMMERCE_POST_TYPE } from "../../constants"
+import { useBlockProps, MediaUpload, MediaUploadCheck } from '@wordpress/block-editor'
 import { __ } from '@wordpress/i18n'
 import { Button, Spinner, Placeholder, Flex, FlexItem, Notice } from '@wordpress/components'
-import { MediaUpload, MediaUploadCheck } from '@wordpress/blockEditor'
+import { TEXT_DOMAIN, ALLOWED_MEDIA_TYPES, DOT, WOO_COMMERCE_POST_TYPE } from "../../constants"
 import SearchModal from "../SearchModal"
 import View from "../View"
-import { MediaContext } from "./MediaProvider"
+import { EditorContext } from "./EditorProvider"
 
 const Editor = (props) => {
 
@@ -17,7 +16,7 @@ const Editor = (props) => {
 
 	const imgRef = useRef(null)
 
-	const { hasResolved, currentMedia, setCurrentMedia } = useContext(MediaContext)
+	const { hasResolved, currentMedia, setCurrentMedia } = useContext(EditorContext)
 
 	const [addingDot, setAddingDot] = useState(false)
 	const [showSearch, setShowSearch] = useState(false)

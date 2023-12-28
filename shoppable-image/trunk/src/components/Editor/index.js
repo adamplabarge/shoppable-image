@@ -1,11 +1,11 @@
 import { default as EditorComponent } from './Editor'
-import { MediaProvider } from './MediaProvider'
+import { EditorProvider } from './EditorProvider'
 
 const Editor = (props) => {
   return (
-    <MediaProvider>
+    <EditorProvider>
       <EditorComponent {...props} />
-    </MediaProvider>
+    </EditorProvider>
   )
 }
 

@@ -5,18 +5,21 @@
  * @since 1.0.0
  *
  * @package shoppable-image
+ * 
+ * @param num $shoppable_image_post_id  Selected Shoppable Image Post Id.
+ * @param object $shoppable_image_post  Selected Shoppable Image post.
+ * 
  */
 
 // The WooCommerce product has to be present, otherwise WooCommerce functions fail.
 global $product;
 
 // Setup Shoppable Image Featured Media.
-$shoppable_image_post_id      = $block_attributes['shoppable_image_post_id'];
 $shoppable_image_media_id     = get_post_thumbnail_id( $shoppable_image_post_id );
 $shoppable_image_media        = wp_get_attachment_image_src( $shoppable_image_media_id, 'full' );
-$shoppable_image_media_url    = $shoppable_image_media[0] || '';
-$shoppable_image_media_width  = $shoppable_image_media[1] || 1;
-$shoppable_image_media_height = $shoppable_image_media[2] || 1;
+$shoppable_image_media_url    = array_key_exists(0, $shoppable_image_media) ? $shoppable_image_media[0] : '';
+$shoppable_image_media_width  = array_key_exists(1, $shoppable_image_media) ? $shoppable_image_media[1] : 1;
+$shoppable_image_media_height = array_key_exists(2, $shoppable_image_media) ? $shoppable_image_media[2] : 1;
 
 // Used to force the image into landscape layout.
 $shoppable_image_media_padding_bottom = ( ( $shoppable_image_media_height - $shoppable_image_media_width ) / $shoppable_image_media_width + 1 ) * 100;

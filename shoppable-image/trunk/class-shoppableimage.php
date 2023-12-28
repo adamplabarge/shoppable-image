@@ -66,6 +66,7 @@ class ShoppableImage {
 
 		// Admin page actions and scripts.
 		add_action( 'init', array( $this, 'admin_register_settings' ), 10 );
+		add_action( 'rest_api_init', array( $this, 'admin_register_settings' ), 10 );
 		add_action( 'admin_menu', array( $this, 'admin_settings_page' ), 10 );
 		add_action( 'admin_enqueue_scripts', array( $this, 'admin_scripts' ), 10 );
 		add_action( 'plugin_action_links_' . plugin_basename( __FILE__ ), array( $this, 'settings_link' ), 10 );
@@ -185,14 +186,20 @@ class ShoppableImage {
 	public function render_callback_dynamic( $block_attributes, $content ) {
 
 		$attributes = (object) $block_attributes;
-		$post_id    = (int) property_exists( $attributes, 'shoppable_image_post_id' ) ? $attributes->shoppable_image_post_id : 0;
+		$shoppable_image_post_id    = (int) property_exists( $attributes, 'shoppable_image_post_id' ) ? $attributes->shoppable_image_post_id : 0;
 
-		// Make sure the Shoppable Image post actually exists.
-		$post = get_post( $post_id );
+		if ( $shoppable_image_post_id ) {
 
-		if ( $post ) {
+			// Make sure the Shoppable Image post actually exists.
+			$shoppable_image_post = get_post( $shoppable_image_post_id );
+
+			// If the post doesn't actually exist, bail.
+			if ( ! $shoppable_image_post ) {
+				return '';
+			}
+
 			// If there are Shoppable Image blocks in post_content, array $blocks will have length.
-			$blocks = (array) $this->find_blocks( parse_blocks( $post->post_content ) );
+			$blocks = (array) $this->find_blocks( parse_blocks( $shoppable_image_post->post_content ) );
 
 			// If Shoppable Image blocks are found.
 			if ( is_array( $blocks ) && count( $blocks ) !== 0 ) {
@@ -267,7 +274,7 @@ class ShoppableImage {
 			'show_ui'             => true,
 			'show_in_menu'        => true,
 			'menu_position'       => 5,
-			'menu_icon'           => 'data:image/svg+xml;base64,' . base64_encode( '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18"><path d="m1.25,0h15.5c.69,0,1.25.56,1.25,1.25v15.5c0,.69-.56,1.25-1.25,1.25H1.25c-.69,0-1.25-.56-1.25-1.25V1.25C0,.56.56,0,1.25,0Zm14.75,16V2H2v14h14ZM7.5,5c0-.82-.67-1.5-1.5-1.5s-1.5.68-1.5,1.5.68,1.5,1.5,1.5,1.5-.68,1.5-1.5Zm7.5-1v10c0,.55-.45,1-1,1H4c-.55,0-1-.45-1-1v-7c2,0,1.68,1.91,3.68,1.91s3-5,8.32-4.91Zm-.88,5.14c0-.82-.67-1.5-1.5-1.5s-1.5.68-1.5,1.5.68,1.5,1.5,1.5,1.5-.68,1.5-1.5Zm-3,3c0-.82-.67-1.5-1.5-1.5s-1.5.68-1.5,1.5.68,1.5,1.5,1.5,1.5-.68,1.5-1.5Z" /></svg>' ),
+			'menu_icon'           => 'data:image/svg+xml;base64,' . base64_encode( '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><path fill="#a7aaad" d="M71.11,0h881.78c39.25,0,71.11,31.86,71.11,71.11v881.78c0,39.25-31.86,71.11-71.11,71.11H71.11c-39.25,0-71.11-31.86-71.11-71.11V71.11C0,31.86,31.86,0,71.11,0ZM910.22,910.22V113.78H113.78v796.44h796.44ZM426.67,284.44c0-46.93-38.4-85.33-85.33-85.33s-85.33,38.4-85.33,85.33,38.4,85.33,85.33,85.33,85.33-38.4,85.33-85.33ZM853.33,227.56v568.89c0,31.29-25.6,56.89-56.89,56.89H227.56c-31.29,0-56.89-25.6-56.89-56.89v-398.22c113.78,0,95.81,108.79,209.59,108.79s170.67-284.44,473.08-279.45ZM803.24,519.86c0-46.93-38.4-85.33-85.33-85.33s-85.33,38.4-85.33,85.33,38.4,85.33,85.33,85.33,85.33-38.4,85.33-85.33ZM632.57,690.53c0-46.93-38.4-85.33-85.33-85.33s-85.33,38.4-85.33,85.33,38.4,85.33,85.33,85.33,85.33-38.4,85.33-85.33Z"/></svg>' ),
 			'show_in_admin_bar'   => true,
 			'show_in_nav_menus'   => true,
 			'can_export'          => true,

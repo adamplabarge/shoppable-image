@@ -1,3 +1,4 @@
+import { useEntityProp } from '@wordpress/core-data'
 import PopoverDot from "../PopoverDot"
 
 const View = React.forwardRef(({ 
@@ -9,6 +10,18 @@ const View = React.forwardRef(({
 	editable = false,
 	hidePopovers = false
 }, ref) => {
+
+	const [dotType] = useEntityProp('root', 'site', 'wpplugz_shoppable_image_dot_global')
+	const [dotIcon] = useEntityProp('root', 'site', 'wpplugz_shoppable_image_dot_icon_global')
+	const [dotColor] = useEntityProp('root', 'site', 'wpplugz_shoppable_image_dot_color_global')
+	const [dotIconColor] = useEntityProp('root', 'site', 'wpplugz_shoppable_image_dot_icon_color_global')
+
+	const dotStyle = {
+		type: dotType,
+		icon: dotIcon,
+		color: dotColor,
+		iconColor: dotIconColor
+	}
 
 	if (!media) return <></>
 	
@@ -52,6 +65,7 @@ const View = React.forwardRef(({
 							onRemove={() => onRemove(dot.id)}
 							onChange={() => onChange(dot)} 
 							editable={editable}
+							dotStyle={dotStyle}
 						/>
 					))}
 				</ul>
