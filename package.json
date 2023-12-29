@@ -1,0 +1,10 @@
+{
+  "devDependencies": {
+    "@wordpress/scripts": "^26.19.0",
+    "ts-loader": "^9.5.1",
+    "typescript": "^5.3.3"
+  },
+  "dependencies": {
+    "@wordpress/core-data": "^6.25.0"
+  }
+}

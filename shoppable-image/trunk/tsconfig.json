@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+      "outDir": "./build/",
+      "jsx": "react-jsx",
+      "module": "ESNext",
+      "target": "ES2015",
+      "strict": true,
+      "allowSyntheticDefaultImports": true,
+      "moduleResolution": "node",
+      "noImplicitAny": false,
+      "strictNullChecks": true,
+      "lib": [
+        "dom",
+        "ES2015"
+      ],
+      "esModuleInterop": true
+  }
+}

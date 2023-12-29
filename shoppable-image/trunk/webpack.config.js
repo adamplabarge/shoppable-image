@@ -1,11 +1,36 @@
-const defaultConfigs = require('@wordpress/scripts/config/webpack.config')
-
+const path = require('path')
+const defaults = require('@wordpress/scripts/config/webpack.config')
 const { getWebpackEntryPoints } = require('@wordpress/scripts/utils/config')
 
 module.exports = {
-  ...defaultConfigs,
+  ...defaults,
   entry: {
     ...getWebpackEntryPoints(),
-    admin: "./src/admin/index.js"
+    admin: "./src/admin/index.js",
+  },
+  output: {
+    filename: '[name].js',
+    path: path.resolve( process.cwd(), 'build' ),
+  },  
+  module: {
+    ...defaults.module,
+    rules: [
+      ...defaults.module.rules,
+      {
+        test: /\.tsx?$/,
+        use: [
+          {
+            loader: 'ts-loader',
+            options: {
+              configFile: 'tsconfig.json',
+              transpileOnly: true,
+            }
+          }
+        ]        
+      }
+    ]
+  },
+  resolve: {
+    extensions: [ '.ts', '.tsx', ...(defaults.resolve ? defaults.resolve.extensions || ['.js', '.jsx'] : [])]
   }
 }

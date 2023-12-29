@@ -1,7 +1,38 @@
+import React from 'react'
 import { useEntityProp } from '@wordpress/core-data'
 import PopoverDot from "../PopoverDot"
 
-const View = React.forwardRef(({ 
+type Dot = {
+	id: number,
+	productId: number,
+	x: number,
+	y: number
+}
+
+type MediaDetails = {
+	width: number,
+	height: number
+}
+
+type Media = {
+	source_url?: string,
+	url?: string,
+	media_details: MediaDetails
+}
+
+type Props = {
+  media: Media;
+  dots: Array<Dot>;
+	onClick: React.MouseEventHandler<HTMLImageElement>,
+	onRemove: (id: number) => number,
+	onChange: (dot: Dot) => Dot,
+	editable: boolean,
+	hidePopovers: boolean
+}
+
+type Ref =  HTMLImageElement
+
+const View = React.forwardRef<Ref, Props>(({ 
 	media = {}, 
 	dots = [], 
 	onClick, 
@@ -26,9 +57,14 @@ const View = React.forwardRef(({
 	if (!media) return <></>
 	
 	const {
-		media_details = {}
+		media_details = {
+			height: 1,
+			width: 1
+		}
 	} = media
-	const { height = 1, width = 1 } = media_details
+
+	const { height, width } = media_details
+
 	const mediaPaddingBottom = ((height - width) / width + 1) * 100
 	const url = media?.source_url || media?.url
 
