@@ -31,6 +31,10 @@ module.exports = {
     ]
   },
   resolve: {
-    extensions: [ '.ts', '.tsx', ...(defaults.resolve ? defaults.resolve.extensions || ['.js', '.jsx'] : [])]
+    extensions: [ '.ts', '.tsx', ...(defaults.resolve ? defaults.resolve.extensions || ['.js', '.jsx'] : [])],
+    alias: {
+      ...defaults.resolve.alias,
+      components: path.resolve(__dirname, 'src/components/')
+    }
   }
 }
