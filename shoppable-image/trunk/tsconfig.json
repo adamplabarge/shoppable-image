@@ -13,6 +13,7 @@
         "dom",
         "ES2015"
       ],
-      "esModuleInterop": true
+      "esModuleInterop": true,
+      "baseUrl": "src/"
   }
 }

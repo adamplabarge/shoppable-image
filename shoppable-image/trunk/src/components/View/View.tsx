@@ -1,6 +1,6 @@
 import React from 'react'
 import { useEntityProp } from '@wordpress/core-data'
-import PopoverDot from "../PopoverDot"
+import PopoverDot from "components/PopoverDot"
 
 type Dot = {
 	id: number,
