@@ -2,8 +2,13 @@ import { useState, useEffect } from '@wordpress/element'
 import { useSelect } from '@wordpress/data'
 import { store as coreDataStore } from '@wordpress/core-data'
 import { Spinner } from '@wordpress/components'
+import { iMedia } from 'common/types'
 
-const Media = ({ id }) => {
+interface iMediaProps {
+  id: iMedia['id']
+}
+
+const Media = ({ id } : iMediaProps) => {
 
   const [isLoading, setIsLoading] = useState(true)
 

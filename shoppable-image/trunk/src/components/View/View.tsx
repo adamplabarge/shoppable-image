@@ -1,39 +1,25 @@
 import React from 'react'
 import { useEntityProp } from '@wordpress/core-data'
 import PopoverDot from "components/PopoverDot"
+import { iDot, iMedia } from 'common/types'
 
-type Dot = {
-	id: number,
-	productId: number,
-	x: number,
-	y: number
-}
-
-type MediaDetails = {
-	width: number,
-	height: number
-}
-
-type Media = {
-	source_url?: string,
-	url?: string,
-	media_details: MediaDetails
-}
-
-type Props = {
-  media: Media;
-  dots: Array<Dot>;
-	onClick: React.MouseEventHandler<HTMLImageElement>,
-	onRemove: (id: number) => number,
-	onChange: (dot: Dot) => Dot,
-	editable: boolean,
+interface iViewProps {
+  media: iMedia
+  dots: iDot[]
+	onClick: React.MouseEventHandler<HTMLImageElement>
+	onRemove: (id: number) => number
+	onChange: (dot: iDot) => iDot
+	editable: boolean
 	hidePopovers: boolean
 }
 
 type Ref =  HTMLImageElement
 
-const View = React.forwardRef<Ref, Props>(({ 
-	media = {}, 
+const View = React.forwardRef<Ref, iViewProps>(({ 
+	media = {
+		source_url: '',
+		url: ''
+	}, 
 	dots = [], 
 	onClick, 
 	onRemove,

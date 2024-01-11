@@ -3,7 +3,7 @@ import { useState, useEffect, useRef } from '@wordpress/element'
 import { TEXT_DOMAIN } from "common/constants"
 import { __ } from '@wordpress/i18n'
 import { Button, Modal, Spinner, Flex, FlexItem, SearchControl } from '@wordpress/components'
-import Card from '../Card'
+import Card from 'components/Card'
 import { getPosts, getPostMediaId, getPostRenderedTitle } from 'common/utils'
 
 const SelectorModal = React.memo(function SelectorModal({ isOpen, onSelect, onClose, postType, title, placeholder }) {
