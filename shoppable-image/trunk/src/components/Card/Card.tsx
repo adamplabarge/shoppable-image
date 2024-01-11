@@ -1,7 +1,6 @@
 import { __ } from '@wordpress/i18n'
 import { TEXT_DOMAIN } from "common/constants"
-import { Card as CardBase, CardBody, CardMedia } from '@wordpress/components'
-import { Button, Flex, FlexItem } from '@wordpress/components'
+import { Card as CardBase, CardBody, CardMedia, Button, Flex, FlexItem } from '@wordpress/components'
 import Media from 'components/Card/Media'
 import { iMedia } from 'common/types'
 
