@@ -1,8 +1,36 @@
+/** */
 type DotId = number
+
+/** */
 type WooCommerceProductId = number
+
+/** */
 type xCoordinate = number
+
+/** */
 type yCoordinate = number
 
+/** */
+type MediaThumbnail = {
+	source_url: string
+}
+
+/** */
+type MeidaSizes = {
+	thumbnail: MediaThumbnail
+}
+
+/** */
+type MediaDetails = {
+	width: number,
+	height: number,
+	sizes: MeidaSizes
+}
+
+/** */
+type WPPostId = number
+
+/** */
 export interface iDot {
 	id: DotId
 	productId: WooCommerceProductId
@@ -10,22 +38,7 @@ export interface iDot {
 	y: yCoordinate
 }
 
-type MediaThumbnail = {
-	source_url: string
-}
-
-type MeidaSizes = {
-	thumbnail: MediaThumbnail
-}
-
-type MediaDetails = {
-	width: number,
-	height: number,
-	sizes: MeidaSizes
-}
-
-type WPPostId = number
-
+/** */
 export interface iMedia {
 	source_url?: string
 	url?: string
@@ -33,6 +46,7 @@ export interface iMedia {
 	id: WPPostId
 }
 
+/** */
 export interface iDotStyle {
 	type: string
 	icon: string
