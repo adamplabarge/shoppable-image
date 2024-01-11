@@ -10,9 +10,18 @@ export interface iDot {
 	y: yCoordinate
 }
 
+type MediaThumbnail = {
+	source_url: string
+}
+
+type MeidaSizes = {
+	thumbnail: MediaThumbnail
+}
+
 type MediaDetails = {
 	width: number,
-	height: number
+	height: number,
+	sizes: MeidaSizes
 }
 
 type WPPostId = number

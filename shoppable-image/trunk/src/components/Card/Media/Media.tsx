@@ -3,6 +3,7 @@ import { useSelect } from '@wordpress/data'
 import { store as coreDataStore } from '@wordpress/core-data'
 import { Spinner } from '@wordpress/components'
 import { iMedia } from 'common/types'
+import { addProp } from 'common/typeUtils'
 
 interface iMediaProps {
   id: iMedia['id']
@@ -14,8 +15,10 @@ const Media = ({ id } : iMediaProps) => {
 
   const { media } = useSelect(
     (select) => {
+      const store = select(coreDataStore)
+      addProp(store, 'getMedia', (id: number) => { return {} as iMedia})
       return {
-        media: select(coreDataStore).getMedia(id),
+        media: store.getMedia(id),
       }
     },
     [id]
