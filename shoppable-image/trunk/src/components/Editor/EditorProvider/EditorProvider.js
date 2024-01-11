@@ -1,6 +1,6 @@
 import { useState, useEffect, createContext } from 'react'
 import { useEntityRecords } from '@wordpress/core-data'
-import { getPostMedia } from '../../../utils'
+import { getPostMedia } from 'common/utils'
 
 const EditorContext = createContext({ media: null }, () => ({ media: null }))
 

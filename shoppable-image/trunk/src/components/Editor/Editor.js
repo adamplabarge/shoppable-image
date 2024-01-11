@@ -2,7 +2,7 @@ import { useState, useRef, useContext } from "react"
 import { useBlockProps, MediaUpload, MediaUploadCheck } from '@wordpress/block-editor'
 import { __ } from '@wordpress/i18n'
 import { Button, Spinner, Placeholder, Flex, FlexItem, Notice } from '@wordpress/components'
-import { TEXT_DOMAIN, ALLOWED_MEDIA_TYPES, DOT, WOO_COMMERCE_POST_TYPE } from "../../constants"
+import { TEXT_DOMAIN, ALLOWED_MEDIA_TYPES, DOT, WOO_COMMERCE_POST_TYPE } from "common/constants"
 import SearchModal from "../SearchModal"
 import View from "../View"
 import { EditorContext } from "./EditorProvider"

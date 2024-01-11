@@ -1,5 +1,5 @@
 import { useState, useContext } from 'react'
-import { TEXT_DOMAIN, SHOPPABLE_IMAGE_POST_TYPE } from "../../constants"
+import { TEXT_DOMAIN, SHOPPABLE_IMAGE_POST_TYPE } from "common/constants"
 import { __ } from '@wordpress/i18n'
 import { Button, Placeholder, Spinner, Flex, FlexItem } from '@wordpress/components'
 import SearchModal from '../SearchModal'

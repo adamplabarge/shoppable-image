@@ -1,7 +1,7 @@
 import { createContext } from 'react'
 import { useEntityRecords } from '@wordpress/core-data'
-import { getPostMedia, parseFor } from '../../../utils'
-import { SHOPPABLE_IMAGE_POST_TYPE } from '../../../constants'
+import { getPostMedia, parseFor } from 'common/utils'
+import { SHOPPABLE_IMAGE_POST_TYPE } from 'common/constants'
 
 const ShoppableImageContext = createContext({ media: null }, () => ({ media: null }))
 
