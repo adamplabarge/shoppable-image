@@ -2,15 +2,32 @@ import axios from 'axios'
 import { parse } from "@wordpress/block-serialization-default-parser"
 import { iPost, iPostTypeMedia, iFeaturedMedia } from 'common/types'
 
+
 /**
  * Makes a get request to the desired post type and builds the query string based on an object.
  */
-export const getPosts = ({ restBase = false, ...args }) => {
+interface iGetPosts {
+  restBase: string | boolean
+  per_page?: number
+  type?: string
+  search?: string
+  page?: number | boolean
+  order: string
+  order_by: string
+}
+
+type TPost = iPost
+type T = /*unresolved*/ any
+
+export const getPosts = async ({ restBase = false, ...args }: iGetPosts) : Promise<T> => {
 	const queryString = Object.keys(args).map(arg => `${arg}=${args[arg]}`).join('&')
 
-	return axios
-    .get(`/wp-json/wp/v2/${restBase}?${queryString}&_embed`)
-    .catch(error => error)
+	try {
+    return await axios
+      .get<{ data: TPost[] }>(`/wp-json/wp/v2/${restBase}?${queryString}&_embed`)
+  } catch (error) {
+    return error
+  }
 }
 
 /**

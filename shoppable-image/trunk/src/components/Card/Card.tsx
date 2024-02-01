@@ -2,14 +2,14 @@ import { __ } from '@wordpress/i18n'
 import { TEXT_DOMAIN } from "common/constants"
 import { Card as CardBase, CardBody, CardMedia, Button, Flex, FlexItem } from '@wordpress/components'
 import Media from 'components/Card/Media'
-import { iMedia } from 'common/types'
+import { iPostTypeMedia } from 'common/types'
 
 interface iCardProps {
-  mediaId: iMedia['id']
-  title: string
-  onRemove: () => {}
-  onChange: () => {}
-  onSelect: () => {}
+  mediaId: iPostTypeMedia['id'] | null
+  title: string | undefined
+  onRemove?: () => {}
+  onChange?: () => {}
+  onSelect: () => void
   editable: boolean
 }
 

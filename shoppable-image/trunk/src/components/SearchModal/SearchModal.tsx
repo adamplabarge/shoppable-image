@@ -5,30 +5,45 @@ import { __ } from '@wordpress/i18n'
 import { Button, Modal, Spinner, Flex, FlexItem, SearchControl } from '@wordpress/components'
 import Card from 'components/Card'
 import { getPosts, getPostMediaId, getPostRenderedTitle } from 'common/utils'
+import { iPost } from 'common/types'
 
-const SelectorModal = React.memo(function SelectorModal({ isOpen, onSelect, onClose, postType, title, placeholder }) {
+interface iSelectorModal {
+  isOpen: boolean
+  onSelect: (arg0: iPost) => void
+  onClose: (arg0: boolean) => void
+  postType: string
+  title: string
+  placeholder: string
+}
+
+const SelectorModal = React.memo(function SelectorModal({ isOpen, onSelect, onClose, postType, title, placeholder }: iSelectorModal)  {
 
   const per_page = 50
 
-  const persist = useRef({ page: 1, searchValue: '' })
+  const persist = useRef<{page: number | boolean, searchValue: string}>({ page: 1, searchValue: '' })
   const observerTarget = useRef(null)
 
   const [isLoading, setIsLoadingSearch] = useState(false)
-  const [searchResults, setSearchResults] = useState([])
+  const [searchResults, setSearchResults] = useState<iPost[]>([])
   const [searchValue, setSearchValue] = useState('')
 
   const handleCloseModal = () => {
     onClose(false)
   }
 
-  const handleOnSelect = (post) => {
+  const handleOnSelect = (post: iPost) => {
     handleCloseModal()
     onSelect(post)
   }
 
-  const incrementPersistPage = () => persist.current.page += 1
+  const incrementPersistPage = () => {
+    if (typeof persist.current.page === 'number')
+      persist.current.page += 1
+  }
+
   const resetPersistPage = () => persist.current.page = 1
-  const setPersistSearchValue = (value) => persist.current.searchValue = value
+
+  const setPersistSearchValue = (value: string) => persist.current.searchValue = value
 
   const search = async () => {
     setIsLoadingSearch(true)
@@ -48,13 +63,13 @@ const SelectorModal = React.memo(function SelectorModal({ isOpen, onSelect, onCl
     setIsLoadingSearch(false)
   }
 
-  const handleRequest = async () => {
+  const handleRequest = async () : Promise<{ data: iPost[] }> => {
     const requestArguments = {
+      restBase: postType,
       per_page,
       type: postType,
       search: persist.current.searchValue,
       page: persist.current.page,
-      restBase: postType,
       order: "asc",
       order_by: "menu_order",
     }

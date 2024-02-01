@@ -3,19 +3,26 @@ import { useEntityRecords } from '@wordpress/core-data'
 import { getPostMedia, parseFor } from 'common/utils'
 import { SHOPPABLE_IMAGE_POST_TYPE } from 'common/constants'
 import { iPostTypeMedia, iDot} from 'common/types'
-
-export type ShoppableImageType = {
+export interface iShoppableImageProvider {
 	media: iPostTypeMedia | null
 	dots: iDot[]
 	hasResolved: boolean
 	postNotFound: boolean
 }
 
-const ShoppableImageContext = createContext<ShoppableImageType>({ media: null, hasResolved: false, dots: [], postNotFound: false })
+export interface iUseEntityRecords extends Partial<iPostTypeMedia> {}
 
+/**
+ * 
+ */
+const ShoppableImageContext = createContext<iShoppableImageProvider>({ media: null, hasResolved: false, dots: [], postNotFound: false })
+
+/**
+ * 
+ */
 const ShoppableImageProvider = ({ shoppable_image_post_id, children }) => {	
 	
-	const { hasResolved, records } = useEntityRecords<iPostTypeMedia>( 'postType', SHOPPABLE_IMAGE_POST_TYPE, { 
+	const { hasResolved, records } = useEntityRecords<iUseEntityRecords>( 'postType', SHOPPABLE_IMAGE_POST_TYPE, { 
 		include: [ shoppable_image_post_id ],
 		_embed: true,
 	});

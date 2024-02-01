@@ -1,3 +1,3 @@
-import { ShoppableImageProvider, ShoppableImageContext, ShoppableImageType } from "./ShoppableImageProvider"
+import { ShoppableImageProvider, ShoppableImageContext } from "./ShoppableImageProvider"
 
-export { ShoppableImageProvider, ShoppableImageContext, ShoppableImageType }
+export { ShoppableImageProvider, ShoppableImageContext }

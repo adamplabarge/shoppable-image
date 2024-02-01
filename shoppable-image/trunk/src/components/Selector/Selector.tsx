@@ -3,7 +3,8 @@ import { TEXT_DOMAIN, SHOPPABLE_IMAGE_POST_TYPE } from "common/constants"
 import { __ } from '@wordpress/i18n'
 import { Button, Placeholder, Spinner, Flex, FlexItem } from '@wordpress/components'
 import SearchModal from '../SearchModal'
-import { ShoppableImageContext, ShoppableImageType } from './ShoppableImageProvider'
+import { ShoppableImageContext } from './ShoppableImageProvider'
+import { iShoppableImageProvider } from './ShoppableImageProvider/ShoppableImageProvider'
 import View from '../View'
 
 const SelectorModal = (props) => {
@@ -12,7 +13,7 @@ const SelectorModal = (props) => {
     setAttributes,
   } = props
 
-  const { hasResolved, media, dots, postNotFound } = useContext<ShoppableImageType>(ShoppableImageContext)
+  const { hasResolved, media, dots, postNotFound } = useContext<iShoppableImageProvider>(ShoppableImageContext)
 
   const [showSearch, setShowSearch] = useState(false)
 
