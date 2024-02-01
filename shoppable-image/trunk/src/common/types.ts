@@ -31,19 +31,39 @@ type MediaDetails = {
 type WPPostId = number
 
 /** */
+export interface iPost {
+  id: number
+  _embedded?: object
+  title: {
+    rendered?: string
+  }
+}
+
+/** */
+export interface iFeaturedMedia {
+  id: number
+}
+
+/** */
+export interface iPostTypeMedia {
+  _embedded?: {
+    'wp:featuredmedia': iFeaturedMedia[]
+  }
+	content?: {
+		raw?: string
+	}
+	source_url?: string
+	url?: string
+	media_details?: MediaDetails
+	id?: WPPostId
+}
+
+/** */
 export interface iDot {
 	id: DotId
 	productId: WooCommerceProductId
 	x: xCoordinate
 	y: yCoordinate
-}
-
-/** */
-export interface iMedia {
-	source_url?: string
-	url?: string
-	media_details: MediaDetails
-	id: WPPostId
 }
 
 /** */

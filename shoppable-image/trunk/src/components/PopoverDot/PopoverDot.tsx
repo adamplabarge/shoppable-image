@@ -8,8 +8,8 @@ interface iPopoverDot {
   x: iDot['x']
 	y: iDot['y']
 	productId: iDot['productId']
-	onRemove: () => {}
-	onChange: () => {}
+	onRemove: () => void
+	onChange: () => void
 	editable: boolean
 	dotStyle: iDotStyle
 }

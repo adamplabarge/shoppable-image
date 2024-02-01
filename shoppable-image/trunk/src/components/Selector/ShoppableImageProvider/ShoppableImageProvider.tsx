@@ -2,12 +2,20 @@ import { createContext } from 'react'
 import { useEntityRecords } from '@wordpress/core-data'
 import { getPostMedia, parseFor } from 'common/utils'
 import { SHOPPABLE_IMAGE_POST_TYPE } from 'common/constants'
+import { iPostTypeMedia, iDot} from 'common/types'
 
-const ShoppableImageContext = createContext({ media: null }, () => ({ media: null }))
+export type ShoppableImageType = {
+	media: iPostTypeMedia | null
+	dots: iDot[]
+	hasResolved: boolean
+	postNotFound: boolean
+}
+
+const ShoppableImageContext = createContext<ShoppableImageType>({ media: null, hasResolved: false, dots: [], postNotFound: false })
 
 const ShoppableImageProvider = ({ shoppable_image_post_id, children }) => {	
 	
-	const { hasResolved, records } = useEntityRecords( 'postType', SHOPPABLE_IMAGE_POST_TYPE, { 
+	const { hasResolved, records } = useEntityRecords<iPostTypeMedia>( 'postType', SHOPPABLE_IMAGE_POST_TYPE, { 
 		include: [ shoppable_image_post_id ],
 		_embed: true,
 	});
@@ -19,9 +27,9 @@ const ShoppableImageProvider = ({ shoppable_image_post_id, children }) => {
 	
   return (
     <ShoppableImageContext.Provider value={{ 
-			hasResolved, 
 			media,
 			dots,
+			hasResolved, 
 			postNotFound
 		}}>
       {children}

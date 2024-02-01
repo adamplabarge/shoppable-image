@@ -1,16 +1,16 @@
 import React from 'react'
 import { useEntityProp } from '@wordpress/core-data'
 import PopoverDot from "components/PopoverDot"
-import { iDot, iMedia } from 'common/types'
+import { iDot, iPostTypeMedia } from 'common/types'
 
 interface iViewProps {
-  media: iMedia
+  media: iPostTypeMedia | null
   dots: iDot[]
-	onClick: React.MouseEventHandler<HTMLImageElement>
-	onRemove: (id: number) => number
-	onChange: (dot: iDot) => iDot
-	editable: boolean
-	hidePopovers: boolean
+	onClick?: React.MouseEventHandler<HTMLImageElement>
+	onRemove?: (id: number) => number
+	onChange?: (dot: iDot) => iDot
+	editable?: boolean
+	hidePopovers?: boolean
 }
 
 type Ref =  HTMLImageElement
@@ -59,6 +59,16 @@ const View = React.forwardRef<Ref, iViewProps>(({
 		onClick
 	}
 
+	const handleOnRemove = (id: number) => {
+		if (onRemove instanceof Function)
+			onRemove(id)
+	}
+
+	const handleOnChange = (dot: iDot) => {
+		if (onChange instanceof Function)
+			onChange(dot)
+	}
+
 	return (
 		<div className="shpimg shpimg-editor shpimg-editor-view">
 			<span className="shpimg__image">
@@ -84,8 +94,8 @@ const View = React.forwardRef<Ref, iViewProps>(({
 						<PopoverDot 
 							key={dot.id} 
 							{...dot} 
-							onRemove={() => onRemove(dot.id)}
-							onChange={() => onChange(dot)} 
+							onRemove={() => handleOnRemove(dot.id)}
+							onChange={() => handleOnChange(dot)} 
 							editable={editable}
 							dotStyle={dotStyle}
 						/>

@@ -1,5 +1,6 @@
 import axios from 'axios'
 import { parse } from "@wordpress/block-serialization-default-parser"
+import { iPost, iPostTypeMedia, iFeaturedMedia } from 'common/types'
 
 /**
  * Makes a get request to the desired post type and builds the query string based on an object.
@@ -12,42 +13,27 @@ export const getPosts = ({ restBase = false, ...args }) => {
     .catch(error => error)
 }
 
-
-interface Post {
-  id: number
-  _embedded?: object
-  title: {
-    rendered?: string
-  }
-}
-
-interface PostMedia {
-  id: number
-}
-
-interface iGetPostMedia extends Post {
-  _embedded: {
-    'wp:featuredmedia': PostMedia[]
-  }
-}
 /**
  * Get the featured media from the post object.
  */
-export const getPostMedia = (post:iGetPostMedia, index: number) => {
-  if ('wp:featuredmedia' in post._embedded) {
-    return post._embedded['wp:featuredmedia'][index]
+export const getPostMedia = (post:iPostTypeMedia, index = 0): iFeaturedMedia | null => {
+  const _embedded = post._embedded
+  if (_embedded) {
+    if ('wp:featuredmedia' in _embedded) {
+      return _embedded['wp:featuredmedia'][index]
+    }
   }
-  return undefined
+  return null
 }
 
 /**
  * Get the featured media Id from the post object.
  */
-export const getPostMediaId = (post:Post, index = 0) => {
-  const media = getPostMedia(<iGetPostMedia>post, index)
+export const getPostMediaId = (post:iPost, index = 0) => {
+  const media = getPostMedia(<iPostTypeMedia>post, index)
   if (media)
     return media.id
-  return undefined
+  return null
 }
 
 /**
@@ -55,7 +41,7 @@ export const getPostMediaId = (post:Post, index = 0) => {
  * @param {*} post 
  * @returns 
  */
-export const getPostRenderedTitle = (post: Post) => post?.title?.rendered
+export const getPostRenderedTitle = (post: iPost) => post?.title?.rendered
 
 /**
  * 
@@ -63,7 +49,7 @@ export const getPostRenderedTitle = (post: Post) => post?.title?.rendered
  * @param {*} attr 
  * @returns 
  */
-export const parseFor = (raw: string, attr: string, all = false) => {
+export const parseFor = (raw: string | undefined, attr: string | undefined, all = false) => {
 	if (!raw || !attr) 
 		return null
   try {
