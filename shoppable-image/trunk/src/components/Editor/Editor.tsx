@@ -1,4 +1,4 @@
-import { useState, useRef, useContext } from "react"
+import { useState, useRef, useContext, MouseEvent } from "react"
 import { useBlockProps, MediaUpload, MediaUploadCheck } from '@wordpress/block-editor'
 import { __ } from '@wordpress/i18n'
 import { Button, Spinner, Placeholder, Flex, FlexItem, Notice } from '@wordpress/components'
@@ -6,17 +6,31 @@ import { TEXT_DOMAIN, ALLOWED_MEDIA_TYPES, DOT, WOO_COMMERCE_POST_TYPE } from "c
 import SearchModal from "../SearchModal"
 import View from "../View"
 import { EditorContext } from "./EditorProvider"
+import { iDot, iBlock } from 'common/types'
+import { useDispatch } from '@wordpress/data'
+import { iEditorContentProvider } from './EditorProvider/EditorProvider'
 
-const Editor = (props) => {
+interface iPersistentStorage {
+	buildDot: any
+	updatingDot?: Partial<iDot> | null
+}
+
+interface iEditor extends iBlock {
+	attributes: {
+		dots: iDot[]
+	}
+}
+
+const Editor = (props: iEditor) => {
 
 	const {
 		attributes: { dots = [] },
 		setAttributes,
 	} = props
 
-	const imgRef = useRef(null)
+	const imgRef = useRef<HTMLImageElement>(null)
 
-	const { hasResolved, currentMedia, setCurrentMedia } = useContext(EditorContext)
+	const { hasResolved, currentMedia, setCurrentMedia } = useContext<iEditorContentProvider>(EditorContext)
 
 	const [addingDot, setAddingDot] = useState(false)
 	const [showSearch, setShowSearch] = useState(false)
@@ -24,10 +38,8 @@ const Editor = (props) => {
 	/**
 	 * A util to handle setting the dots attributes.
 	 * Can either be a single dot or all dots.
-	 * 
-	 * @param {object || obect[]} dot 
 	 */
-	const setDotAttribute = (data) => {
+	const setDotAttribute = (data: Partial<iDot> | Partial<iDot[]>) => {
 		if (data instanceof Array) {
 			setAttributes({
 				dots: data
@@ -42,8 +54,6 @@ const Editor = (props) => {
 	/**
 	 * A util to create the new dot id. If dots has lenght, 
 	 * it only counts those with a product id.
-	 *
-	 * @returns {number}
 	 */
 	const createDotIndex = () => {
 		if (!dots.length)
@@ -54,19 +64,15 @@ const Editor = (props) => {
 
 	/**
 	 * A util to create a new dot object with id.
-	 * 
-	 * @param {number} x 
-	 * @param {number} y 
-	 * @param {number} product_id 
 	 */
-	const createNewDot = (x, y, product_id) => {
+	const createNewDot = (x: iDot['x'], y: iDot['y'], productId: iDot['productId']) => {
 		const id = createDotIndex()
 
-		const dot = {
+		const dot: iDot = {
 			...DOT,
 			x,
 			y,
-			product_id,
+			productId,
 			id,
 		}
 
@@ -75,39 +81,39 @@ const Editor = (props) => {
 
 	/**
 	 * A util to get the click x y coordinates.
-	 * 
-	 * @param {document#event:onClick} e
-	 * @returns {number[]}
 	 */
-	const getClickXY = (e) => {
+	const getClickXY = (e: MouseEvent<HTMLImageElement>): number[] => {
 		const { current } = imgRef
 
-		const rect = current.getBoundingClientRect()
+		if (current) {
 
-		const offset = {
-			top: rect.top + window.scrollY,
-			left: rect.left + window.scrollX,
+			const rect = current.getBoundingClientRect()
+	
+			const offset = {
+				top: rect.top + window.scrollY,
+				left: rect.left + window.scrollX,
+			}
+	
+			const xOffset = e.pageX - offset.left
+			const yOffset = e.pageY - offset.top
+			const x = parseInt((xOffset / rect.width).toFixed(2))
+			const y = parseInt((yOffset / rect.height).toFixed(2))
+	
+			return [x, y]
 		}
 
-		const xOffset = e.pageX - offset.left
-		const yOffset = e.pageY - offset.top
-		const x = (xOffset / rect.width).toFixed(2)
-		const y = (yOffset / rect.height).toFixed(2)
-
-		return [x, y]
+		return [0,0]
 	}
 
 	/**
 	 * The core logic flow of adding a dot.
-	 * 
-	 * @param {document#event:onClick} e 
 	 */
-	const handleAddNewDot = (e) => {
+	const handleAddNewDot = (e: MouseEvent<HTMLImageElement>) => {
 		e.preventDefault()
 		e.stopPropagation()
 
 		const next = nextBuildStep()
-		presistentStorage.current.buildDot = next(e)
+		persistentStorage.current.buildDot = next(e)
 
 		setShowSearch(true)
 	}
@@ -125,25 +131,22 @@ const Editor = (props) => {
 
 	/**
 	 * 
-	 * @param {document#event:onClick | null} e 
-	 * @param {string} productId
-	 * @returns 
 	 */
-	const buildDot = (e) => (productId) => {
-		const [x, y] = !presistentStorage.current.updatingDot
+	const buildDot = (e: MouseEvent<HTMLImageElement>) => (productId: iDot['productId']) => {
+		const [x, y] = !persistentStorage.current.updatingDot
 			? getClickXY(e)
 			: [
-				presistentStorage.current.updatingDot.x,
-				presistentStorage.current.updatingDot.y
+				persistentStorage.current.updatingDot.x || 0,
+				persistentStorage.current.updatingDot.y || 0
 			]
 
-		if (presistentStorage.current.updatingDot) {
-			const foundDot = dots.find(d => d.id === presistentStorage.current.updatingDot.id)
+		if (persistentStorage.current.updatingDot) {
+			const foundDot = dots.find(d => d.id === persistentStorage.current?.updatingDot?.id)
 			const dot = {
 				...foundDot,
 				productId
 			}
-			presistentStorage.current.updatingDot = null
+			persistentStorage.current.updatingDot = null
 			setDotAttribute(dot)
 
 		} else {
@@ -156,20 +159,20 @@ const Editor = (props) => {
 	/**
 	 * 
 	 */
-	const presistentStorage = useRef({
+	const persistentStorage = useRef<iPersistentStorage>({
 		buildDot
 	})
 
 	/**
 	 * 
 	 */
-	const nextBuildStep = () => presistentStorage.current.buildDot || buildDot
+	const nextBuildStep = (): iPersistentStorage['buildDot'] => persistentStorage.current.buildDot || buildDot
 
 	/**
 	 * 
 	 */
 	const cancelBuildDot = () => {
-		presistentStorage.current.buildDot = buildDot
+		persistentStorage.current.buildDot = buildDot
 	}
 
 	/**
@@ -182,7 +185,7 @@ const Editor = (props) => {
 
 		setCurrentMedia(media)
 
-		wp.data.dispatch('core/editor').editPost({ featured_media: id })
+		useDispatch('core/editor').editPost({ featured_media: id })
 	}
 
 	/**
@@ -193,7 +196,7 @@ const Editor = (props) => {
 	 */
 	const handleOnSearchSelect = ({ id }) => {
 		const next = nextBuildStep()
-		presistentStorage.current.buildDot = next(id)
+		persistentStorage.current.buildDot = next(id)
 	}
 
 	/**
@@ -225,9 +228,8 @@ const Editor = (props) => {
 
 	/**
 	 * Event handler to remove a dot from dots.
-	 * @param {number} removeId 
 	 */
-	const handleOnRemove = (removeId) => {
+	const handleOnRemove = (removeId: number) => {
 		const nextDots = dots.filter(({ id }) => id !== removeId)
 
 		setDotAttribute(nextDots)
@@ -235,13 +237,12 @@ const Editor = (props) => {
 
 	/**
 	 * Event handler to change the product associated with a dot.
-	 * @param {object} dot 
 	 */
-	const handleOnChange = (dot) => {
-		presistentStorage.current.updatingDot = dot
+	const handleOnChange = (dot: iDot) => {
+		persistentStorage.current.updatingDot = dot
 
 		const next = nextBuildStep()
-		presistentStorage.current.buildDot = next(null)
+		persistentStorage.current.buildDot = next(null)
 
 		setShowSearch(true)
 	}
@@ -260,7 +261,6 @@ const Editor = (props) => {
 						<MediaUploadCheck>
 							<MediaUpload
 								onSelect={handleOnSelectMedia}
-								value={currentMedia?.id}
 								allowedTypes={ALLOWED_MEDIA_TYPES}
 								render={({ open }) => (
 									<Button

@@ -1,7 +1,7 @@
 import { default as SelectorComponent } from './Selector'
 import { ShoppableImageProvider } from './ShoppableImageProvider'
-
-interface iSelector {
+import { iBlock } from 'common/types'
+interface iSelector extends iBlock {
   attributes: {
     shoppable_image_post_id: number
   }

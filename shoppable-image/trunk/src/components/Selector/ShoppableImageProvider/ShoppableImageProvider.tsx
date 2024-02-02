@@ -12,14 +12,10 @@ export interface iShoppableImageProvider {
 
 export interface iUseEntityRecords extends Partial<iPostTypeMedia> {}
 
-/**
- * 
- */
+/** */
 const ShoppableImageContext = createContext<iShoppableImageProvider>({ media: null, hasResolved: false, dots: [], postNotFound: false })
 
-/**
- * 
- */
+/** */
 const ShoppableImageProvider = ({ shoppable_image_post_id, children }) => {	
 	
 	const { hasResolved, records } = useEntityRecords<iUseEntityRecords>( 'postType', SHOPPABLE_IMAGE_POST_TYPE, { 

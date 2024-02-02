@@ -7,8 +7,8 @@ interface iViewProps {
   media: iPostTypeMedia | null
   dots: iDot[]
 	onClick?: React.MouseEventHandler<HTMLImageElement>
-	onRemove?: (id: number) => number
-	onChange?: (dot: iDot) => iDot
+	onRemove?: (id: number) => void
+	onChange?: (dot: iDot) => void
 	editable?: boolean
 	hidePopovers?: boolean
 }
