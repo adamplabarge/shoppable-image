@@ -73,3 +73,9 @@ export interface iDotStyle {
 	color: string
 	iconColor: string
 }
+
+/** */
+export interface iBlock {
+	attributes: any
+	setAttributes: (arg0: any) => any
+} 

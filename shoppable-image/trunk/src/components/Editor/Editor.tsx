@@ -10,8 +10,12 @@ import { iDot, iBlock } from 'common/types'
 import { useDispatch } from '@wordpress/data'
 import { iEditorContentProvider } from './EditorProvider/EditorProvider'
 
+type TAddDotStep2 = (arg0: any) => void
+type TAddDotStep1 = (arg0: any) => TAddDotStep2
+
 interface iPersistentStorage {
-	buildDot: any
+	// buildDotFn: (arg0: MouseEvent<HTMLImageElement>) => (arg1: iDot['productId']) => void
+	buildDotFn: TAddDotStep1 | TAddDotStep2
 	updatingDot?: Partial<iDot> | null
 }
 
@@ -106,33 +110,9 @@ const Editor = (props: iEditor) => {
 	}
 
 	/**
-	 * The core logic flow of adding a dot.
-	 */
-	const handleAddNewDot = (e: MouseEvent<HTMLImageElement>) => {
-		e.preventDefault()
-		e.stopPropagation()
-
-		const next = nextBuildStep()
-		persistentStorage.current.buildDot = next(e)
-
-		setShowSearch(true)
-	}
-
-	/**
-	 * A util to remove any dots without a product.
-	 */
-	const cleanUpDots = () => {
-		const nextDots = dots.filter(dot => dot?.productId)
-
-		setAttributes({
-			dots: nextDots
-		})
-	}
-
-	/**
 	 * 
 	 */
-	const buildDot = (e: MouseEvent<HTMLImageElement>) => (productId: iDot['productId']) => {
+	const buildDot: iPersistentStorage['buildDotFn'] = (e) => (productId) => {
 		const [x, y] = !persistentStorage.current.updatingDot
 			? getClickXY(e)
 			: [
@@ -157,22 +137,47 @@ const Editor = (props: iEditor) => {
 	}
 
 	/**
+	 * The core logic flow of adding a dot. 
+	 */
+		const handleAddNewDot = (e: MouseEvent<HTMLImageElement>) => {
+			e.preventDefault()
+			e.stopPropagation()
+	
+			const next = nextBuildStep() as TAddDotStep1
+			persistentStorage.current.buildDotFn = next(e)
+			
+	
+			setShowSearch(true)
+		}
+
+	/**
+	 * 
+	 */
+	const nextBuildStep = () => persistentStorage.current.buildDotFn || buildDot
+	
+		/**
+		 * A util to remove any dots without a product.
+		 */
+		const cleanUpDots = () => {
+			const nextDots = dots.filter(dot => dot?.productId)
+	
+			setAttributes({
+				dots: nextDots
+			})
+		}
+
+	/**
 	 * 
 	 */
 	const persistentStorage = useRef<iPersistentStorage>({
-		buildDot
+		buildDotFn: buildDot
 	})
 
 	/**
 	 * 
 	 */
-	const nextBuildStep = (): iPersistentStorage['buildDot'] => persistentStorage.current.buildDot || buildDot
-
-	/**
-	 * 
-	 */
 	const cancelBuildDot = () => {
-		persistentStorage.current.buildDot = buildDot
+		persistentStorage.current.buildDotFn = buildDot
 	}
 
 	/**
@@ -195,8 +200,8 @@ const Editor = (props: iEditor) => {
 	 * @param {{id: number}} id
 	 */
 	const handleOnSearchSelect = ({ id }) => {
-		const next = nextBuildStep()
-		persistentStorage.current.buildDot = next(id)
+		const next = nextBuildStep() as TAddDotStep1
+		persistentStorage.current.buildDotFn = next(id)
 	}
 
 	/**
@@ -241,8 +246,8 @@ const Editor = (props: iEditor) => {
 	const handleOnChange = (dot: iDot) => {
 		persistentStorage.current.updatingDot = dot
 
-		const next = nextBuildStep()
-		persistentStorage.current.buildDot = next(null)
+		const next = nextBuildStep() as TAddDotStep1
+		persistentStorage.current.buildDotFn = next(null)
 
 		setShowSearch(true)
 	}
