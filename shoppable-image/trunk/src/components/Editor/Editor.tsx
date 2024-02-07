@@ -99,9 +99,9 @@ const Editor = (props: iEditor) => {
 	
 			const xOffset = e.pageX - offset.left
 			const yOffset = e.pageY - offset.top
-			const x = parseInt((xOffset / rect.width).toFixed(2))
-			const y = parseInt((yOffset / rect.height).toFixed(2))
-	
+			const x = parseFloat((xOffset / rect.width).toFixed(2))
+			const y = parseFloat((yOffset / rect.height).toFixed(2))
+
 			return [x, y]
 		}
 
@@ -111,7 +111,7 @@ const Editor = (props: iEditor) => {
 	/**
 	 * 
 	 */
-	const buildDot: iPersistentStorage['buildDotFn'] = (e) => (productId) => {
+	const buildDot: iPersistentStorage['buildDotFn'] = (e: MouseEvent<HTMLImageElement>) => (productId: iDot['productId'] | null) => {
 		const [x, y] = !persistentStorage.current.updatingDot
 			? getClickXY(e)
 			: [
@@ -126,9 +126,10 @@ const Editor = (props: iEditor) => {
 				productId
 			}
 			persistentStorage.current.updatingDot = null
-			setDotAttribute(dot)
+			
+			setDotAttribute(dot as iDot)
 
-		} else {
+		} else if (productId) {
 			const dot = createNewDot(x, y, productId)
 			setDotAttribute(dot)
 			setAddingDot(false)

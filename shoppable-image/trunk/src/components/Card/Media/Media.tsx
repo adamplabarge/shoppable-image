@@ -2,23 +2,22 @@ import { useState, useEffect } from '@wordpress/element'
 import { useSelect } from '@wordpress/data'
 import { store as coreDataStore } from '@wordpress/core-data'
 import { Spinner } from '@wordpress/components'
-import { iMedia } from 'common/types'
-import { addProp } from 'common/typeUtils'
+import { iPostTypeMedia } from 'common/types'
 
+type TGetMediaFn = (id: number) => iPostTypeMedia
 interface iMediaProps {
-  id: iMedia['id']
+  id: iPostTypeMedia['id']
 }
 
-const Media = ({ id } : iMediaProps) => {
-
+const Media = ({ id = 0 } : iMediaProps) => {
+ 
   const [isLoading, setIsLoading] = useState(true)
 
   const { media } = useSelect(
     (select) => {
-      const store = select(coreDataStore)
-      addProp(store, 'getMedia', (id: number) => { return {} as iMedia})
+      const store = select(coreDataStore) as Partial<{ getMedia: TGetMediaFn }> 
       return {
-        media: store.getMedia(id),
+        media: store.getMedia instanceof Function ? store.getMedia(id) : null,
       }
     },
     [id]

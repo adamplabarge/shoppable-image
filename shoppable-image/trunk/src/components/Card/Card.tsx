@@ -9,7 +9,7 @@ interface iCardProps {
   title: string | undefined
   onRemove?: () => {}
   onChange?: () => {}
-  onSelect: () => void
+  onSelect?: () => void
   editable: boolean
 }
 
