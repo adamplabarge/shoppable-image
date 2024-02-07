@@ -10,12 +10,11 @@ import { iDot, iBlock } from 'common/types'
 import { useDispatch } from '@wordpress/data'
 import { iEditorContentProvider } from './EditorProvider/EditorProvider'
 
-type TAddDotStep2 = (arg0: any) => void
-type TAddDotStep1 = (arg0: any) => TAddDotStep2
+type TAddDotFnStep2 = (arg0: iDot['productId'] | null) => void
+type TAddDotFnStep1 = (arg0: MouseEvent<HTMLImageElement>) => TAddDotFnStep2
 
 interface iPersistentStorage {
-	// buildDotFn: (arg0: MouseEvent<HTMLImageElement>) => (arg1: iDot['productId']) => void
-	buildDotFn: TAddDotStep1 | TAddDotStep2
+	buildDotFn: TAddDotFnStep1 | TAddDotFnStep2 | void
 	updatingDot?: Partial<iDot> | null
 }
 
@@ -143,7 +142,7 @@ const Editor = (props: iEditor) => {
 			e.preventDefault()
 			e.stopPropagation()
 	
-			const next = nextBuildStep() as TAddDotStep1
+			const next = nextBuildStep() as TAddDotFnStep1
 			persistentStorage.current.buildDotFn = next(e)
 			
 	
@@ -200,7 +199,7 @@ const Editor = (props: iEditor) => {
 	 * @param {{id: number}} id
 	 */
 	const handleOnSearchSelect = ({ id }) => {
-		const next = nextBuildStep() as TAddDotStep1
+		const next = nextBuildStep() as TAddDotFnStep2
 		persistentStorage.current.buildDotFn = next(id)
 	}
 
@@ -246,7 +245,7 @@ const Editor = (props: iEditor) => {
 	const handleOnChange = (dot: iDot) => {
 		persistentStorage.current.updatingDot = dot
 
-		const next = nextBuildStep() as TAddDotStep1
+		const next = nextBuildStep() as TAddDotFnStep2
 		persistentStorage.current.buildDotFn = next(null)
 
 		setShowSearch(true)
