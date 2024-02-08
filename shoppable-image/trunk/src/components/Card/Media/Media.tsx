@@ -4,9 +4,9 @@ import { store as coreDataStore } from '@wordpress/core-data'
 import { Spinner } from '@wordpress/components'
 import { iPostTypeMedia } from 'common/types'
 
-type TGetMediaFn = (id: number) => iPostTypeMedia
+type TGetMediaFn = (id: number | null) => iPostTypeMedia
 interface iMediaProps {
-  id: iPostTypeMedia['id']
+  id: iPostTypeMedia['id'] | null
 }
 
 const Media = ({ id = 0 } : iMediaProps) => {
