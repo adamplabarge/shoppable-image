@@ -1,8 +1,17 @@
 import { __ } from '@wordpress/i18n'
-import { TEXT_DOMAIN } from "../../constants"
-import { Card as CardBase, CardBody, CardMedia } from '@wordpress/components'
-import { Button, Flex, FlexItem } from '@wordpress/components'
-import Media from './Media'
+import { TEXT_DOMAIN } from "common/constants"
+import { Card as CardBase, CardBody, CardMedia, Button, Flex, FlexItem } from '@wordpress/components'
+import Media from 'components/Card/Media'
+import { iPostTypeMedia } from 'common/types'
+
+interface iCardProps {
+  mediaId: iPostTypeMedia['id'] | null
+  title: string | undefined
+  onRemove?: () => {}
+  onChange?: () => {}
+  onSelect?: () => void
+  editable: boolean
+}
 
 const Card = ({
   mediaId = 0,
@@ -11,10 +20,14 @@ const Card = ({
   onChange,
   onSelect,
   editable = false
-}) => {
+} : iCardProps) => {
 
-  const showEditControls = editable && onRemove instanceof Function && onChange instanceof Function
-  const showSelectControls = editable && onSelect instanceof Function
+  const showEditControls = editable 
+    && onRemove instanceof Function 
+    && onChange instanceof Function
+
+  const showSelectControls = editable 
+    && onSelect instanceof Function
 
   return (
     <CardBase style={{ width: 180, height: 300 }}>
@@ -52,7 +65,7 @@ const Card = ({
                   {__("Remove", TEXT_DOMAIN)}
                 </Button>
               </FlexItem>
-              <span width={8} />
+              <span style={{width: 8}} />
               <FlexItem>
                 <Button
                   variant="secondary"

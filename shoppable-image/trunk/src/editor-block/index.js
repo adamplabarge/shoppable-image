@@ -26,18 +26,6 @@ registerBlockType(metadata.name, {
 					type: "number",
 					default: 0,
 				},
-				showImage: {
-					type: "boolean",
-					default: true,
-				},
-				showDescription: {
-					type: "boolean",
-					default: false,
-				},
-				showSku: {
-					type: "boolean",
-					default: false,
-				},
 			},
 		]
 	},

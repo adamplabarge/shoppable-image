@@ -1,8 +1,25 @@
+import React from 'react'
 import { useEntityProp } from '@wordpress/core-data'
-import PopoverDot from "../PopoverDot"
+import PopoverDot from "components/PopoverDot"
+import { iDot, iPostTypeMedia } from 'common/types'
 
-const View = React.forwardRef(({ 
-	media = {}, 
+interface iViewProps {
+  media: iPostTypeMedia | null
+  dots: iDot[]
+	onClick?: React.MouseEventHandler<HTMLImageElement>
+	onRemove?: (id: number) => void
+	onChange?: (dot: iDot) => void
+	editable?: boolean
+	hidePopovers?: boolean
+}
+
+type Ref =  HTMLImageElement
+
+const View = React.forwardRef<Ref, iViewProps>(({ 
+	media = {
+		source_url: '',
+		url: ''
+	}, 
 	dots = [], 
 	onClick, 
 	onRemove,
@@ -26,15 +43,30 @@ const View = React.forwardRef(({
 	if (!media) return <></>
 	
 	const {
-		media_details = {}
+		media_details = {
+			height: 1,
+			width: 1
+		}
 	} = media
-	const { height = 1, width = 1 } = media_details
+
+	const { height, width } = media_details
+
 	const mediaPaddingBottom = ((height - width) / width + 1) * 100
 	const url = media?.source_url || media?.url
 
 	const editableProps = {
 		ref,
 		onClick
+	}
+
+	const handleOnRemove = (id: number) => {
+		if (onRemove instanceof Function)
+			onRemove(id)
+	}
+
+	const handleOnChange = (dot: iDot) => {
+		if (onChange instanceof Function)
+			onChange(dot)
 	}
 
 	return (
@@ -62,8 +94,8 @@ const View = React.forwardRef(({
 						<PopoverDot 
 							key={dot.id} 
 							{...dot} 
-							onRemove={() => onRemove(dot.id)}
-							onChange={() => onChange(dot)} 
+							onRemove={() => handleOnRemove(dot.id)}
+							onChange={() => handleOnChange(dot)} 
 							editable={editable}
 							dotStyle={dotStyle}
 						/>

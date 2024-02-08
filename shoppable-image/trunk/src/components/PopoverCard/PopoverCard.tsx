@@ -1,13 +1,20 @@
-import { getWpJson } from '../../hooks/useFetch'
-import Card from '../Card'
-import { getPostMediaId, getPostRenderedTitle } from '../../utils'
+import { getWpJson } from 'hooks/useFetch'
+import Card from 'components/Card'
+import { getPostMediaId, getPostRenderedTitle } from 'common/utils'
+
+interface iPopoverCardProps {
+	id: number
+	onRemove: () => {}
+	onChange: () => {}
+	editable: boolean
+}
 
 const PopoverCard = ({
 	id = 0,
 	onRemove,
 	onChange,
 	editable = false
-}) => {
+}: iPopoverCardProps) => {
 
 	const requestArguments = {
 		include: [id],
@@ -16,7 +23,9 @@ const PopoverCard = ({
 	// ToDo: Handle error path with non 200 status codes
 	const [results = []] = getWpJson({ start: true, ...requestArguments})
 
-	// ToDo: Handle empty results array
+	if (results.length === 0)
+		return null
+
 	return <Card
 		mediaId={getPostMediaId(results[0])}
 		title={getPostRenderedTitle(results[0])}

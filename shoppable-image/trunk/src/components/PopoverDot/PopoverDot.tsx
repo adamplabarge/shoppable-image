@@ -1,6 +1,18 @@
 import { useState } from '@wordpress/element'
 import { Popover } from '@wordpress/components'
-import PopoverCard from '../PopoverCard'
+import PopoverCard from 'components/PopoverCard'
+import { iDot, iDotStyle } from 'common/types'
+
+interface iPopoverDot {
+  id: iDot['id']
+  x: iDot['x']
+	y: iDot['y']
+	productId: iDot['productId']
+	onRemove: () => void
+	onChange: () => void
+	editable: boolean
+	dotStyle: iDotStyle
+}
 
 const PopoverDot = ({ 
 	id = 0, 
@@ -16,7 +28,7 @@ const PopoverDot = ({
 		color: '#fff',
 		iconColor: '#000'
 	}
-}) => {
+} : iPopoverDot) => {
 
 	const [isVisible, setIsVisible] = useState(false)
 
@@ -28,8 +40,8 @@ const PopoverDot = ({
 
 	return (
 		<li
-			onMouseEnter={() => toggleVisible(true)}
-			onMouseLeave={() => toggleVisible(false)}
+			onMouseEnter={toggleVisible}
+			onMouseLeave={toggleVisible}
 			className={className}
 			style={{
 				top: `calc(${y * 100}% - 1rem)`,
