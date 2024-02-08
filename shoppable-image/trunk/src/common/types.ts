@@ -55,7 +55,7 @@ export interface iPostTypeMedia {
 	source_url?: string
 	url?: string
 	media_details?: MediaDetails
-	id?: WPPostId
+	id: WPPostId
 }
 
 /** */

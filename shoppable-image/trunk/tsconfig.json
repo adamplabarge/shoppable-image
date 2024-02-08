@@ -17,6 +17,7 @@
     "baseUrl": "src/",
     "declaration": true,
     "declarationMap": true,
+    "sourceMap": true
   },
   "include": ["src/**/*"]
 }

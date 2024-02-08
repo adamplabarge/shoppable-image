@@ -23,7 +23,9 @@ const PopoverCard = ({
 	// ToDo: Handle error path with non 200 status codes
 	const [results = []] = getWpJson({ start: true, ...requestArguments})
 
-	// ToDo: Handle empty results array
+	if (results.length === 0)
+		return null
+
 	return <Card
 		mediaId={getPostMediaId(results[0])}
 		title={getPostRenderedTitle(results[0])}
