@@ -1,0 +1,9 @@
+{
+  "name": "shoppable-image",
+  "version": "1.0.0",
+  "repository": "https://github.com/adamplabarge/shoppable-image.git",
+  "author": "adamplabarge <adamplabarge@gmail.com>",
+  "license": "GPLv2 or later",
+  "private": true,
+  "workspaces": ["shoppable-image", "shoppable-image-pro"]
+}

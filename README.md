@@ -40,7 +40,7 @@ From /trunk...
 
 ```
 $ npm version pre
-$ npm run plugin-zipdo
+$ npm run plugin-zip
 ```
 
 To open folder with plugin...

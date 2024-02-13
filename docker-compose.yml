@@ -9,6 +9,7 @@ services:
       - ./config/php.conf.ini:/usr/local/etc/php/conf.d/conf.ini
       - ./wp-app:/var/www/html # Full wordpress project
       - ./shoppable-image/trunk/:/var/www/html/wp-content/plugins/shoppable-image # Plugin development
+      - ./shoppable-image-pro/trunk/:/var/www/html/wp-content/plugins/shoppable-image-pro # Plugin development
       #- ./theme-name/trunk/:/var/www/html/wp-content/themes/theme-name # Theme development
     environment:
       WORDPRESS_DB_HOST: db
