@@ -23,8 +23,7 @@
 	},
 	"dependencies": {
 		"@types/axios": "^0.14.0",
-		"@wordpress/core-data": "^6.25.0",
-		"html-react-parser": "^3.0.15"
+		"@wordpress/core-data": "^6.25.0"
 	},
 	"files": [
 		"includes",

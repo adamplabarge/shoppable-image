@@ -15,14 +15,8 @@
 
 defined( 'ABSPATH' ) || exit;
 
-if ( ! function_exists('write_log')) {
-	function write_log ( $log )  {
-		 if ( is_array( $log ) || is_object( $log ) ) {
-				error_log( print_r( $log, true ) );
-		 } else {
-				error_log( $log );
-		 }
-	}
+if ( ! function_exists( 'is_plugin_active' ) ) {
+	require_once( ABSPATH . '/wp-admin/includes/plugin.php' );
 }
 
 if ( ! defined( 'WPPLUGZ_PLUGIN_FILE' ) ) {
@@ -37,6 +31,9 @@ if ( ! class_exists( 'ShoppableImage', false ) ) {
  * Creates the main instance of WPPlugz Shoppable-Image.
  */
 function wpplugz_shoppable_image_activate() {
-	ShoppableImage::instance()->init();
+	$isProActive = is_plugin_active( 'shoppable-image-pro' );
+
+	if (!$isProActive)
+		ShoppableImage::instance()->init();
 }
 add_action( 'plugins_loaded', 'wpplugz_shoppable_image_activate' );
