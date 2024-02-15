@@ -7,8 +7,8 @@ import { iPostTypeMedia } from 'common/types'
 interface iCardProps {
   mediaId: iPostTypeMedia['id'] | null
   title: string | undefined
-  onRemove?: () => {}
-  onChange?: () => {}
+  onRemove?: () => void
+  onChange?: () => VideoDecoder
   onSelect?: () => void
   editable: boolean
 }

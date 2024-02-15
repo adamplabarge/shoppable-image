@@ -2,6 +2,7 @@ import { useState } from '@wordpress/element'
 import { Popover } from '@wordpress/components'
 import PopoverCard from 'components/PopoverCard'
 import { iDot, iDotStyle } from 'common/types'
+import api from '@wordpress/api';
 
 interface iPopoverDot {
   id: iDot['id']
@@ -61,19 +62,14 @@ const PopoverDot = ({
 				</Popover>
 			)
 			}
-			<span className="shpimg__dot shpimg__editor-dot">
-				<span
-					className="shpimg__dot-number"
-					style={{
-						fontSize: 10,
-						zIndex: 10,
-						position: "absolute",
-						left: 15,
-						color: "#000",
-					}}
-				>
-					{id}
-				</span>
+			<span
+				style={{backgroundColor: dotStyle.color}} 
+				className={`shpimg__dot shpimg__editor-dot shpimg__dot--${dotStyle.type}`}
+			>
+				<div
+					style={{backgroundColor: dotStyle.iconColor}}
+					className={`shpimg__dot--${dotStyle.icon}`}
+				/>
 			</span>
 		</li>
 	)
