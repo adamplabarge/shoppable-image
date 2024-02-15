@@ -2,7 +2,6 @@ import { useState } from '@wordpress/element'
 import { Popover } from '@wordpress/components'
 import PopoverCard from 'components/PopoverCard'
 import { iDot, iDotStyle } from 'common/types'
-import api from '@wordpress/api';
 
 interface iPopoverDot {
   id: iDot['id']
