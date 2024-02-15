@@ -121,7 +121,7 @@ class ShoppableImage {
 	public function force_featured_image( $post_id ) {
 		$body = file_get_contents( 'php://input' );
 		$json = json_decode( sanitize_text_field( $body ) );
-
+		
 		if ( null !== $json && property_exists( $json, 'featured_media' ) ) {
 			set_post_thumbnail( $post_id, $json->featured_media );
 		}

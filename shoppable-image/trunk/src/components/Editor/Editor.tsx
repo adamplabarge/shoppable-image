@@ -6,7 +6,7 @@ import { TEXT_DOMAIN, ALLOWED_MEDIA_TYPES, DOT, WOO_COMMERCE_POST_TYPE } from "c
 import SearchModal from "../SearchModal"
 import View from "../View"
 import { EditorContext } from "./EditorProvider"
-import { iDot, iBlock } from 'common/types'
+import { iDot, iBlock, iFeaturedMedia } from 'common/types'
 import { useDispatch } from '@wordpress/data'
 import { iEditorContentProvider } from './EditorProvider/EditorProvider'
 
@@ -25,6 +25,9 @@ interface iEditor extends iBlock {
 }
 
 const Editor = (props: iEditor) => {
+
+	const dispatch = useDispatch('core/editor')
+	const { editPost, unlockPostSaving } = dispatch
 
 	const {
 		attributes: { dots = [] },
@@ -182,24 +185,21 @@ const Editor = (props: iEditor) => {
 
 	/**
 	 * Event handler for the media select from the WordPress add media modal.
-	 * 
-	 * @param {object} media 
 	 */
-	const handleOnSelectMedia = (media) => {
+	const handleOnSelectMedia = (media: iFeaturedMedia) => {
 		const { id } = media
 
 		setCurrentMedia(media)
-
-		useDispatch('core/editor').editPost({ featured_media: id })
+		
+		editPost({ featured_media: id })
+		unlockPostSaving()
 	}
 
 	/**
 	 * Event handler for selecting a search result. In this case, a WooCommerce product.
 	 * ReplacingId is used to know if a dot exist and the product is being replaced.
-	 * 
-	 * @param {{id: number}} id
 	 */
-	const handleOnSearchSelect = ({ id }) => {
+	const handleOnSearchSelect = ({ id }: iFeaturedMedia) => {
 		const next = nextBuildStep() as TAddDotFnStep2
 		persistentStorage.current.buildDotFn = next(id)
 	}
