@@ -14,7 +14,7 @@ registerBlockType(metadata.name, {
 					type: "number",
 					default: 1,
 				},
-				productId: {
+				product_id: {
 					type: "number",
 					default: 0,
 				},

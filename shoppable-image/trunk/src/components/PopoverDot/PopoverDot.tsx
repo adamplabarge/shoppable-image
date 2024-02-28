@@ -2,33 +2,39 @@ import { useState } from '@wordpress/element'
 import { Popover } from '@wordpress/components'
 import PopoverCard from 'components/PopoverCard'
 import { iDot, iDotStyle } from 'common/types'
+import { useEntityProp } from '@wordpress/core-data'
 
 interface iPopoverDot {
   id: iDot['id']
   x: iDot['x']
 	y: iDot['y']
-	productId: iDot['productId']
+	product_id: iDot['product_id']
 	onRemove: () => void
 	onChange: () => void
 	editable: boolean
-	dotStyle: iDotStyle
 }
 
 const PopoverDot = ({ 
 	id = 0, 
 	x = 0, 
 	y = 0, 
-	productId = 0,
+	product_id = 0,
 	onRemove,
 	onChange,
 	editable = false,
-	dotStyle = {
-		type: 'circle',
-		icon: 'icon-point',
-		color: '#fff',
-		iconColor: '#000'
-	}
 } : iPopoverDot) => {
+
+	const [dotType] = useEntityProp('root', 'site', 'wpplugz_shoppable_image_dot_global')
+	const [dotIcon] = useEntityProp('root', 'site', 'wpplugz_shoppable_image_dot_icon_global')
+	const [dotColor] = useEntityProp('root', 'site', 'wpplugz_shoppable_image_dot_color_global')
+	const [dotIconColor] = useEntityProp('root', 'site', 'wpplugz_shoppable_image_dot_icon_color_global')
+
+	const dotStyle: iDotStyle = {
+		type: dotType,
+		icon: dotIcon,
+		color: dotColor,
+		iconColor: dotIconColor
+	}
 
 	const [isVisible, setIsVisible] = useState(false)
 
@@ -53,7 +59,7 @@ const PopoverDot = ({
 					placement="top"
 				>
 					<PopoverCard 
-						id={productId} 
+						id={product_id} 
 						onRemove={onRemove}
 						onChange={onChange}
 						editable={editable}

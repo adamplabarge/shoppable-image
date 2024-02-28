@@ -10,7 +10,7 @@ import { iDot, iBlock, iFeaturedMedia } from 'common/types'
 import { useDispatch } from '@wordpress/data'
 import { iEditorContentProvider } from './EditorProvider/EditorProvider'
 
-type TAddDotFnStep2 = (arg0: iDot['productId'] | null) => void
+type TAddDotFnStep2 = (arg0: iDot['product_id'] | null) => void
 type TAddDotFnStep1 = (arg0: MouseEvent<HTMLImageElement>) => TAddDotFnStep2
 
 interface iPersistentStorage {
@@ -71,14 +71,14 @@ const Editor = (props: iEditor) => {
 	/**
 	 * A util to create a new dot object with id.
 	 */
-	const createNewDot = (x: iDot['x'], y: iDot['y'], productId: iDot['productId']) => {
+	const createNewDot = (x: iDot['x'], y: iDot['y'], product_id: iDot['product_id']) => {
 		const id = createDotIndex()
 
 		const dot: iDot = {
 			...DOT,
 			x,
 			y,
-			productId,
+			product_id,
 			id,
 		}
 
@@ -114,7 +114,7 @@ const Editor = (props: iEditor) => {
 	/**
 	 * 
 	 */
-	const buildDot: iPersistentStorage['buildDotFn'] = (e: MouseEvent<HTMLImageElement>) => (productId: iDot['productId'] | null) => {
+	const buildDot: iPersistentStorage['buildDotFn'] = (e: MouseEvent<HTMLImageElement>) => (product_id: iDot['product_id'] | null) => {
 		const [x, y] = !persistentStorage.current.updatingDot
 			? getClickXY(e)
 			: [
@@ -126,14 +126,14 @@ const Editor = (props: iEditor) => {
 			const foundDot = dots.find(d => d.id === persistentStorage.current?.updatingDot?.id)
 			const dot = {
 				...foundDot,
-				productId
+				product_id
 			}
 			persistentStorage.current.updatingDot = null
 			
 			setDotAttribute(dot as iDot)
 
-		} else if (productId) {
-			const dot = createNewDot(x, y, productId)
+		} else if (product_id) {
+			const dot = createNewDot(x, y, product_id)
 			setDotAttribute(dot)
 			setAddingDot(false)
 		}
@@ -162,7 +162,7 @@ const Editor = (props: iEditor) => {
 		 * A util to remove any dots without a product.
 		 */
 		const cleanUpDots = () => {
-			const nextDots = dots.filter(dot => dot?.productId)
+			const nextDots = dots.filter(dot => dot?.product_id)
 	
 			setAttributes({
 				dots: nextDots

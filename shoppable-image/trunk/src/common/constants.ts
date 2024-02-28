@@ -4,7 +4,7 @@ export const TEXT_DOMAIN = 'shoppable-image'
 export const ALLOWED_MEDIA_TYPES = ['image']
 export const DOT = {
   id: 1,
-  productId: '',
+  product_id: '',
   x: 0,
   y: 0
 }
