@@ -297,7 +297,7 @@ const Editor = (props: iEditor) => {
 							{
 								addingDot && <>
 									<Notice status="info" isDismissible={false}>
-										{ __("Click on the image to where dot should be located.", TEXT_DOMAIN) }
+										{ __("Click on the image where the dot should be located.", TEXT_DOMAIN) }
 									</Notice>
 								</>
 									
