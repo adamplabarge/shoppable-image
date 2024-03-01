@@ -48,7 +48,7 @@ const Editor = (props: iEditor) => {
 	const setDotAttribute = (data: Partial<iDot> | Partial<iDot[]>) => {
 		if (data instanceof Array) {
 			setAttributes({
-				dots: data
+				dots: [...data]
 			})
 		} else if (data instanceof Object) {
 			setAttributes({

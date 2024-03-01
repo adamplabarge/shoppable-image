@@ -287,8 +287,6 @@ class ShoppableImage {
 	 */
 	public function render_callback_dynamic( $block_attributes, $content ) {
 
-		write_log($block_attributes);
-		write_log('__________________________________');
 		// The $shoppable_image_post_id is used in the 'templates/shoppable-image.php'
 		$shoppable_image_post_id = $this->get_shoppable_image_post_id($block_attributes);
 
@@ -297,14 +295,14 @@ class ShoppableImage {
 
 		// This is used by 'templates/shoppable-image.php'
 		$block_attributes = array();
-write_log($blocks);
+
 		// If Shoppable Image blocks are found.
 		if ( count( $blocks ) !== 0 ) {
 			$block_attributes = $this->get_the_block_attributes( $blocks );
 		} else {
 			return $content;
 		}
-write_log($block_attributes);
+
 		// Capture the template output.
 		ob_start();
 		

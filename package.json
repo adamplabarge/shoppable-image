@@ -5,5 +5,8 @@
   "author": "adamplabarge <adamplabarge@gmail.com>",
   "license": "GPLv2 or later",
   "private": true,
-  "workspaces": ["shoppable-image", "shoppable-image-pro"]
+  "workspaces": [
+    "shoppable-image",
+    "shoppable-image-pro"
+  ]
 }
