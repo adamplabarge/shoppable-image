@@ -10,7 +10,7 @@ export interface iShoppableImageProvider {
 	postNotFound: boolean
 }
 
-export interface iUseEntityRecords extends Partial<iPostTypeMedia> {}
+export interface iUseEntityRecords extends iPostTypeMedia {}
 
 /** */
 const ShoppableImageContext = createContext<iShoppableImageProvider>({ media: null, hasResolved: false, dots: [], postNotFound: false })
@@ -25,8 +25,9 @@ const ShoppableImageProvider = ({ shoppable_image_post_id, children }) => {
 
 	const post = Array.isArray(records) && records.length ? records[0] : null
 	const media = post ? getPostMedia(post) : null
-	const dots = post ? parseFor(post?.content?.raw, 'dots') : []
-	const postNotFound = Array.isArray(records) && records.length === 0
+	const dots = post ? parseFor(post?.content?.raw, 'dots') : null
+	console.log(post)
+	const postNotFound = Array.isArray(records) && records.length === 0 && shoppable_image_post_id
 	
   return (
     <ShoppableImageContext.Provider value={{ 
