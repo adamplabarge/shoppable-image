@@ -26,7 +26,7 @@ const ShoppableImageProvider = ({ shoppable_image_post_id, children }) => {
 	const post = Array.isArray(records) && records.length ? records[0] : null
 	const media = post ? getPostMedia(post) : null
 	const dots = post ? parseFor(post?.content?.raw, 'dots') : null
-	console.log(post)
+	
 	const postNotFound = Array.isArray(records) && records.length === 0 && shoppable_image_post_id
 	
   return (
