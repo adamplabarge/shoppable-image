@@ -2,7 +2,7 @@
 type DotId = number
 
 /** */
-type WooCommerceProductId = number
+type WooCommerceproduct_id = number
 
 /** */
 type xCoordinate = number
@@ -61,7 +61,7 @@ export interface iPostTypeMedia {
 /** */
 export interface iDot {
 	id: DotId
-	productId: WooCommerceProductId
+	product_id: WooCommerceproduct_id
 	x: xCoordinate
 	y: yCoordinate
 }

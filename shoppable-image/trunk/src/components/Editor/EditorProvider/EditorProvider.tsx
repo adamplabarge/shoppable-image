@@ -26,7 +26,7 @@ const EditorProvider = ({ children }) => {
 		include: [ id ],
 		_embed: true,
 		status,
-	});
+	})
 
 	const post = Array.isArray(records) && records.length ? records[0] : null
 	const media = post ? getPostMedia(post as iPostTypeMedia) : null

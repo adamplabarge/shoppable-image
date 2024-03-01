@@ -6,11 +6,11 @@ import { TEXT_DOMAIN, ALLOWED_MEDIA_TYPES, DOT, WOO_COMMERCE_POST_TYPE } from "c
 import SearchModal from "../SearchModal"
 import View from "../View"
 import { EditorContext } from "./EditorProvider"
-import { iDot, iBlock } from 'common/types'
+import { iDot, iBlock, iFeaturedMedia } from 'common/types'
 import { useDispatch } from '@wordpress/data'
 import { iEditorContentProvider } from './EditorProvider/EditorProvider'
 
-type TAddDotFnStep2 = (arg0: iDot['productId'] | null) => void
+type TAddDotFnStep2 = (arg0: iDot['product_id'] | null) => void
 type TAddDotFnStep1 = (arg0: MouseEvent<HTMLImageElement>) => TAddDotFnStep2
 
 interface iPersistentStorage {
@@ -25,6 +25,9 @@ interface iEditor extends iBlock {
 }
 
 const Editor = (props: iEditor) => {
+
+	const dispatch = useDispatch('core/editor')
+	const { editPost, unlockPostSaving } = dispatch
 
 	const {
 		attributes: { dots = [] },
@@ -45,7 +48,7 @@ const Editor = (props: iEditor) => {
 	const setDotAttribute = (data: Partial<iDot> | Partial<iDot[]>) => {
 		if (data instanceof Array) {
 			setAttributes({
-				dots: data
+				dots: [...data]
 			})
 		} else if (data instanceof Object) {
 			setAttributes({
@@ -68,14 +71,14 @@ const Editor = (props: iEditor) => {
 	/**
 	 * A util to create a new dot object with id.
 	 */
-	const createNewDot = (x: iDot['x'], y: iDot['y'], productId: iDot['productId']) => {
+	const createNewDot = (x: iDot['x'], y: iDot['y'], product_id: iDot['product_id']) => {
 		const id = createDotIndex()
 
 		const dot: iDot = {
 			...DOT,
 			x,
 			y,
-			productId,
+			product_id,
 			id,
 		}
 
@@ -111,7 +114,7 @@ const Editor = (props: iEditor) => {
 	/**
 	 * 
 	 */
-	const buildDot: iPersistentStorage['buildDotFn'] = (e: MouseEvent<HTMLImageElement>) => (productId: iDot['productId'] | null) => {
+	const buildDot: iPersistentStorage['buildDotFn'] = (e: MouseEvent<HTMLImageElement>) => (product_id: iDot['product_id'] | null) => {
 		const [x, y] = !persistentStorage.current.updatingDot
 			? getClickXY(e)
 			: [
@@ -123,14 +126,14 @@ const Editor = (props: iEditor) => {
 			const foundDot = dots.find(d => d.id === persistentStorage.current?.updatingDot?.id)
 			const dot = {
 				...foundDot,
-				productId
+				product_id
 			}
 			persistentStorage.current.updatingDot = null
 			
 			setDotAttribute(dot as iDot)
 
-		} else if (productId) {
-			const dot = createNewDot(x, y, productId)
+		} else if (product_id) {
+			const dot = createNewDot(x, y, product_id)
 			setDotAttribute(dot)
 			setAddingDot(false)
 		}
@@ -159,7 +162,7 @@ const Editor = (props: iEditor) => {
 		 * A util to remove any dots without a product.
 		 */
 		const cleanUpDots = () => {
-			const nextDots = dots.filter(dot => dot?.productId)
+			const nextDots = dots.filter(dot => dot?.product_id)
 	
 			setAttributes({
 				dots: nextDots
@@ -182,24 +185,21 @@ const Editor = (props: iEditor) => {
 
 	/**
 	 * Event handler for the media select from the WordPress add media modal.
-	 * 
-	 * @param {object} media 
 	 */
-	const handleOnSelectMedia = (media) => {
+	const handleOnSelectMedia = (media: iFeaturedMedia) => {
 		const { id } = media
 
 		setCurrentMedia(media)
-
-		useDispatch('core/editor').editPost({ featured_media: id })
+		
+		editPost({ featured_media: id })
+		unlockPostSaving()
 	}
 
 	/**
 	 * Event handler for selecting a search result. In this case, a WooCommerce product.
 	 * ReplacingId is used to know if a dot exist and the product is being replaced.
-	 * 
-	 * @param {{id: number}} id
 	 */
-	const handleOnSearchSelect = ({ id }) => {
+	const handleOnSearchSelect = ({ id }: iFeaturedMedia) => {
 		const next = nextBuildStep() as TAddDotFnStep2
 		persistentStorage.current.buildDotFn = next(id)
 	}
@@ -297,7 +297,7 @@ const Editor = (props: iEditor) => {
 							{
 								addingDot && <>
 									<Notice status="info" isDismissible={false}>
-										{ __("Click on the image to where dot should be located.", TEXT_DOMAIN) }
+										{ __("Click on the image where the dot should be located.", TEXT_DOMAIN) }
 									</Notice>
 								</>
 									

@@ -26,8 +26,8 @@ $shoppable_image_media_padding_bottom = ( ( $shoppable_image_media_height - $sho
 
 ?>
 
-<div>
-	<div class="shpimg shpimg_id--<?php echo esc_attr( $shoppable_image_media_id ); ?>" data-shpimg="">
+
+<div class="shpimg shpimg_id--<?php echo esc_attr( $shoppable_image_post_id ); ?>" data-shpimg="">
 		<div class="shpimg__image">
 			<span class="shpimg__aspect" style="padding-bottom: <?php echo esc_attr( $shoppable_image_media_padding_bottom ); ?>%">
 				<?php
@@ -47,7 +47,7 @@ $shoppable_image_media_padding_bottom = ( ( $shoppable_image_media_height - $sho
 					foreach ( $dots as $key => $d ) {
 						$dot              = (object) $d;
 						$dot_id           = property_exists( $dot, 'id' ) ? $dot->id : null;
-						$product_id       = property_exists( $dot, 'producd_id' ) ? $dot->producd_id : null;
+						$product_id       = property_exists( $dot, 'product_id' ) ? $dot->product_id : null;
 						$x_pos            = property_exists( $dot, 'x' ) ? floatval( $dot->x ) * 100 : 0;
 						$y_pos            = property_exists( $dot, 'y' ) ? floatval( $dot->y ) * 100 : 0;
 						$show_description = property_exists( $dot, 'show_description' ) ? $dot->show_description : false;
@@ -98,48 +98,48 @@ $shoppable_image_media_padding_bottom = ( ( $shoppable_image_media_height - $sho
 								<div data-xpos="<?php echo esc_attr( $x_pos ); ?>" data-ypos="<?php echo esc_attr( $y_pos ); ?>" class="shpimg__tooltip">
 						
 								<div class="shpimg__tooltip--content<?php echo esc_attr( $show_image_class ); ?>">
-									<?php
-										if ( $show_image ) {
-											?>
-												<div class="shpimg__tooltip--image">
-													<a class="shpimg__tooltip--link" href="<?php echo esc_url( $product_link ); ?>">
-														<?php echo esc_html( $image ); ?>
-													</a>
-												</div>
-											<?php
-										}
-									?>
-
+					
+									<div class="shpimg__tooltip--image">
+										<a class="shpimg__tooltip--link" href="<?php echo esc_url( $product_link ); ?>">
+											<?php echo wp_kses_post( $image ); ?>
+										</a>
+									</div>
+						
 									<div class="shpimg__tooltip--name">
 										<a class="shpimg__tooltip--link" href="<?php echo esc_attr( $product_link ); ?>">
 											<?php echo esc_attr( $product_name ); ?>
 										</a>
 									</div>
 
-									<div class="shopimg__tooltip--desc">
-										<?php echo esc_attr( $sku ); ?>
+									<div class="shopimg__tooltip--sku">
+										<span><?php echo __('SKU:&nbsp;', 'wpplugz'); ?></span>
+										<span><?php echo esc_attr( $sku ); ?></span>
 									</div>
+
+									<div class="shpimg__tooltip--price">
+										<?php echo wp_kses_post( $price ); ?>
+									</div>
+									
+								</div>
+								
+								<div class="shpimg_tooltip--footer">
 
 									<div class="shopimg__tooltip--desc">
 										<?php echo esc_html( $short_desc ); ?>
 									</div>
 
-									<div class="shpimg__tooltip--price">
-										<?php echo esc_html( $price ); ?>
-									</div>
-
 									<div class="shpimg__tooltip--cart">
 										<?php woocommerce_template_single_add_to_cart(); ?>
 									</div>
-									
+
 								</div>
+			
 							</li>
 						<?php
 					}
 				} // End if $dots. ?>
 			</ul>
 		</div>
-	</div>
 </div>
 
 <script>

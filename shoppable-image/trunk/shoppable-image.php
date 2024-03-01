@@ -37,3 +37,14 @@ function wpplugz_shoppable_image_activate() {
 		ShoppableImage::instance()->init();
 }
 add_action( 'plugins_loaded', 'wpplugz_shoppable_image_activate' );
+
+
+if ( ! function_exists('write_log')) {
+	function write_log ( $log )  {
+		 if ( is_array( $log ) || is_object( $log ) ) {
+				error_log( print_r( $log, true ) );
+		 } else {
+				error_log( $log );
+		 }
+	}
+}

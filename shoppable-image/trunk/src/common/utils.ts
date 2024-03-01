@@ -75,8 +75,9 @@ export const parseFor = (raw: string | undefined, attr: string | undefined, all 
       return parsed
     
     if (parsed[0]) {
-      const attrs = parsed[0]['attr']
-      if (attr in attrs)
+      const attrs = parsed[0]['attrs']
+
+      if (attrs && attr in attrs)
         return attrs[attr]
     }
 

@@ -4,8 +4,8 @@ import { getPostMediaId, getPostRenderedTitle } from 'common/utils'
 
 interface iPopoverCardProps {
 	id: number
-	onRemove: () => {}
-	onChange: () => {}
+	onRemove: () => void
+	onChange: () => void
 	editable: boolean
 }
 

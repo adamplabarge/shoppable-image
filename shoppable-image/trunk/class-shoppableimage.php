@@ -32,6 +32,14 @@ class ShoppableImage {
 	protected static $instance = null;
 
 	/**
+	 * The Shoppable Image Post Type Name
+	 * 
+	 * @var string
+	 * @since 1.0.0
+	 */
+	private $SHOPPABLE_IMAGE_POST_TYPE = 'shoppable_image';
+
+	/**
 	 * Main WooCommerce Instance.
 	 *
 	 * Ensures only one instance of WooCommerce is loaded or can be loaded.
@@ -73,6 +81,21 @@ class ShoppableImage {
 
 		// Remove blocks from admin.
 		add_filter( 'allowed_block_types_all', array( $this, 'remove_blocks_type' ), 25, 2 );
+
+		// Remove featured image from shoppable-image post.
+		add_filter( 'post_thumbnail_html', array($this, 'remove_shoppable_image_featured_image'), 10, 3);
+	}
+
+	/**
+	 * Remove the featured image for the shoppable image post, as the featured image
+	 * is used in the content area.
+	 * 
+	 * @since 1.0.0
+	 */
+	public function remove_shoppable_image_featured_image( $html, $post_id ) {
+		$is_shoppable_image_post = $this->get_is_shoppable_image_post($post_id);
+
+		return is_single() && $is_shoppable_image_post ? '' : $html;
 	}
 
 	/**
@@ -121,7 +144,7 @@ class ShoppableImage {
 	public function force_featured_image( $post_id ) {
 		$body = file_get_contents( 'php://input' );
 		$json = json_decode( sanitize_text_field( $body ) );
-
+		
 		if ( null !== $json && property_exists( $json, 'featured_media' ) ) {
 			set_post_thumbnail( $post_id, $json->featured_media );
 		}
@@ -174,58 +197,124 @@ class ShoppableImage {
 	}
 
 	/**
+	 * Check is current post, or post by id, is a shoppable-image post type.
+	 * 
+	 * @since 1.0.0
+	 * 
+	 * @param int $id A WordPress post Id.
+	 * @return bool
+	 */
+	private function get_is_shoppable_image_post( $id = false ) {
+		$postType = $id ? get_post_type($id) : get_post_type(get_the_ID());
+
+		return $postType == $this->SHOPPABLE_IMAGE_POST_TYPE;
+	}
+
+	/**
+	 * Get the shoppable image post id.
+	 * 
+	 * @since 1.0.0
+	 * 
+	 * @param $block_attributes	The post blost attributes.
+	 * @return int
+	 */
+	private function get_shoppable_image_post_id($block_attributes) {
+		$attributes = (object) $block_attributes;
+
+		$alternative_id = $this->get_is_shoppable_image_post() ? get_the_ID() : 0;
+		
+		$id = (int) property_exists( $attributes, 'shoppable_image_post_id' ) 
+			? $attributes->shoppable_image_post_id 
+			: $alternative_id;
+
+		return $id;
+	}
+
+	/**
+	 * Gets the post block template data.
+	 * 
+	 * @since 1.0.0
+	 * 
+	 * @param object $shoppable_image_post_id The block attributes object.
+	 * @return array Block data. 
+	 */
+	private function get_shoppable_image_post_blocks( $shoppable_image_post_id ) {
+
+		// Make sure the Shoppable Image post actually exists.
+		$shoppable_image_post = get_post( $shoppable_image_post_id );
+
+		// If the post doesn't actually exist, bail.
+		if ( $shoppable_image_post ) {
+		
+			// If there are Shoppable Image blocks in post_content, array $blocks will have length.
+			$blocks = (array) $this->find_blocks( parse_blocks( $shoppable_image_post->post_content ) );
+		
+			if ( is_array( $blocks )) {
+				return $blocks;
+			}
+		}
+		
+		return array();
+	}
+
+	/**
+	 * Get the block attributes.
+	 * 
+	 * @since 1.0.0
+	 * 
+	 * @param $blocks 	The blocks from the post content.
+	 * @return array 		The block attributes array.
+	 */
+	private function get_the_block_attributes( $blocks ) {
+		// There has to be a better way to do all this type safety checking!
+		$block = (array) array_key_exists( 0, $blocks ) ? ( null === $blocks[0] ? array() : $blocks[0] ) : array();
+			
+		// Get the attributes from the block.
+		$block_attributes = (array) array_key_exists( 'attrs', $block ) ? $block['attrs'] : array();
+
+		return $block_attributes;
+	}
+
+	/**
 	 * This handls the php template rendering of the shoppable image block.
 	 * What is rendered on the front-end of the post using the block.
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param array  $block_attributes From the block.
-	 * @param string $content               Output of render content.
-	 * @return string
+	 * @param array  $block_attributes 	From the block.
+	 * @param string $content           Output of render content.
+	 * @return string 									The $content or template $output+$content.
 	 */
 	public function render_callback_dynamic( $block_attributes, $content ) {
 
-		$attributes = (object) $block_attributes;
-		$shoppable_image_post_id    = (int) property_exists( $attributes, 'shoppable_image_post_id' ) ? $attributes->shoppable_image_post_id : 0;
+		// The $shoppable_image_post_id is used in the 'templates/shoppable-image.php'
+		$shoppable_image_post_id = $this->get_shoppable_image_post_id($block_attributes);
 
-		if ( $shoppable_image_post_id ) {
+		// Gutenberg block data from the shoppable image post
+		$blocks = $this->get_shoppable_image_post_blocks($shoppable_image_post_id);
 
-			// Make sure the Shoppable Image post actually exists.
-			$shoppable_image_post = get_post( $shoppable_image_post_id );
+		// This is used by 'templates/shoppable-image.php'
+		$block_attributes = array();
 
-			// If the post doesn't actually exist, bail.
-			if ( ! $shoppable_image_post ) {
-				return '';
-			}
-
-			// If there are Shoppable Image blocks in post_content, array $blocks will have length.
-			$blocks = (array) $this->find_blocks( parse_blocks( $shoppable_image_post->post_content ) );
-
-			// If Shoppable Image blocks are found.
-			if ( is_array( $blocks ) && count( $blocks ) !== 0 ) {
-				// There has to be a better way to do all this type safety checking!
-				$block = (array) array_key_exists( 0, $blocks ) ? ( null === $blocks[0] ? array() : $blocks[0] ) : array();
-
-				// Get the attributes from the block, this is used by the render template.
-				$block_attributes = (array) array_key_exists( 'attrs', $block ) ? $block['attrs'] : $block_attributes;
-			} else {
-				return '';
-			}
-
-			// Capture the template output.
-			ob_start();
-			include 'templates/shoppable-image.php';
-			$output = ob_get_clean();
-
-			if ( '' === $output ) {
-				$output = $content;
-			}
-
-			return $output;
+		// If Shoppable Image blocks are found.
+		if ( count( $blocks ) !== 0 ) {
+			$block_attributes = $this->get_the_block_attributes( $blocks );
+		} else {
+			return $content;
 		}
 
-		// If there is no Shoppable Image post, return empty.
-		return '';
+		// Capture the template output.
+		ob_start();
+		
+		include 'templates/shoppable-image.php';
+		
+		$output = ob_get_clean();
+		
+		if ( '' === $output ) {
+			$output = $content;
+		}
+		
+		return $output;
 	}
 
 	/**
@@ -294,7 +383,7 @@ class ShoppableImage {
 			),
 		);
 
-		register_post_type( 'shoppable_image', $args );
+		register_post_type( $this->SHOPPABLE_IMAGE_POST_TYPE, $args );
 	}
 
 	/**
