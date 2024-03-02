@@ -289,10 +289,10 @@ class ShoppableImage {
 	 * @return string 									The $content or template $output+$content.
 	 */
 	public function render_callback_dynamic( $selector_block_attributes, $content ) {
-		// The $shoppable_image_post_id is used in the 'templates/shoppable-image.php'
+		// The $shoppable_image_post_id is used in the 'templates/shoppable-image.php'.
 		$shoppable_image_post_id = $this->get_shoppable_image_post_id($selector_block_attributes);
 
-		// Gutenberg block data from the shoppable image post
+		// Gutenberg block data from the shoppable image post.
 		$blocks = $this->get_shoppable_image_post_blocks($shoppable_image_post_id);
 
 		// If Shoppable Image blocks are found.
@@ -314,11 +314,9 @@ class ShoppableImage {
 				
 				return $output;
 			}
-
-
-		} else {
-			return $content;
-		}
+		} 
+		
+		return $content;
 	}
 
 	/**
