@@ -284,40 +284,41 @@ class ShoppableImage {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param array  $block_attributes 	From the block.
+	 * @param array  $block_attributes 	From the Selector block.
 	 * @param string $content           Output of render content.
 	 * @return string 									The $content or template $output+$content.
 	 */
-	public function render_callback_dynamic( $block_attributes, $content ) {
-
+	public function render_callback_dynamic( $selector_block_attributes, $content ) {
 		// The $shoppable_image_post_id is used in the 'templates/shoppable-image.php'
-		$shoppable_image_post_id = $this->get_shoppable_image_post_id($block_attributes);
+		$shoppable_image_post_id = $this->get_shoppable_image_post_id($selector_block_attributes);
 
 		// Gutenberg block data from the shoppable image post
 		$blocks = $this->get_shoppable_image_post_blocks($shoppable_image_post_id);
 
-		// This is used by 'templates/shoppable-image.php'
-		$block_attributes = array();
-
 		// If Shoppable Image blocks are found.
 		if ( count( $blocks ) !== 0 ) {
-			$block_attributes = $this->get_the_block_attributes( $blocks );
+			// This is used in the 'templates/shoppable-image.php' file
+			$editor_block_attributes = $this->get_the_block_attributes( $blocks );
+
+			if ( is_array( $editor_block_attributes ) ) {
+				// Capture the template output.
+				ob_start();
+				
+				include 'templates/shoppable-image.php';
+				
+				$output = ob_get_clean();
+				
+				if ( '' === $output ) {
+					$output = $content;
+				}
+				
+				return $output;
+			}
+
+
 		} else {
 			return $content;
 		}
-
-		// Capture the template output.
-		ob_start();
-		
-		include 'templates/shoppable-image.php';
-		
-		$output = ob_get_clean();
-		
-		if ( '' === $output ) {
-			$output = $content;
-		}
-		
-		return $output;
 	}
 
 	/**

@@ -4,8 +4,11 @@ window.WPPlugzShoppableImage = (function () {
 	const UPDATE_TOOLTIP_DEBOUNCE_TIME = 250;
 
 	const utils = {
+		getContexts() {
+			return Array.from(document.querySelectorAll(".shpimg"));
+		},
 		getContextsElementsByClassName(contexts, className) {
-			return Array.from(contexts).reduce((acc, curr) => {
+			return contexts.reduce((acc, curr) => {
 				return [...acc, ...Array.from(curr.getElementsByClassName(className))]
 			}, [])
 		},
@@ -22,31 +25,13 @@ window.WPPlugzShoppableImage = (function () {
 				navigator.maxTouchPoints > 0 ||
 				navigator.msMaxTouchPoints > 0
 			);
-		}
+		},
 	};
 
-	const dom = {
-		contexts: null,
-		tooltips: null,
-		dots: null,
-		dotWraps: null,
-		hasContexts() {
-			return this.contexts && this.contexts.length > 0;
-		},
-		init() {
-			this.contexts = document.querySelectorAll(".shpimg");
-
-			if (this.hasContexts()) {
-				this.tooltips = utils.getContextsElementsByClassName(this.contexts, "shpimg__tooltip");
-				this.dotWraps = utils.getContextsElementsByClassName(this.contexts, "shpimg__dot-wrap");
-				this.dots = utils.getContextsElementsByClassName(this.contexts, "shpimg__dot");
-			}
-		}
-	}
-
 	const common = {
-		updateTooltipWidth: utils.debounce(function () {
-			dom.contexts.forEach(function (context) {
+		contexts: [],
+		updateTooltipWidth () {
+			this.contexts.forEach((context) => {
 				const imgWidth = context.offsetWidth;
 
 				// Calc half imgWidth width to use for min tooltipWidth in clamp
@@ -101,7 +86,7 @@ window.WPPlugzShoppableImage = (function () {
 						"translate(" + translateX + ", " + translateY + ")";
 				});
 			});
-		}, UPDATE_TOOLTIP_DEBOUNCE_TIME),
+		},
 		handleWooCommerceResetVariations() {
 			// WooCommerce sets an inline visibility:visible to a.reset_variations - the 'clear' link -  once an attribute is selected for a variable product. If the user closes the tooltip a.reset_variations retains visibility:visible. Though not actually visible on screen, this visibility triggers the hover for the tooltip when the mouse hovers where the 'clear' link would appear in the tooltip, opening the tooltip when the mouse is not over the dot. This watches for any a.reset_variations that changes to visibility:visible and changes it to visibility:inherit.
 			const resetVariations = document.querySelectorAll("a.reset_variations");
@@ -123,16 +108,19 @@ window.WPPlugzShoppableImage = (function () {
 		addEventListeners() {
 			window.addEventListener("resize", this.updateTooltipWidth);
 		},
-		init() {
-			this.updateTooltipWidth();
+		init(contexts) {
+			this.contexts = contexts
+			utils.debounce(this.updateTooltipWidth(), UPDATE_TOOLTIP_DEBOUNCE_TIME);
 			this.addEventListeners();
 			this.handleWooCommerceResetVariations();
 		},
 	};
 
 	const touchDevice = {
+		dots: null,
+		contexts: [],
 		preventDotClick() {
-			dom.dots.forEach(function (element) {
+			this.dots.forEach(function (element) {
 				element.addEventListener(
 					"click",
 					function (e) {
@@ -169,7 +157,7 @@ window.WPPlugzShoppableImage = (function () {
 				});
 			}
 
-			dom.dots.forEach(function (dot) {
+			this.dots.forEach(function (dot) {
 				dot.addEventListener("click", function (e) {
 					e.stopPropagation();
 					const $_this = $(this)
@@ -190,16 +178,41 @@ window.WPPlugzShoppableImage = (function () {
 				});
 			});
 		},
-		init() {
+		closeTooltipExternalClick() {
+			// If the user clicks anywhere outside the currently active tooltip, close it
+			// by removing shpimg__dot-wrap--active
+			document.addEventListener("mouseup", (e) => {
+				const isTargetInsideTooltip = Boolean(
+					this.dotWraps.some((wrap) => wrap.contains(e.target))
+				);
+
+				if (!isTargetInsideTooltip) {
+					this.dotWraps.forEach(function (wrap) {
+						wrap.classList.remove("shpimg__dot-wrap--active");
+					});
+					this.tooltips.forEach(function (tooltip) {
+						tooltip.style.cssText = "";
+					});
+				}
+			});
+		},
+		init(contexts) {
+			this.contexts = contexts
+			this.dots = utils.getContextsElementsByClassName(contexts, 'shpimg__dot')
+			this.dotWraps = utils.getContextsElementsByClassName(contexts, 'shpimg__dot-wrap')
+			this.tooltips = utils.getContextsElementsByClassName(contexts, 'shpimg__tooltip')
 			this.activeClickToggleBehavior();
+			this.closeTooltipExternalClick();
 			this.preventDotClick();
 		},
 	};
 
 	const desktop = {
+		dotWraps: null,
+		contexts: [],
 		activeHoverToggleBehavior() {
 			// Control toggle on desktop
-			Array.from(dom.dotWraps).forEach(function (wrap) {
+			Array.from(this.dotWraps).forEach(function (wrap) {
 				
 				wrap.addEventListener("mouseenter", function () {
 					wrap.classList.add("shpimg__dot-wrap--active");
@@ -229,46 +242,29 @@ window.WPPlugzShoppableImage = (function () {
 				});
 			});
 		},
-		closeTooltipExternalClick() {
-			// If the user clicks anywhere outside the currently active tooltip, close it
-			// by removing shpimg__dot-wrap--active
-			document.addEventListener("mouseup", function (e) {
-				const isTargetInsideTooltip = Boolean(
-					dom.dotWraps.some((wrap) => wrap.contains(e.target))
-				);
-
-				if (!isTargetInsideTooltip) {
-					dom.dotWraps.forEach(function (wrap) {
-						wrap.classList.remove("shpimg__dot-wrap--active");
-					});
-					dom.tooltips.forEach(function (tooltip) {
-						tooltip.style.cssText = "";
-					});
-				}
-			});
-		},
-		init() {
+		init(contexts) {
+			this.contexts = contexts
+			this.dotWraps = utils.getContextsElementsByClassName(contexts, 'shpimg__dot-wrap')
 			this.activeHoverToggleBehavior();
-			this.closeTooltipExternalClick();
 			this.selectElementBehavior();
 		},
 	};
 
+	function init () {
+		const contexts = utils.getContexts()
+		if (contexts.length > 0) {
+			common.init(contexts);
+			if (utils.isTouchEnabled()) {
+				touchDevice.init(contexts);
+			} else {
+				desktop.init(contexts);
+			}
+		}
+	};
+
 	return {
 		version: VERSION,
-		init() {
-			dom.init();
-
-			if (dom.hasContexts()) {
-				common.init();
-
-				if (utils.isTouchEnabled()) {
-					touchDevice.init();
-				} else {
-					desktop.init();
-				}
-			}
-		},
+		init: init
 	};
 })();
 (function () {

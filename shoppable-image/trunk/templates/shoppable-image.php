@@ -40,7 +40,7 @@ $shoppable_image_media_padding_bottom = ( ( $shoppable_image_media_height - $sho
 			<ul>
 				<?php
 					// Get dots array to process in loop.
-					$dots = array_key_exists( 'dots', $block_attributes ) ? $block_attributes['dots'] : null;
+					$dots = array_key_exists( 'dots', $editor_block_attributes ) ? $editor_block_attributes['dots'] : null;
 
 				if ( $dots ) {
 
