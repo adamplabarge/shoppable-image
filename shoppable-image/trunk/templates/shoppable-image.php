@@ -141,12 +141,3 @@ $shoppable_image_media_padding_bottom = ( ( $shoppable_image_media_height - $sho
 			</ul>
 		</div>
 </div>
-
-<script>
-  (function ($) {
-		// Initialize the Shoppable Image front-end.
-		$(document).ready(function () {
-			WPPlugzShoppableImage.init(<?php echo $shoppable_image_post_id; ?>);
-		})
-  })(jQuery)
-</script>

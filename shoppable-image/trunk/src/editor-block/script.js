@@ -1,253 +1,279 @@
 window.WPPlugzShoppableImage = (function () {
 	const VERSION = "1.0.0";
+
 	const UPDATE_TOOLTIP_DEBOUNCE_TIME = 250;
 
-	// Debounce
-	function debounce(fn, ms) {
-		let timeout;
-		return function () {
-			clearTimeout(timeout);
-			timeout = setTimeout(() => fn.apply(this, arguments), ms);
-		};
+	const utils = {
+		getContextsElementsByClassName(contexts, className) {
+			return Array.from(contexts).reduce((acc, curr) => {
+				return [...acc, ...Array.from(curr.getElementsByClassName(className))]
+			}, [])
+		},
+		debounce(fn, ms) {
+			let timeout;
+			return function () {
+				clearTimeout(timeout);
+				timeout = setTimeout(() => fn.apply(this, arguments), ms);
+			};
+		},
+		isTouchEnabled() {
+			return (
+				"ontouchstart" in window ||
+				navigator.maxTouchPoints > 0 ||
+				navigator.msMaxTouchPoints > 0
+			);
+		}
+	};
+
+	const dom = {
+		contexts: null,
+		tooltips: null,
+		dots: null,
+		dotWraps: null,
+		hasContexts() {
+			return this.contexts && this.contexts.length > 0;
+		},
+		init() {
+			this.contexts = document.querySelectorAll(".shpimg");
+
+			if (this.hasContexts()) {
+				this.tooltips = utils.getContextsElementsByClassName(this.contexts, "shpimg__tooltip");
+				this.dotWraps = utils.getContextsElementsByClassName(this.contexts, "shpimg__dot-wrap");
+				this.dots = utils.getContextsElementsByClassName(this.contexts, "shpimg__dot");
+			}
+		}
 	}
 
-	// Todo: change to getIsOutSideViewPort()
-	// return { top: bool, right: bool, bottom: bool, left: bool }
-	// https://github.com/adamplabarge/shoppable-image/issues/1
-	function getIsAboveViewPort(el) {
-		const rect = el.getBoundingClientRect();
-		return rect.top >= 0;
-	}
+	const common = {
+		updateTooltipWidth: utils.debounce(function () {
+			dom.contexts.forEach(function (context) {
+				const imgWidth = context.offsetWidth;
 
-	// Check if touchscreen - checking by User Agent isn't reliable
-	function isTouchEnabled() {
-		return (
-			"ontouchstart" in window ||
-			navigator.maxTouchPoints > 0 ||
-			navigator.msMaxTouchPoints > 0
-		);
-	}
+				// Calc half imgWidth width to use for min tooltipWidth in clamp
+				const halfWidth = imgWidth / 2;
 
-	// Calculate width of tooltip
-	const updateTooltipWidth = debounce(function () {
-		// Get all shpimg elements on the page
-		const shpimgs = document.querySelectorAll(".shpimg");
+				// Get each tooltip inside the shpimg
+				const shpimgTooltips = context.querySelectorAll(".shpimg__tooltip");
 
-		shpimgs.forEach(function (shpimg) {
-			const imgWidth = shpimg.offsetWidth;
+				shpimgTooltips.forEach(function (tooltip) {
+					// Get xPos and yPos from tooltip data attribute data-xPos
+					const xPos = parseInt(tooltip.getAttribute("data-xpos"), 10);
+					const yPos = parseInt(tooltip.getAttribute("data-ypos"), 10);
 
-			// Calc half imgWidth width to use for min tooltipWidth in clamp
-			const halfWidth = imgWidth / 2;
+					// Calc preferred tooltipWidth
+					let tooltipWidth = imgWidth - imgWidth * (xPos / 100);
 
-			// Get each tooltip inside the shpimg
-			const shpimgTooltips = shpimg.querySelectorAll(".shpimg__tooltip");
+					// Override tooltipWidth if xPos > 50 - single equation won't work for all xPos values
+					if (xPos > 50) {
+						tooltipWidth = imgWidth * (xPos / 100);
+					}
+					tooltipWidth = 0.8 * imgWidth;
 
-			shpimgTooltips.forEach(function (tooltip) {
-				// Get xPos and yPos from tooltip data attribute data-xPos
-				const xPos = parseInt(tooltip.getAttribute("data-xpos"), 10);
-				const yPos = parseInt(tooltip.getAttribute("data-ypos"), 10);
+					// Set width to clamp for min, preferred, and max tooltipWidth
+					tooltip.style.width =
+						"clamp(calc(" +
+						halfWidth +
+						"px - 1.5rem), calc(" +
+						tooltipWidth +
+						"px - 1.5rem), 350px)";
 
-				// Calc preferred tooltipWidth
-				let tooltipWidth = imgWidth - imgWidth * (xPos / 100);
+					// Get dot % distance from left or right
+					if (xPos > 50) {
+						xPosPcnt = (xPos / imgWidth) * 100;
+					}
 
-				// Override tooltipWidth if xPos > 50 - single equation won't work for all xPos values
-				if (xPos > 50) {
-					tooltipWidth = imgWidth * (xPos / 100);
-				}
-				tooltipWidth = 0.8 * imgWidth;
+					// Set transform translate based on dot position
+					let translateX = "-" + xPos + "%";
 
-				// Set width to clamp for min, preferred, and max tooltipWidth
-				tooltip.style.width =
-					"clamp(calc(" +
-					halfWidth +
-					"px - 1.5rem), calc(" +
-					tooltipWidth +
-					"px - 1.5rem), 350px)";
+					if (xPos < 10) {
+						translateX = "0%";
+					} else if (xPos > 90) {
+						translateX = "-100%";
+					}
 
-				// Get dot % distance from left or right
-				if (xPos > 50) {
-					xPosPcnt = (xPos / imgWidth) * 100;
-				}
+					let translateY = "1.2rem";
 
-				// Set transform translate based on dot position
-				let translateX = "-" + xPos + "%";
+					if (yPos > 50) {
+						translateY = "calc(-100% - 1.2rem)";
+					}
 
-				if (xPos < 10) {
-					translateX = "0%";
-				} else if (xPos > 90) {
-					translateX = "-100%";
-				}
-
-				let translateY = "1.2rem";
-
-				if (yPos > 50) {
-					translateY = "calc(-100% - 1.2rem)";
-				}
-
-				tooltip.style.transform =
-					"translate(" + translateX + ", " + translateY + ")";
+					tooltip.style.transform =
+						"translate(" + translateX + ", " + translateY + ")";
+				});
 			});
-		});
-	}, UPDATE_TOOLTIP_DEBOUNCE_TIME);
+		}, UPDATE_TOOLTIP_DEBOUNCE_TIME),
+		addEventListeners() {
+			window.addEventListener("resize", this.updateTooltipWidth);
+		},
+		handleWooCommerceResetVariations() {
+			// WooCommerce sets an inline visibility:visible to a.reset_variations - the 'clear' link -  once an attribute is selected for a variable product. If the user closes the tooltip a.reset_variations retains visibility:visible. Though not actually visible on screen, this visibility triggers the hover for the tooltip when the mouse hovers where the 'clear' link would appear in the tooltip, opening the tooltip when the mouse is not over the dot. This watches for any a.reset_variations that changes to visibility:visible and changes it to visibility:inherit.
+			const resetVariations = document.querySelectorAll("a.reset_variations");
+			resetVariations.forEach((resetVariation) => {
+				const observer = new MutationObserver((mutations) => {
+					mutations.forEach((mutation) => {
+						if (mutation.attributeName === "style") {
+							const visibility = resetVariation.style.visibility;
 
-	function addEventListeners() {
-		window.addEventListener("resize", updateTooltipWidth);
-	}
+							if (visibility === "visible") {
+								resetVariation.style.visibility = "inherit";
+							}
+						}
+					});
+				});
+				observer.observe(resetVariation, { attributes: true });
+			});
+		},
+		init() {
+			this.updateTooltipWidth();
+			this.addEventListeners();
+			this.handleWooCommerceResetVariations();
+		},
+	};
 
-	function initMobile() {
-		window.onload = function () {
-			const shpblImgDot = ".shpimg__dot";
+	const touchDevice = {
+		preventDotClick() {
+			dom.dots.forEach(function (element) {
+				element.addEventListener(
+					"click",
+					function (e) {
+						e.preventDefault();
+					},
+					false
+				);
+			});
+		},
+		activeClickToggleBehavior() {
+			function handleRemoveActiveClass(context) {
+				context
+					.parent(".shpimg__dot-wrap")
+					.classList.remove("shpimg__dot-wrap--active");
+				context.siblings(".shpimg__tooltip").style.cssText =
+					"opacity: 0; visibility: hidden;";
+			}
 
-			// Prevent href when on mobile
-			// https://github.com/adamplabarge/shoppable-image/issues/2
-			Array()
-				.slice.call(document.querySelectorAll(shpblImgDot))
-				.forEach(function (element, index) {
-					element.addEventListener(
-						"click",
-						function (e) {
-							e.preventDefault();
-						},
-						false
-					);
+			function handleAddActiveClass(context) {
+				document.querySelectorAll(".shpimg__dot-wrap").forEach(function (wrap) {
+					wrap.classList.remove("shpimg__dot-wrap--active");
 				});
 
-			// Control toggle on mobile through clicking the dot
-			jQuery(document).ready(function () {
-				const shpblImgWrap = ".shpimg__dot-wrap";
-				const shpblImgDot = ".shpimg__dot";
-				const shpblImgActive = "shpimg__dot-wrap--active";
-				const shpblToolTip = "shpimg__tooltip";
+				context
+					.parent(".shpimg__dot-wrap")
+					.classList.add("shpimg__dot-wrap--active");
+				context.siblings(".shpimg__tooltip").style.cssText =
+					"opacity: 1; visibility: visible;";
 
-				jQuery(shpblImgDot).click(function (e) {
+				const tooltip = context.parent().querySelector(".shpimg__tooltip");
+				tooltip.scrollIntoView({
+					behavior: "smooth",
+					block: "center",
+				});
+			}
+
+			dom.dots.forEach(function (dot) {
+				dot.addEventListener("click", function (e) {
 					e.stopPropagation();
+					const $_this = $(this)
 
-					const hasActiveClass = jQuery(this)
-						.parent(shpblImgWrap)
-						.hasClass(shpblImgActive);
-
-					const tooltips = jQuery(".shpimg__tooltip");
-					tooltips.css("opacity", "");
-					tooltips.css("visibility", "");
-
-					const handleRemoveActiveClass = () => {
-						jQuery(this).parent(shpblImgWrap).removeClass(shpblImgActive);
-						jQuery(this)
-							.siblings("." + shpblToolTip)
-							.css({
-								opacity: "0",
-								visibility: "hidden",
-							});
-					};
-
-					const handleAddActiveClass = () => {
-						jQuery(shpblImgWrap).removeClass(shpblImgActive);
-						jQuery(this).parent(shpblImgWrap).addClass(shpblImgActive);
-						jQuery(this)
-							.siblings("." + shpblToolTip)
-							.css({
-								opacity: "1",
-								visibility: "visible",
-							});
-
-						const tooltip = jQuery(this).parent().find(".shpimg__tooltip");
-
-						jQuery(tooltip).get(0).scrollIntoView({
-							behavior: "smooth",
-							block: "center",
-						});
-					};
+					const hasActiveClass = $_this
+						.parent(".shpimg__dot-wrap")
+						.classList.contains("shpimg__dot-wrap--active");
+					const tooltips = document.querySelectorAll(".shpimg__tooltip");
+					tooltips.forEach(function (tooltip) {
+						tooltip.style.cssText = "";
+					});
 
 					if (hasActiveClass) {
-						handleRemoveActiveClass();
+						handleRemoveActiveClass($_this);
 					} else {
-						handleAddActiveClass();
+						handleAddActiveClass($_this);
 					}
 				});
 			});
+		},
+		init() {
+			this.activeClickToggleBehavior();
+			this.preventDotClick();
+		},
+	};
 
-			// If user clicks anywhere outside the currently active tooltip, close it
+	const desktop = {
+		activeHoverToggleBehavior() {
+			// Control toggle on desktop
+			Array.from(dom.dotWraps).forEach(function (wrap) {
+				
+				wrap.addEventListener("mouseenter", function () {
+					wrap.classList.add("shpimg__dot-wrap--active");
+				});
+				wrap.addEventListener("mouseleave", function () {
+					wrap.classList.remove("shpimg__dot-wrap--active");
+				});
+			});
+		},
+		selectElementBehavior() {
+			// Get all select elements within .shpimg__dot-wrap
+			const selectElements = document.querySelectorAll(
+				".shpimg__dot-wrap select"
+			);
+
+			// Add mousedown event listener to each select element
+			selectElements.forEach((selectElement) => {
+				selectElement.addEventListener("mousedown", () => {
+					// Get non-direct parent element
+					const dotWrapElement = selectElement.closest(".shpimg__dot-wrap");
+
+					// Delay the class change slightly to ensure the console message appears
+					setTimeout(() => {
+						// Add .shpimg__dot-wrap--active class to dotWrapElement
+						dotWrapElement.classList.add("shpimg__dot-wrap--active");
+					}, 40);
+				});
+			});
+		},
+		closeTooltipExternalClick() {
+			// If the user clicks anywhere outside the currently active tooltip, close it
 			// by removing shpimg__dot-wrap--active
-			jQuery(document).mouseup(function (e) {
-				const shpimgs = jQuery(".shpimg__dot-wrap");
-				const isTargetInsideTooltip = Boolean(shpimgs.has(e.target).length);
+			document.addEventListener("mouseup", function (e) {
+				const isTargetInsideTooltip = Boolean(
+					dom.dotWraps.some((wrap) => wrap.contains(e.target))
+				);
 
 				if (!isTargetInsideTooltip) {
-					shpimgs.removeClass("shpimg__dot-wrap--active");
-					const tooltip = jQuery(".shpimg__tooltip");
-					tooltip.css("opacity", "");
-					tooltip.css("visibility", "");
+					dom.dotWraps.forEach(function (wrap) {
+						wrap.classList.remove("shpimg__dot-wrap--active");
+					});
+					dom.tooltips.forEach(function (tooltip) {
+						tooltip.style.cssText = "";
+					});
 				}
 			});
-		};
-	}
-
-	function initDesktop() {
-		// Control toggle on desktop
-		jQuery(".shpimg__dot-wrap").hover(
-			function () {
-				jQuery(this).addClass("shpimg__dot-wrap--active", 30);
-			},
-			function () {
-				jQuery(this).removeClass("shpimg__dot-wrap--active", 30);
-			}
-		);
-
-		// Get all select elements within .shpimg__dot-wrap
-		const selectElements = document.querySelectorAll(
-			".shpimg__dot-wrap select"
-		);
-
-		// Add mousedown event listener to each select element
-		selectElements.forEach((selectElement) => {
-			selectElement.addEventListener("mousedown", () => {
-				// Get non-direct parent element
-				const dotWrapElement = selectElement.closest(".shpimg__dot-wrap");
-
-				// Delay the class change slightly to ensure the console message appears
-				setTimeout(() => {
-					// Add .shpimg__dot-wrap--active class to dotWrapElement
-					dotWrapElement.classList.add("shpimg__dot-wrap--active");
-				}, 40);
-			});
-		});
-	}
-
-	function handleWooCommerceResetVariations() {
-		// WooCommerce sets an inline visibility:visible to a.reset_variations - the 'clear' link -  once an attribute is selected for a variable product. If the user closes the tooltip a.reset_variations retains visibility:visible. Though not actually visible on screen, this visibility triggers the hover for the tooltip when the mouse hovers where the 'clear' link would appear in the tooltip, opening the tooltip when the mouse is not over the dot. This watches for any a.reset_variations that changes to visibility:visible and changes it to visibility:inherit.
-		const resetVariations = document.querySelectorAll("a.reset_variations");
-		resetVariations.forEach((resetVariation) => {
-			const observer = new MutationObserver((mutations) => {
-				mutations.forEach((mutation) => {
-					if (mutation.attributeName === "style") {
-						const visibility = resetVariation.style.visibility;
-
-						if (visibility === "visible") {
-							resetVariation.style.visibility = "inherit";
-						}
-					}
-				});
-			});
-			observer.observe(resetVariation, { attributes: true });
-		});
-	}
-
-	function init() {
-		addEventListeners();
-
-		if (isTouchEnabled()) {
-			initMobile();
-		} else {
-			initDesktop();
-		}
-
-		updateTooltipWidth();
-
-		handleWooCommerceResetVariations();
-	}
+		},
+		init() {
+			this.activeHoverToggleBehavior();
+			this.closeTooltipExternalClick();
+			this.selectElementBehavior();
+		},
+	};
 
 	return {
-		init: init,
 		version: VERSION,
+		init() {
+			dom.init();
+
+			if (dom.hasContexts()) {
+				common.init();
+
+				if (utils.isTouchEnabled()) {
+					touchDevice.init();
+				} else {
+					desktop.init();
+				}
+			}
+		},
 	};
+})();
+(function () {
+	// Initialize the Shoppable Image front-end.
+	document.addEventListener("DOMContentLoaded", function () {
+		window.WPPlugzShoppableImage.init();
+	});
 })();
