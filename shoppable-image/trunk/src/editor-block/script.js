@@ -102,9 +102,6 @@ window.WPPlugzShoppableImage = (function () {
 				});
 			});
 		}, UPDATE_TOOLTIP_DEBOUNCE_TIME),
-		addEventListeners() {
-			window.addEventListener("resize", this.updateTooltipWidth);
-		},
 		handleWooCommerceResetVariations() {
 			// WooCommerce sets an inline visibility:visible to a.reset_variations - the 'clear' link -  once an attribute is selected for a variable product. If the user closes the tooltip a.reset_variations retains visibility:visible. Though not actually visible on screen, this visibility triggers the hover for the tooltip when the mouse hovers where the 'clear' link would appear in the tooltip, opening the tooltip when the mouse is not over the dot. This watches for any a.reset_variations that changes to visibility:visible and changes it to visibility:inherit.
 			const resetVariations = document.querySelectorAll("a.reset_variations");
@@ -122,6 +119,9 @@ window.WPPlugzShoppableImage = (function () {
 				});
 				observer.observe(resetVariation, { attributes: true });
 			});
+		},
+		addEventListeners() {
+			window.addEventListener("resize", this.updateTooltipWidth);
 		},
 		init() {
 			this.updateTooltipWidth();
