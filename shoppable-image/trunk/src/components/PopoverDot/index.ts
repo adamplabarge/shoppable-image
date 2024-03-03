@@ -1,3 +1,3 @@
-import PopoverDot from './PopoverDot'
+import PopoverDot from './PopoverDot';
 
-export default PopoverDot
+export default PopoverDot;

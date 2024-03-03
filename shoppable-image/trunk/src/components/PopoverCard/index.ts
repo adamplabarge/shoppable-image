@@ -1,3 +1,3 @@
-import PopoverCard from './PopoverCard'
+import PopoverCard from './PopoverCard';
 
-export default PopoverCard
+export default PopoverCard;

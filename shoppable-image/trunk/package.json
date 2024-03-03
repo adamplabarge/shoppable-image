@@ -24,7 +24,8 @@
 	},
 	"dependencies": {
 		"@types/axios": "^0.14.0",
-		"@wordpress/core-data": "^6.25.0"
+		"@wordpress/core-data": "^6.25.0",
+		"axios": "^1.6.7"
 	},
 	"files": [
 		"includes",

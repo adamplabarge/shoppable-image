@@ -1,54 +1,65 @@
-import { useState, useEffect, createContext } from 'react'
-import { useEntityRecords } from '@wordpress/core-data'
-import { getPostMedia } from 'common/utils'
-import { select } from '@wordpress/data'
-import { iPost, iPostTypeMedia } from 'common/types'
+import { useState, useEffect, createContext } from 'react';
+import { useEntityRecords } from '@wordpress/core-data';
+import { getPostMedia } from 'common/utils';
+import { select } from '@wordpress/data';
+import { iPost, iPostTypeMedia } from 'common/types';
 
 export interface iEditorContentProvider {
-	currentMedia: iPostTypeMedia | null
-	hasResolved: boolean
-	setCurrentMedia: (arg0: iPostTypeMedia | null) => void
+	currentMedia: iPostTypeMedia | null;
+	hasResolved: boolean;
+	setCurrentMedia: ( arg0: iPostTypeMedia | null ) => void;
 }
 
-export interface iUseEntityRecords extends Partial<iPost> {}
+export interface iUseEntityRecords extends Partial< iPost > {}
 
 /** */
-const EditorContext = createContext<iEditorContentProvider>({ currentMedia: null, hasResolved: false, setCurrentMedia() {
-	
-}, })
+const EditorContext = createContext< iEditorContentProvider >( {
+	currentMedia: null,
+	hasResolved: false,
+	setCurrentMedia() {},
+} );
 
-/** */
-const EditorProvider = ({ children }) => {
+/**
+ *
+ * @param root0
+ * @param root0.children
+ */
+const EditorProvider = ( { children } ) => {
+	const { id, status, type } = select( 'core/editor' ).getCurrentPost();
 
-  const { id, status, type } = select('core/editor').getCurrentPost()
-	
-	const { hasResolved, records } = useEntityRecords<iUseEntityRecords>( 'postType', type, { 
-		include: [ id ],
-		_embed: true,
-		status,
-	})
+	const { hasResolved, records } = useEntityRecords< iUseEntityRecords >(
+		'postType',
+		type,
+		{
+			include: [ id ],
+			_embed: true,
+			status,
+		}
+	);
 
-	const post = Array.isArray(records) && records.length ? records[0] : null
-	const media = post ? getPostMedia(post as iPostTypeMedia) : null
-	
-	const [currentMedia, setCurrentMedia] = useState<iPostTypeMedia | null>(media)
+	const post =
+		Array.isArray( records ) && records.length ? records[ 0 ] : null;
+	const media = post ? getPostMedia( post as iPostTypeMedia ) : null;
 
-  useEffect(() => {
-		if (media)
-			setCurrentMedia(media)
-	}, [media])
+	const [ currentMedia, setCurrentMedia ] = useState< iPostTypeMedia | null >(
+		media
+	);
 
-	const contextValue = { 
-		hasResolved, 
-		currentMedia, 
-		setCurrentMedia
-	}
+	useEffect( () => {
+		if ( media ) setCurrentMedia( media );
+	}, [ media ] );
 
-  return (
-    <EditorContext.Provider value={contextValue}>
-      {children}
-    </EditorContext.Provider>
-  )
-}
+	const contextValue = {
+		hasResolved,
+		currentMedia,
+		setCurrentMedia,
+	};
 
-export { EditorContext, EditorProvider }
+	return (
+		<EditorContext.Provider value={ contextValue }>
+			{ children }
+		</EditorContext.Provider>
+	);
+};
+
+export { EditorContext, EditorProvider };

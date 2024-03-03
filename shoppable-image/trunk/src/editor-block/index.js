@@ -1,33 +1,33 @@
-import { registerBlockType } from "@wordpress/blocks";
-import "./style.scss";
-import "./index.scss";
+import { registerBlockType } from '@wordpress/blocks';
+import './style.scss';
+import './index.scss';
 
-import Editor from "../components/Editor";
-import metadata from "./block.json";
+import Editor from '../components/Editor';
+import metadata from './block.json';
 
-registerBlockType(metadata.name, {
+registerBlockType( metadata.name, {
 	title: metadata.title,
 	attributes: {
 		dots: [
 			{
 				id: {
-					type: "number",
+					type: 'number',
 					default: 1,
 				},
 				product_id: {
-					type: "number",
+					type: 'number',
 					default: 0,
 				},
 				x: {
-					type: "number",
+					type: 'number',
 					default: 0,
 				},
 				y: {
-					type: "number",
+					type: 'number',
 					default: 0,
 				},
 			},
-		]
+		],
 	},
 	icon: {
 		src: (
@@ -37,4 +37,4 @@ registerBlockType(metadata.name, {
 		),
 	},
 	edit: Editor,
-});
+} );

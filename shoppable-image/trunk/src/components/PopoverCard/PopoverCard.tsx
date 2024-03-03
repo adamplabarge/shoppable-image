@@ -1,39 +1,38 @@
-import { getWpJson } from 'hooks/useFetch'
-import Card from 'components/Card'
-import { getPostMediaId, getPostRenderedTitle } from 'common/utils'
+import { getWpJson } from 'hooks/useFetch';
+import Card from 'components/Card';
+import { getPostMediaId, getPostRenderedTitle } from 'common/utils';
 
 interface iPopoverCardProps {
-	id: number
-	onRemove: () => void
-	onChange: () => void
-	editable: boolean
+	id: number;
+	onRemove: () => void;
+	onChange: () => void;
+	editable: boolean;
 }
 
-const PopoverCard = ({
+const PopoverCard = ( {
 	id = 0,
 	onRemove,
 	onChange,
-	editable = false
-}: iPopoverCardProps) => {
-
+	editable = false,
+}: iPopoverCardProps ) => {
 	const requestArguments = {
-		include: [id],
+		include: [ id ],
 		restBase: 'product',
-	}
+	};
 	// ToDo: Handle error path with non 200 status codes
-	const [results = []] = getWpJson({ start: true, ...requestArguments})
+	const [ results = [] ] = getWpJson( { start: true, ...requestArguments } );
 
-	if (results.length === 0)
-		return null
+	if ( results.length === 0 ) return null;
 
-	return <Card
-		mediaId={getPostMediaId(results[0])}
-		title={getPostRenderedTitle(results[0])}
-		onRemove={onRemove}
-		onChange={onChange}
-		editable={editable}
-	/> 
+	return (
+		<Card
+			mediaId={ getPostMediaId( results[ 0 ] ) }
+			title={ getPostRenderedTitle( results[ 0 ] ) }
+			onRemove={ onRemove }
+			onChange={ onChange }
+			editable={ editable }
+		/>
+	);
+};
 
-}
-
-export default PopoverCard
+export default PopoverCard;
