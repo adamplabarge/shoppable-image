@@ -2,9 +2,6 @@ import axios from 'axios';
 import { parse } from '@wordpress/block-serialization-default-parser';
 import { iPost, iPostTypeMedia, iFeaturedMedia } from 'common/types';
 
-/**
- * Makes a get request to the desired post type and builds the query string based on an object.
- */
 interface iGetPosts {
 	restBase: string | boolean;
 	per_page?: number;
@@ -16,8 +13,12 @@ interface iGetPosts {
 }
 
 type TPost = iPost;
-type T = /*unresolved*/ any;
+type T = any; // eslint-disable-line @typescript-eslint/no-explicit-any
 
+/**
+ * @param {boolean} restBase
+ * @returns
+ */
 export const getPosts = async ( {
 	restBase = false,
 	...args

@@ -76,6 +76,6 @@ export interface iDotStyle {
 
 /** */
 export interface iBlock {
-	attributes: any;
-	setAttributes: ( arg0: any ) => any;
+	attributes: any; // eslint-disable-line @typescript-eslint/no-explicit-any
+	setAttributes: ( arg0: any ) => any; // eslint-disable-line @typescript-eslint/no-explicit-any
 }
