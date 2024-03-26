@@ -52,6 +52,7 @@ const Media = ( { id = 0 }: iMediaProps ) => {
 					} }
 					className={ `wp-image-${ id } thumbnail` }
 					src={ media?.media_details?.sizes?.thumbnail?.source_url }
+					alt={ media?.alt_text }
 				/>
 			) }
 		</div>

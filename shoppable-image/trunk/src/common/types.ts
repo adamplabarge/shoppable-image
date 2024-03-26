@@ -56,6 +56,7 @@ export interface iPostTypeMedia {
 	url?: string;
 	media_details?: MediaDetails;
 	id: WPPostId;
+	alt_text?: string;
 }
 
 /** */

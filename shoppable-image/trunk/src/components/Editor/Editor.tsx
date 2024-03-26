@@ -14,7 +14,6 @@ import {
 	Notice,
 } from '@wordpress/components';
 import {
-	TEXT_DOMAIN,
 	ALLOWED_MEDIA_TYPES,
 	DOT,
 	WOO_COMMERCE_POST_TYPE,
@@ -97,7 +96,7 @@ const Editor = ( props: iEditor ) => {
 	const createNewDot = (
 		x: iDot[ 'x' ],
 		y: iDot[ 'y' ],
-		product_id: iDot[ 'product_id' ]
+		product_id: iDot[ 'product_id' ] // eslint-disable-line camelcase
 	) => {
 		const id = createDotIndex();
 
@@ -105,7 +104,7 @@ const Editor = ( props: iEditor ) => {
 			...DOT,
 			x,
 			y,
-			product_id,
+			product_id, // eslint-disable-line camelcase
 			id,
 		};
 
@@ -145,7 +144,9 @@ const Editor = ( props: iEditor ) => {
 	 */
 	const buildDot: iPersistentStorage[ 'buildDotFn' ] =
 		( e: MouseEvent< HTMLImageElement > ) =>
+		// eslint-disable-next-line camelcase
 		( product_id: iDot[ 'product_id' ] | null ) => {
+			// eslint-disable-line camelcase
 			const [ x, y ] = ! persistentStorage.current.updatingDot
 				? getClickXY( e )
 				: [
@@ -159,13 +160,16 @@ const Editor = ( props: iEditor ) => {
 				);
 				const dot = {
 					...foundDot,
-					product_id,
+					product_id, // eslint-disable-line camelcase
 				};
 				persistentStorage.current.updatingDot = null;
 
 				setDotAttribute( dot as iDot );
+
+				// eslint-disable-next-line camelcase
 			} else if ( product_id ) {
-				const dot = createNewDot( x, y, product_id );
+				// eslint-disable-line camelcase
+				const dot = createNewDot( x, y, product_id ); // eslint-disable-line camelcase
 				setDotAttribute( dot );
 				setAddingDot( false );
 			}
@@ -196,7 +200,7 @@ const Editor = ( props: iEditor ) => {
 	 * A util to remove any dots without a product.
 	 */
 	const cleanUpDots = () => {
-		const nextDots = dots.filter( ( dot ) => dot?.product_id );
+		const nextDots = dots.filter( ( dot ) => dot?.product_id ); // eslint-disable-line camelcase
 
 		setAttributes( {
 			dots: nextDots,
@@ -299,7 +303,7 @@ const Editor = ( props: iEditor ) => {
 	return (
 		<Placeholder
 			{ ...blockProps }
-			label={ __( 'Shoppable Image', TEXT_DOMAIN ) }
+			label={ __( 'Shoppable Image', 'shoppable-image' ) }
 		>
 			{ ! hasResolved && <Spinner /> }
 			{ ! currentMedia && hasResolved && (
@@ -311,7 +315,10 @@ const Editor = ( props: iEditor ) => {
 								allowedTypes={ ALLOWED_MEDIA_TYPES }
 								render={ ( { open } ) => (
 									<Button variant="primary" onClick={ open }>
-										{ __( 'Choose an image', TEXT_DOMAIN ) }
+										{ __(
+											'Choose an image',
+											'shoppable-image'
+										) }
 									</Button>
 								) }
 							/>
@@ -339,8 +346,8 @@ const Editor = ( props: iEditor ) => {
 									}
 								>
 									{ addingDot
-										? __( 'Cancel', TEXT_DOMAIN )
-										: __( 'Add Dot', TEXT_DOMAIN ) }
+										? __( 'Cancel', 'shoppable-image' )
+										: __( 'Add Dot', 'shoppable-image' ) }
 								</Button>
 							</div>
 						</FlexItem>
@@ -354,7 +361,7 @@ const Editor = ( props: iEditor ) => {
 										>
 											{ __(
 												'Click on the image where the dot should be located.',
-												TEXT_DOMAIN
+												'shoppable-image'
 											) }
 										</Notice>
 									</>
@@ -384,7 +391,10 @@ const Editor = ( props: iEditor ) => {
 						<div style={ { paddingTop: 10 } }>
 							<MediaUploadCheck>
 								<MediaUpload
-									title={ __( 'Replace image', TEXT_DOMAIN ) }
+									title={ __(
+										'Replace image',
+										'shoppable-image'
+									) }
 									value={ currentMedia?.id }
 									onSelect={ handleOnSelectMedia }
 									allowedTypes={ [ 'image' ] }
@@ -395,7 +405,7 @@ const Editor = ( props: iEditor ) => {
 										>
 											{ __(
 												'Replace image',
-												TEXT_DOMAIN
+												'shoppable-image'
 											) }
 										</Button>
 									) }
@@ -410,10 +420,10 @@ const Editor = ( props: iEditor ) => {
 				onSelect={ handleOnSearchSelect }
 				onClose={ handleOnSearchClose }
 				postType={ WOO_COMMERCE_POST_TYPE }
-				title={ __( 'Select Product', TEXT_DOMAIN ) }
+				title={ __( 'Select Product', 'shoppable-image' ) }
 				placeholder={ __(
 					'Search for WooCommerce Product',
-					TEXT_DOMAIN
+					'shoppable-image'
 				) }
 			/>
 		</Placeholder>
