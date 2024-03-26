@@ -1,6 +1,5 @@
-import React from 'react';
+import React, { useCallback } from 'react';
 import { useState, useEffect, useRef } from '@wordpress/element';
-import { TEXT_DOMAIN } from 'common/constants';
 import { __ } from '@wordpress/i18n';
 import {
 	Button,
@@ -31,7 +30,7 @@ const SelectorModal = React.memo( function SelectorModal( {
 	title,
 	placeholder,
 }: iSelectorModal ) {
-	const per_page = 50;
+	const per_page = 50; // eslint-disable-line camelcase
 
 	const persist = useRef< { page: number | boolean; searchValue: string } >( {
 		page: 1,
@@ -52,17 +51,33 @@ const SelectorModal = React.memo( function SelectorModal( {
 		onSelect( post );
 	};
 
-	const incrementPersistPage = () => {
+	const incrementPersistPage = useCallback( () => {
 		if ( typeof persist.current.page === 'number' )
 			persist.current.page += 1;
-	};
+	}, [] );
 
 	const resetPersistPage = () => ( persist.current.page = 1 );
 
 	const setPersistSearchValue = ( value: string ) =>
 		( persist.current.searchValue = value );
 
-	const search = async () => {
+	const handleRequest = useCallback( async (): Promise< {
+		data: iPost[];
+	} > => {
+		const requestArguments = {
+			restBase: postType,
+			per_page, // eslint-disable-line camelcase
+			type: postType,
+			search: persist.current.searchValue,
+			page: persist.current.page,
+			order: 'asc',
+			order_by: 'menu_order',
+		};
+
+		return getPosts( requestArguments );
+	}, [ postType ] );
+
+	const search = useCallback( async () => {
 		setIsLoadingSearch( true );
 
 		const res = await handleRequest();
@@ -74,25 +89,16 @@ const SelectorModal = React.memo( function SelectorModal( {
 			setSearchResults( ( results ) => [ ...results, ...res.data ] );
 			incrementPersistPage();
 		} else {
-			// handle no results
+			// TODO: Handle no results.
 		}
 
 		setIsLoadingSearch( false );
-	};
-
-	const handleRequest = async (): Promise< { data: iPost[] } > => {
-		const requestArguments = {
-			restBase: postType,
-			per_page,
-			type: postType,
-			search: persist.current.searchValue,
-			page: persist.current.page,
-			order: 'asc',
-			order_by: 'menu_order',
-		};
-
-		return getPosts( requestArguments );
-	};
+	}, [
+		setIsLoadingSearch,
+		setSearchResults,
+		incrementPersistPage,
+		handleRequest,
+	] );
 
 	const handleOnSearch = ( value = '' ) => {
 		const trimmed = value.trim();
@@ -106,6 +112,7 @@ const SelectorModal = React.memo( function SelectorModal( {
 	};
 
 	useEffect( () => {
+		const current = observerTarget.current;
 		const observer = new IntersectionObserver(
 			( entries ) => {
 				if ( entries[ 0 ].isIntersecting ) {
@@ -118,20 +125,20 @@ const SelectorModal = React.memo( function SelectorModal( {
 			{ threshold: 1 }
 		);
 
-		if ( observerTarget.current ) {
-			observer.observe( observerTarget.current );
+		if ( current ) {
+			observer.observe( current );
 		}
 
 		return () => {
-			if ( observerTarget.current ) {
-				observer.unobserve( observerTarget.current );
+			if ( current ) {
+				observer.unobserve( current );
 			}
 		};
-	}, [ observerTarget?.current ] );
+	}, [ search, isLoading ] );
 
 	useEffect( () => {
 		if ( ! searchValue && searchResults.length === 0 ) search();
-	}, [ searchValue, searchResults ] );
+	}, [ searchValue, searchResults, search ] );
 
 	const showNoResults =
 		Boolean( searchValue ) && searchResults.length === 0 && ! isLoading;
@@ -221,7 +228,7 @@ const SelectorModal = React.memo( function SelectorModal( {
 									variant="secondary"
 									onClick={ handleCloseModal }
 								>
-									{ __( 'Close', TEXT_DOMAIN ) }
+									{ __( 'Close', 'shoppable-image' ) }
 								</Button>
 							</FlexItem>
 						</FlexItem>
