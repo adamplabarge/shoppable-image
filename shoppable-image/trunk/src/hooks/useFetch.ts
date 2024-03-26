@@ -1,51 +1,32 @@
 import { useCallback, useEffect, useState } from 'react';
 
 /**
- * @interface BaseProps {
- *   path:string,
- *   start:boolean
- * }
- *
- * @type {{
- *   method:"GET"|"HEAD",
- *   data?:never
- * }}  GetProps
- *
- * @type {{
- *   method:"POST"|"DELETE"|"PUT",
- *   data:object
- * }} PostProps
- *
- * @type  {{GetProps | PostProps}} ConditionalProps
- *
- * @type {{BaseProps & ConditionalProps}} Props
- *
- * @type {[
- *   data:object|undefined,
- *   isLoading:boolean,
- *   refresh:()=>void,
- *   statusCode:number
- * ]} FetchReturn
+ * Create a query string from an object
+ * @param args
  */
-
-/**
- *
- * @param {*} args
- * @return
- */
-function createQueryString( args ) {
+function createQueryString( args: object ): string {
 	return Object.keys( args )
 		.map( ( arg ) => `${ arg }=${ args[ arg ] }` )
 		.join( '&' );
 }
 
 /**
- *
- * @param {*} param0
- * @return
+ * Fetch data from a URL
  */
-export function useFetch( { path, method, data, start } ) {
-	const [ result, setResult ] = useState();
+interface iFetch {
+	path: string;
+	method: string;
+	data?: object;
+	start: boolean;
+}
+export function useFetch( {
+	path,
+	method,
+	data,
+	start,
+}: // eslint-disable-next-line @typescript-eslint/no-explicit-any
+iFetch ): Array< any > {
+	const [ result, setResult ] = useState< undefined | object >();
 	const [ isLoading, setLoading ] = useState( false );
 	const [ statusCode, setCode ] = useState( -1 );
 
@@ -71,20 +52,20 @@ export function useFetch( { path, method, data, start } ) {
 
 		try {
 			const text = await response.text();
-			const data = JSON.parse( text );
-			setResult( data );
+			const json = JSON.parse( text );
+			setResult( json );
 		} catch ( err ) {
 			setResult( {} );
 		}
 
 		setLoading( false );
-	}, [ data, isLoading, statusCode ] );
+	}, [ data, isLoading, method, path ] );
 
 	useEffect( () => {
 		if ( start ) {
 			fetchData();
 		}
-	}, [ start ] );
+	}, [ start, fetchData ] );
 
 	const refresh = () => {
 		fetchData();
@@ -94,30 +75,47 @@ export function useFetch( { path, method, data, start } ) {
 }
 
 /**
- *
+ *	GET request
  * @param {*} param0
  * @return
  */
-export function useGet( { path, start } ) {
+interface iGet {
+	path: string;
+	start: boolean;
+}
+export function useGet( { path, start }: iGet ) {
 	return useFetch( { path, method: 'GET', start } );
 }
 
 /**
- *
+ *	POST request
  * @param {*} param0
  * @return
  */
-export function usePost( { path, start, data } ) {
+interface iPost {
+	path: string;
+	start: boolean;
+	data: object;
+}
+export function usePost( { path, start, data }: iPost ) {
 	const fetchResult = useFetch( { path, method: 'POST', start, data } );
 	return fetchResult;
 }
 
 /**
- *
+ * PUT request
  * @param {*} param0
  * @return
  */
-export function getWpJson( { restBase = false, start, ...args } ) {
+interface iGetWpJson {
+	restBase: string | boolean;
+	start: boolean;
+}
+export function useGetWpJson( {
+	restBase = false,
+	start,
+	...args
+}: iGetWpJson ) {
 	const queryString = createQueryString( args );
 	const path = `/wp-json/wp/v2/${ restBase }?${ queryString }&_embed`;
 	return useGet( { path, start } );
