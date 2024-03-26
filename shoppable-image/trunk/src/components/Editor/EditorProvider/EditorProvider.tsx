@@ -10,7 +10,7 @@ export interface iEditorContentProvider {
 	setCurrentMedia: ( arg0: iPostTypeMedia | null ) => void;
 }
 
-export interface iUseEntityRecords extends Partial< iPost > {}
+export type iUseEntityRecords = Partial< iPost >;
 
 /** */
 const EditorContext = createContext< iEditorContentProvider >( {

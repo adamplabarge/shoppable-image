@@ -16,8 +16,8 @@ type TPost = iPost;
 type T = any; // eslint-disable-line @typescript-eslint/no-explicit-any
 
 /**
- * @param {boolean} restBase
- * @returns
+ * @param {boolean} restBase - The REST base of the post type.
+ * @return {Promise<T>} - Promise object represents the response.
  */
 export const getPosts = async ( {
 	restBase = false,
@@ -39,8 +39,9 @@ export const getPosts = async ( {
 /**
  * Get the featured media from the post object.
  *
- * @param post
- * @param index
+ * @param  post  - The post object.
+ * @param  index - The index of the featured media.
+ * @return {iFeaturedMedia | null} - The featured media object.
  */
 export const getPostMedia = (
 	post: iPostTypeMedia,
@@ -58,8 +59,9 @@ export const getPostMedia = (
 /**
  * Get the featured media Id from the post object.
  *
- * @param post
- * @param index
+ * @param  post  - The post object.
+ * @param  index - The index of the featured media.
+ * @return {number | null} - The featured media id.
  */
 export const getPostMediaId = ( post: iPost, index = 0 ) => {
 	const media = getPostMedia( <iPostTypeMedia>post, index );
@@ -68,18 +70,18 @@ export const getPostMediaId = ( post: iPost, index = 0 ) => {
 };
 
 /**
- *
- * @param {*} post
- * @return
+ * Gets the rendered title from the post object.
+ * @param {Object} post - The post object.
+ * @return {string | null} - The rendered title.
  */
 export const getPostRenderedTitle = ( post: iPost ) => post?.title?.rendered;
 
 /**
- *
- * @param {*} raw
- * @param {*} attr
- * @param     all
- * @return
+ * Parses the raw attributes string and returns the attribute value.
+ * @param {string}  raw  - The raw attributes string.
+ * @param {string}  attr - The attribute to parse.
+ * @param {boolean} all  - If true, returns all the parsed attributes.
+ * @return {string | null} - The parsed attribute value.
  */
 export const parseFor = (
 	raw: string | undefined,
@@ -97,6 +99,8 @@ export const parseFor = (
 			if ( attrs && attr in attrs ) return attrs[ attr ];
 		}
 	} catch ( e ) {
-		console.error( e );
+		throw new Error( e as string );
 	}
+
+	return null;
 };

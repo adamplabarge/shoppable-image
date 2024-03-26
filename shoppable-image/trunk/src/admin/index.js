@@ -1,15 +1,9 @@
+import { useCallback } from 'react';
 import api from '@wordpress/api';
 import {
 	Button,
 	Icon,
-	Panel,
-	PanelBody,
-	PanelRow,
-	Placeholder,
-	SelectControl,
 	Spinner,
-	TextControl,
-	ToggleControl,
 	ColorPicker,
 	RadioControl,
 } from '@wordpress/components';
@@ -18,8 +12,6 @@ import { __ } from '@wordpress/i18n';
 import './admin.scss';
 
 const ShoppableImageAdminPage = () => {
-	const settings = new api.models.Settings();
-
 	const [ dot, setDotOption ] = useState( 'one' );
 	const [ icon, setIconOption ] = useState( 'one' );
 
@@ -28,8 +20,10 @@ const ShoppableImageAdminPage = () => {
 
 	const [ isLoading, setIsLoading ] = useState( false );
 
-	const getOptions = () => {
+	const getOptions = useCallback( () => {
 		setIsLoading( true );
+
+		const settings = new api.models.Settings();
 
 		settings
 			.fetch()
@@ -49,8 +43,16 @@ const ShoppableImageAdminPage = () => {
 
 				setIsLoading( false );
 			} )
-			.catch( console.error );
-	};
+			.catch( ( err ) => {
+				throw new Error( err );
+			} );
+	}, [
+		setIsLoading,
+		setDotOption,
+		setIconOption,
+		setDotColor,
+		setIconColor,
+	] );
 
 	const handleSaveOptions = () => {
 		const settings = new api.models.Settings( {
@@ -65,7 +67,7 @@ const ShoppableImageAdminPage = () => {
 
 	useEffect( () => {
 		getOptions();
-	}, [] );
+	}, [ getOptions ] );
 
 	return (
 		<>

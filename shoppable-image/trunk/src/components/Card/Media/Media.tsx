@@ -28,7 +28,7 @@ const Media = ( { id = 0 }: iMediaProps ) => {
 	);
 
 	useEffect( () => {
-		if ( Boolean( media ) ) setIsLoading( false );
+		if ( media ) setIsLoading( false );
 	}, [ media ] );
 
 	return (

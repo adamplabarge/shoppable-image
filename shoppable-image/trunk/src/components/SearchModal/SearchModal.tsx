@@ -130,7 +130,7 @@ const SelectorModal = React.memo( function SelectorModal( {
 	}, [ observerTarget?.current ] );
 
 	useEffect( () => {
-		if ( ! Boolean( searchValue ) && searchResults.length === 0 ) search();
+		if ( ! searchValue && searchResults.length === 0 ) search();
 	}, [ searchValue, searchResults ] );
 
 	const showNoResults =

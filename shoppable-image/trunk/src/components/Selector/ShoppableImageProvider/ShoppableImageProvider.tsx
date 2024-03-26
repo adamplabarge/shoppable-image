@@ -10,7 +10,7 @@ export interface iShoppableImageProvider {
 	postNotFound: boolean;
 }
 
-export interface iUseEntityRecords extends iPostTypeMedia {}
+export type iUseEntityRecords = iPostTypeMedia;
 
 /** */
 const ShoppableImageContext = createContext< iShoppableImageProvider >( {
