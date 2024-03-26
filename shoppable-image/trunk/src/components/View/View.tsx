@@ -33,10 +33,11 @@ const View = React.forwardRef< Ref, iViewProps >(
 		if ( ! media ) return <></>;
 
 		const {
-			media_details = {
+			media_details = { // eslint-disable-line camelcase
 				height: 1,
 				width: 1,
 			},
+			alt_text = '',
 		} = media;
 
 		const { height, width } = media_details;
@@ -73,6 +74,7 @@ const View = React.forwardRef< Ref, iViewProps >(
 							width={ width }
 							height={ height }
 							{ ...( editable && editableProps ) }
+							alt={ alt_text }
 						/>
 					</span>
 				</span>

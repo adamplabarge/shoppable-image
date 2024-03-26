@@ -1,5 +1,5 @@
 import { useState, useContext } from 'react';
-import { TEXT_DOMAIN, SHOPPABLE_IMAGE_POST_TYPE } from 'common/constants';
+import { SHOPPABLE_IMAGE_POST_TYPE } from 'common/constants';
 import { __ } from '@wordpress/i18n';
 import {
 	Button,
@@ -37,12 +37,12 @@ const SelectorModal = ( props ) => {
 
 	return (
 		<Placeholder
-			label={ __( 'Shoppable Image', TEXT_DOMAIN ) }
+			label={ __( 'Shoppable Image', 'shoppable-image' ) }
 			instructions={
 				postNotFound
 					? __(
 							'Could not find previously selected Shoppable Image. Please choose a new Shoppable Image.',
-							TEXT_DOMAIN
+							'shoppable-image'
 					  )
 					: ''
 			}
@@ -68,11 +68,11 @@ const SelectorModal = ( props ) => {
 								{ hasCurrentMedia
 									? __(
 											'Replace Shoppable Image',
-											TEXT_DOMAIN
+											'shoppable-image'
 									  )
 									: __(
 											'Choose a Shoppable Image',
-											TEXT_DOMAIN
+											'shoppable-image'
 									  ) }
 							</Button>
 						</FlexItem>
@@ -85,10 +85,10 @@ const SelectorModal = ( props ) => {
 				onSelect={ handleOnSearchSelect }
 				onClose={ handleOnModelClose }
 				postType={ SHOPPABLE_IMAGE_POST_TYPE }
-				title={ __( 'Select Shoppable Image', TEXT_DOMAIN ) }
+				title={ __( 'Select Shoppable Image', 'shoppable-image' ) }
 				placeholder={ __(
 					'Search for a Shoppable Image',
-					TEXT_DOMAIN
+					'shoppable-image'
 				) }
 			/>
 		</Placeholder>

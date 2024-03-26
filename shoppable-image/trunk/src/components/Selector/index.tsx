@@ -9,11 +9,11 @@ interface iSelector extends iBlock {
 
 const Selector = ( props: iSelector ) => {
 	const { attributes } = props;
-	const { shoppable_image_post_id = 0 } = attributes;
+	const { shoppable_image_post_id = 0 } = attributes; // eslint-disable-line camelcase
 
 	return (
 		<ShoppableImageProvider
-			shoppable_image_post_id={ shoppable_image_post_id }
+			shoppable_image_post_id={ shoppable_image_post_id } // eslint-disable-line camelcase
 		>
 			<SelectorComponent { ...props } />
 		</ShoppableImageProvider>

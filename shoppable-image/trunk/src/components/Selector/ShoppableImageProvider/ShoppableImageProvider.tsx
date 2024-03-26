@@ -26,12 +26,13 @@ const ShoppableImageContext = createContext< iShoppableImageProvider >( {
  * @param root0.shoppable_image_post_id
  * @param root0.children
  */
+// eslint-disable-next-line camelcase
 const ShoppableImageProvider = ( { shoppable_image_post_id, children } ) => {
 	const { hasResolved, records } = useEntityRecords< iUseEntityRecords >(
 		'postType',
 		SHOPPABLE_IMAGE_POST_TYPE,
 		{
-			include: [ shoppable_image_post_id ],
+			include: [ shoppable_image_post_id ], // eslint-disable-line camelcase
 			_embed: true,
 		}
 	);
@@ -44,7 +45,7 @@ const ShoppableImageProvider = ( { shoppable_image_post_id, children } ) => {
 	const postNotFound =
 		Array.isArray( records ) &&
 		records.length === 0 &&
-		shoppable_image_post_id;
+		shoppable_image_post_id; // eslint-disable-line camelcase
 
 	return (
 		<ShoppableImageContext.Provider
