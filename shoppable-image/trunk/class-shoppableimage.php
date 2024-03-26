@@ -84,6 +84,9 @@ class ShoppableImage {
 
 		// Remove featured image from shoppable-image post.
 		add_filter( 'post_thumbnail_html', array($this, 'remove_shoppable_image_featured_image'), 10, 3);
+
+		// Reposition the block script from header to footer. 
+		add_action('wp_print_scripts', array($this, 'reposition_scripts'), 1);
 	}
 
 	/**
@@ -281,40 +284,39 @@ class ShoppableImage {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param array  $block_attributes 	From the block.
+	 * @param array  $block_attributes 	From the Selector block.
 	 * @param string $content           Output of render content.
 	 * @return string 									The $content or template $output+$content.
 	 */
-	public function render_callback_dynamic( $block_attributes, $content ) {
+	public function render_callback_dynamic( $selector_block_attributes, $content ) {
+		// The $shoppable_image_post_id is used in the 'templates/shoppable-image.php'.
+		$shoppable_image_post_id = $this->get_shoppable_image_post_id($selector_block_attributes);
 
-		// The $shoppable_image_post_id is used in the 'templates/shoppable-image.php'
-		$shoppable_image_post_id = $this->get_shoppable_image_post_id($block_attributes);
-
-		// Gutenberg block data from the shoppable image post
+		// Gutenberg block data from the shoppable image post.
 		$blocks = $this->get_shoppable_image_post_blocks($shoppable_image_post_id);
-
-		// This is used by 'templates/shoppable-image.php'
-		$block_attributes = array();
 
 		// If Shoppable Image blocks are found.
 		if ( count( $blocks ) !== 0 ) {
-			$block_attributes = $this->get_the_block_attributes( $blocks );
-		} else {
-			return $content;
-		}
+			// This is used in the 'templates/shoppable-image.php' file
+			$editor_block_attributes = $this->get_the_block_attributes( $blocks );
 
-		// Capture the template output.
-		ob_start();
+			if ( is_array( $editor_block_attributes ) ) {
+				// Capture the template output.
+				ob_start();
+				
+				include 'templates/shoppable-image.php';
+				
+				$output = ob_get_clean();
+				
+				if ( '' === $output ) {
+					$output = $content;
+				}
+				
+				return $output;
+			}
+		} 
 		
-		include 'templates/shoppable-image.php';
-		
-		$output = ob_get_clean();
-		
-		if ( '' === $output ) {
-			$output = $content;
-		}
-		
-		return $output;
+		return $content;
 	}
 
 	/**
@@ -480,7 +482,6 @@ class ShoppableImage {
 			$script_asset['version'],
 			false
 		);
-		wp_set_script_translations( 'wpplugz-shoppable-image-plugin-block-editor', 'wholesome-plugin' );
 
 		$admin_css = 'build/admin.css';
 
@@ -492,6 +493,29 @@ class ShoppableImage {
 		);
 
 		wp_dequeue_script( 'wp-plugz-editor-block-script' );
+	}
+
+	/**
+	 * Remove the block registered script from the header and move to footer. 
+	 * Can be removed and configure in block.json if this issue is addressed.
+	 * Issue: https://github.com/WordPress/gutenberg/issues/46954
+	 * 
+	 * @since 1.0.0
+	 */
+	public function reposition_scripts() {
+		wp_dequeue_script( 'wp-plugz-editor-block-script' );
+
+		$js     = 'build/editor-block/script.js';
+
+		if (has_block('wp-plugz/selector-block') || has_block('wp-plugz/editor-block')) {
+			wp_enqueue_script(
+				'wp-plugz-editor-block-script',
+				plugins_url( $js, __FILE__ ),
+				array('jQuery'),
+				filemtime(plugin_dir_path(__FILE__) . $js),
+				true
+			);
+		}
 	}
 
 	/**

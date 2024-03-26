@@ -1,3 +1,3 @@
-import { EditorProvider, EditorContext } from "./EditorProvider"
+import { EditorProvider, EditorContext } from './EditorProvider';
 
-export { EditorProvider, EditorContext }
+export { EditorProvider, EditorContext };

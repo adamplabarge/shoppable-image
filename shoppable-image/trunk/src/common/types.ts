@@ -1,81 +1,82 @@
 /** */
-type DotId = number
+type DotId = number;
 
 /** */
-type WooCommerceproduct_id = number
+type WooCommerceproduct_id = number;
 
 /** */
-type xCoordinate = number
+type xCoordinate = number;
 
 /** */
-type yCoordinate = number
+type yCoordinate = number;
 
 /** */
 type MediaThumbnail = {
-	source_url: string
-}
+	source_url: string;
+};
 
 /** */
 type MeidaSizes = {
-	thumbnail: MediaThumbnail
-}
+	thumbnail: MediaThumbnail;
+};
 
 /** */
 type MediaDetails = {
-	width: number,
-	height: number,
-	sizes: MeidaSizes
-}
+	width: number;
+	height: number;
+	sizes: MeidaSizes;
+};
 
 /** */
-type WPPostId = number
+type WPPostId = number;
 
 /** */
 export interface iPost {
-  id: number
-  _embedded?: object
-  title: {
-    rendered?: string
-  }
+	id: number;
+	_embedded?: object;
+	title: {
+		rendered?: string;
+	};
 }
 
 /** */
 export interface iFeaturedMedia {
-  id: number
+	id: number;
 }
 
 /** */
 export interface iPostTypeMedia {
-  _embedded?: {
-    'wp:featuredmedia': iFeaturedMedia[]
-  }
+	_embedded?: {
+		'wp:featuredmedia': iFeaturedMedia[];
+	};
 	content?: {
-		raw?: string
-	}
-	source_url?: string
-	url?: string
-	media_details?: MediaDetails
-	id: WPPostId
+		raw?: string;
+	};
+	source_url?: string;
+	url?: string;
+	media_details?: MediaDetails;
+	id: WPPostId;
+	alt_text?: string;
 }
 
 /** */
 export interface iDot {
-	id: DotId
-	product_id: WooCommerceproduct_id
-	x: xCoordinate
-	y: yCoordinate
+	id: DotId;
+	product_id: WooCommerceproduct_id;
+	x: xCoordinate;
+	y: yCoordinate;
 }
 
 /** */
 export interface iDotStyle {
-	type: string
-	icon: string
-	color: string
-	iconColor: string
+	type: string;
+	icon: string;
+	color: string;
+	iconColor: string;
 }
 
 /** */
 export interface iBlock {
-	attributes: any
-	setAttributes: (arg0: any) => any
-} 
+	attributes: any; // eslint-disable-line @typescript-eslint/no-explicit-any
+	setAttributes: ( arg0: any ) => any; // eslint-disable-line @typescript-eslint/no-explicit-any
+}

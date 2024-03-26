@@ -1,359 +1,433 @@
-import { useState, useRef, useContext, MouseEvent } from "react"
-import { useBlockProps, MediaUpload, MediaUploadCheck } from '@wordpress/block-editor'
-import { __ } from '@wordpress/i18n'
-import { Button, Spinner, Placeholder, Flex, FlexItem, Notice } from '@wordpress/components'
-import { TEXT_DOMAIN, ALLOWED_MEDIA_TYPES, DOT, WOO_COMMERCE_POST_TYPE } from "common/constants"
-import SearchModal from "../SearchModal"
-import View from "../View"
-import { EditorContext } from "./EditorProvider"
-import { iDot, iBlock, iFeaturedMedia } from 'common/types'
-import { useDispatch } from '@wordpress/data'
-import { iEditorContentProvider } from './EditorProvider/EditorProvider'
+import { useState, useRef, useContext, MouseEvent } from 'react';
+import {
+	useBlockProps,
+	MediaUpload,
+	MediaUploadCheck,
+} from '@wordpress/block-editor';
+import { __ } from '@wordpress/i18n';
+import {
+	Button,
+	Spinner,
+	Placeholder,
+	Flex,
+	FlexItem,
+	Notice,
+} from '@wordpress/components';
+import {
+	ALLOWED_MEDIA_TYPES,
+	DOT,
+	WOO_COMMERCE_POST_TYPE,
+} from 'common/constants';
+import SearchModal from '../SearchModal';
+import View from '../View';
+import { EditorContext } from './EditorProvider';
+import { iDot, iBlock, iFeaturedMedia } from 'common/types';
+import { useDispatch } from '@wordpress/data';
+import { iEditorContentProvider } from './EditorProvider/EditorProvider';
 
-type TAddDotFnStep2 = (arg0: iDot['product_id'] | null) => void
-type TAddDotFnStep1 = (arg0: MouseEvent<HTMLImageElement>) => TAddDotFnStep2
+type TAddDotFnStep2 = ( arg0: iDot[ 'product_id' ] | null ) => void;
+type TAddDotFnStep1 = (
+	arg0: MouseEvent< HTMLImageElement >
+) => TAddDotFnStep2;
 
 interface iPersistentStorage {
-	buildDotFn: TAddDotFnStep1 | TAddDotFnStep2 | void
-	updatingDot?: Partial<iDot> | null
+	buildDotFn: TAddDotFnStep1 | TAddDotFnStep2 | void;
+	updatingDot?: Partial< iDot > | null;
 }
 
 interface iEditor extends iBlock {
 	attributes: {
-		dots: iDot[]
-	}
+		dots: iDot[];
+	};
 }
 
-const Editor = (props: iEditor) => {
-
-	const dispatch = useDispatch('core/editor')
-	const { editPost, unlockPostSaving } = dispatch
+const Editor = ( props: iEditor ) => {
+	const dispatch = useDispatch( 'core/editor' );
+	const { editPost, unlockPostSaving } = dispatch;
 
 	const {
 		attributes: { dots = [] },
 		setAttributes,
-	} = props
+	} = props;
 
-	const imgRef = useRef<HTMLImageElement>(null)
+	const imgRef = useRef< HTMLImageElement >( null );
 
-	const { hasResolved, currentMedia, setCurrentMedia } = useContext<iEditorContentProvider>(EditorContext)
+	const { hasResolved, currentMedia, setCurrentMedia } =
+		useContext< iEditorContentProvider >( EditorContext );
 
-	const [addingDot, setAddingDot] = useState(false)
-	const [showSearch, setShowSearch] = useState(false)
+	const [ addingDot, setAddingDot ] = useState( false );
+	const [ showSearch, setShowSearch ] = useState( false );
 
 	/**
 	 * A util to handle setting the dots attributes.
 	 * Can either be a single dot or all dots.
+	 *
+	 * @param data
 	 */
-	const setDotAttribute = (data: Partial<iDot> | Partial<iDot[]>) => {
-		if (data instanceof Array) {
-			setAttributes({
-				dots: [...data]
-			})
-		} else if (data instanceof Object) {
-			setAttributes({
-				dots: [...dots, data],
-			})
+	const setDotAttribute = ( data: Partial< iDot > | Partial< iDot[] > ) => {
+		if ( data instanceof Array ) {
+			setAttributes( {
+				dots: [ ...data ],
+			} );
+		} else if ( data instanceof Object ) {
+			setAttributes( {
+				dots: [ ...dots, data ],
+			} );
 		}
-	}
+	};
 
 	/**
-	 * A util to create the new dot id. If dots has lenght, 
+	 * A util to create the new dot id. If dots has lenght,
 	 * it only counts those with a product id.
 	 */
 	const createDotIndex = () => {
-		if (!dots.length)
-			return 1
+		if ( ! dots.length ) return 1;
 
-		return Math.max(...dots.map(({ id }) => id)) + 1
-	}
+		return Math.max( ...dots.map( ( { id } ) => id ) ) + 1;
+	};
 
 	/**
 	 * A util to create a new dot object with id.
+	 *
+	 * @param x
+	 * @param y
+	 * @param product_id
 	 */
-	const createNewDot = (x: iDot['x'], y: iDot['y'], product_id: iDot['product_id']) => {
-		const id = createDotIndex()
+	const createNewDot = (
+		x: iDot[ 'x' ],
+		y: iDot[ 'y' ],
+		product_id: iDot[ 'product_id' ] // eslint-disable-line camelcase
+	) => {
+		const id = createDotIndex();
 
 		const dot: iDot = {
 			...DOT,
 			x,
 			y,
-			product_id,
+			product_id, // eslint-disable-line camelcase
 			id,
-		}
+		};
 
-		return dot
-	}
+		return dot;
+	};
 
 	/**
 	 * A util to get the click x y coordinates.
+	 *
+	 * @param e
 	 */
-	const getClickXY = (e: MouseEvent<HTMLImageElement>): number[] => {
-		const { current } = imgRef
+	const getClickXY = ( e: MouseEvent< HTMLImageElement > ): number[] => {
+		const { current } = imgRef;
 
-		if (current) {
+		if ( current ) {
+			const rect = current.getBoundingClientRect();
 
-			const rect = current.getBoundingClientRect()
-	
 			const offset = {
 				top: rect.top + window.scrollY,
 				left: rect.left + window.scrollX,
+			};
+
+			const xOffset = e.pageX - offset.left;
+			const yOffset = e.pageY - offset.top;
+			const x = parseFloat( ( xOffset / rect.width ).toFixed( 2 ) );
+			const y = parseFloat( ( yOffset / rect.height ).toFixed( 2 ) );
+
+			return [ x, y ];
+		}
+
+		return [ 0, 0 ];
+	};
+
+	/**
+	 *
+	 * @param e
+	 */
+	const buildDot: iPersistentStorage[ 'buildDotFn' ] =
+		( e: MouseEvent< HTMLImageElement > ) =>
+		// eslint-disable-next-line camelcase
+		( product_id: iDot[ 'product_id' ] | null ) => {
+			// eslint-disable-line camelcase
+			const [ x, y ] = ! persistentStorage.current.updatingDot
+				? getClickXY( e )
+				: [
+						persistentStorage.current.updatingDot.x || 0,
+						persistentStorage.current.updatingDot.y || 0,
+				  ];
+
+			if ( persistentStorage.current.updatingDot ) {
+				const foundDot = dots.find(
+					( d ) => d.id === persistentStorage.current?.updatingDot?.id
+				);
+				const dot = {
+					...foundDot,
+					product_id, // eslint-disable-line camelcase
+				};
+				persistentStorage.current.updatingDot = null;
+
+				setDotAttribute( dot as iDot );
+
+				// eslint-disable-next-line camelcase
+			} else if ( product_id ) {
+				// eslint-disable-line camelcase
+				const dot = createNewDot( x, y, product_id ); // eslint-disable-line camelcase
+				setDotAttribute( dot );
+				setAddingDot( false );
 			}
-	
-			const xOffset = e.pageX - offset.left
-			const yOffset = e.pageY - offset.top
-			const x = parseFloat((xOffset / rect.width).toFixed(2))
-			const y = parseFloat((yOffset / rect.height).toFixed(2))
-
-			return [x, y]
-		}
-
-		return [0,0]
-	}
+		};
 
 	/**
-	 * 
+	 * The core logic flow of adding a dot.
+	 *
+	 * @param e
 	 */
-	const buildDot: iPersistentStorage['buildDotFn'] = (e: MouseEvent<HTMLImageElement>) => (product_id: iDot['product_id'] | null) => {
-		const [x, y] = !persistentStorage.current.updatingDot
-			? getClickXY(e)
-			: [
-				persistentStorage.current.updatingDot.x || 0,
-				persistentStorage.current.updatingDot.y || 0
-			]
+	const handleAddNewDot = ( e: MouseEvent< HTMLImageElement > ) => {
+		e.preventDefault();
+		e.stopPropagation();
 
-		if (persistentStorage.current.updatingDot) {
-			const foundDot = dots.find(d => d.id === persistentStorage.current?.updatingDot?.id)
-			const dot = {
-				...foundDot,
-				product_id
-			}
-			persistentStorage.current.updatingDot = null
-			
-			setDotAttribute(dot as iDot)
+		const next = nextBuildStep() as TAddDotFnStep1;
+		persistentStorage.current.buildDotFn = next( e );
 
-		} else if (product_id) {
-			const dot = createNewDot(x, y, product_id)
-			setDotAttribute(dot)
-			setAddingDot(false)
-		}
-	}
+		setShowSearch( true );
+	};
 
 	/**
-	 * The core logic flow of adding a dot. 
+	 *
 	 */
-		const handleAddNewDot = (e: MouseEvent<HTMLImageElement>) => {
-			e.preventDefault()
-			e.stopPropagation()
-	
-			const next = nextBuildStep() as TAddDotFnStep1
-			persistentStorage.current.buildDotFn = next(e)
-			
-	
-			setShowSearch(true)
-		}
+	const nextBuildStep = () =>
+		persistentStorage.current.buildDotFn || buildDot;
 
 	/**
-	 * 
+	 * A util to remove any dots without a product.
 	 */
-	const nextBuildStep = () => persistentStorage.current.buildDotFn || buildDot
-	
-		/**
-		 * A util to remove any dots without a product.
-		 */
-		const cleanUpDots = () => {
-			const nextDots = dots.filter(dot => dot?.product_id)
-	
-			setAttributes({
-				dots: nextDots
-			})
-		}
+	const cleanUpDots = () => {
+		const nextDots = dots.filter( ( dot ) => dot?.product_id ); // eslint-disable-line camelcase
+
+		setAttributes( {
+			dots: nextDots,
+		} );
+	};
 
 	/**
-	 * 
+	 *
 	 */
-	const persistentStorage = useRef<iPersistentStorage>({
-		buildDotFn: buildDot
-	})
+	const persistentStorage = useRef< iPersistentStorage >( {
+		buildDotFn: buildDot,
+	} );
 
 	/**
-	 * 
+	 *
 	 */
 	const cancelBuildDot = () => {
-		persistentStorage.current.buildDotFn = buildDot
-	}
+		persistentStorage.current.buildDotFn = buildDot;
+	};
 
 	/**
 	 * Event handler for the media select from the WordPress add media modal.
+	 *
+	 * @param media
 	 */
-	const handleOnSelectMedia = (media: iFeaturedMedia) => {
-		const { id } = media
+	const handleOnSelectMedia = ( media: iFeaturedMedia ) => {
+		const { id } = media;
 
-		setCurrentMedia(media)
-		
-		editPost({ featured_media: id })
-		unlockPostSaving()
-	}
+		setCurrentMedia( media );
+
+		editPost( { featured_media: id } );
+		unlockPostSaving();
+	};
 
 	/**
 	 * Event handler for selecting a search result. In this case, a WooCommerce product.
 	 * ReplacingId is used to know if a dot exist and the product is being replaced.
+	 *
+	 * @param root0
+	 * @param root0.id
 	 */
-	const handleOnSearchSelect = ({ id }: iFeaturedMedia) => {
-		const next = nextBuildStep() as TAddDotFnStep2
-		persistentStorage.current.buildDotFn = next(id)
-	}
+	const handleOnSearchSelect = ( { id }: iFeaturedMedia ) => {
+		const next = nextBuildStep() as TAddDotFnStep2;
+		persistentStorage.current.buildDotFn = next( id );
+	};
 
 	/**
 	 * Event handler for closing the search modal.
 	 */
 	const handleOnSearchClose = () => {
-		setShowSearch(false)
-	}
+		setShowSearch( false );
+	};
 
 	/**
 	 * Event handler which sets the Editor component into adding dot mode.
 	 */
 	const handleAddDot = () => {
-		const nextState = !addingDot
-		setAddingDot(nextState)
+		const nextState = ! addingDot;
+		setAddingDot( nextState );
 
-		if (nextState === false)
-			cancelBuildDot()
-	}
+		if ( nextState === false ) cancelBuildDot();
+	};
 
 	/**
 	 * Event to handle cancel add dot mode.
 	 */
 	const handleCancelAddDot = () => {
-		setShowSearch(false)
-		cleanUpDots()
-		setAddingDot(!addingDot)
-	}
+		setShowSearch( false );
+		cleanUpDots();
+		setAddingDot( ! addingDot );
+	};
 
 	/**
 	 * Event handler to remove a dot from dots.
+	 *
+	 * @param removeId
 	 */
-	const handleOnRemove = (removeId: number) => {
-		const nextDots = dots.filter(({ id }) => id !== removeId)
+	const handleOnRemove = ( removeId: number ) => {
+		const nextDots = dots.filter( ( { id } ) => id !== removeId );
 
-		setDotAttribute(nextDots)
-	}
+		setDotAttribute( nextDots );
+	};
 
 	/**
 	 * Event handler to change the product associated with a dot.
+	 *
+	 * @param dot
 	 */
-	const handleOnChange = (dot: iDot) => {
-		persistentStorage.current.updatingDot = dot
+	const handleOnChange = ( dot: iDot ) => {
+		persistentStorage.current.updatingDot = dot;
 
-		const next = nextBuildStep() as TAddDotFnStep2
-		persistentStorage.current.buildDotFn = next(null)
+		const next = nextBuildStep() as TAddDotFnStep2;
+		persistentStorage.current.buildDotFn = next( null );
 
-		setShowSearch(true)
-	}
+		setShowSearch( true );
+	};
 
-	const blockProps = useBlockProps()
+	const blockProps = useBlockProps();
 
 	return (
 		<Placeholder
-			{...blockProps}
-			label={__("Shoppable Image", TEXT_DOMAIN)}
+			{ ...blockProps }
+			label={ __( 'Shoppable Image', 'shoppable-image' ) }
 		>
-			{!hasResolved && <Spinner />}
-			{(!currentMedia && hasResolved) && (
+			{ ! hasResolved && <Spinner /> }
+			{ ! currentMedia && hasResolved && (
 				<Flex>
 					<FlexItem>
 						<MediaUploadCheck>
 							<MediaUpload
-								onSelect={handleOnSelectMedia}
-								allowedTypes={ALLOWED_MEDIA_TYPES}
-								render={({ open }) => (
-									<Button
-										variant="primary"
-										onClick={open}
-									>
-										{__("Choose an image", TEXT_DOMAIN)}
+								onSelect={ handleOnSelectMedia }
+								allowedTypes={ ALLOWED_MEDIA_TYPES }
+								render={ ( { open } ) => (
+									<Button variant="primary" onClick={ open }>
+										{ __(
+											'Choose an image',
+											'shoppable-image'
+										) }
 									</Button>
-								)}
+								) }
 							/>
 						</MediaUploadCheck>
 					</FlexItem>
 				</Flex>
-			)}
-			{currentMedia && (<>
-				<Flex justify="flex-start" align="center" style={{height: 50, marginBottom: 10}}>
-					<FlexItem>
-						<div style={{paddingTop: 5}}>
-							<Button
-								onClick={addingDot ? handleCancelAddDot : handleAddDot}
-								variant={addingDot ? 'secondary' : 'primary'}
-							>
-								{addingDot ? __("Cancel", TEXT_DOMAIN) : __("Add Dot", TEXT_DOMAIN)}
-							</Button>
-						</div>
-					</FlexItem>
-					<FlexItem style={{width: '100%'}}>
-						<div>
-							{
-								addingDot && <>
-									<Notice status="info" isDismissible={false}>
-										{ __("Click on the image where the dot should be located.", TEXT_DOMAIN) }
-									</Notice>
-								</>
-									
-							}
-						</div>
-					</FlexItem>
-				</Flex>
+			) }
+			{ currentMedia && (
+				<>
+					<Flex
+						justify="flex-start"
+						align="center"
+						style={ { height: 50, marginBottom: 10 } }
+					>
+						<FlexItem>
+							<div style={ { paddingTop: 5 } }>
+								<Button
+									onClick={
+										addingDot
+											? handleCancelAddDot
+											: handleAddDot
+									}
+									variant={
+										addingDot ? 'secondary' : 'primary'
+									}
+								>
+									{ addingDot
+										? __( 'Cancel', 'shoppable-image' )
+										: __( 'Add Dot', 'shoppable-image' ) }
+								</Button>
+							</div>
+						</FlexItem>
+						<FlexItem style={ { width: '100%' } }>
+							<div>
+								{ addingDot && (
+									<>
+										<Notice
+											status="info"
+											isDismissible={ false }
+										>
+											{ __(
+												'Click on the image where the dot should be located.',
+												'shoppable-image'
+											) }
+										</Notice>
+									</>
+								) }
+							</div>
+						</FlexItem>
+					</Flex>
+					<Flex>
+						<FlexItem style={ { flex: 1 } }>
+							<View
+								ref={ imgRef }
+								onClick={ handleAddNewDot }
+								media={ currentMedia }
+								dots={ dots }
+								onRemove={ handleOnRemove }
+								onChange={ handleOnChange }
+								hidePopovers={ showSearch }
+								editable
+							/>
+						</FlexItem>
+					</Flex>
+				</>
+			) }
+			{ currentMedia && (
 				<Flex>
-					<FlexItem style={{ flex: 1 }}>
-						<View
-							ref={imgRef}
-							onClick={handleAddNewDot}
-							media={currentMedia}
-							dots={dots}
-							onRemove={handleOnRemove}
-							onChange={handleOnChange}
-							hidePopovers={showSearch}
-							editable
-						/>
-					</FlexItem>
-				</Flex>
-			</>)}
-			{currentMedia && (
-				<Flex>
 					<FlexItem>
-						<div style={{ paddingTop: 10 }}>
+						<div style={ { paddingTop: 10 } }>
 							<MediaUploadCheck>
 								<MediaUpload
-									title={__("Replace image", TEXT_DOMAIN)}
-									value={currentMedia?.id}
-									onSelect={handleOnSelectMedia}
-									allowedTypes={["image"]}
-									render={({ open }) => (
+									title={ __(
+										'Replace image',
+										'shoppable-image'
+									) }
+									value={ currentMedia?.id }
+									onSelect={ handleOnSelectMedia }
+									allowedTypes={ [ 'image' ] }
+									render={ ( { open } ) => (
 										<Button
-											onClick={open}
+											onClick={ open }
 											variant="secondary"
 										>
-											{__("Replace image", TEXT_DOMAIN)}
+											{ __(
+												'Replace image',
+												'shoppable-image'
+											) }
 										</Button>
-									)}
+									) }
 								/>
 							</MediaUploadCheck>
 						</div>
 					</FlexItem>
 				</Flex>
-			)}
+			) }
 			<SearchModal
-				isOpen={showSearch}
-				onSelect={handleOnSearchSelect}
-				onClose={handleOnSearchClose}
-				postType={WOO_COMMERCE_POST_TYPE}
-				title={__("Select Product", TEXT_DOMAIN)}
-				placeholder={__("Search for WooCommerce Product", TEXT_DOMAIN)}
+				isOpen={ showSearch }
+				onSelect={ handleOnSearchSelect }
+				onClose={ handleOnSearchClose }
+				postType={ WOO_COMMERCE_POST_TYPE }
+				title={ __( 'Select Product', 'shoppable-image' ) }
+				placeholder={ __(
+					'Search for WooCommerce Product',
+					'shoppable-image'
+				) }
 			/>
 		</Placeholder>
-	)
-}
+	);
+};
 
-export default Editor
+export default Editor;

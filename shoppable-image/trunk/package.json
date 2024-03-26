@@ -18,18 +18,24 @@
 		"@types/react-dom": "^18.2.18",
 		"@types/wordpress__components": "^23.0.11",
 		"@types/wordpress__dom": "^2.3.4",
+		"@wordpress/eslint-plugin": "^17.9.0",
+		"@wordpress/prettier-config": "^3.9.0",
 		"@wordpress/scripts": "^25.3.0",
+		"eslint-plugin-prettier": "3.0.0",
 		"ts-loader": "^9.5.1",
 		"typescript": "^5.3.3"
 	},
 	"dependencies": {
 		"@types/axios": "^0.14.0",
-		"@wordpress/core-data": "^6.25.0"
+		"@wordpress/core-data": "^6.25.0",
+		"axios": "^1.6.7",
+		"react": "^18.2.0"
 	},
 	"files": [
 		"includes",
 		"blocks",
 		"build",
 		"shoppable-image.php"
-	]
+	],
+	"prettier": "@wordpress/prettier-config"
 }

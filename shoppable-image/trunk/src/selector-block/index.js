@@ -1,23 +1,23 @@
-import { registerBlockType } from '@wordpress/blocks'
+import { registerBlockType } from '@wordpress/blocks';
 import {
-    useBlockProps,
-    AlignmentToolbar,
-    BlockControls,
-} from '@wordpress/block-editor'
-import "./style.scss"
-import "./index.scss"
+	useBlockProps,
+	AlignmentToolbar,
+	BlockControls,
+} from '@wordpress/block-editor';
+import './style.scss';
+import './index.scss';
 
-import Selector from "../components/Selector"
-import metadata from "./block.json"
+import Selector from '../components/Selector';
+import metadata from './block.json';
 
-registerBlockType(metadata.name, {
+registerBlockType( metadata.name, {
 	title: metadata.title,
 	attributes: {
 		// the post id of the selected Shoppable-Image
-		'shoppable_image_post_id': {
-			type: "number",
+		shoppable_image_post_id: {
+			type: 'number',
 			default: 0,
-		}
+		},
 	},
 	icon: {
 		src: (
@@ -26,26 +26,26 @@ registerBlockType(metadata.name, {
 			</svg>
 		),
 	},
-	edit: (props) => {
-
-		const { attributes, setAttributes } = props
+	edit: ( props ) => {
+		const { attributes, setAttributes } = props;
 
 		const onChangeAlignment = ( newAlignment ) => {
 			setAttributes( {
-					alignment: newAlignment === undefined ? 'none' : newAlignment,
-			})
-		}
+				alignment: newAlignment === undefined ? 'none' : newAlignment,
+			} );
+		};
 
 		return (
-			<div {...useBlockProps()}>
+			// eslint-disable-next-line react-hooks/rules-of-hooks
+			<div { ...useBlockProps() }>
 				<BlockControls>
 					<AlignmentToolbar
 						value={ attributes.alignment }
 						onChange={ onChangeAlignment }
 					/>
 				</BlockControls>
-				<Selector {...props} />
+				<Selector { ...props } />
 			</div>
-		)	
+		);
 	},
-})
+} );

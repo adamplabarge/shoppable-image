@@ -1,46 +1,62 @@
-import { useState, useEffect } from '@wordpress/element'
-import { useSelect } from '@wordpress/data'
-import { store as coreDataStore } from '@wordpress/core-data'
-import { Spinner } from '@wordpress/components'
-import { iPostTypeMedia } from 'common/types'
+import { useState, useEffect } from '@wordpress/element';
+import { useSelect } from '@wordpress/data';
+import { store as coreDataStore } from '@wordpress/core-data';
+import { Spinner } from '@wordpress/components';
+import { iPostTypeMedia } from 'common/types';
 
-type TGetMediaFn = (id: number | null) => iPostTypeMedia
+type TGetMediaFn = ( id: number | null ) => iPostTypeMedia;
 interface iMediaProps {
-  id: iPostTypeMedia['id'] | null
+	id: iPostTypeMedia[ 'id' ] | null;
 }
 
-const Media = ({ id = 0 } : iMediaProps) => {
- 
-  const [isLoading, setIsLoading] = useState(true)
+const Media = ( { id = 0 }: iMediaProps ) => {
+	const [ isLoading, setIsLoading ] = useState( true );
 
-  const { media } = useSelect(
-    (select) => {
-      const store = select(coreDataStore) as Partial<{ getMedia: TGetMediaFn }> 
-      return {
-        media: store.getMedia instanceof Function ? store.getMedia(id) : null,
-      }
-    },
-    [id]
-  )
+	const { media } = useSelect(
+		( select ) => {
+			const store = select( coreDataStore ) as Partial< {
+				getMedia: TGetMediaFn;
+			} >;
+			return {
+				media:
+					store.getMedia instanceof Function
+						? store.getMedia( id )
+						: null,
+			};
+		},
+		[ id ]
+	);
 
-  useEffect(() => {
-    if (Boolean(media))
-      setIsLoading(false)
-  }, [media])
+	useEffect( () => {
+		if ( media ) setIsLoading( false );
+	}, [ media ] );
 
-  return (
-    <div style={{width: 150, height: 150, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-      {
-        isLoading 
-          ? <Spinner /> 
-          : <img 
-            style={{maxWidth: 150, height: 'auto', boxShadow: 'rgba(0, 0, 0, 0.1) 0px 0px 0px 1px'}} 
-            className={`wp-image-${id} thumbnail`} 
-            src={media?.media_details?.sizes?.thumbnail?.source_url} 
-          />
-      }
-    </div>
-  )
-}
+	return (
+		<div
+			style={ {
+				width: 150,
+				height: 150,
+				display: 'flex',
+				alignItems: 'center',
+				justifyContent: 'center',
+			} }
+		>
+			{ isLoading ? (
+				<Spinner />
+			) : (
+				<img
+					style={ {
+						maxWidth: 150,
+						height: 'auto',
+						boxShadow: 'rgba(0, 0, 0, 0.1) 0px 0px 0px 1px',
+					} }
+					className={ `wp-image-${ id } thumbnail` }
+					src={ media?.media_details?.sizes?.thumbnail?.source_url }
+					alt={ media?.alt_text }
+				/>
+			) }
+		</div>
+	);
+};
 
-export default Media
+export default Media;
