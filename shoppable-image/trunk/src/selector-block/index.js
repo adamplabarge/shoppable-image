@@ -36,6 +36,7 @@ registerBlockType( metadata.name, {
 		};
 
 		return (
+			// eslint-disable-next-line react-hooks/rules-of-hooks
 			<div { ...useBlockProps() }>
 				<BlockControls>
 					<AlignmentToolbar

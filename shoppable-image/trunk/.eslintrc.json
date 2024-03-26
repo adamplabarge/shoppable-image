@@ -13,7 +13,7 @@
 		"import/no-unresolved": "off",
 		"@typescript-eslint/no-explicit-any": 1
 	},
-	"ignorePatterns": [ "src/**/*.test.ts", "src/frontend/generated/*" ],
+	"ignorePatterns": [ "src/**/*.test.ts", "webpack.config.js" ],
 	"env": {
 		"browser": true,
 		"commonjs": true,

@@ -20,7 +20,10 @@ const PopoverCard = ( {
 		restBase: 'product',
 	};
 	// ToDo: Handle error path with non 200 status codes
-	const [ results = [] ] = useGetWpJson( { start: true, ...requestArguments } );
+	const [ results = [] ] = useGetWpJson( {
+		start: true,
+		...requestArguments,
+	} );
 
 	if ( results.length === 0 ) return null;
 
