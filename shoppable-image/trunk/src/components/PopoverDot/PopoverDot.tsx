@@ -8,7 +8,7 @@ interface iPopoverDot {
 	id: iDot[ 'id' ];
 	x: iDot[ 'x' ];
 	y: iDot[ 'y' ];
-	product_id: iDot[ 'product_id' ];
+	product_id: iDot[ 'product_id' ]; // eslint-disable-line camelcase
 	onRemove: () => void;
 	onChange: () => void;
 	editable: boolean;
@@ -18,7 +18,7 @@ const PopoverDot = ( {
 	id = 0,
 	x = 0,
 	y = 0,
-	product_id = 0,
+	product_id = 0, // eslint-disable-line camelcase
 	onRemove,
 	onChange,
 	editable = false,
@@ -72,7 +72,7 @@ const PopoverDot = ( {
 			{ isVisible && (
 				<Popover placement="top">
 					<PopoverCard
-						id={ product_id }
+						id={ product_id } // eslint-disable-line camelcase
 						onRemove={ onRemove }
 						onChange={ onChange }
 						editable={ editable }
