@@ -1,5 +1,4 @@
 import { __ } from '@wordpress/i18n';
-import { TEXT_DOMAIN } from 'common/constants';
 import {
 	Card as CardBase,
 	CardBody,
@@ -70,7 +69,7 @@ const Card = ( {
 									variant="secondary"
 									onClick={ onSelect }
 								>
-									{ __( 'Select', TEXT_DOMAIN ) }
+									{ __( `Select`, 'shoppable-image' ) }
 								</Button>
 							</FlexItem>
 						</Flex>
@@ -84,7 +83,7 @@ const Card = ( {
 									variant="secondary"
 									onClick={ onRemove }
 								>
-									{ __( 'Remove', TEXT_DOMAIN ) }
+									{ __( 'Remove', 'shoppable-image' ) }
 								</Button>
 							</FlexItem>
 							<span style={ { width: 8 } } />
@@ -93,7 +92,7 @@ const Card = ( {
 									variant="secondary"
 									onClick={ onChange }
 								>
-									{ __( 'Change', TEXT_DOMAIN ) }
+									{ __( 'Change', 'shoppable-image' ) }
 								</Button>
 							</FlexItem>
 						</Flex>
