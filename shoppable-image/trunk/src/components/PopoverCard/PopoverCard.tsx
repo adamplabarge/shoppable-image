@@ -1,3 +1,8 @@
+/**
+ * The PopoverCard component.
+ * 
+ * This component is used to display a card in the popover Card component.
+ */
 import { useGetWpJson } from 'hooks/useFetch';
 import Card from 'components/Card';
 import { getPostMediaId, getPostRenderedTitle } from 'common/utils';
@@ -9,22 +14,29 @@ interface iPopoverCardProps {
 	editable: boolean;
 }
 
+/**
+ * The PopoverCard component.
+ */
 const PopoverCard = ( {
 	id = 0,
 	onRemove,
 	onChange,
 	editable = false,
 }: iPopoverCardProps ) => {
+
+	// Get the product by id.
 	const requestArguments = {
 		include: [ id ],
 		restBase: 'product',
 	};
+
 	// ToDo: Handle error path with non 200 status codes
 	const [ results = [] ] = useGetWpJson( {
 		start: true,
 		...requestArguments,
 	} );
 
+	// Return null if there are no results.
 	if ( results.length === 0 ) return null;
 
 	return (

@@ -1,3 +1,8 @@
+/**
+ * The PopoverDot component.
+ * 
+ * 
+ */
 import { useState } from '@wordpress/element';
 import { Popover } from '@wordpress/components';
 import PopoverCard from 'components/PopoverCard';
@@ -14,6 +19,9 @@ interface iPopoverDot {
 	editable: boolean;
 }
 
+/**
+ * The PopoverDot component.
+ */
 const PopoverDot = ( {
 	id = 0,
 	x = 0,
@@ -23,27 +31,36 @@ const PopoverDot = ( {
 	onChange,
 	editable = false,
 }: iPopoverDot ) => {
+
+	// Get the global dot settings.
 	const [ dotType ] = useEntityProp(
 		'root',
 		'site',
 		'wpplugz_shoppable_image_dot_global'
 	);
+
+	// Get the global dot icon.
 	const [ dotIcon ] = useEntityProp(
 		'root',
 		'site',
 		'wpplugz_shoppable_image_dot_icon_global'
 	);
+
+	// Get the global dot color.
 	const [ dotColor ] = useEntityProp(
 		'root',
 		'site',
 		'wpplugz_shoppable_image_dot_color_global'
 	);
+
+	// Get the global dot icon color.
 	const [ dotIconColor ] = useEntityProp(
 		'root',
 		'site',
 		'wpplugz_shoppable_image_dot_icon_color_global'
 	);
 
+	// Set the dot style.
 	const dotStyle: iDotStyle = {
 		type: dotType,
 		icon: dotIcon,
@@ -51,12 +68,15 @@ const PopoverDot = ( {
 		iconColor: dotIconColor,
 	};
 
+	// Set the visibility state.
 	const [ isVisible, setIsVisible ] = useState( false );
 
+	// Toggle the visibility.
 	const toggleVisible = () => {
 		setIsVisible( ( state ) => ! state );
 	};
 
+	// Set the dot wrap class name with the id.
 	const className = `shpimg__dot-wrap shpble-img__dot--${ id }`;
 
 	return (

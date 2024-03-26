@@ -1,3 +1,8 @@
+/**
+ * The View component.
+ * 
+ * This component shows the selected Media and shoppale image dots.
+ */
 import React from 'react';
 import PopoverDot from 'components/PopoverDot';
 import { iDot, iPostTypeMedia } from 'common/types';
@@ -14,6 +19,9 @@ interface iViewProps {
 
 type Ref = HTMLImageElement;
 
+/**
+ * The View component.
+ */
 const View = React.forwardRef< Ref, iViewProps >(
 	(
 		{
@@ -30,8 +38,11 @@ const View = React.forwardRef< Ref, iViewProps >(
 		},
 		ref
 	) => {
+
+		// If there is no media, return an empty fragment.
 		if ( ! media ) return <></>;
 
+		// Get the media details and alt text.
 		const {
 			// eslint-disable-next-line camelcase
 			media_details = {
@@ -41,20 +52,31 @@ const View = React.forwardRef< Ref, iViewProps >(
 			alt_text = '', // eslint-disable-line camelcase
 		} = media;
 
+		// Get the height and width from the media details.
 		const { height, width } = media_details; // eslint-disable-line camelcase
 
+		// Calculate the media padding bottom.
 		const mediaPaddingBottom = ( ( height - width ) / width + 1 ) * 100;
+
+		// Get the media URL.
 		const url = media?.source_url || media?.url; // eslint-disable-line camelcase
 
+		// Get the editable props.
 		const editableProps = {
 			ref,
 			onClick,
 		};
 
+		/**
+		 * Handle the on remove event.
+		 */
 		const handleOnRemove = ( id: number ) => {
 			if ( onRemove instanceof Function ) onRemove( id );
 		};
 
+		/**
+		 * Handle the on change event.
+		 */
 		const handleOnChange = ( dot: iDot ) => {
 			if ( onChange instanceof Function ) onChange( dot );
 		};

@@ -1,3 +1,8 @@
+/**
+ * The SelectorModal component.
+ * 
+ * This component is used to display a modal with a search input and a list of cards.
+ */
 import React, { useCallback } from 'react';
 import { useState, useEffect, useRef } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
@@ -22,6 +27,9 @@ interface iSelectorModal {
 	placeholder: string;
 }
 
+/**
+ * The SelectorModal component.
+ */
 const SelectorModal = React.memo( function SelectorModal( {
 	isOpen,
 	onSelect,
@@ -30,40 +38,69 @@ const SelectorModal = React.memo( function SelectorModal( {
 	title,
 	placeholder,
 }: iSelectorModal ) {
+	// The number of posts to get per page.
 	const per_page = 50; // eslint-disable-line camelcase
 
+	// The persist ref.
 	const persist = useRef< { page: number | boolean; searchValue: string } >( {
 		page: 1,
 		searchValue: '',
 	} );
+
+	// The observer target ref.
 	const observerTarget = useRef( null );
 
+	// The loading state.
 	const [ isLoading, setIsLoadingSearch ] = useState( false );
+	
+	// The search results state.
 	const [ searchResults, setSearchResults ] = useState< iPost[] >( [] );
+	
+	// The search value state.
 	const [ searchValue, setSearchValue ] = useState( '' );
 
+	/**
+	 * Handle the close modal event.
+	 */
 	const handleCloseModal = () => {
 		onClose( false );
 	};
 
+	/**
+	 * Handle the select event.
+	 */
 	const handleOnSelect = ( post: iPost ) => {
 		handleCloseModal();
 		onSelect( post );
 	};
 
+	/**
+	 * Increment the persist page.
+	 */
 	const incrementPersistPage = useCallback( () => {
 		if ( typeof persist.current.page === 'number' )
 			persist.current.page += 1;
 	}, [] );
 
+	/**
+	 * Reset the persist page.
+	 */
 	const resetPersistPage = () => ( persist.current.page = 1 );
 
+	/**
+	 * Set the persist search value.
+	 */
 	const setPersistSearchValue = ( value: string ) =>
 		( persist.current.searchValue = value );
 
+	/**
+	 * Handle the request.
+	 */
 	const handleRequest = useCallback( async (): Promise< {
 		data: iPost[];
 	} > => {
+
+		// The request arguments.
 		const requestArguments = {
 			restBase: postType,
 			per_page, // eslint-disable-line camelcase
@@ -74,24 +111,36 @@ const SelectorModal = React.memo( function SelectorModal( {
 			order_by: 'menu_order',
 		};
 
+		// Get the posts.
 		return getPosts( requestArguments );
 	}, [ postType ] );
 
+	/**
+	 * Search for posts.
+	 */
 	const search = useCallback( async () => {
+
+		// Set the loading state.
 		setIsLoadingSearch( true );
 
+		// Get the search results.
 		const res = await handleRequest();
 
 		if ( res instanceof Error ) {
 			persist.current.page = false;
-			// handle error
+			// TODO: Handle error.
 		} else if ( res.data.length ) {
+
+			// Set the search results.
 			setSearchResults( ( results ) => [ ...results, ...res.data ] );
+
+			// Increment the persist page.
 			incrementPersistPage();
 		} else {
 			// TODO: Handle no results.
 		}
 
+		// Set the loading state.
 		setIsLoadingSearch( false );
 	}, [
 		setIsLoadingSearch,
@@ -100,17 +149,31 @@ const SelectorModal = React.memo( function SelectorModal( {
 		handleRequest,
 	] );
 
+	/**
+	 * Handle the search event.
+	 */
 	const handleOnSearch = ( value = '' ) => {
+
+		// Trim the user entered value.
 		const trimmed = value.trim();
 
 		if ( searchValue !== trimmed ) {
+
+			// Reset the search results.
 			setSearchResults( [] );
+
+			// Reset the persist page.
 			resetPersistPage();
+
+			// Set the search value.
 			setSearchValue( trimmed );
+
+			// Set the persist search value.
 			setPersistSearchValue( trimmed );
 		}
 	};
 
+	// The observer effect.
 	useEffect( () => {
 		const current = observerTarget.current;
 		const observer = new IntersectionObserver(
@@ -136,10 +199,12 @@ const SelectorModal = React.memo( function SelectorModal( {
 		};
 	}, [ search, isLoading ] );
 
+	// The effect to search when the search value is empty and the search results are empty.
 	useEffect( () => {
 		if ( ! searchValue && searchResults.length === 0 ) search();
 	}, [ searchValue, searchResults, search ] );
 
+	// Show no results.
 	const showNoResults =
 		Boolean( searchValue ) && searchResults.length === 0 && ! isLoading;
 

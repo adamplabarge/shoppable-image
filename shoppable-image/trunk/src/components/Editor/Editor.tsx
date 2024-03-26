@@ -1,3 +1,10 @@
+/**
+ * The Editor component.
+ * 
+ * This is the main component for the Editor.
+ * This is shown when editing a shoppable-image post.
+ * The Editor component will allow the user to pick a media, add dots, and select products to add to the dots.
+ */
 import { useState, useRef, useContext, MouseEvent } from 'react';
 import {
 	useBlockProps,
@@ -40,29 +47,38 @@ interface iEditor extends iBlock {
 		dots: iDot[];
 	};
 }
-
+/**
+ * The Editor component.
+ */
 const Editor = ( props: iEditor ) => {
+	// Get the dispatch function from the editor store.
 	const dispatch = useDispatch( 'core/editor' );
+
+	// Destructure the dispatch functions.
 	const { editPost, unlockPostSaving } = dispatch;
 
+	// Destructure the props.
 	const {
 		attributes: { dots = [] },
 		setAttributes,
 	} = props;
 
+	// Create a reference to the image element.
 	const imgRef = useRef< HTMLImageElement >( null );
 
+	// Get the editor context.
 	const { hasResolved, currentMedia, setCurrentMedia } =
 		useContext< iEditorContentProvider >( EditorContext );
 
+	// Create a state to handle adding a dot.
 	const [ addingDot, setAddingDot ] = useState( false );
+
+	// Create a state to handle showing the search modal.
 	const [ showSearch, setShowSearch ] = useState( false );
 
 	/**
 	 * A util to handle setting the dots attributes.
 	 * Can either be a single dot or all dots.
-	 *
-	 * @param data
 	 */
 	const setDotAttribute = ( data: Partial< iDot > | Partial< iDot[] > ) => {
 		if ( data instanceof Array ) {
@@ -113,8 +129,6 @@ const Editor = ( props: iEditor ) => {
 
 	/**
 	 * A util to get the click x y coordinates.
-	 *
-	 * @param e
 	 */
 	const getClickXY = ( e: MouseEvent< HTMLImageElement > ): number[] => {
 		const { current } = imgRef;
@@ -139,8 +153,7 @@ const Editor = ( props: iEditor ) => {
 	};
 
 	/**
-	 *
-	 * @param e
+	 *	The core logic flow of building a dot.
 	 */
 	const buildDot: iPersistentStorage[ 'buildDotFn' ] =
 		( e: MouseEvent< HTMLImageElement > ) =>
@@ -176,9 +189,7 @@ const Editor = ( props: iEditor ) => {
 		};
 
 	/**
-	 * The core logic flow of adding a dot.
-	 *
-	 * @param e
+	 * The the event handler for adding a new dot.
 	 */
 	const handleAddNewDot = ( e: MouseEvent< HTMLImageElement > ) => {
 		e.preventDefault();
@@ -191,7 +202,7 @@ const Editor = ( props: iEditor ) => {
 	};
 
 	/**
-	 *
+	 * A util to get the next build step.
 	 */
 	const nextBuildStep = () =>
 		persistentStorage.current.buildDotFn || buildDot;
@@ -208,14 +219,14 @@ const Editor = ( props: iEditor ) => {
 	};
 
 	/**
-	 *
+	 * A persistent storage for the build dot function.
 	 */
 	const persistentStorage = useRef< iPersistentStorage >( {
 		buildDotFn: buildDot,
 	} );
 
 	/**
-	 *
+	 * A util to cancel the build dot function.
 	 */
 	const cancelBuildDot = () => {
 		persistentStorage.current.buildDotFn = buildDot;
@@ -223,8 +234,6 @@ const Editor = ( props: iEditor ) => {
 
 	/**
 	 * Event handler for the media select from the WordPress add media modal.
-	 *
-	 * @param media
 	 */
 	const handleOnSelectMedia = ( media: iFeaturedMedia ) => {
 		const { id } = media;
@@ -238,9 +247,6 @@ const Editor = ( props: iEditor ) => {
 	/**
 	 * Event handler for selecting a search result. In this case, a WooCommerce product.
 	 * ReplacingId is used to know if a dot exist and the product is being replaced.
-	 *
-	 * @param root0
-	 * @param root0.id
 	 */
 	const handleOnSearchSelect = ( { id }: iFeaturedMedia ) => {
 		const next = nextBuildStep() as TAddDotFnStep2;
@@ -275,8 +281,6 @@ const Editor = ( props: iEditor ) => {
 
 	/**
 	 * Event handler to remove a dot from dots.
-	 *
-	 * @param removeId
 	 */
 	const handleOnRemove = ( removeId: number ) => {
 		const nextDots = dots.filter( ( { id } ) => id !== removeId );
@@ -286,8 +290,6 @@ const Editor = ( props: iEditor ) => {
 
 	/**
 	 * Event handler to change the product associated with a dot.
-	 *
-	 * @param dot
 	 */
 	const handleOnChange = ( dot: iDot ) => {
 		persistentStorage.current.updatingDot = dot;
@@ -298,6 +300,7 @@ const Editor = ( props: iEditor ) => {
 		setShowSearch( true );
 	};
 
+	// Get the block props from WrordPress.
 	const blockProps = useBlockProps();
 
 	return (
