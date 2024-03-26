@@ -1,3 +1,8 @@
+/**
+ * The Media component.
+ * 
+ * This component is used to display a media element.
+ */
 import { useState, useEffect } from '@wordpress/element';
 import { useSelect } from '@wordpress/data';
 import { store as coreDataStore } from '@wordpress/core-data';
@@ -9,9 +14,15 @@ interface iMediaProps {
 	id: iPostTypeMedia[ 'id' ] | null;
 }
 
+/**
+ * The Media component.
+ */
 const Media = ( { id = 0 }: iMediaProps ) => {
+
+	// Set the loading state.
 	const [ isLoading, setIsLoading ] = useState( true );
 
+	// Get the media from the store.
 	const { media } = useSelect(
 		( select ) => {
 			const store = select( coreDataStore ) as Partial< {
@@ -27,6 +38,7 @@ const Media = ( { id = 0 }: iMediaProps ) => {
 		[ id ]
 	);
 
+	// Set the loading state to false when the media is loaded.
 	useEffect( () => {
 		if ( media ) setIsLoading( false );
 	}, [ media ] );

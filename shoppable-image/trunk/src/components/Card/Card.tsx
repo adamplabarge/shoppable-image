@@ -1,3 +1,9 @@
+/**
+ * The Card component.
+ * 
+ * This component is used to display a card with a media and title.
+ * The card can be editable, and show controls to remove or change the media.
+ */
 import { __ } from '@wordpress/i18n';
 import {
 	Card as CardBase,
@@ -14,11 +20,14 @@ interface iCardProps {
 	mediaId: iPostTypeMedia[ 'id' ] | null;
 	title: string | undefined;
 	onRemove?: () => void;
-	onChange?: () => VideoDecoder;
+	onChange?: () => void;
 	onSelect?: () => void;
 	editable: boolean;
 }
 
+/**
+ * The Card component.
+ */
 const Card = ( {
 	mediaId = 0,
 	title = '',
@@ -27,11 +36,14 @@ const Card = ( {
 	onSelect,
 	editable = false,
 }: iCardProps ) => {
+
+	// Show the edit controls if the card is editable and the onRemove and onChange functions are defined.
 	const showEditControls =
 		editable &&
 		onRemove instanceof Function &&
 		onChange instanceof Function;
 
+	// Show the select controls if the card is editable and the onSelect function is defined.
 	const showSelectControls = editable && onSelect instanceof Function;
 
 	return (

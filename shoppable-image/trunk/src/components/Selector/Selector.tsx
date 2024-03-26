@@ -1,3 +1,9 @@
+/**
+ * The Selector component.
+ * 
+ * This is the component that is used in a regular post, page or custom post type.
+ * Here is where the user can select a published Shoppable Image to display in the post.
+ */
 import { useState, useContext } from 'react';
 import { SHOPPABLE_IMAGE_POST_TYPE } from 'common/constants';
 import { __ } from '@wordpress/i18n';
@@ -13,26 +19,47 @@ import { ShoppableImageContext } from './ShoppableImageProvider';
 import { iShoppableImageProvider } from './ShoppableImageProvider/ShoppableImageProvider';
 import View from '../View';
 
-const SelectorModal = ( props ) => {
+interface iSelectorProps {
+	setAttributes: ( arg0: { shoppable_image_post_id: number } ) => void;
+}
+
+/**
+ * The Selector component.
+ */
+const Selector = ( props: iSelectorProps ) => {
+
+	// Get the setAttributes function from the props.
 	const { setAttributes } = props;
 
+	// Get the Shoppable Image context.
 	const { hasResolved, media, dots, postNotFound } =
 		useContext< iShoppableImageProvider >( ShoppableImageContext );
 
+	// The search state.
 	const [ showSearch, setShowSearch ] = useState( false );
 
+	/**
+	 * Handle the select Shoppable Image button click.
+	 */
 	const handleSelectShoppableImage = () => {
 		setShowSearch( true );
 	};
 
+	/**
+	 * Handle the search select event.
+	 */
 	const handleOnSearchSelect = ( post ) => {
 		setAttributes( { shoppable_image_post_id: post?.id } );
 	};
 
+	/**
+	 * Handle the model close event.
+	 */
 	const handleOnModelClose = () => {
 		setShowSearch( false );
 	};
 
+	// Check if the current media is set.
 	const hasCurrentMedia = Boolean( media );
 
 	return (
@@ -95,4 +122,4 @@ const SelectorModal = ( props ) => {
 	);
 };
 
-export default SelectorModal;
+export default Selector;
