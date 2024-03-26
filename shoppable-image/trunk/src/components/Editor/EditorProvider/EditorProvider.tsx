@@ -16,7 +16,9 @@ export type iUseEntityRecords = Partial< iPost >;
 const EditorContext = createContext< iEditorContentProvider >( {
 	currentMedia: null,
 	hasResolved: false,
-	setCurrentMedia() {},
+	setCurrentMedia: () => {
+		/** do nothing */
+	},
 } );
 
 /**
