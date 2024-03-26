@@ -13,5 +13,11 @@
 		"import/no-unresolved": "off",
 		"@typescript-eslint/no-explicit-any": 1
 	},
-	"ignorePatterns": [ "src/**/*.test.ts", "src/frontend/generated/*" ]
+	"ignorePatterns": [ "src/**/*.test.ts", "src/frontend/generated/*" ],
+	"env": {
+		"browser": true,
+		"commonjs": true,
+		"es6": true,
+		"jquery": true
+	}
 }

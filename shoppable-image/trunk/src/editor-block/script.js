@@ -15,7 +15,7 @@ window.WPPlugzShoppableImage = ( function () {
 		 * Gets the HTMLCollection of .shpimg elements and converts to array.
 		 *
 		 * @since 1.0.0
-		 * @return array
+		 * @return {HTMLDivElement[]}	An array of .shpimg elements.
 		 */
 		getContexts() {
 			return Array.from( document.querySelectorAll( '.shpimg' ) );
@@ -24,9 +24,9 @@ window.WPPlugzShoppableImage = ( function () {
 		 * A util to get some child elements of the .shpimg context divs.
 		 *
 		 * @since 1.0.0
-		 * @param {HTMLDivElement[]} contexts
-		 * @param {string}           className
-		 * @return HTMLDivElement[]
+		 * @param {HTMLDivElement[]} contexts  An array of .shpimg elements.
+		 * @param {string}           className The class name to search for.
+		 * @return {HTMLDivElement[]} Array	An array of elements with the className.
 		 */
 		getContextsElementsByClassName( contexts, className ) {
 			return contexts.reduce( ( acc, curr ) => {
@@ -40,9 +40,9 @@ window.WPPlugzShoppableImage = ( function () {
 		 * Standard debounce function to rate limit event handlers.
 		 *
 		 * @since 1.0.0
-		 * @param {Function} fn
-		 * @param {number}   ms
-		 * @return function
+		 * @param {Function} fn The function to debounce.
+		 * @param {number}   ms The number of milliseconds to wait.
+		 * @return {Function} The debounced function.
 		 */
 		debounce( fn, ms ) {
 			let timeout;
@@ -55,13 +55,13 @@ window.WPPlugzShoppableImage = ( function () {
 		 * A way to find out if the device is touch enabled.
 		 *
 		 * @since 1.0.0
-		 * @return Boolean
+		 * @return {boolean} True if touch is enabled, false if not.
 		 */
 		isTouchEnabled() {
 			return (
 				'ontouchstart' in window ||
-				navigator.maxTouchPoints > 0 ||
-				navigator.msMaxTouchPoints > 0
+				window.navigator.maxTouchPoints > 0 ||
+				window.navigator.msMaxTouchPoints > 0
 			);
 		},
 	};
@@ -116,11 +116,6 @@ window.WPPlugzShoppableImage = ( function () {
 						'px - 1.5rem), calc(' +
 						tooltipWidth +
 						'px - 1.5rem), 350px)';
-
-					// Get dot % distance from left or right
-					if ( xPos > 50 ) {
-						xPosPcnt = ( xPos / imgWidth ) * 100;
-					}
 
 					// Set transform translate based on dot position
 					let translateX = '-' + xPos + '%';
@@ -225,9 +220,8 @@ window.WPPlugzShoppableImage = ( function () {
 			this.dots.forEach( function ( dot ) {
 				dot.addEventListener( 'click', function ( e ) {
 					e.stopPropagation();
-					const $_this = $( this );
 
-					const hasActiveClass = $_this
+					const hasActiveClass = jQuery( this )
 						.parent( '.shpimg__dot-wrap' )
 						.classList.contains( 'shpimg__dot-wrap--active' );
 					const tooltips =
@@ -237,9 +231,9 @@ window.WPPlugzShoppableImage = ( function () {
 					} );
 
 					if ( hasActiveClass ) {
-						handleRemoveActiveClass( $_this );
+						handleRemoveActiveClass( jQuery( this ) );
 					} else {
-						handleAddActiveClass( $_this );
+						handleAddActiveClass( jQuery( this ) );
 					}
 				} );
 			} );

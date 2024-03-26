@@ -33,17 +33,18 @@ const View = React.forwardRef< Ref, iViewProps >(
 		if ( ! media ) return <></>;
 
 		const {
-			media_details = { // eslint-disable-line camelcase
+			// eslint-disable-next-line camelcase
+			media_details = {
 				height: 1,
 				width: 1,
 			},
-			alt_text = '',
+			alt_text = '', // eslint-disable-line camelcase
 		} = media;
 
-		const { height, width } = media_details;
+		const { height, width } = media_details; // eslint-disable-line camelcase
 
 		const mediaPaddingBottom = ( ( height - width ) / width + 1 ) * 100;
-		const url = media?.source_url || media?.url;
+		const url = media?.source_url || media?.url; // eslint-disable-line camelcase
 
 		const editableProps = {
 			ref,
@@ -74,7 +75,7 @@ const View = React.forwardRef< Ref, iViewProps >(
 							width={ width }
 							height={ height }
 							{ ...( editable && editableProps ) }
-							alt={ alt_text }
+							alt={ alt_text } // eslint-disable-line camelcase
 						/>
 					</span>
 				</span>
