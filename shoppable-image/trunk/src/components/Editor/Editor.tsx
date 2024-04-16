@@ -235,6 +235,7 @@ const Editor = ( props: iEditor ) => {
 	 */
 	const cancelBuildDot = () => {
 		persistentStorage.current.buildDotFn = buildDot;
+		setAddingDot( false );
 	};
 
 	/**
@@ -326,6 +327,7 @@ const Editor = ( props: iEditor ) => {
 				isOpen={ showSearch }
 				onSelect={ handleOnSearchSelect }
 				onClose={ handleOnSearchClose }
+				onCancel={ handleCancelAddDot }
 				postType={ WOO_COMMERCE_POST_TYPE }
 				title={ __( 'Select Product', 'shoppable-image' ) }
 				placeholder={ __(

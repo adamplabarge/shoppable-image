@@ -22,6 +22,7 @@ interface iSelectorModal {
 	isOpen: boolean;
 	onSelect: ( arg0: iPost ) => void;
 	onClose: ( arg0: boolean ) => void;
+	onCancel: () => void;
 	postType: string;
 	title: string;
 	placeholder: string;
@@ -36,6 +37,7 @@ const SelectorModal = React.memo( function SelectorModal( {
 	isOpen,
 	onSelect,
 	onClose,
+	onCancel,
 	postType,
 	title,
 	placeholder,
@@ -217,7 +219,7 @@ const SelectorModal = React.memo( function SelectorModal( {
 			{ isOpen && (
 				<Modal
 					title={ title }
-					onRequestClose={ handleCloseModal }
+					onRequestClose={ onCancel }
 					isFullScreen
 				>
 					<Flex style={ { flexDirection: 'column' } }>
@@ -307,9 +309,9 @@ const SelectorModal = React.memo( function SelectorModal( {
 							<FlexItem>
 								<Button
 									variant="secondary"
-									onClick={ handleCloseModal }
+									onClick={ onCancel }
 								>
-									{ __( 'Close', 'shoppable-image' ) }
+									{ __( 'Cancel', 'shoppable-image' ) }
 								</Button>
 							</FlexItem>
 						</FlexItem>
