@@ -12,6 +12,7 @@ import { __ } from '@wordpress/i18n';
 import './admin.scss';
 
 const ShoppableImageAdminPage = () => {
+	const [ isSaving, setIsSaving ] = useState( false );
 	const [ dot, setDotOption ] = useState( 'one' );
 	const [ icon, setIconOption ] = useState( 'one' );
 
@@ -55,14 +56,14 @@ const ShoppableImageAdminPage = () => {
 	] );
 
 	const handleSaveOptions = () => {
+		setIsSaving( true );
 		const settings = new api.models.Settings( {
 			wpplugz_shoppable_image_dot_global: dot,
 			wpplugz_shoppable_image_dot_icon_global: icon,
 			wpplugz_shoppable_image_dot_color_global: dotColor,
 			wpplugz_shoppable_image_dot_icon_color_global: iconColor,
 		} );
-
-		settings.save();
+		settings.save().then( () => { setIsSaving( false ) } );
 	};
 
 	useEffect( () => {
@@ -88,49 +89,65 @@ const ShoppableImageAdminPage = () => {
 				<Spinner />
 			) : (
 				<div className="shoppable-image-plugin__main">
-					<RadioControl
-						label="Dot type"
-						help="Select the dot type"
-						selected={ dot }
-						options={ [
-							{ label: 'Circle', value: 'circle' },
-							{ label: 'Square', value: 'square' },
-							{ label: 'Diamond', value: 'diamond' },
-						] }
-						onChange={ setDotOption }
-					/>
-					<hr />
-					<RadioControl
-						label="Icon type"
-						help="Select the icon type"
-						selected={ icon }
-						options={ [
-							{ label: 'Point', value: 'icon-point' },
-							{ label: 'Plus', value: 'icon-plus' },
-							{ label: 'x', value: 'icon-x' },
-							{ label: 'Star', value: 'icon-star' },
-							{ label: 'Heart', value: 'icon-heart' },
-						] }
-						onChange={ setIconOption }
-					/>
-					<hr />
-					<ColorPicker
-						color={ dotColor }
-						onChange={ setDotColor }
-						enableAlpha
-						defaultValue={ dotColor }
-					/>
-					<hr />
-					<ColorPicker
-						color={ iconColor }
-						onChange={ setIconColor }
-						enableAlpha
-						defaultValue={ iconColor }
-					/>
-					<hr />
-					<Button variant="primary" onClick={ handleSaveOptions }>
-						{ __( 'Save', 'shoppable-image' ) }
-					</Button>
+					<div className="shoppable-image-plugin__container">
+						<div className="shoppable-image-plugin_controls">
+							<div className="shoppable-image-plugin_control">
+								<h2>{ __( 'Dot type', 'shoppable-image' ) }</h2>
+								<RadioControl
+									selected={ dot }
+									options={ [
+										{ label: 'Circle', value: 'circle' },
+										{ label: 'Square', value: 'square' },
+										{ label: 'Diamond', value: 'diamond' },
+									] }
+									onChange={ setDotOption }
+								/>
+							</div>
+							<div className="shoppable-image-plugin_control">
+								<h2>{ __( 'Dot color', 'shoppable-image' ) }</h2>
+								<ColorPicker
+									color={ dotColor }
+									onChange={ setDotColor }
+									enableAlpha
+									defaultValue={ dotColor }
+								/>
+							</div>
+						</div>
+						<div className="shoppable-image-plugin_controls">
+							<div className="shoppable-image-plugin_control">
+								<h2>{ __( 'Icon type', 'shoppable-image' ) }</h2>
+								<RadioControl
+									selected={ icon }
+									options={ [
+										{ label: 'Point', value: 'icon-point' },
+										{ label: 'Plus', value: 'icon-plus' },
+										{ label: 'x', value: 'icon-x' },
+										{ label: 'Star', value: 'icon-star' },
+										{ label: 'Heart', value: 'icon-heart' },
+									] }
+									onChange={ setIconOption }
+								/>	
+							</div>
+							<div className="shoppable-image-plugin_control">
+								<h2>{ __( 'Icon color', 'shoppable-image' ) }</h2>
+								<ColorPicker
+									color={ iconColor }
+									onChange={ setIconColor }
+									enableAlpha
+									defaultValue={ iconColor }
+								/>
+							</div>
+						</div>
+					</div>
+					<div className="shoppable-image-plugin__footer">
+						<Button 
+							variant="primary" 
+							onClick={ handleSaveOptions }
+							disabled={ isSaving }
+						>
+							{ __( 'Save', 'shoppable-image' ) }
+						</Button>
+					</div>
 				</div>
 			) }
 		</>

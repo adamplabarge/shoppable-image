@@ -1,2 +1,30 @@
 // admin page only
 @use "../scss/admin-page.scss";
+
+.shoppable-image-plugin_controls {
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  margin-bottom: 20px;
+  padding: 8px;
+}
+.shoppable-image-plugin__container {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  background-color: #f9f9f9;
+  margin: 8px;
+  border-radius: 4px;
+  padding: 8px;
+}
+
+.shoppable-image-plugin_control {
+  padding: 8px;
+}
+
+.shoppable-image-plugin__footer {
+  background-color: #f9f9f9;
+  margin: 8px;
+  border-radius: 4px;
+  padding: 8px;
+}
