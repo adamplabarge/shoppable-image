@@ -167,6 +167,9 @@ window.WPPlugzShoppableImage = ( function () {
 		},
 	};
 
+	/**
+	 * All touch device functionality.
+	 */
 	const touchDevice = {
 		dots: null,
 		/**
@@ -276,6 +279,9 @@ window.WPPlugzShoppableImage = ( function () {
 		},
 	};
 
+	/**
+	 * All desktop functionality.
+	 */
 	const desktop = {
 		dotWraps: null,
 		/**
@@ -329,6 +335,9 @@ window.WPPlugzShoppableImage = ( function () {
 		},
 	};
 
+	/**
+	 * Initialize the Shoppable Image front-end.
+	 */
 	function init() {
 		const contexts = utils.getContexts();
 		if ( contexts.length > 0 ) {

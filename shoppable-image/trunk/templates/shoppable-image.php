@@ -16,7 +16,7 @@ global $product;
 
 // Setup Shoppable Image Featured Media.
 $shoppable_image_media_id     = get_post_thumbnail_id( $shoppable_image_post_id );
-$shoppable_image_media        = wp_get_attachment_image_src( $shoppable_image_media_id, 'full' );
+$shoppable_image_media        = wp_get_attachment_image_src( $shoppable_image_media_id, 'full' ) ? wp_get_attachment_image_src( $shoppable_image_media_id, 'full' ) : array();
 $shoppable_image_media_url    = array_key_exists(0, $shoppable_image_media) ? $shoppable_image_media[0] : '';
 $shoppable_image_media_width  = array_key_exists(1, $shoppable_image_media) ? $shoppable_image_media[1] : 1;
 $shoppable_image_media_height = array_key_exists(2, $shoppable_image_media) ? $shoppable_image_media[2] : 1;

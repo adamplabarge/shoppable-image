@@ -40,7 +40,7 @@ const View = React.forwardRef< Ref, iViewProps >(
 	) => {
 
 		// If there is no media, return an empty fragment.
-		if ( ! media ) return <></>;
+		if (!media) return null;
 
 		// Get the media details and alt text.
 		const {
@@ -50,7 +50,7 @@ const View = React.forwardRef< Ref, iViewProps >(
 				width: 1,
 			},
 			alt_text = '', // eslint-disable-line camelcase
-		} = media;
+		} = media as iPostTypeMedia;
 
 		// Get the height and width from the media details.
 		const { height, width } = media_details; // eslint-disable-line camelcase
@@ -114,6 +114,9 @@ const View = React.forwardRef< Ref, iViewProps >(
 									onRemove={ () => handleOnRemove( dot.id ) }
 									onChange={ () => handleOnChange( dot ) }
 									editable={ editable }
+									// TODO: Context instead of prop drilling?
+									// This goes deep into the component tree ending at Card.
+									showNoProductDataMessage={ !editable }
 								/>
 							) ) }
 					</ul>

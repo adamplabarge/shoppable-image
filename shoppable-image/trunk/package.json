@@ -21,6 +21,7 @@
 		"@wordpress/eslint-plugin": "^17.9.0",
 		"@wordpress/prettier-config": "^3.9.0",
 		"@wordpress/scripts": "^25.3.0",
+		"eslint-plugin-no-complex-evaluation-in-jsx": "1.0.0-6",
 		"eslint-plugin-prettier": "3.0.0",
 		"ts-loader": "^9.5.1",
 		"typescript": "^5.3.3"

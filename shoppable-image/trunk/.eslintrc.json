@@ -7,11 +7,15 @@
 	],
 	"parser": "@typescript-eslint/parser",
 	"parserOptions": { "project": [ "./tsconfig.json" ] },
-	"plugins": [ "@typescript-eslint" ],
+	"plugins": [ 
+		"@typescript-eslint",
+		"no-complex-evaluation-in-jsx"
+	],
 	"rules": {
 		"import/extensions": "off",
 		"import/no-unresolved": "off",
-		"@typescript-eslint/no-explicit-any": 1
+		"@typescript-eslint/no-explicit-any": 1,
+		"no-complex-evaluation-in-jsx/no-complex-evaluation-in-jsx": ["error"]
 	},
 	"ignorePatterns": [ "src/**/*.test.ts", "webpack.config.js" ],
 	"env": {

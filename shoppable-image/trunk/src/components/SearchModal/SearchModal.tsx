@@ -25,6 +25,8 @@ interface iSelectorModal {
 	postType: string;
 	title: string;
 	placeholder: string;
+	noResults: string;
+	noPublishedPosts: string;
 }
 
 /**
@@ -37,6 +39,8 @@ const SelectorModal = React.memo( function SelectorModal( {
 	postType,
 	title,
 	placeholder,
+	noResults,
+	noPublishedPosts,
 }: iSelectorModal ) {
 	// The number of posts to get per page.
 	const per_page = 50; // eslint-disable-line camelcase
@@ -54,7 +58,7 @@ const SelectorModal = React.memo( function SelectorModal( {
 	const [ isLoading, setIsLoadingSearch ] = useState( false );
 	
 	// The search results state.
-	const [ searchResults, setSearchResults ] = useState< iPost[] >( [] );
+	const [ searchResults, setSearchResults ] = useState< iPost[] | null >( null );
 	
 	// The search value state.
 	const [ searchValue, setSearchValue ] = useState( '' );
@@ -132,7 +136,7 @@ const SelectorModal = React.memo( function SelectorModal( {
 		} else if ( res.data.length ) {
 
 			// Set the search results.
-			setSearchResults( ( results ) => [ ...results, ...res.data ] );
+			setSearchResults( ( results ) => [ ...(Array.isArray(results) ? results : []), ...res.data ] );
 
 			// Increment the persist page.
 			incrementPersistPage();
@@ -201,12 +205,12 @@ const SelectorModal = React.memo( function SelectorModal( {
 
 	// The effect to search when the search value is empty and the search results are empty.
 	useEffect( () => {
-		if ( ! searchValue && searchResults.length === 0 ) search();
+		if ( ! searchValue && searchResults === null ) search();
 	}, [ searchValue, searchResults, search ] );
 
 	// Show no results.
 	const showNoResults =
-		Boolean( searchValue ) && searchResults.length === 0 && ! isLoading;
+		Boolean( searchValue ) && Array.isArray(searchResults) && searchResults.length === 0 && ! isLoading;
 
 	return (
 		<>
@@ -239,7 +243,7 @@ const SelectorModal = React.memo( function SelectorModal( {
 									marginBottom: 200,
 								} }
 							>
-								{ searchResults.map( ( post ) => {
+								{ Array.isArray(searchResults) && searchResults.length > 0 && searchResults.map( ( post ) => {
 									return (
 										<FlexItem key={ post?.id }>
 											<Card
@@ -259,9 +263,21 @@ const SelectorModal = React.memo( function SelectorModal( {
 								} ) }
 							</Flex>
 
+							{
+								searchResults === null && (
+									<Flex style={ { justifyContent: 'center' } }>
+										<div>
+											{ noPublishedPosts }
+										</div>
+									</Flex>
+								)
+							}
+
 							{ showNoResults && (
 								<Flex style={ { justifyContent: 'center' } }>
-									<div>No Results Found</div>
+									<div>
+										{ noResults }
+									</div>
 								</Flex>
 							) }
 
@@ -271,7 +287,7 @@ const SelectorModal = React.memo( function SelectorModal( {
 
 							{ isLoading && (
 								<Flex style={ { justifyContent: 'center' } }>
-									<Spinner />
+									<Spinner onPointerEnterCapture={undefined} onPointerLeaveCapture={undefined} />
 								</Flex>
 							) }
 						</FlexItem>

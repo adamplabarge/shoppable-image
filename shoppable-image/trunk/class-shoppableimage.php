@@ -359,7 +359,7 @@ class ShoppableImage {
 			'label'               => __( 'Shoppable Image', 'text_domain' ),
 			'description'         => __( 'Shoppable Image Description', 'text_domain' ),
 			'labels'              => $labels,
-			'taxonomies'          => array( 'category' ),
+			// 'taxonomies'          => array( 'category' ),
 			'hierarchical'        => false,
 			'public'              => true,
 			'show_ui'             => true,

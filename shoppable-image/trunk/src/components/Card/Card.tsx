@@ -23,6 +23,7 @@ interface iCardProps {
 	onChange?: () => void;
 	onSelect?: () => void;
 	editable: boolean;
+	showNoProductDataMessage?: boolean;
 }
 
 /**
@@ -35,6 +36,7 @@ const Card = ( {
 	onChange,
 	onSelect,
 	editable = false,
+	showNoProductDataMessage = false,
 }: iCardProps ) => {
 
 	// Show the edit controls if the card is editable and the onRemove and onChange functions are defined.
@@ -71,6 +73,16 @@ const Card = ( {
 				<Flex>
 					<FlexItem style={ { width: '100%', textAlign: 'center' } }>
 						<p style={ { margin: 0 } }>{ title }</p>
+						{
+							showNoProductDataMessage && (
+								<p>
+									{ __(
+										'Product data not available in Edit mode.',
+										'shoppable-image'
+									) }
+								</p>
+							)
+						}
 					</FlexItem>
 				</Flex>
 				{ showSelectControls && (

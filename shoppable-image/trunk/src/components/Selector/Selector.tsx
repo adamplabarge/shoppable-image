@@ -80,7 +80,7 @@ const Selector = ( props: iSelectorProps ) => {
 				</FlexItem>
 			</Flex>
 			{ ! hasResolved ? (
-				<Spinner />
+				<Spinner onPointerEnterCapture={undefined} onPointerLeaveCapture={undefined} />
 			) : (
 				<>
 					<Flex>
@@ -117,6 +117,8 @@ const Selector = ( props: iSelectorProps ) => {
 					'Search for a Shoppable Image',
 					'shoppable-image'
 				) }
+				noResults={ __( 'No Shoppable Images found.', 'shoppable-image' ) }
+				noPublishedPosts={ __( 'No published Shoppable Images.', 'shoppable-image' ) }
 			/>
 		</Placeholder>
 	);

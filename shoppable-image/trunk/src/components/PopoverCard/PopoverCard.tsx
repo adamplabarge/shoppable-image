@@ -12,6 +12,7 @@ interface iPopoverCardProps {
 	onRemove: () => void;
 	onChange: () => void;
 	editable: boolean;
+	showNoProductDataMessage?: boolean;
 }
 
 /**
@@ -22,6 +23,7 @@ const PopoverCard = ( {
 	onRemove,
 	onChange,
 	editable = false,
+	showNoProductDataMessage = false,
 }: iPopoverCardProps ) => {
 
 	// Get the product by id.
@@ -46,6 +48,7 @@ const PopoverCard = ( {
 			onRemove={ onRemove }
 			onChange={ onChange }
 			editable={ editable }
+			showNoProductDataMessage={ showNoProductDataMessage }
 		/>
 	);
 };

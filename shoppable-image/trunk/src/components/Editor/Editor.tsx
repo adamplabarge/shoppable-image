@@ -1,6 +1,6 @@
 /**
  * The Editor component.
- * 
+ *
  * This is the main component for the Editor.
  * This is shown when editing a shoppable-image post.
  * The Editor component will allow the user to pick a media, add dots, and select products to add to the dots.
@@ -49,6 +49,7 @@ interface iEditor extends iBlock {
 }
 /**
  * The Editor component.
+ * @param props
  */
 const Editor = ( props: iEditor ) => {
 	// Get the dispatch function from the editor store.
@@ -79,6 +80,7 @@ const Editor = ( props: iEditor ) => {
 	/**
 	 * A util to handle setting the dots attributes.
 	 * Can either be a single dot or all dots.
+	 * @param data
 	 */
 	const setDotAttribute = ( data: Partial< iDot > | Partial< iDot[] > ) => {
 		if ( data instanceof Array ) {
@@ -129,6 +131,7 @@ const Editor = ( props: iEditor ) => {
 
 	/**
 	 * A util to get the click x y coordinates.
+	 * @param e
 	 */
 	const getClickXY = ( e: MouseEvent< HTMLImageElement > ): number[] => {
 		const { current } = imgRef;
@@ -154,6 +157,7 @@ const Editor = ( props: iEditor ) => {
 
 	/**
 	 *	The core logic flow of building a dot.
+	 * @param e
 	 */
 	const buildDot: iPersistentStorage[ 'buildDotFn' ] =
 		( e: MouseEvent< HTMLImageElement > ) =>
@@ -190,6 +194,7 @@ const Editor = ( props: iEditor ) => {
 
 	/**
 	 * The the event handler for adding a new dot.
+	 * @param e
 	 */
 	const handleAddNewDot = ( e: MouseEvent< HTMLImageElement > ) => {
 		e.preventDefault();
@@ -234,6 +239,7 @@ const Editor = ( props: iEditor ) => {
 
 	/**
 	 * Event handler for the media select from the WordPress add media modal.
+	 * @param media
 	 */
 	const handleOnSelectMedia = ( media: iFeaturedMedia ) => {
 		const { id } = media;
@@ -247,6 +253,8 @@ const Editor = ( props: iEditor ) => {
 	/**
 	 * Event handler for selecting a search result. In this case, a WooCommerce product.
 	 * ReplacingId is used to know if a dot exist and the product is being replaced.
+	 * @param root0
+	 * @param root0.id
 	 */
 	const handleOnSearchSelect = ( { id }: iFeaturedMedia ) => {
 		const next = nextBuildStep() as TAddDotFnStep2;
@@ -281,6 +289,7 @@ const Editor = ( props: iEditor ) => {
 
 	/**
 	 * Event handler to remove a dot from dots.
+	 * @param removeId
 	 */
 	const handleOnRemove = ( removeId: number ) => {
 		const nextDots = dots.filter( ( { id } ) => id !== removeId );
@@ -290,6 +299,7 @@ const Editor = ( props: iEditor ) => {
 
 	/**
 	 * Event handler to change the product associated with a dot.
+	 * @param dot
 	 */
 	const handleOnChange = ( dot: iDot ) => {
 		persistentStorage.current.updatingDot = dot;
@@ -303,121 +313,15 @@ const Editor = ( props: iEditor ) => {
 	// Get the block props from WrordPress.
 	const blockProps = useBlockProps();
 
+	const showLoader = ! hasResolved && ! currentMedia;
+	const showMediaUpload = ! currentMedia && hasResolved;
+	const showCurrentMedia = currentMedia && hasResolved;
+
 	return (
 		<Placeholder
 			{ ...blockProps }
 			label={ __( 'Shoppable Image', 'shoppable-image' ) }
 		>
-			{ ! hasResolved && <Spinner /> }
-			{ ! currentMedia && hasResolved && (
-				<Flex>
-					<FlexItem>
-						<MediaUploadCheck>
-							<MediaUpload
-								onSelect={ handleOnSelectMedia }
-								allowedTypes={ ALLOWED_MEDIA_TYPES }
-								render={ ( { open } ) => (
-									<Button variant="primary" onClick={ open }>
-										{ __(
-											'Choose an image',
-											'shoppable-image'
-										) }
-									</Button>
-								) }
-							/>
-						</MediaUploadCheck>
-					</FlexItem>
-				</Flex>
-			) }
-			{ currentMedia && (
-				<>
-					<Flex
-						justify="flex-start"
-						align="center"
-						style={ { height: 50, marginBottom: 10 } }
-					>
-						<FlexItem>
-							<div style={ { paddingTop: 5 } }>
-								<Button
-									onClick={
-										addingDot
-											? handleCancelAddDot
-											: handleAddDot
-									}
-									variant={
-										addingDot ? 'secondary' : 'primary'
-									}
-								>
-									{ addingDot
-										? __( 'Cancel', 'shoppable-image' )
-										: __( 'Add Dot', 'shoppable-image' ) }
-								</Button>
-							</div>
-						</FlexItem>
-						<FlexItem style={ { width: '100%' } }>
-							<div>
-								{ addingDot && (
-									<>
-										<Notice
-											status="info"
-											isDismissible={ false }
-										>
-											{ __(
-												'Click on the image where the dot should be located.',
-												'shoppable-image'
-											) }
-										</Notice>
-									</>
-								) }
-							</div>
-						</FlexItem>
-					</Flex>
-					<Flex>
-						<FlexItem style={ { flex: 1 } }>
-							<View
-								ref={ imgRef }
-								onClick={ handleAddNewDot }
-								media={ currentMedia }
-								dots={ dots }
-								onRemove={ handleOnRemove }
-								onChange={ handleOnChange }
-								hidePopovers={ showSearch }
-								editable
-							/>
-						</FlexItem>
-					</Flex>
-				</>
-			) }
-			{ currentMedia && (
-				<Flex>
-					<FlexItem>
-						<div style={ { paddingTop: 10 } }>
-							<MediaUploadCheck>
-								<MediaUpload
-									title={ __(
-										'Replace image',
-										'shoppable-image'
-									) }
-									value={ currentMedia?.id }
-									onSelect={ handleOnSelectMedia }
-									allowedTypes={ [ 'image' ] }
-									render={ ( { open } ) => (
-										<Button
-											onClick={ open }
-											variant="secondary"
-										>
-											{ __(
-												'Replace image',
-												'shoppable-image'
-											) }
-										</Button>
-									) }
-								/>
-							</MediaUploadCheck>
-						</div>
-					</FlexItem>
-				</Flex>
-			) }
 			<SearchModal
 				isOpen={ showSearch }
 				onSelect={ handleOnSearchSelect }
@@ -428,7 +332,134 @@ const Editor = ( props: iEditor ) => {
 					'Search for WooCommerce Product',
 					'shoppable-image'
 				) }
+				noResults={ __( 'No products found.', 'shoppable-image' ) }
+				noPublishedPosts={ __( 'No published products.', 'shoppable-image' ) }
 			/>
+			<>
+				{ showLoader && (
+					<Spinner
+						onPointerEnterCapture={ undefined }
+						onPointerLeaveCapture={ undefined }
+					/>
+				) }
+			</>
+			<>
+				{ showMediaUpload && (
+					<Flex>
+						<FlexItem>
+							<MediaUploadCheck>
+								<MediaUpload
+									onSelect={ handleOnSelectMedia }
+									allowedTypes={ ALLOWED_MEDIA_TYPES }
+									render={ ( { open } ) => (
+										<Button
+											variant="primary"
+											onClick={ open }
+										>
+											{ __(
+												'Choose an image',
+												'shoppable-image'
+											) }
+										</Button>
+									) }
+								/>
+							</MediaUploadCheck>
+						</FlexItem>
+					</Flex>
+				) }
+			</>
+			<>
+				{ showCurrentMedia && (
+					<>
+						<Flex
+							justify="flex-start"
+							align="center"
+							style={ { height: 50, marginBottom: 10 } }
+						>
+							<FlexItem>
+								<div style={ { paddingTop: 5 } }>
+									<Button
+										onClick={
+											addingDot
+												? handleCancelAddDot
+												: handleAddDot
+										}
+										variant={
+											addingDot ? 'secondary' : 'primary'
+										}
+									>
+										{ addingDot
+											? __( 'Cancel', 'shoppable-image' )
+											: __(
+													'Add Dot',
+													'shoppable-image'
+											  ) }
+									</Button>
+								</div>
+							</FlexItem>
+							<FlexItem style={ { width: '100%' } }>
+								<div>
+									{ addingDot && (
+										<>
+											<Notice
+												status="info"
+												isDismissible={ false }
+											>
+												{ __(
+													'Click on the image where the dot should be located.',
+													'shoppable-image'
+												) }
+											</Notice>
+										</>
+									) }
+								</div>
+							</FlexItem>
+						</Flex>
+						<Flex>
+							<FlexItem style={ { flex: 1 } }>
+								<View
+									ref={ imgRef }
+									onClick={ handleAddNewDot }
+									media={ currentMedia }
+									dots={ dots }
+									onRemove={ handleOnRemove }
+									onChange={ handleOnChange }
+									hidePopovers={ showSearch }
+									editable
+								/>
+							</FlexItem>
+						</Flex>
+						<Flex>
+							<FlexItem>
+								<div style={ { paddingTop: 10 } }>
+									<MediaUploadCheck>
+										<MediaUpload
+											title={ __(
+												'Replace image',
+												'shoppable-image'
+											) }
+											value={ currentMedia?.id }
+											onSelect={ handleOnSelectMedia }
+											allowedTypes={ [ 'image' ] }
+											render={ ( { open } ) => (
+												<Button
+													onClick={ open }
+													variant="secondary"
+												>
+													{ __(
+														'Replace image',
+														'shoppable-image'
+													) }
+												</Button>
+											) }
+										/>
+									</MediaUploadCheck>
+								</div>
+							</FlexItem>
+						</Flex>
+					</>
+				) }
+			</>
 		</Placeholder>
 	);
 };

@@ -17,6 +17,7 @@ interface iPopoverDot {
 	onRemove: () => void;
 	onChange: () => void;
 	editable: boolean;
+	showNoProductDataMessage?: boolean;
 }
 
 /**
@@ -30,6 +31,7 @@ const PopoverDot = ( {
 	onRemove,
 	onChange,
 	editable = false,
+	showNoProductDataMessage = false,
 }: iPopoverDot ) => {
 
 	// Get the global dot settings.
@@ -96,6 +98,7 @@ const PopoverDot = ( {
 						onRemove={ onRemove }
 						onChange={ onChange }
 						editable={ editable }
+						showNoProductDataMessage={ showNoProductDataMessage }
 					/>
 				</Popover>
 			) }
