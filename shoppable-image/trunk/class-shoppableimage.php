@@ -40,9 +40,9 @@ class ShoppableImage {
 	private $SHOPPABLE_IMAGE_POST_TYPE = 'shoppable_image';
 
 	/**
-	 * Main WooCommerce Instance.
+	 * Main Shoppable Image Instance.
 	 *
-	 * Ensures only one instance of WooCommerce is loaded or can be loaded.
+	 * Ensures only one instance of Shoppable Image is loaded or can be loaded.
 	 *
 	 * @since 1.0.0
 	 * @static
