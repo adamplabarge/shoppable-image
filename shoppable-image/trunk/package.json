@@ -36,7 +36,9 @@
 		"includes",
 		"blocks",
 		"build",
-		"shoppable-image.php"
+		"shoppable-image.php",
+		"class-shoppableimage.php",
+		"templates/shoppable-image.php"
 	],
 	"prettier": "@wordpress/prettier-config"
 }
