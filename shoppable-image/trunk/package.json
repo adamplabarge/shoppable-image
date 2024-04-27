@@ -3,7 +3,7 @@
 	"version": "1.0.0-0",
 	"description": "",
 	"author": "WP Plugz, LLC",
-	"license": "GPLv2 or later",
+	"license": "GPL-3.0-or-later",
 	"scripts": {
 		"build": "wp-scripts build",
 		"format": "wp-scripts format",
