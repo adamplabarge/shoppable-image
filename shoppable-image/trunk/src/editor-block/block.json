@@ -5,8 +5,7 @@
 	"version": "1.0.0",
 	"title": "Shoppable Image - Editor",
 	"category": "widgets",
-	"icon": "smiley",
-	"description": "",
+	"description": "The Shoppable Image block allows you to create a Shoppable Image from the Shoppable Image post type.",
 	"supports": {
 		"html": false
 	},

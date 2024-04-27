@@ -5,8 +5,7 @@
 	"version": "1.0.0",
 	"title": "Shoppable Image",
 	"category": "widgets",
-	"icon": "smiley",
-	"description": "",
+	"description": "The Shoppable Image block allows you to add a shoppable image to your post or page.",
 	"supports": {
 		"html": false
 	},

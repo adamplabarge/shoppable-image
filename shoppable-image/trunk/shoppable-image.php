@@ -6,8 +6,8 @@
  * Requires PHP:      7.0
  * Version:           1.0.0
  * Author:            WP-Plugz, LLC
- * License:           GPLv2 or later
- * License URI:
+ * License:           GPLv3 or later
+ * License URI:			  https://www.gnu.org/licenses/gpl-3.0.html
  * Text Domain:       wpplugz
  *
  * @package           wpplugz-shoppable-image

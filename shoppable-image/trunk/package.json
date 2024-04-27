@@ -33,8 +33,6 @@
 		"react": "^18.2.0"
 	},
 	"files": [
-		"includes",
-		"blocks",
 		"build",
 		"shoppable-image.php",
 		"class-shoppableimage.php",
