@@ -14,6 +14,7 @@ import {
 import { render, useState, useEffect } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import './admin.scss';
+import api from '@wordpress/api';
 
 /**
  * The Shoppable Image admin page.
@@ -42,9 +43,6 @@ const ShoppableImageAdminPage = () => {
 	const getOptions = useCallback( () => {
 		setIsLoading( true );
 		
-		if ( !wp ) return null;
-
-		const api = wp.api;
 		const settings = new api.models.Settings();
 		
 		settings
