@@ -1,30 +1,52 @@
-
+/**
+ * The admin page for the Shoppable Image plugin.
+ * Allows the user to set the global options for the plugin.
+ * It uses the WordPress API to save the options to the database.
+ */
 import React, { useCallback } from 'react';
-import api from '@wordpress/api';
 import {
 	ColorPicker,
 	RadioControl,
-	Icon
+	Icon,
+	Button,
+	Spinner
 } from '@wordpress/components';
 import { render, useState, useEffect } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import './admin.scss';
 
+/**
+ * The Shoppable Image admin page.
+ */
 const ShoppableImageAdminPage = () => {
+
+	// State for the saving status.
 	const [ isSaving, setIsSaving ] = useState( false );
+
+	// State for the dot type.
 	const [ dot, setDotOption ] = useState( 'one' );
+	
+	// State for the icon type.
 	const [ icon, setIconOption ] = useState( 'one' );
 
+	// State for the dot color.
 	const [ dotColor, setDotColor ] = useState( '##fff' );
+	
+	// State for the icon color.
 	const [ iconColor, setIconColor ] = useState( '#000' );
 
+	// State for the loading status.
 	const [ isLoading, setIsLoading ] = useState( false );
 
+	//	Function to get the options from the database.
 	const getOptions = useCallback( () => {
 		setIsLoading( true );
+		
+		if ( !wp ) return null;
 
+		const api = wp.api;
 		const settings = new api.models.Settings();
-
+		
 		settings
 			.fetch()
 			.then( ( res ) => {
@@ -54,6 +76,7 @@ const ShoppableImageAdminPage = () => {
 		setIconColor,
 	] );
 
+	//	Function to save the options to the database.
 	const handleSaveOptions = () => {
 		setIsSaving( true );
 		const settings = new api.models.Settings( {
@@ -65,6 +88,7 @@ const ShoppableImageAdminPage = () => {
 		settings.save().then( () => { setIsSaving( false ) } );
 	};
 
+	//	Get the options when the component mounts.
 	useEffect( () => {
 		getOptions();
 	}, [ getOptions ] );
@@ -153,6 +177,7 @@ const ShoppableImageAdminPage = () => {
 	);
 };
 
+//	Render the admin page.
 document.addEventListener( 'DOMContentLoaded', () => {
 	const htmlOutput = document.getElementById( 'shoppable-image-settings' );
 
