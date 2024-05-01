@@ -14,6 +14,7 @@ import {
 import { render, useState, useEffect } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import './admin.scss';
+// TODO: Convert to @wordpress/api-fetch
 import api from '@wordpress/api';
 
 /**
@@ -43,6 +44,7 @@ const ShoppableImageAdminPage = () => {
 	const getOptions = useCallback( () => {
 		setIsLoading( true );
 		
+		// TODO: Convert to @wordpress/api-fetch
 		const settings = new api.models.Settings();
 		
 		settings
