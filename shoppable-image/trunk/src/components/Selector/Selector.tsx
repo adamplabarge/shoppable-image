@@ -80,7 +80,7 @@ const Selector = ( props: iSelectorProps ) => {
 				</FlexItem>
 			</Flex>
 			{ ! hasResolved ? (
-				<Spinner onPointerEnterCapture={undefined} onPointerLeaveCapture={undefined} />
+				<Spinner   />
 			) : (
 				<>
 					<Flex>

@@ -17,6 +17,7 @@ import {
 import Card from 'components/Card';
 import { getPosts, getPostMediaId, getPostRenderedTitle } from 'common/utils';
 import { iPost } from 'common/types';
+import { useDebounce } from 'hooks/debounce';
 
 interface iSelectorModal {
 	isOpen: boolean;
@@ -45,7 +46,7 @@ const SelectorModal = React.memo( function SelectorModal( {
 	noPublishedPosts,
 }: iSelectorModal ) {
 	// The number of posts to get per page.
-	const per_page = 50; // eslint-disable-line camelcase
+	const per_page = 5; // eslint-disable-line camelcase
 
 	// The persist ref.
 	const persist = useRef< { page: number | boolean; searchValue: string } >( {
@@ -64,6 +65,12 @@ const SelectorModal = React.memo( function SelectorModal( {
 	
 	// The search value state.
 	const [ searchValue, setSearchValue ] = useState( '' );
+
+	// Handle fetch error.
+	const [ fetchError, setFetchError ] = useState< string | null >( null );
+
+	// Handle no more results.
+	const [ noMoreResults, setNoMoreResults ] = useState( false );
 
 	/**
 	 * Handle the close modal event.
@@ -116,10 +123,10 @@ const SelectorModal = React.memo( function SelectorModal( {
 			order: 'asc',
 			order_by: 'menu_order',
 		};
-
+		
 		// Get the posts.
 		return getPosts( requestArguments );
-	}, [ postType ] );
+	}, [ postType, persist.current.searchValue, persist.current.page ] );
 
 	/**
 	 * Search for posts.
@@ -132,18 +139,29 @@ const SelectorModal = React.memo( function SelectorModal( {
 		// Get the search results.
 		const res = await handleRequest();
 
-		if ( res instanceof Error ) {
+		if (res instanceof Error) {
 			persist.current.page = false;
-			// TODO: Handle error.
-		} else if ( res.data.length ) {
+
+			// Set the fetch error.
+			const {
+				code
+			} = res as unknown as Error & { code: string };
+
+			if (code === 'rest_post_invalid_page_number') {
+				setNoMoreResults(true);
+			}
+			setFetchError(res.message);
+		} else if (res.data.length) {
 
 			// Set the search results.
 			setSearchResults( ( results ) => [ ...(Array.isArray(results) ? results : []), ...res.data ] );
 
 			// Increment the persist page.
 			incrementPersistPage();
-		} else {
-			// TODO: Handle no results.
+		} else if ( res.data.length === 0 ) {
+			persist.current.page = false;
+
+			setNoMoreResults( true );
 		}
 
 		// Set the loading state.
@@ -164,7 +182,7 @@ const SelectorModal = React.memo( function SelectorModal( {
 		const trimmed = value.trim();
 
 		if ( searchValue !== trimmed ) {
-
+			
 			// Reset the search results.
 			setSearchResults( [] );
 
@@ -179,6 +197,11 @@ const SelectorModal = React.memo( function SelectorModal( {
 		}
 	};
 
+	/**
+	 * The debounced search.
+	 */
+	const debouncedSearch = useDebounce( handleOnSearch, 500 );
+
 	// The observer effect.
 	useEffect( () => {
 		const current = observerTarget.current;
@@ -186,8 +209,9 @@ const SelectorModal = React.memo( function SelectorModal( {
 			( entries ) => {
 				if ( entries[ 0 ].isIntersecting ) {
 					setTimeout( () => {
-						if ( persist.current.page !== false && ! isLoading )
+						if ( persist.current.page !== false && ! isLoading) {
 							search();
+						}
 					}, 10 );
 				}
 			},
@@ -203,11 +227,13 @@ const SelectorModal = React.memo( function SelectorModal( {
 				observer.unobserve( current );
 			}
 		};
-	}, [ search, isLoading ] );
+	}, [ search, isLoading, observerTarget.current, persist.current.page ] );
 
 	// The effect to search when the search value is empty and the search results are empty.
 	useEffect( () => {
-		if ( ! searchValue && searchResults === null ) search();
+		if ( ! searchValue && searchResults === null ) {
+			search();
+		}
 	}, [ searchValue, searchResults, search ] );
 
 	// Show no results.
@@ -230,11 +256,19 @@ const SelectorModal = React.memo( function SelectorModal( {
 							} }
 						>
 							<SearchControl
-								onChange={ handleOnSearch }
+								onChange={ debouncedSearch }
 								value={ searchValue }
 								placeholder={ placeholder }
 							/>
 						</FlexItem>
+
+						{
+							fetchError && (
+								<FlexItem style={ { padding: '20px 0', textAlign: 'center' } }>
+									{ fetchError }
+								</FlexItem>
+							)
+						}
 
 						<FlexItem style={ { paddingBottom: 100 } }>
 							<Flex
@@ -283,15 +317,24 @@ const SelectorModal = React.memo( function SelectorModal( {
 								</Flex>
 							) }
 
-							<Flex style={ { justifyContent: 'center' } }>
-								<div ref={ observerTarget }></div>
-							</Flex>
-
-							{ isLoading && (
+							{ noMoreResults && (
 								<Flex style={ { justifyContent: 'center' } }>
-									<Spinner onPointerEnterCapture={undefined} onPointerLeaveCapture={undefined} />
+									<div>
+										{ __( 'No more results', 'shoppable-image' ) }
+									</div>
 								</Flex>
 							) }
+
+							{ isLoading &&
+								<Flex style={ { justifyContent: 'center' } }>
+									<Spinner onPointerEnterCapture={() => {}} onPointerLeaveCapture={() => {}} />
+								</Flex>
+							}	
+
+							<Flex style={ { justifyContent: 'center' } }>
+								<div className="observerTarget" ref={ observerTarget }></div>
+							</Flex>
+
 						</FlexItem>
 
 						<FlexItem

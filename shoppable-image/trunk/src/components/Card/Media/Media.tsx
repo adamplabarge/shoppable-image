@@ -15,6 +15,21 @@ interface iMediaProps {
 }
 
 /**
+ * Get the thumbnail from the media.
+ * 
+ * @param media The media.
+ * @return The thumbnail.
+ */
+const getThumbnail = ( media: iPostTypeMedia | null ) => {
+	if ( ! media ) return '';
+	if ( media.media_details?.sizes?.thumbnail?.source_url)
+		return media.media_details.sizes.thumbnail.source_url;
+	if ( media.media_details?.sizes?.woocommerce_thumbnail?.source_url)
+		return media.media_details.sizes.woocommerce_thumbnail.source_url;
+	return '';
+};
+
+/**
  * The Media component.
  */
 const Media = ( { id = 0 }: iMediaProps ) => {
@@ -43,6 +58,9 @@ const Media = ( { id = 0 }: iMediaProps ) => {
 		if ( media ) setIsLoading( false );
 	}, [ media ] );
 
+	const source_url = getThumbnail(media)
+	const alt_text = media?.alt_text
+
 	return (
 		<div
 			style={ {
@@ -54,7 +72,7 @@ const Media = ( { id = 0 }: iMediaProps ) => {
 			} }
 		>
 			{ isLoading ? (
-				<Spinner />
+				<Spinner   />
 			) : (
 				<img
 					style={ {
@@ -63,8 +81,8 @@ const Media = ( { id = 0 }: iMediaProps ) => {
 						boxShadow: 'rgba(0, 0, 0, 0.1) 0px 0px 0px 1px',
 					} }
 					className={ `wp-image-${ id } thumbnail` }
-					src={ media?.media_details?.sizes?.thumbnail?.source_url }
-					alt={ media?.alt_text }
+					src={ source_url }
+					alt={ alt_text }
 				/>
 			) }
 		</div>

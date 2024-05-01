@@ -18,6 +18,7 @@ type MediaThumbnail = {
 /** */
 type MeidaSizes = {
 	thumbnail: MediaThumbnail;
+	woocommerce_thumbnail: MediaThumbnail;
 };
 
 /** */
