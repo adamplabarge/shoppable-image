@@ -1,7 +1,8 @@
 /**
- * The SelectorModal component.
+ * The Search Modal component.
  * 
  * This component is used to display a modal with a search input and a list of cards.
+ * The user will use ths component to select something to add to something else.
  */
 import React, { useCallback } from 'react';
 import { useState, useEffect, useRef } from '@wordpress/element';
@@ -19,7 +20,8 @@ import { getPosts, getPostMediaId, getPostRenderedTitle } from 'common/utils';
 import { iPost } from 'common/types';
 import { useDebounce } from 'hooks/debounce';
 
-interface iSelectorModal {
+// The interface for the SearchModal component.
+interface iSearchModal {
 	isOpen: boolean;
 	onSelect: ( arg0: iPost ) => void;
 	onClose: ( arg0: boolean ) => void;
@@ -32,9 +34,9 @@ interface iSelectorModal {
 }
 
 /**
- * The SelectorModal component.
+ * The component.
  */
-const SelectorModal = React.memo( function SelectorModal( {
+const SearchModal = React.memo( function SearchModal( {
 	isOpen,
 	onSelect,
 	onClose,
@@ -44,8 +46,10 @@ const SelectorModal = React.memo( function SelectorModal( {
 	placeholder,
 	noResults,
 	noPublishedPosts,
-}: iSelectorModal ) {
+}: iSearchModal ) {
+	
 	// The number of posts to get per page.
+	// TODO: Calculate the number of posts to get based on the screen size.
 	const per_page = 5; // eslint-disable-line camelcase
 
 	// The persist ref.
@@ -74,13 +78,18 @@ const SelectorModal = React.memo( function SelectorModal( {
 
 	/**
 	 * Handle the close modal event.
+	 * 
+	 * @returns void
 	 */
 	const handleCloseModal = () => {
 		onClose( false );
 	};
 
 	/**
-	 * Handle the select event.
+	 * Handle the select post from modal event.
+	 * 
+	 * @param post The selected post.
+	 * @returns void
 	 */
 	const handleOnSelect = ( post: iPost ) => {
 		handleCloseModal();
@@ -88,7 +97,9 @@ const SelectorModal = React.memo( function SelectorModal( {
 	};
 
 	/**
-	 * Increment the persist page.
+	 * Increment the pagination persist page.
+	 * 
+	 * @returns void
 	 */
 	const incrementPersistPage = useCallback( () => {
 		if ( typeof persist.current.page === 'number' )
@@ -96,18 +107,26 @@ const SelectorModal = React.memo( function SelectorModal( {
 	}, [] );
 
 	/**
-	 * Reset the persist page.
+	 * Reset the persist pagination page number.
+	 * 
+	 * @returns void
 	 */
 	const resetPersistPage = () => ( persist.current.page = 1 );
 
 	/**
 	 * Set the persist search value.
+	 * We want to persist the search value?? Why??
+	 * 
+	 * @returns void
 	 */
 	const setPersistSearchValue = ( value: string ) =>
 		( persist.current.searchValue = value );
 
 	/**
 	 * Handle the request.
+	 * This function will get the posts by the request arguments.
+	 * 
+	 * @returns Promise
 	 */
 	const handleRequest = useCallback( async (): Promise< {
 		data: iPost[];
@@ -129,7 +148,13 @@ const SelectorModal = React.memo( function SelectorModal( {
 	}, [ postType, persist.current.searchValue, persist.current.page ] );
 
 	/**
-	 * Search for posts.
+	 * Handle the actual search fucntionality.
+	 * This function will get the search results.
+	 * It will also handle the no more results and the 'rest_post_invalid_page_number' error.
+	 * It will also handle the fetch error.
+	 * TODO: This function is doing too much. It should be broken down into smaller functions.
+	 * 
+	 * @returns void
 	 */
 	const search = useCallback( async () => {
 
@@ -140,17 +165,23 @@ const SelectorModal = React.memo( function SelectorModal( {
 		const res = await handleRequest();
 
 		if (res instanceof Error) {
+			// This will stop the search from running again.
 			persist.current.page = false;
 
-			// Set the fetch error.
+			// Get the error code.
 			const {
 				code
 			} = res as unknown as Error & { code: string };
 
+			// Handle the invalid page number error. Also known as no more results.
 			if (code === 'rest_post_invalid_page_number') {
+				// Handle no more results.
 				setNoMoreResults(true);
+			} else {
+				// Set the fetch error.
+				setFetchError(res.message);
 			}
-			setFetchError(res.message);
+
 		} else if (res.data.length) {
 
 			// Set the search results.
@@ -158,14 +189,24 @@ const SelectorModal = React.memo( function SelectorModal( {
 
 			// Increment the persist page.
 			incrementPersistPage();
-		} else if ( res.data.length === 0 ) {
-			persist.current.page = false;
 
+			// Clear any set fetch error.
+			setFetchError( null );
+
+		} else if ( res.data.length === 0 ) {
+			// This will stop the search from running again.
+			persist.current.page = false;
+			
+			// Handle no more results.
 			setNoMoreResults( true );
+
+			// Clear any set fetch error.
+			setFetchError( null );
 		}
 
-		// Set the loading state.
+		// Finally, set the loading state to false.
 		setIsLoadingSearch( false );
+
 	}, [
 		setIsLoadingSearch,
 		setSearchResults,
@@ -175,14 +216,15 @@ const SelectorModal = React.memo( function SelectorModal( {
 
 	/**
 	 * Handle the search event.
+	 * 
+	 * @param value The search value.
+	 * @returns void
 	 */
 	const handleOnSearch = ( value = '' ) => {
-
 		// Trim the user entered value.
 		const trimmed = value.trim();
 
 		if ( searchValue !== trimmed ) {
-			
 			// Reset the search results.
 			setSearchResults( [] );
 
@@ -198,21 +240,24 @@ const SelectorModal = React.memo( function SelectorModal( {
 	};
 
 	/**
-	 * The debounced search.
+	 * The debounced search function on change event
+	 * This will make the search input field seem more responsive.
 	 */
 	const debouncedSearch = useDebounce( handleOnSearch, 500 );
 
-	// The observer effect.
+	/**
+	 * The observer effect is used to trigger the search when the observer target is in view.
+	 * This is used to implement infinite scrolling.
+	 */
 	useEffect( () => {
 		const current = observerTarget.current;
 		const observer = new IntersectionObserver(
 			( entries ) => {
 				if ( entries[ 0 ].isIntersecting ) {
-					setTimeout( () => {
-						if ( persist.current.page !== false && ! isLoading) {
-							search();
-						}
-					}, 10 );
+					// If the persist page is not false and the loading state is false, then search.
+					if ( persist.current.page !== false && ! isLoading) {
+						search();
+					}
 				}
 			},
 			{ threshold: 1 }
@@ -229,7 +274,10 @@ const SelectorModal = React.memo( function SelectorModal( {
 		};
 	}, [ search, isLoading, observerTarget.current, persist.current.page ] );
 
-	// The effect to search when the search value is empty and the search results are empty.
+	/**
+	 * The effect to trigger the search when the modal is opened.
+	 * This should only run once when the modal is opened.
+	 */
 	useEffect( () => {
 		if ( ! searchValue && searchResults === null ) {
 			search();
@@ -365,4 +413,4 @@ const SelectorModal = React.memo( function SelectorModal( {
 	);
 } );
 
-export default SelectorModal;
+export default SearchModal;

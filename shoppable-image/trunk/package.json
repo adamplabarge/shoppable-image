@@ -16,7 +16,7 @@
 	"devDependencies": {
 		"@types/react": "^18.2.47",
 		"@types/react-dom": "^18.2.18",
-		"@types/wordpress__components": "^23.0.11",
+		"@types/wordpress__components": "^23.8.0",
 		"@types/wordpress__dom": "^2.3.4",
 		"@wordpress/eslint-plugin": "^17.9.0",
 		"@wordpress/prettier-config": "^3.9.0",

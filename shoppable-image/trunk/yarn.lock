@@ -2455,7 +2455,7 @@
     anymatch "^3.0.0"
     source-map "^0.6.0"
 
-"@types/wordpress__components@^23.0.11":
+"@types/wordpress__components@^23.8.0":
   version "23.8.0"
   resolved "https://registry.yarnpkg.com/@types/wordpress__components/-/wordpress__components-23.8.0.tgz#4956bcbdbe9c0e8f5d330b0d6fe9d0071a3138e6"
   integrity sha512-xCkQMCwy4zLcvqQFC3BZG/X4q1TF+ShPDljT84YgBOjbXhTcOfeVd4BPftfxnZIyjymE3dqLGluEuJObrrALSg==

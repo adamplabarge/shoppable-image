@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 
 /**
- * Create a query string from an object
- * @param args
+ * Create a query string from an object.
+ * @param {object} args
+ * @return {string}
  */
 function createQueryString( args: object ): string {
 	return Object.keys( args )
@@ -11,7 +12,7 @@ function createQueryString( args: object ): string {
 }
 
 /**
- * Fetch data from a URL
+ * Fetch data interface.
  */
 interface iFetch {
 	path: string;
@@ -19,6 +20,12 @@ interface iFetch {
 	data?: object;
 	start: boolean;
 }
+
+/**
+ * Fetch data.
+ * @param {iFetch} param0
+ * @return {[ result, isLoading, refresh, statusCode ]}
+ */
 export function useFetch( {
 	path,
 	method,
@@ -75,42 +82,53 @@ iFetch ): Array< any > {
 }
 
 /**
- *	GET request
- * @param {*} param0
- * @return
+ * GET request interface.
  */
 interface iGet {
 	path: string;
 	start: boolean;
 }
+/**
+ * GET request.
+ * @param param0 
+ * @returns function
+ */
 export function useGet( { path, start }: iGet ) {
 	return useFetch( { path, method: 'GET', start } );
 }
 
 /**
- *	POST request
- * @param {*} param0
- * @return
+ * POST request interface.
  */
 interface iPost {
 	path: string;
 	start: boolean;
 	data: object;
 }
+
+/**
+ * POST request.
+ * @param param0 
+ * @returns array
+ */
 export function usePost( { path, start, data }: iPost ) {
 	const fetchResult = useFetch( { path, method: 'POST', start, data } );
 	return fetchResult;
 }
 
 /**
- * PUT request
- * @param {*} param0
- * @return
+ * GET JSON interface.
  */
 interface iGetWpJson {
 	restBase: string | boolean;
 	start: boolean;
 }
+
+/**
+ * GET JSON request.
+ * @param param0 
+ * @returns function
+ */
 export function useGetWpJson( {
 	restBase = false,
 	start,

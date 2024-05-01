@@ -1,11 +1,10 @@
-import { useCallback } from 'react';
+
+import React, { useCallback } from 'react';
 import api from '@wordpress/api';
 import {
-	Button,
-	Icon,
-	Spinner,
 	ColorPicker,
 	RadioControl,
+	Icon
 } from '@wordpress/components';
 import { render, useState, useEffect } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
