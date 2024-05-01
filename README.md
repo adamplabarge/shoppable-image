@@ -39,8 +39,9 @@ Note: If wpcli errors out, try running the command a second or third time or res
 From /trunk...
 
 ```
-$ npm version pre
-$ npm run plugin-zip
+$ yarn version pre
+$ yarn run build
+$ yarn run plugin-zip
 ```
 
 To open folder with plugin...

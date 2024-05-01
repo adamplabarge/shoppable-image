@@ -1,0 +1,145 @@
+Test Last Three Version of WP
+Test On These Themes
+  - WP latest default theme
+  - Storefront
+  - Astro
+Test with Plugins
+  - Elementor
+  - ACF
+  
+
+Test Steps From Zip:
+  Admin:
+    Install
+      With WooC
+      Without WooC
+      With ShpImgs Pro
+      Without ShpImgs Pro
+    Uninstall
+      Plugin should be deactivated
+      Plugin should be deleted
+    Admin Setting
+      Pick Icon Color
+      Pick Icon Type
+      Pick Dot Color
+      Pick Dot Type
+      Save
+        - Save button disables while saving
+      Settings are saved
+    Create ShpImgs
+      Add Title
+      Save Title
+      Add Image
+      Save Image
+      Add Dot
+        Click add dot button
+          Button should disable
+          Instructions to click on image should appear next to button
+        Pick Product
+          Product Picker Modal
+            Lazy load scroll works
+            Search works
+            Clicking on product selects it
+            Can change selection to another product
+            Save
+              On Save modal should close
+              On Save dot should be created
+            Cancel
+              On cancel modal should close
+              No dot should appear over image
+      Change product
+        Hover over dot
+          Tooltip should appear
+            Click on Edit button in tooltip
+              Product Selector Modal should appear
+                Select a new product and save
+                  New Product should show in tooltip
+                Cancel
+                  Current product should still appear in tooltip
+      Remove dot
+        Hover over dot
+          Tooltip should appear
+            Click on Remove
+              Dot should be removed
+    Add ShgImgs to Post
+      Open a post
+        Add new block
+          Select Shoppable Image
+            Shoppable Image block should be added to post
+              Click Select Shoppable Image
+                Modal should appear
+                  Select Shoppable Image
+                    Image should be selected
+                  Save
+                    Modal should close
+                    Shoppable Image block should be updated with Shoppable Image
+                    Dots and tooltips should appear on image
+                      Tooltip should not have Remove or Edit buttons
+                  Cancel
+                    Modal should close
+                    Shoppable Image block should not be updated
+    Delete ShpImgs
+      Deleting a ShpImg post should act like deleting a normal WP Post
+        (what happen if a post is using the deleted ShpImg?)
+    Delete ShpImgs from Post
+      Deleting a ShpImg block from a post should remove the block and image.
+    Multi ShpImgs Add to Post
+      Adding another ShpImg block to post.
+        Each block should behavie independently from each other
+    Multi ShpImgs Delete from Post
+      Each block should be removed independently from each other
+  Front-end
+    ShpImgs on Post
+      Does Image Appear
+        Is image scaled correctly
+      Dot appears
+        Dots appear over image in correct locations
+        Dots and Icons appear the correct color and icon Type
+      Tooltip
+        Tooltip activates on Hover
+          Tooltip Content Simple Product / Based on WooC template (woocommerce_template_single_add_to_cart)
+            If product image, tooltip displays image
+            If no product image, tooltip DOES WHAT
+            Price
+            Sku
+            Short Description
+            Link
+            Name
+            Action Button
+          Tooltip Content Variable Product / Based on WooC template (woocommerce_template_single_add_to_cart)
+            If product image, tooltip displays image
+            If no product image, tooltip DOES WHAT
+            Price
+            Sku
+            Short Description
+            Link
+            Name
+            Variable Product Selections
+            Action Button
+    ShpImgs Post Type
+      Does Image Appear
+        Is image scaled correctly
+      Dot appears
+        Dots appear over image in correct locations
+        Dots and Icons appear the correct color and icon Type
+      Tooltip
+        Tooltip activates on Hover
+          Tooltip Content Simple Product / Based on WooC template (woocommerce_template_single_add_to_cart)
+            If product image, tooltip displays image
+            If no product image, tooltip DOES WHAT
+            Price
+            Sku
+            Short Description
+            Link
+            Name
+            Action Button
+          Tooltip Content Variable Product / Based on WooC template (woocommerce_template_single_add_to_cart)
+            If product image, tooltip displays image
+            If no product image, tooltip DOES WHAT
+            Price
+            Sku
+            Short Description
+            Link
+            Name
+            Variable Product Selections
+            Action Button
