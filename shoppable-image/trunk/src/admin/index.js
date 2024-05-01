@@ -112,6 +112,7 @@ const ShoppableImageAdminPage = () => {
 				<Spinner />
 			) : (
 				<div className="shoppable-image-plugin__main">
+					<div>
 					<div className="shoppable-image-plugin__container">
 						<div className="shoppable-image-plugin_controls">
 							<div className="shoppable-image-plugin_control">
@@ -161,7 +162,7 @@ const ShoppableImageAdminPage = () => {
 								/>
 							</div>
 						</div>
-					</div>
+						</div>
 					<div className="shoppable-image-plugin__footer">
 						<Button 
 							variant="primary" 
@@ -170,6 +171,7 @@ const ShoppableImageAdminPage = () => {
 						>
 							{ __( 'Save', 'shoppable-image' ) }
 						</Button>
+					</div>
 					</div>
 				</div>
 			) }
