@@ -1,40 +1,5 @@
-import axios from 'axios';
 import { parse } from '@wordpress/block-serialization-default-parser';
 import { iPost, iPostTypeMedia, iFeaturedMedia } from 'common/types';
-
-interface iGetPosts {
-	restBase: string | boolean;
-	per_page?: number;
-	type?: string;
-	search?: string;
-	page?: number | boolean;
-	order: string;
-	order_by: string;
-}
-
-type TPost = iPost;
-type T = any; // eslint-disable-line @typescript-eslint/no-explicit-any
-
-/**
- * @param {boolean} restBase - The REST base of the post type.
- * @return {Promise<T>} - Promise object represents the response.
- */
-export const getPosts = async ( {
-	restBase = false,
-	...args
-}: iGetPosts ): Promise< T > => {
-	const queryString = Object.keys( args )
-		.map( ( arg ) => `${ arg }=${ args[ arg ] }` )
-		.join( '&' );
-
-	try {
-		return await axios.get< { data: TPost[] } >(
-			`/wp-json/wp/v2/${ restBase }?${ queryString }&_embed`
-		);
-	} catch ( error ) {
-		return error;
-	}
-};
 
 /**
  * Get the featured media from the post object.

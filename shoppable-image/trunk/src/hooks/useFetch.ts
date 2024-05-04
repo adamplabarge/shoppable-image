@@ -21,10 +21,17 @@ interface iFetch {
 	start: boolean;
 }
 
+type iFetchResponse = [
+	result: any[],
+	isLoading: boolean,
+	statusCode: number,
+	refresh: () => void,
+]
+
 /**
  * Fetch data.
  * @param {iFetch} param0
- * @return {[ result, isLoading, refresh, statusCode ]}
+ * @return {iFetchResponse}
  */
 export function useFetch( {
 	path,
@@ -32,8 +39,8 @@ export function useFetch( {
 	data,
 	start,
 }: // eslint-disable-next-line @typescript-eslint/no-explicit-any
-iFetch ): Array< any > {
-	const [ result, setResult ] = useState< undefined | object >();
+iFetch ): iFetchResponse {
+	const [result, setResult] = useState< any[] >( [] );
 	const [ isLoading, setLoading ] = useState( false );
 	const [ statusCode, setCode ] = useState( -1 );
 
@@ -62,79 +69,50 @@ iFetch ): Array< any > {
 			const json = JSON.parse( text );
 			setResult( json );
 		} catch ( err ) {
-			setResult( {} );
+			console.error( err );
 		}
 
 		setLoading( false );
 	}, [ data, isLoading, method, path ] );
 
-	useEffect( () => {
-		if ( start ) {
+	useEffect(() => {
+		if (start) {
 			fetchData();
 		}
-	}, [ start, fetchData ] );
+	}, [start, fetchData]);
 
 	const refresh = () => {
 		fetchData();
 	};
 
-	return [ result, isLoading, refresh, statusCode ];
-}
-
-/**
- * GET request interface.
- */
-interface iGet {
-	path: string;
-	start: boolean;
-}
-/**
- * GET request.
- * @param param0 
- * @returns function
- */
-export function useGet( { path, start }: iGet ) {
-	return useFetch( { path, method: 'GET', start } );
-}
-
-/**
- * POST request interface.
- */
-interface iPost {
-	path: string;
-	start: boolean;
-	data: object;
-}
-
-/**
- * POST request.
- * @param param0 
- * @returns array
- */
-export function usePost( { path, start, data }: iPost ) {
-	const fetchResult = useFetch( { path, method: 'POST', start, data } );
-	return fetchResult;
+	return [result, isLoading, statusCode, refresh];
 }
 
 /**
  * GET JSON interface.
  */
-interface iGetWpJson {
+export interface iUseWpJson {
 	restBase: string | boolean;
 	start: boolean;
+	/* The rest of the props */
+  [x:string]: any;
 }
 
 /**
- * GET JSON request.
+ * A helper function that fetches data from the WordPress REST API.
+ * It expects an object with the following properties:
+ * - restBase: the REST API endpoint to fetch data from.
+ * - start: whether to start fetching data immediately.
+ * - ...args: query parameters.
  * @param param0 
- * @returns function
+ * @returns iFetchResponse
  */
-export function useGetWpJson( {
-	restBase = false,
+export function useQueryWpJson( {
+	restBase,
 	start,
 	...args
-}: iGetWpJson ) {
+}: iUseWpJson ) {
 	const queryString = createQueryString( args );
-	const path = `/wp-json/wp/v2/${ restBase }?${ queryString }&_embed`;
-	return useGet( { path, start } );
+	const path = `/wp-json/wp/v2/${ restBase ? restBase : '' }?${ queryString }&_embed`;
+	return useFetch( { path, method: 'GET', start } );
 }

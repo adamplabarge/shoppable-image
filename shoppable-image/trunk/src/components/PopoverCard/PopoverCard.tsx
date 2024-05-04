@@ -3,7 +3,7 @@
  * 
  * This component is used to display a card in the popover Card component.
  */
-import { useGetWpJson } from 'hooks/useFetch';
+import { useQueryWpJson } from 'hooks/useFetch';
 import Card from 'components/Card';
 import { getPostMediaId, getPostRenderedTitle } from 'common/utils';
 
@@ -33,7 +33,7 @@ const PopoverCard = ( {
 	};
 
 	// ToDo: Handle error path with non 200 status codes
-	const [ results = [] ] = useGetWpJson( {
+	const [ results = [] ] = useQueryWpJson( {
 		start: true,
 		...requestArguments,
 	} );

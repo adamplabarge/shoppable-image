@@ -16,7 +16,8 @@ import {
 	SearchControl,
 } from '@wordpress/components';
 import Card from 'components/Card';
-import { getPosts, getPostMediaId, getPostRenderedTitle } from 'common/utils';
+import { getPostMediaId, getPostRenderedTitle } from 'common/utils';
+import { useQueryWpJson, iUseWpJson } from 'hooks/useFetch';
 import { iPost } from 'common/types';
 import { useDebounce } from 'hooks/debounce';
 
@@ -52,20 +53,8 @@ const SearchModal = React.memo( function SearchModal( {
 	// TODO: Calculate the number of posts to get based on the screen size.
 	const per_page = 5; // eslint-disable-line camelcase
 
-	// The persist ref.
-	const persist = useRef< { page: number | boolean; searchValue: string } >( {
-		page: 1,
-		searchValue: '',
-	} );
-
 	// The observer target ref.
 	const observerTarget = useRef( null );
-
-	// The loading state.
-	const [ isLoading, setIsLoadingSearch ] = useState( false );
-	
-	// The search results state.
-	const [ searchResults, setSearchResults ] = useState< iPost[] | null >( null );
 	
 	// The search value state.
 	const [ searchValue, setSearchValue ] = useState( '' );
@@ -75,6 +64,24 @@ const SearchModal = React.memo( function SearchModal( {
 
 	// Handle no more results.
 	const [ noMoreResults, setNoMoreResults ] = useState( false );
+
+	// Search request arguments.
+	const [ requestArguments, setRequestArguments ] = useState< iUseWpJson >( { restBase: false, start: false } );
+
+	// The search results state and isLoading state.
+	const [ result, isLoading, statusCode ] = useQueryWpJson(requestArguments);
+	
+	const [ searchResults, setSearchResults ] = useState< iPost[] >( [] );
+
+	useEffect( () => {
+		if ( statusCode === 403 && result.length === 0) {
+			setNoMoreResults(true)
+		} else if (statusCode === 200) {
+			setSearchResults([...searchResults, ...result]);
+		} else if (statusCode !== 200 && statusCode !== -1) {
+			setFetchError( __( 'Oops, something has gone wrong. Error fetching data.', 'shoppable-image' ) );
+		}
+	}, [ result, statusCode ] );
 
 	/**
 	 * Handle the close modal event.
@@ -97,122 +104,27 @@ const SearchModal = React.memo( function SearchModal( {
 	};
 
 	/**
-	 * Increment the pagination persist page.
-	 * 
-	 * @returns void
-	 */
-	const incrementPersistPage = useCallback( () => {
-		if ( typeof persist.current.page === 'number' )
-			persist.current.page += 1;
-	}, [] );
-
-	/**
-	 * Reset the persist pagination page number.
-	 * 
-	 * @returns void
-	 */
-	const resetPersistPage = () => ( persist.current.page = 1 );
-
-	/**
-	 * Set the persist search value.
-	 * We want to persist the search value?? Why??
-	 * 
-	 * @returns void
-	 */
-	const setPersistSearchValue = ( value: string ) =>
-		( persist.current.searchValue = value );
-
-	/**
 	 * Handle the request.
 	 * This function will get the posts by the request arguments.
 	 * 
 	 * @returns Promise
 	 */
-	const handleRequest = useCallback( async (): Promise< {
-		data: iPost[];
-	} > => {
-
+	const search = async (page = 0) => {
 		// The request arguments.
-		const requestArguments = {
+		const args = {
 			restBase: postType,
 			per_page, // eslint-disable-line camelcase
 			type: postType,
-			search: persist.current.searchValue,
-			page: persist.current.page,
+			search: searchValue,
+			page: page ? page : requestArguments.page ? requestArguments.page + 1 : 1,
 			order: 'asc',
 			order_by: 'menu_order',
+			start: true, 
 		};
-		
+	
 		// Get the posts.
-		return getPosts( requestArguments );
-	}, [ postType, persist.current.searchValue, persist.current.page ] );
-
-	/**
-	 * Handle the actual search fucntionality.
-	 * This function will get the search results.
-	 * It will also handle the no more results and the 'rest_post_invalid_page_number' error.
-	 * It will also handle the fetch error.
-	 * TODO: This function is doing too much. It should be broken down into smaller functions.
-	 * 
-	 * @returns void
-	 */
-	const search = useCallback( async () => {
-
-		// Set the loading state.
-		setIsLoadingSearch( true );
-
-		// Get the search results.
-		const res = await handleRequest();
-
-		if (res instanceof Error) {
-			// This will stop the search from running again.
-			persist.current.page = false;
-
-			// Get the error code.
-			const {
-				code
-			} = res as unknown as Error & { code: string };
-
-			// Handle the invalid page number error. Also known as no more results.
-			if (code === 'rest_post_invalid_page_number') {
-				// Handle no more results.
-				setNoMoreResults(true);
-			} else {
-				// Set the fetch error.
-				setFetchError(res.message);
-			}
-
-		} else if (res.data.length) {
-
-			// Set the search results.
-			setSearchResults( ( results ) => [ ...(Array.isArray(results) ? results : []), ...res.data ] );
-
-			// Increment the persist page.
-			incrementPersistPage();
-
-			// Clear any set fetch error.
-			setFetchError( null );
-
-		} else if ( res.data.length === 0 ) {
-			// This will stop the search from running again.
-			persist.current.page = false;
-			
-			// Handle no more results.
-			setNoMoreResults( true );
-
-			// Clear any set fetch error.
-			setFetchError( null );
-		}
-
-		// Finally, set the loading state to false.
-		setIsLoadingSearch( false );
-
-	}, [
-		setIsLoadingSearch,
-		setSearchResults,
-		incrementPersistPage,
-		handleRequest,
-	] );
+		setRequestArguments( args );
+	};
 
 	/**
 	 * Handle the search event.
@@ -225,17 +137,10 @@ const SearchModal = React.memo( function SearchModal( {
 		const trimmed = value.trim();
 
 		if ( searchValue !== trimmed ) {
-			// Reset the search results.
-			setSearchResults( [] );
-
-			// Reset the persist page.
-			resetPersistPage();
 
 			// Set the search value.
 			setSearchValue( trimmed );
-
-			// Set the persist search value.
-			setPersistSearchValue( trimmed );
+			search(1)
 		}
 	};
 
@@ -255,7 +160,7 @@ const SearchModal = React.memo( function SearchModal( {
 			( entries ) => {
 				if ( entries[ 0 ].isIntersecting ) {
 					// If the persist page is not false and the loading state is false, then search.
-					if ( persist.current.page !== false && ! isLoading) {
+					if ( ! isLoading) {
 						search();
 					}
 				}
@@ -272,17 +177,7 @@ const SearchModal = React.memo( function SearchModal( {
 				observer.unobserve( current );
 			}
 		};
-	}, [ search, isLoading, observerTarget.current, persist.current.page ] );
-
-	/**
-	 * The effect to trigger the search when the modal is opened.
-	 * This should only run once when the modal is opened.
-	 */
-	useEffect( () => {
-		if ( ! searchValue && searchResults === null ) {
-			search();
-		}
-	}, [ searchValue, searchResults, search ] );
+	}, [ search, isLoading, observerTarget.current ] );
 
 	// Show no results.
 	const showNoResults =

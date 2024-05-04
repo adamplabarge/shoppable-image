@@ -80,7 +80,7 @@ const Selector = ( props: iSelectorProps ) => {
 				</FlexItem>
 			</Flex>
 			{ ! hasResolved ? (
-				<Spinner   />
+				<Spinner onPointerEnterCapture={undefined} onPointerLeaveCapture={undefined}   />
 			) : (
 				<>
 					<Flex>
@@ -107,19 +107,23 @@ const Selector = ( props: iSelectorProps ) => {
 				</>
 			) }
 
-			<SearchModal
-				isOpen={ showSearch }
-				onSelect={ handleOnSearchSelect }
-				onClose={ handleOnModelClose }
-				postType={ SHOPPABLE_IMAGE_POST_TYPE }
-				title={ __( 'Select Shoppable Image', 'shoppable-image' ) }
-				placeholder={ __(
-					'Search for a Shoppable Image',
-					'shoppable-image'
-				) }
-				noResults={ __( 'No Shoppable Images found.', 'shoppable-image' ) }
-				noPublishedPosts={ __( 'No published Shoppable Images.', 'shoppable-image' ) }
-			/>
+			{ showSearch && (
+				<SearchModal
+					isOpen={showSearch}
+					onSelect={handleOnSearchSelect}
+					onClose={handleOnModelClose}
+					postType={SHOPPABLE_IMAGE_POST_TYPE}
+					title={__('Select Shoppable Image', 'shoppable-image')}
+					placeholder={__(
+						'Search for a Shoppable Image',
+						'shoppable-image'
+					)}
+					noResults={__('No Shoppable Images found.', 'shoppable-image')}
+					noPublishedPosts={__('No published Shoppable Images.', 'shoppable-image')} onCancel={function (): void {
+						throw new Error('Function not implemented.');
+					} }	
+				/>
+			)}
 		</Placeholder>
 	);
 };
