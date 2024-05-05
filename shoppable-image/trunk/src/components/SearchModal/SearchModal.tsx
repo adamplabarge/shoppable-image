@@ -4,7 +4,7 @@
  * This component is used to display a modal with a search input and a list of cards.
  * The user will use ths component to select something to add to something else.
  */
-import React, { useCallback } from 'react';
+import React, { useCallback, useMemo } from 'react';
 import { useState, useEffect, useRef } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import {
@@ -17,9 +17,10 @@ import {
 } from '@wordpress/components';
 import Card from 'components/Card';
 import { getPostMediaId, getPostRenderedTitle } from 'common/utils';
-import { useQueryWpJson, iUseWpJson } from 'hooks/useFetch';
 import { iPost } from 'common/types';
 import { useDebounce } from 'hooks/debounce';
+import apiFetch from '@wordpress/api-fetch';
+import { addQueryArgs } from '@wordpress/url';
 
 // The interface for the SearchModal component.
 interface iSearchModal {
@@ -48,41 +49,31 @@ const SearchModal = React.memo( function SearchModal( {
 	noResults,
 	noPublishedPosts,
 }: iSearchModal ) {
-	
 	// The number of posts to get per page.
 	// TODO: Calculate the number of posts to get based on the screen size.
 	const per_page = 5; // eslint-disable-line camelcase
 
 	// The observer target ref.
 	const observerTarget = useRef( null );
-	
+
+	// The search results state.
+	const [ searchResults, setSearchResults ] = useState< iPost[] >( [] );
+
 	// The search value state.
 	const [ searchValue, setSearchValue ] = useState( '' );
 
-	// Handle fetch error.
-	const [ fetchError, setFetchError ] = useState< string | null >( null );
+	// The loading state.
+	const [ isLoading, setLoading ] = useState( false );
 
-	// Handle no more results.
+	// The page pagination state.
+	const [ page, setPage ] = useState( 1 );
+
+	// The no more results state.
 	const [ noMoreResults, setNoMoreResults ] = useState( false );
 
-	// Search request arguments.
-	const [ requestArguments, setRequestArguments ] = useState< iUseWpJson >( { restBase: false, start: false } );
-
-	// The search results state and isLoading state.
-	const [ result, isLoading, statusCode ] = useQueryWpJson(requestArguments);
+	// The fetch error state.
+	const [ fetchError, setFetchError ] = useState( '' );
 	
-	const [ searchResults, setSearchResults ] = useState< iPost[] >( [] );
-
-	useEffect( () => {
-		if ( statusCode === 403 && result.length === 0) {
-			setNoMoreResults(true)
-		} else if (statusCode === 200) {
-			setSearchResults([...searchResults, ...result]);
-		} else if (statusCode !== 200 && statusCode !== -1) {
-			setFetchError( __( 'Oops, something has gone wrong. Error fetching data.', 'shoppable-image' ) );
-		}
-	}, [ result, statusCode ] );
-
 	/**
 	 * Handle the close modal event.
 	 * 
@@ -106,24 +97,42 @@ const SearchModal = React.memo( function SearchModal( {
 	/**
 	 * Handle the request.
 	 * This function will get the posts by the request arguments.
-	 * 
-	 * @returns Promise
 	 */
-	const search = async (page = 0) => {
+	const search = async () => {
+		// Set the loading state to true.
+		setLoading( true );
 		// The request arguments.
-		const args = {
-			restBase: postType,
+		const queryParams = {
 			per_page, // eslint-disable-line camelcase
-			type: postType,
 			search: searchValue,
-			page: page ? page : requestArguments.page ? requestArguments.page + 1 : 1,
+			page: page,
 			order: 'asc',
 			order_by: 'menu_order',
 			start: true, 
+			_embed: true,
 		};
-	
 		// Get the posts.
-		setRequestArguments( args );
+		apiFetch( { path: addQueryArgs( `/wp/v2/${postType}`, queryParams ) } )
+			.then( ( posts ) => {
+				// Concatenate the search results with the posts.
+				const nextPosts = [ ...searchResults, ...posts as unknown as iPost[]]
+				setSearchResults( nextPosts );
+				// Set bump the page.
+				setPage( page + 1 );
+			} )
+			.catch( ( error ) => {
+				// This is the error we get if there are no more results due to page bump.
+				// So don't show error if this message is returned.
+				if ( error.code !== 'rest_post_invalid_page_number') {
+					setFetchError( error.message );
+					console.error( error );
+				}
+				setNoMoreResults( true );
+			} )
+			.finally( () => {
+				// Set the loading state to false.
+				setLoading( false );
+			} );
 	};
 
 	/**
@@ -137,10 +146,12 @@ const SearchModal = React.memo( function SearchModal( {
 		const trimmed = value.trim();
 
 		if ( searchValue !== trimmed ) {
-
 			// Set the search value.
 			setSearchValue( trimmed );
-			search(1)
+			// Reset search results.
+			setSearchResults( [] );
+			// Reset the page.
+			setPage( 1 );
 		}
 	};
 
@@ -149,6 +160,13 @@ const SearchModal = React.memo( function SearchModal( {
 	 * This will make the search input field seem more responsive.
 	 */
 	const debouncedSearch = useDebounce( handleOnSearch, 500 );
+
+	// The search input value useEffect.
+	useEffect( () => {
+		if ( searchValue ) {
+			search();
+		}
+	}, [searchValue] )
 
 	/**
 	 * The observer effect is used to trigger the search when the observer target is in view.
@@ -160,7 +178,7 @@ const SearchModal = React.memo( function SearchModal( {
 			( entries ) => {
 				if ( entries[ 0 ].isIntersecting ) {
 					// If the persist page is not false and the loading state is false, then search.
-					if ( ! isLoading) {
+					if ( ! isLoading && ! noMoreResults) {
 						search();
 					}
 				}
@@ -177,7 +195,7 @@ const SearchModal = React.memo( function SearchModal( {
 				observer.unobserve( current );
 			}
 		};
-	}, [ search, isLoading, observerTarget.current ] );
+	}, [ search, isLoading, observerTarget.current, noMoreResults ] );
 
 	// Show no results.
 	const showNoResults =
@@ -222,24 +240,26 @@ const SearchModal = React.memo( function SearchModal( {
 									marginBottom: 200,
 								} }
 							>
-								{ Array.isArray(searchResults) && searchResults.length > 0 && searchResults.map( ( post ) => {
-									return (
-										<FlexItem key={ post?.id }>
-											<Card
-												mediaId={ getPostMediaId(
-													post
-												) }
-												title={ getPostRenderedTitle(
-													post
-												) }
-												onSelect={ () =>
-													handleOnSelect( post )
-												}
-												editable
-											/>
-										</FlexItem>
-									);
-								} ) }
+								{ 
+									searchResults.length > 0 && searchResults.map( ( post ) => {
+										return (
+											<FlexItem key={ post?.id }>
+												<Card
+													mediaId={ getPostMediaId(
+														post
+													) }
+													title={ getPostRenderedTitle(
+														post
+													) }
+													onSelect={ () =>
+														handleOnSelect( post )
+													}
+													editable
+												/>
+											</FlexItem>
+										);
+									} )
+								}
 							</Flex>
 
 							{
@@ -252,31 +272,41 @@ const SearchModal = React.memo( function SearchModal( {
 								)
 							}
 
-							{ showNoResults && (
-								<Flex style={ { justifyContent: 'center' } }>
-									<div>
-										{ noResults }
-									</div>
-								</Flex>
-							) }
+							{ 
+								showNoResults && (
+									<Flex style={ { justifyContent: 'center' } }>
+										<div>
+											{ noResults }
+										</div>
+									</Flex>
+								)
+							}
 
-							{ noMoreResults && (
-								<Flex style={ { justifyContent: 'center' } }>
-									<div>
-										{ __( 'No more results', 'shoppable-image' ) }
-									</div>
-								</Flex>
-							) }
+							{ 
+								noMoreResults && (
+									<Flex style={ { justifyContent: 'center' } }>
+										<div>
+											{ __( 'No more results.', 'shoppable-image' ) }
+										</div>
+									</Flex>
+								)
+							}
 
-							{ isLoading &&
-								<Flex style={ { justifyContent: 'center' } }>
-									<Spinner onPointerEnterCapture={() => {}} onPointerLeaveCapture={() => {}} />
-								</Flex>
+							{ 
+								isLoading && (
+									<Flex style={ { justifyContent: 'center' } }>
+										<Spinner onPointerEnterCapture={() => {}} onPointerLeaveCapture={() => {}} />
+									</Flex>
+								)
 							}	
 
-							<Flex style={ { justifyContent: 'center' } }>
-								<div className="observerTarget" ref={ observerTarget }></div>
-							</Flex>
+							{
+								! noMoreResults && (
+									<Flex style={ { justifyContent: 'center' } }>
+										<div className="observerTarget" ref={ observerTarget }></div>
+									</Flex>
+								)
+							}
 
 						</FlexItem>
 

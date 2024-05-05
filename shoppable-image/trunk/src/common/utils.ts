@@ -12,7 +12,7 @@ export const getPostMedia = (
 	post: iPostTypeMedia,
 	index = 0
 ): iFeaturedMedia | null => {
-	const _embedded = post._embedded;
+	const _embedded = post?._embedded;
 	if ( _embedded ) {
 		if ( 'wp:featuredmedia' in _embedded ) {
 			return _embedded[ 'wp:featuredmedia' ][ index ];

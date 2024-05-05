@@ -3,9 +3,12 @@
  * 
  * This component is used to display a card in the popover Card component.
  */
-import { useQueryWpJson } from 'hooks/useFetch';
+import { useState, useEffect } from 'react';
 import Card from 'components/Card';
 import { getPostMediaId, getPostRenderedTitle } from 'common/utils';
+import { iPost } from 'common/types';
+import apiFetch from '@wordpress/api-fetch';
+import { addQueryArgs } from '@wordpress/url';
 
 interface iPopoverCardProps {
 	id: number;
@@ -26,20 +29,24 @@ const PopoverCard = ( {
 	showNoProductDataMessage = false,
 }: iPopoverCardProps ) => {
 
-	// Get the product by id.
-	const requestArguments = {
-		include: [ id ],
-		restBase: 'product',
-	};
+	const [ results, setResults ] = useState< iPost[] >( [] );
 
-	// ToDo: Handle error path with non 200 status codes
-	const [ results = [] ] = useQueryWpJson( {
-		start: true,
-		...requestArguments,
-	} );
+	useEffect( () => {
+		// The request arguments.
+		const queryParams = {
+			include: [ id ],
+			_embed: true 
+		};
 
-	// Return null if there are no results.
-	if ( results.length === 0 ) return null;
+		// Get the posts.
+		apiFetch( { path: addQueryArgs( `/wp/v2/product`, queryParams ) } )
+			.then( ( posts ) => {
+				setResults( posts as unknown as iPost[] );
+			} )
+			.catch( ( error ) => {
+				console.error( error.message );
+			} )
+	}, [id] );
 
 	return (
 		<Card
