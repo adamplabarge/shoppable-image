@@ -113,7 +113,7 @@ const ShoppableImageAdminPage = () => {
 			) : (
 				<div className="shoppable-image-plugin__main">
 					<div>
-					<div className="shoppable-image-plugin__container">
+						<div className="shoppable-image-plugin__container">
 						<div className="shoppable-image-plugin_controls">
 							<div className="shoppable-image-plugin_control">
 								<h2>{ __( 'Dot type', 'shoppable-image' ) }</h2>
@@ -163,15 +163,15 @@ const ShoppableImageAdminPage = () => {
 							</div>
 						</div>
 						</div>
-					<div className="shoppable-image-plugin__footer">
-						<Button 
-							variant="primary" 
-							onClick={ handleSaveOptions }
-							disabled={ isSaving }
-						>
-							{ __( 'Save', 'shoppable-image' ) }
-						</Button>
-					</div>
+						<div className="shoppable-image-plugin__footer">
+							<Button 
+								variant="primary" 
+								onClick={ handleSaveOptions }
+								disabled={ isSaving }
+							>
+								{ __( 'Save', 'shoppable-image' ) }
+							</Button>
+						</div>
 					</div>
 				</div>
 			) }

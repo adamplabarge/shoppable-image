@@ -72,7 +72,7 @@ const Editor = ( props: iEditor ) => {
 		useContext< iEditorContentProvider >( EditorContext );
 
 	// Create a state to handle adding a dot.
-	const [ addingDot, setAddingDot ] = useState( false );
+	const [ isAddingDot, setAddingDot ] = useState( false );
 
 	// Create a state to handle showing the search modal.
 	const [ showSearch, setShowSearch ] = useState( false );
@@ -273,7 +273,7 @@ const Editor = ( props: iEditor ) => {
 	 * Event handler which sets the Editor component into adding dot mode.
 	 */
 	const handleAddDot = () => {
-		const nextState = ! addingDot;
+		const nextState = ! isAddingDot;
 		setAddingDot( nextState );
 
 		if ( nextState === false ) cancelBuildDot();
@@ -285,7 +285,7 @@ const Editor = ( props: iEditor ) => {
 	const handleCancelAddDot = () => {
 		setShowSearch( false );
 		cleanUpDots();
-		setAddingDot( ! addingDot );
+		setAddingDot( ! isAddingDot );
 	};
 
 	/**
@@ -323,20 +323,6 @@ const Editor = ( props: iEditor ) => {
 			{ ...blockProps }
 			label={ __( 'Shoppable Image', 'shoppable-image' ) }
 		>
-			<SearchModal
-				isOpen={ showSearch }
-				onSelect={ handleOnSearchSelect }
-				onClose={ handleOnSearchClose }
-				onCancel={ handleCancelAddDot }
-				postType={ WOO_COMMERCE_POST_TYPE }
-				title={ __( 'Select Product', 'shoppable-image' ) }
-				placeholder={ __(
-					'Search for WooCommerce Product',
-					'shoppable-image'
-				) }
-				noResults={ __( 'No products found.', 'shoppable-image' ) }
-				noPublishedPosts={ __( 'No published products.', 'shoppable-image' ) }
-			/>
 			<>
 				{ showLoader && (
 					<Spinner
@@ -382,15 +368,15 @@ const Editor = ( props: iEditor ) => {
 								<div style={ { paddingTop: 5 } }>
 									<Button
 										onClick={
-											addingDot
+											isAddingDot
 												? handleCancelAddDot
 												: handleAddDot
 										}
 										variant={
-											addingDot ? 'secondary' : 'primary'
+											isAddingDot ? 'secondary' : 'primary'
 										}
 									>
-										{ addingDot
+										{ isAddingDot
 											? __( 'Cancel', 'shoppable-image' )
 											: __(
 													'Add Dot',
@@ -401,7 +387,7 @@ const Editor = ( props: iEditor ) => {
 							</FlexItem>
 							<FlexItem style={ { width: '100%' } }>
 								<div>
-									{ addingDot && (
+									{ isAddingDot && (
 										<>
 											<Notice
 												status="info"
@@ -462,6 +448,24 @@ const Editor = ( props: iEditor ) => {
 					</>
 				) }
 			</>
+			{
+				showSearch && (
+					<SearchModal
+						isOpen={ showSearch }
+						onSelect={ handleOnSearchSelect }
+						onClose={ handleOnSearchClose }
+						onCancel={ handleCancelAddDot }
+						postType={ WOO_COMMERCE_POST_TYPE }
+						title={ __( 'Select Product', 'shoppable-image' ) }
+						placeholder={ __(
+							'Search for WooCommerce Product',
+							'shoppable-image'
+						) }
+						noResults={ __( 'No products found.', 'shoppable-image' ) }
+						noPublishedPosts={ __( 'No published products.', 'shoppable-image' ) }
+					/>
+				)
+			}
 		</Placeholder>
 	);
 };

@@ -4,7 +4,7 @@
  * This component is used to display a modal with a search input and a list of cards.
  * The user will use ths component to select something to add to something else.
  */
-import React, { useCallback } from 'react';
+import React from 'react';
 import { useState, useEffect, useRef } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import {
@@ -16,9 +16,11 @@ import {
 	SearchControl,
 } from '@wordpress/components';
 import Card from 'components/Card';
-import { getPosts, getPostMediaId, getPostRenderedTitle } from 'common/utils';
+import { getPostMediaId, getPostRenderedTitle } from 'common/utils';
 import { iPost } from 'common/types';
 import { useDebounce } from 'hooks/debounce';
+import apiFetch from '@wordpress/api-fetch';
+import { addQueryArgs } from '@wordpress/url';
 
 // The interface for the SearchModal component.
 interface iSearchModal {
@@ -34,7 +36,7 @@ interface iSearchModal {
 }
 
 /**
- * The component.
+ * The SearchModal component.
  */
 const SearchModal = React.memo( function SearchModal( {
 	isOpen,
@@ -47,35 +49,31 @@ const SearchModal = React.memo( function SearchModal( {
 	noResults,
 	noPublishedPosts,
 }: iSearchModal ) {
-	
 	// The number of posts to get per page.
 	// TODO: Calculate the number of posts to get based on the screen size.
 	const per_page = 5; // eslint-disable-line camelcase
 
-	// The persist ref.
-	const persist = useRef< { page: number | boolean; searchValue: string } >( {
-		page: 1,
-		searchValue: '',
-	} );
-
 	// The observer target ref.
 	const observerTarget = useRef( null );
 
-	// The loading state.
-	const [ isLoading, setIsLoadingSearch ] = useState( false );
-	
 	// The search results state.
-	const [ searchResults, setSearchResults ] = useState< iPost[] | null >( null );
-	
+	const [ searchResults, setSearchResults ] = useState< iPost[] >( [] );
+
 	// The search value state.
 	const [ searchValue, setSearchValue ] = useState( '' );
 
-	// Handle fetch error.
-	const [ fetchError, setFetchError ] = useState< string | null >( null );
+	// The loading state.
+	const [ isLoading, setLoading ] = useState( false );
 
-	// Handle no more results.
+	// The page pagination state.
+	const [ page, setPage ] = useState( 1 );
+
+	// The no more results state.
 	const [ noMoreResults, setNoMoreResults ] = useState( false );
 
+	// The fetch error state.
+	const [ fetchError, setFetchError ] = useState( '' );
+	
 	/**
 	 * Handle the close modal event.
 	 * 
@@ -97,122 +95,45 @@ const SearchModal = React.memo( function SearchModal( {
 	};
 
 	/**
-	 * Increment the pagination persist page.
-	 * 
-	 * @returns void
-	 */
-	const incrementPersistPage = useCallback( () => {
-		if ( typeof persist.current.page === 'number' )
-			persist.current.page += 1;
-	}, [] );
-
-	/**
-	 * Reset the persist pagination page number.
-	 * 
-	 * @returns void
-	 */
-	const resetPersistPage = () => ( persist.current.page = 1 );
-
-	/**
-	 * Set the persist search value.
-	 * We want to persist the search value?? Why??
-	 * 
-	 * @returns void
-	 */
-	const setPersistSearchValue = ( value: string ) =>
-		( persist.current.searchValue = value );
-
-	/**
 	 * Handle the request.
 	 * This function will get the posts by the request arguments.
-	 * 
-	 * @returns Promise
 	 */
-	const handleRequest = useCallback( async (): Promise< {
-		data: iPost[];
-	} > => {
-
+	const search = async () => {
+		// Set the loading state to true.
+		setLoading( true );
 		// The request arguments.
-		const requestArguments = {
-			restBase: postType,
+		const queryParams = {
 			per_page, // eslint-disable-line camelcase
-			type: postType,
-			search: persist.current.searchValue,
-			page: persist.current.page,
+			search: searchValue,
+			page: page,
 			order: 'asc',
 			order_by: 'menu_order',
+			start: true, 
+			_embed: true,
 		};
-		
 		// Get the posts.
-		return getPosts( requestArguments );
-	}, [ postType, persist.current.searchValue, persist.current.page ] );
-
-	/**
-	 * Handle the actual search fucntionality.
-	 * This function will get the search results.
-	 * It will also handle the no more results and the 'rest_post_invalid_page_number' error.
-	 * It will also handle the fetch error.
-	 * TODO: This function is doing too much. It should be broken down into smaller functions.
-	 * 
-	 * @returns void
-	 */
-	const search = useCallback( async () => {
-
-		// Set the loading state.
-		setIsLoadingSearch( true );
-
-		// Get the search results.
-		const res = await handleRequest();
-
-		if (res instanceof Error) {
-			// This will stop the search from running again.
-			persist.current.page = false;
-
-			// Get the error code.
-			const {
-				code
-			} = res as unknown as Error & { code: string };
-
-			// Handle the invalid page number error. Also known as no more results.
-			if (code === 'rest_post_invalid_page_number') {
-				// Handle no more results.
-				setNoMoreResults(true);
-			} else {
-				// Set the fetch error.
-				setFetchError(res.message);
-			}
-
-		} else if (res.data.length) {
-
-			// Set the search results.
-			setSearchResults( ( results ) => [ ...(Array.isArray(results) ? results : []), ...res.data ] );
-
-			// Increment the persist page.
-			incrementPersistPage();
-
-			// Clear any set fetch error.
-			setFetchError( null );
-
-		} else if ( res.data.length === 0 ) {
-			// This will stop the search from running again.
-			persist.current.page = false;
-			
-			// Handle no more results.
-			setNoMoreResults( true );
-
-			// Clear any set fetch error.
-			setFetchError( null );
-		}
-
-		// Finally, set the loading state to false.
-		setIsLoadingSearch( false );
-
-	}, [
-		setIsLoadingSearch,
-		setSearchResults,
-		incrementPersistPage,
-		handleRequest,
-	] );
+		apiFetch( { path: addQueryArgs( `/wp/v2/${postType}`, queryParams ) } )
+			.then( ( posts ) => {
+				// Concatenate the search results with the posts.
+				const nextPosts = [ ...searchResults, ...posts as unknown as iPost[]]
+				setSearchResults( nextPosts );
+				// Set bump the page.
+				setPage( page + 1 );
+			} )
+			.catch( ( error ) => {
+				// This is the error we get if there are no more results due to page bump.
+				// So don't show error if this message is returned.
+				if ( error.code !== 'rest_post_invalid_page_number') {
+					setFetchError( error.message );
+					console.error( error );
+				}
+				setNoMoreResults( true );
+			} )
+			.finally( () => {
+				// Set the loading state to false.
+				setLoading( false );
+			} );
+	};
 
 	/**
 	 * Handle the search event.
@@ -225,17 +146,12 @@ const SearchModal = React.memo( function SearchModal( {
 		const trimmed = value.trim();
 
 		if ( searchValue !== trimmed ) {
-			// Reset the search results.
-			setSearchResults( [] );
-
-			// Reset the persist page.
-			resetPersistPage();
-
 			// Set the search value.
 			setSearchValue( trimmed );
-
-			// Set the persist search value.
-			setPersistSearchValue( trimmed );
+			// Reset search results.
+			setSearchResults( [] );
+			// Reset the page.
+			setPage( 1 );
 		}
 	};
 
@@ -244,6 +160,13 @@ const SearchModal = React.memo( function SearchModal( {
 	 * This will make the search input field seem more responsive.
 	 */
 	const debouncedSearch = useDebounce( handleOnSearch, 500 );
+
+	// The search input value useEffect.
+	useEffect( () => {
+		if ( searchValue ) {
+			search();
+		}
+	}, [searchValue] )
 
 	/**
 	 * The observer effect is used to trigger the search when the observer target is in view.
@@ -255,7 +178,7 @@ const SearchModal = React.memo( function SearchModal( {
 			( entries ) => {
 				if ( entries[ 0 ].isIntersecting ) {
 					// If the persist page is not false and the loading state is false, then search.
-					if ( persist.current.page !== false && ! isLoading) {
+					if ( ! isLoading && ! noMoreResults) {
 						search();
 					}
 				}
@@ -272,17 +195,7 @@ const SearchModal = React.memo( function SearchModal( {
 				observer.unobserve( current );
 			}
 		};
-	}, [ search, isLoading, observerTarget.current, persist.current.page ] );
-
-	/**
-	 * The effect to trigger the search when the modal is opened.
-	 * This should only run once when the modal is opened.
-	 */
-	useEffect( () => {
-		if ( ! searchValue && searchResults === null ) {
-			search();
-		}
-	}, [ searchValue, searchResults, search ] );
+	}, [ search, isLoading, observerTarget.current, noMoreResults ] );
 
 	// Show no results.
 	const showNoResults =
@@ -327,24 +240,26 @@ const SearchModal = React.memo( function SearchModal( {
 									marginBottom: 200,
 								} }
 							>
-								{ Array.isArray(searchResults) && searchResults.length > 0 && searchResults.map( ( post ) => {
-									return (
-										<FlexItem key={ post?.id }>
-											<Card
-												mediaId={ getPostMediaId(
-													post
-												) }
-												title={ getPostRenderedTitle(
-													post
-												) }
-												onSelect={ () =>
-													handleOnSelect( post )
-												}
-												editable
-											/>
-										</FlexItem>
-									);
-								} ) }
+								{ 
+									searchResults.length > 0 && searchResults.map( ( post ) => {
+										return (
+											<FlexItem key={ post?.id }>
+												<Card
+													mediaId={ getPostMediaId(
+														post
+													) }
+													title={ getPostRenderedTitle(
+														post
+													) }
+													onSelect={ () =>
+														handleOnSelect( post )
+													}
+													editable
+												/>
+											</FlexItem>
+										);
+									} )
+								}
 							</Flex>
 
 							{
@@ -357,31 +272,41 @@ const SearchModal = React.memo( function SearchModal( {
 								)
 							}
 
-							{ showNoResults && (
-								<Flex style={ { justifyContent: 'center' } }>
-									<div>
-										{ noResults }
-									</div>
-								</Flex>
-							) }
+							{ 
+								showNoResults && (
+									<Flex style={ { justifyContent: 'center' } }>
+										<div>
+											{ noResults }
+										</div>
+									</Flex>
+								)
+							}
 
-							{ noMoreResults && (
-								<Flex style={ { justifyContent: 'center' } }>
-									<div>
-										{ __( 'No more results', 'shoppable-image' ) }
-									</div>
-								</Flex>
-							) }
+							{ 
+								noMoreResults && (
+									<Flex style={ { justifyContent: 'center' } }>
+										<div>
+											{ __( 'No more results.', 'shoppable-image' ) }
+										</div>
+									</Flex>
+								)
+							}
 
-							{ isLoading &&
-								<Flex style={ { justifyContent: 'center' } }>
-									<Spinner onPointerEnterCapture={() => {}} onPointerLeaveCapture={() => {}} />
-								</Flex>
+							{ 
+								isLoading && (
+									<Flex style={ { justifyContent: 'center' } }>
+										<Spinner onPointerEnterCapture={() => {}} onPointerLeaveCapture={() => {}} />
+									</Flex>
+								)
 							}	
 
-							<Flex style={ { justifyContent: 'center' } }>
-								<div className="observerTarget" ref={ observerTarget }></div>
-							</Flex>
+							{
+								! noMoreResults && (
+									<Flex style={ { justifyContent: 'center' } }>
+										<div className="observerTarget" ref={ observerTarget }></div>
+									</Flex>
+								)
+							}
 
 						</FlexItem>
 
