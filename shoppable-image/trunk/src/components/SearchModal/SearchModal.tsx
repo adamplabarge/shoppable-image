@@ -4,7 +4,7 @@
  * This component is used to display a modal with a search input and a list of cards.
  * The user will use ths component to select something to add to something else.
  */
-import React, { useCallback, useMemo } from 'react';
+import React from 'react';
 import { useState, useEffect, useRef } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import {
@@ -36,7 +36,7 @@ interface iSearchModal {
 }
 
 /**
- * The component.
+ * The SearchModal component.
  */
 const SearchModal = React.memo( function SearchModal( {
 	isOpen,
