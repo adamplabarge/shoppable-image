@@ -463,6 +463,7 @@ const Editor = ( props: iEditor ) => {
 						) }
 						noResults={ __( 'No products found.', 'shoppable-image' ) }
 						noPublishedPosts={ __( 'No published products.', 'shoppable-image' ) }
+						disableAutoLoad
 					/>
 				)
 			}

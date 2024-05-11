@@ -129,7 +129,19 @@ $shoppable_image_media_padding_bottom = ( ( $shoppable_image_media_height - $sho
 									</div>
 
 									<div class="shpimg__tooltip--cart">
+
+										<?php /* Remove the add to cart form action to prevent redirect to cart page. */ ?>
+										<?php add_filter( 'woocommerce_add_to_cart_form_action', function (  ) {	
+													return '';
+										} ); ?>
+	
+										<?php /* The woocommerce single add to cart template call. */ ?>
 										<?php woocommerce_template_single_add_to_cart(); ?>
+
+										<?php /* Add back the add to cart form action to prevent redirect to cart page. */ ?>
+										<?php add_filter( 'woocommerce_add_to_cart_form_action', function ( $url ) {	
+													return $url;
+										} ); ?>
 									</div>
 
 								</div>

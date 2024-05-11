@@ -72,7 +72,7 @@ const Media = ( { id = 0 }: iMediaProps ) => {
 			} }
 		>
 			{ isLoading ? (
-				<Spinner   />
+				<Spinner onPointerEnterCapture={undefined} onPointerLeaveCapture={undefined}   />
 			) : (
 				<img
 					style={ {

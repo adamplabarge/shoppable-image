@@ -33,6 +33,7 @@ interface iSearchModal {
 	placeholder: string;
 	noResults: string;
 	noPublishedPosts: string;
+	disableAutoLoad?: boolean;
 }
 
 /**
@@ -48,6 +49,7 @@ const SearchModal = React.memo( function SearchModal( {
 	placeholder,
 	noResults,
 	noPublishedPosts,
+	disableAutoLoad = false,
 }: iSearchModal ) {
 	// The number of posts to get per page.
 	// TODO: Calculate the number of posts to get based on the screen size.
@@ -95,24 +97,14 @@ const SearchModal = React.memo( function SearchModal( {
 	};
 
 	/**
-	 * Handle the request.
-	 * This function will get the posts by the request arguments.
+	 * Handle the api fetch.
+	 * 
+	 * @param url The api url.
+	 * @returns void
 	 */
-	const search = async () => {
-		// Set the loading state to true.
-		setLoading( true );
-		// The request arguments.
-		const queryParams = {
-			per_page, // eslint-disable-line camelcase
-			search: searchValue,
-			page: page,
-			order: 'asc',
-			order_by: 'menu_order',
-			start: true, 
-			_embed: true,
-		};
+	const handleApiFetch = async ( url: string ) => {
 		// Get the posts.
-		apiFetch( { path: addQueryArgs( `/wp/v2/${postType}`, queryParams ) } )
+		apiFetch( { path:  url  } )
 			.then( ( posts ) => {
 				// Concatenate the search results with the posts.
 				const nextPosts = [ ...searchResults, ...posts as unknown as iPost[]]
@@ -133,6 +125,27 @@ const SearchModal = React.memo( function SearchModal( {
 				// Set the loading state to false.
 				setLoading( false );
 			} );
+	}
+
+	/**
+	 * Handle the request.
+	 * This function will get the posts by the request arguments.
+	 */
+	const search = async () => {
+		// Set the loading state to true.
+		setLoading( true );
+		// The request arguments.
+		const queryParams = {
+			per_page, // eslint-disable-line camelcase
+			search: searchValue,
+			page: page,
+			order: 'asc',
+			order_by: 'menu_order',
+			start: true, 
+			_embed: true,
+		};
+		// Get the posts.
+		handleApiFetch( addQueryArgs( `/wp/v2/${postType}`, queryParams ) );
 	};
 
 	/**
@@ -165,6 +178,7 @@ const SearchModal = React.memo( function SearchModal( {
 	useEffect( () => {
 		if ( searchValue ) {
 			search();
+			setSearchResults( [] );
 		}
 	}, [searchValue] )
 
@@ -177,8 +191,11 @@ const SearchModal = React.memo( function SearchModal( {
 		const observer = new IntersectionObserver(
 			( entries ) => {
 				if ( entries[ 0 ].isIntersecting ) {
-					// If the persist page is not false and the loading state is false, then search.
-					if ( ! isLoading && ! noMoreResults) {
+					// If the observer target is in view and not loading and there are more results.
+					// Then search for more results.
+					// If auto load is disabled, then only search if there is a search value.
+					const autoLoad = disableAutoLoad ? Boolean(searchValue) : true;
+					if ( ! isLoading && ! noMoreResults && autoLoad ) {
 						search();
 					}
 				}
@@ -195,7 +212,7 @@ const SearchModal = React.memo( function SearchModal( {
 				observer.unobserve( current );
 			}
 		};
-	}, [ search, isLoading, observerTarget.current, noMoreResults ] );
+	}, [ search, isLoading, observerTarget.current, noMoreResults, searchValue ] );
 
 	// Show no results.
 	const showNoResults =

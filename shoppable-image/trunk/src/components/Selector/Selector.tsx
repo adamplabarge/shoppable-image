@@ -48,7 +48,7 @@ const Selector = ( props: iSelectorProps ) => {
 	/**
 	 * Handle the search select event.
 	 */
-	const handleOnSearchSelect = ( post ) => {
+	const handleOnSearchSelect = ( post: { id: number } ) => {
 		setAttributes( { shoppable_image_post_id: post?.id } );
 	};
 
