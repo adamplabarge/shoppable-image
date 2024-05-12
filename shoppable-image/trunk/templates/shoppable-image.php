@@ -112,7 +112,7 @@ $shoppable_image_media_padding_bottom = ( ( $shoppable_image_media_height - $sho
 									</div>
 
 									<div class="shopimg__tooltip--sku">
-										<span><?php echo __('SKU:&nbsp;', 'wpplugz'); ?></span>
+										<span><?php echo esc_attr( __('SKU:&nbsp;', 'wpplugz') ); ?></span>
 										<span><?php echo esc_attr( $sku ); ?></span>
 									</div>
 

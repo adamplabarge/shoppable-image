@@ -303,7 +303,7 @@ const SearchModal = React.memo( function SearchModal( {
 								noMoreResults && (
 									<Flex style={ { justifyContent: 'center' } }>
 										<div>
-											{ __( 'No more results.', 'shoppable-image' ) }
+											{ __( 'No more results.', 'wpplugz' ) }
 										</div>
 									</Flex>
 								)
@@ -344,7 +344,7 @@ const SearchModal = React.memo( function SearchModal( {
 									variant="secondary"
 									onClick={ onCancel }
 								>
-									{ __( 'Cancel', 'shoppable-image' ) }
+									{ __( 'Cancel', 'wpplugz' ) }
 								</Button>
 							</FlexItem>
 						</FlexItem>

@@ -64,7 +64,7 @@ const Selector = ( props: iSelectorProps ) => {
 
 	return (
 		<Placeholder
-			label={ __( 'Shoppable Image', 'shoppable-image' ) }
+			label={ __( 'Shoppable Image', 'wpplugz' ) }
 			instructions={
 				postNotFound
 					? __(
@@ -80,7 +80,10 @@ const Selector = ( props: iSelectorProps ) => {
 				</FlexItem>
 			</Flex>
 			{ ! hasResolved ? (
-				<Spinner onPointerEnterCapture={undefined} onPointerLeaveCapture={undefined}   />
+				<Spinner
+					onPointerEnterCapture={ undefined }
+					onPointerLeaveCapture={ undefined }
+				/>
 			) : (
 				<>
 					<Flex>
@@ -109,21 +112,26 @@ const Selector = ( props: iSelectorProps ) => {
 
 			{ showSearch && (
 				<SearchModal
-					isOpen={showSearch}
-					onSelect={handleOnSearchSelect}
-					onClose={handleOnModelClose}
-					postType={SHOPPABLE_IMAGE_POST_TYPE}
-					title={__('Select Shoppable Image', 'shoppable-image')}
-					placeholder={__(
+					isOpen={ showSearch }
+					onSelect={ handleOnSearchSelect }
+					onClose={ handleOnModelClose }
+					onCancel={ handleOnModelClose }
+					postType={ SHOPPABLE_IMAGE_POST_TYPE }
+					title={ __( 'Select Shoppable Image', 'wpplugz' ) }
+					placeholder={ __(
 						'Search for a Shoppable Image',
 						'shoppable-image'
-					)}
-					noResults={__('No Shoppable Images found.', 'shoppable-image')}
-					noPublishedPosts={__('No published Shoppable Images.', 'shoppable-image')} onCancel={function (): void {
-						throw new Error('Function not implemented.');
-					} }	
+					) }
+					noResults={ __(
+						'No Shoppable Images found.',
+						'shoppable-image'
+					) }
+					noPublishedPosts={ __(
+						'No published Shoppable Images.',
+						'shoppable-image'
+					) }
 				/>
-			)}
+			) }
 		</Placeholder>
 	);
 };

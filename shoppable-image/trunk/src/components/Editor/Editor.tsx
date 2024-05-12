@@ -321,7 +321,7 @@ const Editor = ( props: iEditor ) => {
 	return (
 		<Placeholder
 			{ ...blockProps }
-			label={ __( 'Shoppable Image', 'shoppable-image' ) }
+			label={ __( 'Shoppable Image', 'wpplugz' ) }
 		>
 			<>
 				{ showLoader && (
@@ -456,13 +456,13 @@ const Editor = ( props: iEditor ) => {
 						onClose={ handleOnSearchClose }
 						onCancel={ handleCancelAddDot }
 						postType={ WOO_COMMERCE_POST_TYPE }
-						title={ __( 'Select Product', 'shoppable-image' ) }
+						title={ __( 'Select Product', 'wpplugz' ) }
 						placeholder={ __(
-							'Search for WooCommerce Product',
+							'Start typeing to search for WooCommerce Product',
 							'shoppable-image'
 						) }
-						noResults={ __( 'No products found.', 'shoppable-image' ) }
-						noPublishedPosts={ __( 'No published products.', 'shoppable-image' ) }
+						noResults={ __( 'No products found.', 'wpplugz' ) }
+						noPublishedPosts={ __( 'No published products.', 'wpplugz' ) }
 						disableAutoLoad
 					/>
 				)

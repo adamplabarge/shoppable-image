@@ -93,7 +93,7 @@ const Card = ( {
 									variant="secondary"
 									onClick={ onSelect }
 								>
-									{ __( `Select`, 'shoppable-image' ) }
+									{ __( `Select`, 'wpplugz' ) }
 								</Button>
 							</FlexItem>
 						</Flex>
@@ -107,7 +107,7 @@ const Card = ( {
 									variant="secondary"
 									onClick={ onRemove }
 								>
-									{ __( 'Remove', 'shoppable-image' ) }
+									{ __( 'Remove', 'wpplugz' ) }
 								</Button>
 							</FlexItem>
 							<span style={ { width: 8 } } />
@@ -116,7 +116,7 @@ const Card = ( {
 									variant="secondary"
 									onClick={ onChange }
 								>
-									{ __( 'Change', 'shoppable-image' ) }
+									{ __( 'Change', 'wpplugz' ) }
 								</Button>
 							</FlexItem>
 						</Flex>
