@@ -101,7 +101,7 @@ const ShoppableImageAdminPage = () => {
 						<h1>
 							{ __(
 								'Shoppable Image Plugin Settings',
-								'shoppable-image'
+								'wpplugz'
 							) }{ ' ' }
 							<Icon icon="admin-plugins" />
 						</h1>

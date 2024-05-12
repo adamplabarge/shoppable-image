@@ -346,7 +346,7 @@ const Editor = ( props: iEditor ) => {
 										>
 											{ __(
 												'Choose an image',
-												'shoppable-image'
+												'wpplugz'
 											) }
 										</Button>
 									) }
@@ -377,10 +377,10 @@ const Editor = ( props: iEditor ) => {
 										}
 									>
 										{ isAddingDot
-											? __( 'Cancel', 'shoppable-image' )
+											? __( 'Cancel', 'wpplugz' )
 											: __(
 													'Add Dot',
-													'shoppable-image'
+													'wpplugz'
 											  ) }
 									</Button>
 								</div>
@@ -395,7 +395,7 @@ const Editor = ( props: iEditor ) => {
 											>
 												{ __(
 													'Click on the image where the dot should be located.',
-													'shoppable-image'
+													'wpplugz'
 												) }
 											</Notice>
 										</>
@@ -424,7 +424,7 @@ const Editor = ( props: iEditor ) => {
 										<MediaUpload
 											title={ __(
 												'Replace image',
-												'shoppable-image'
+												'wpplugz'
 											) }
 											value={ currentMedia?.id }
 											onSelect={ handleOnSelectMedia }
@@ -436,7 +436,7 @@ const Editor = ( props: iEditor ) => {
 												>
 													{ __(
 														'Replace image',
-														'shoppable-image'
+														'wpplugz'
 													) }
 												</Button>
 											) }
@@ -459,7 +459,7 @@ const Editor = ( props: iEditor ) => {
 						title={ __( 'Select Product', 'wpplugz' ) }
 						placeholder={ __(
 							'Start typeing to search for WooCommerce Product',
-							'shoppable-image'
+							'wpplugz'
 						) }
 						noResults={ __( 'No products found.', 'wpplugz' ) }
 						noPublishedPosts={ __( 'No published products.', 'wpplugz' ) }

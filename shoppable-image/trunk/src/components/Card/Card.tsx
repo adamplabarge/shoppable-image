@@ -78,7 +78,7 @@ const Card = ( {
 								<p>
 									{ __(
 										'Product data not available in Edit mode.',
-										'shoppable-image'
+										'wpplugz'
 									) }
 								</p>
 							)

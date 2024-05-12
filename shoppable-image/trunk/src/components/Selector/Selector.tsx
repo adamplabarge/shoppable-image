@@ -69,7 +69,7 @@ const Selector = ( props: iSelectorProps ) => {
 				postNotFound
 					? __(
 							'Could not find previously selected Shoppable Image. Please choose a new Shoppable Image.',
-							'shoppable-image'
+							'wpplugz'
 					  )
 					: ''
 			}
@@ -98,11 +98,11 @@ const Selector = ( props: iSelectorProps ) => {
 								{ hasCurrentMedia
 									? __(
 											'Replace Shoppable Image',
-											'shoppable-image'
+											'wpplugz'
 									  )
 									: __(
 											'Choose a Shoppable Image',
-											'shoppable-image'
+											'wpplugz'
 									  ) }
 							</Button>
 						</FlexItem>
@@ -120,15 +120,15 @@ const Selector = ( props: iSelectorProps ) => {
 					title={ __( 'Select Shoppable Image', 'wpplugz' ) }
 					placeholder={ __(
 						'Search for a Shoppable Image',
-						'shoppable-image'
+						'wpplugz'
 					) }
 					noResults={ __(
 						'No Shoppable Images found.',
-						'shoppable-image'
+						'wpplugz'
 					) }
 					noPublishedPosts={ __(
 						'No published Shoppable Images.',
-						'shoppable-image'
+						'wpplugz'
 					) }
 				/>
 			) }
