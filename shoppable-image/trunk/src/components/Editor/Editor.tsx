@@ -461,9 +461,6 @@ const Editor = ( props: iEditor ) => {
 							'Start typeing to search for WooCommerce Product',
 							'wpplugz'
 						) }
-						noResults={ __( 'No products found.', 'wpplugz' ) }
-						noPublishedPosts={ __( 'No published products.', 'wpplugz' ) }
-						disableAutoLoad
 					/>
 				)
 			}

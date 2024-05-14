@@ -122,14 +122,6 @@ const Selector = ( props: iSelectorProps ) => {
 						'Search for a Shoppable Image',
 						'wpplugz'
 					) }
-					noResults={ __(
-						'No Shoppable Images found.',
-						'wpplugz'
-					) }
-					noPublishedPosts={ __(
-						'No published Shoppable Images.',
-						'wpplugz'
-					) }
 				/>
 			) }
 		</Placeholder>

@@ -25,9 +25,6 @@ interface iSearchModal {
 	postType: string;
 	title: string;
 	placeholder: string;
-	noResults: string;
-	noPublishedPosts: string;
-	disableAutoLoad?: boolean;
 }
 
 /**
@@ -41,9 +38,6 @@ const SearchModal = React.memo( function SearchModal( {
 	postType,
 	title,
 	placeholder,
-	noResults,
-	noPublishedPosts,
-	disableAutoLoad = false,
 }: iSearchModal ) {
 	
 	/**

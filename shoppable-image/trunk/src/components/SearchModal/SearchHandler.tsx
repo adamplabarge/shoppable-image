@@ -1,61 +1,99 @@
-import { useRef } from "react";
-import { useEntityRecords } from "@wordpress/core-data";
+import { useRef, useEffect, useState, useMemo } from 'react';
+import { useEntityRecords } from '@wordpress/core-data';
 
-const SearchHandler = ({ postType, searchValue, render }) => {
+const SearchHandler = ( { postType, searchValue, render } ) => {
+	// The observer target is used to trigger the search when the observer target is in view.
+	const observerTarget = useRef( null );
 
-    const observerTarget = useRef(null);
+	// Page state is used to trigger the search when the observer target is in view.
+	const [ page, setPage ] = useState( 1 );
 
-    /**
-     * The observer effect is used to trigger the search when the observer target is in view.
-     * This is used to implement infinite scrolling.
-     */
-    // useEffect( () => {
-    // 	const current = observerTarget.current;
-    // 	const observer = new IntersectionObserver(
-    // 		( entries ) => {
-    // 			if ( entries[ 0 ].isIntersecting ) {
-    // 				// If the observer target is in view and not loading and there are more results.
-    // 				// Then search for more results.
-    // 				// If auto load is disabled, then only search if there is a search value.
-    // 				const autoLoad = disableAutoLoad ? Boolean(searchValue) : true;
-    // 				if ( ! isLoading && ! noMoreResults && autoLoad ) {
-    // 					search();
-    // 				}
-    // 			}
-    // 		},
-    // 		{ threshold: 1 }
-    // 	);
+	// The recordsRef is used to store the records from the API.
+	const [ allRecords, setAllRecords ] = useState< unknown[] | never[] >( [] );
 
-    // 	if ( current ) {
-    // 		observer.observe( current );
-    // 	}
+	// The query object is used to fetch the records from the API.
+	const query = useMemo(
+		() =>
+			searchValue
+				? {
+						search: searchValue,
+						_embed: true,
+						per_page: 5,
+						page,
+						...( postType === 'product' && {
+							meta_key: 'sku',
+							meta_value: searchValue,
+						} ),
+				  }
+				: {},
+		[ searchValue, page, postType ]
+	);
 
-    // 	return () => {
-    // 		if ( current ) {
-    // 			observer.unobserve( current );
-    // 		}
-    // 	};
-    // }, [ search, isLoading, observerTarget.current, noMoreResults, searchValue ] );
+	// The options object is used to enable or disable the search.
+	const options = useMemo(
+		() => ( {
+			enabled: Boolean( searchValue ),
+		} ),
+		[ searchValue ]
+	);
 
+	// The useEntityRecords hook is used to fetch the records from the API.
+	const { hasResolved, isResolving, records, status, totalPages } =
+		useEntityRecords( 'postType', postType, query, options );
 
-    const Observer = <div className="observerTarget" ref={ observerTarget }></div>
+	// The useEffect hook is used to store the records from the API.
+	useEffect( () => {
+		if ( Array.isArray( records ) ) {
+			setAllRecords( [ ...allRecords, ...records ] );
+		}
+	}, [ records ] );
 
+	/**
+	 * The observer effect is used to trigger the search when the observer target is in view.
+	 * This is used to implement infinite scrolling.
+	 */
+	useEffect( () => {
+		const current = observerTarget.current;
+		const observer = new IntersectionObserver(
+			( entries ) => {
+				if ( entries[ 0 ].isIntersecting ) {
+					if (
+						searchValue &&
+						! [ 'IDLE', 'RESOLVING' ].includes( status ) &&
+						totalPages &&
+						page < totalPages
+					) {
+						setPage( page + 1 );
+					}
+				}
+			},
+			{ threshold: 1 }
+		);
 
-    const query = searchValue ? { 
-        search: searchValue,
-        _embed: true,
-        ...(postType === 'product' && { meta_key: 'sky', meta_value: searchValue } )
-    } : {};
+		if ( current ) {
+			observer.observe( current );
+		}
 
-    const options = {
-        enabled: Boolean(searchValue),
-    }
+		return () => {
+			if ( current ) {
+				observer.unobserve( current );
+			}
+		};
+	}, [ observerTarget.current, page, searchValue, status, totalPages ] );
 
-    const { hasResolved, isResolving, records, status } = useEntityRecords('postType', postType, query, options);
+	// The Observer component is used to trigger the search when the observer target is in view.
+	const Observer = (
+		<div className="observerTarget" ref={ observerTarget }></div>
+	);
 
-
-
-    return render({ records, status, isResolving, hasResolved, Observer });
-}
+	// The render function is used to render the search results.
+	return render( {
+		records: allRecords,
+		status,
+		isResolving,
+		hasResolved,
+		Observer,
+	} );
+};
 
 export default SearchHandler;
