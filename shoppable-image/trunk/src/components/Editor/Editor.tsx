@@ -373,15 +373,14 @@ const Editor = ( props: iEditor ) => {
 												: handleAddDot
 										}
 										variant={
-											isAddingDot ? 'secondary' : 'primary'
+											isAddingDot
+												? 'secondary'
+												: 'primary'
 										}
 									>
 										{ isAddingDot
 											? __( 'Cancel', 'wpplugz' )
-											: __(
-													'Add Dot',
-													'wpplugz'
-											  ) }
+											: __( 'Add Dot', 'wpplugz' ) }
 									</Button>
 								</div>
 							</FlexItem>
@@ -448,25 +447,20 @@ const Editor = ( props: iEditor ) => {
 					</>
 				) }
 			</>
-			{
-				showSearch && (
-					<SearchModal
-						isOpen={ showSearch }
-						onSelect={ handleOnSearchSelect }
-						onClose={ handleOnSearchClose }
-						onCancel={ handleCancelAddDot }
-						postType={ WOO_COMMERCE_POST_TYPE }
-						title={ __( 'Select Product', 'wpplugz' ) }
-						placeholder={ __(
-							'Start typeing to search for WooCommerce Product',
-							'wpplugz'
-						) }
-						noResults={ __( 'No products found.', 'wpplugz' ) }
-						noPublishedPosts={ __( 'No published products.', 'wpplugz' ) }
-						disableAutoLoad
-					/>
-				)
-			}
+			{ showSearch && (
+				<SearchModal
+					isOpen={ showSearch }
+					onSelect={ handleOnSearchSelect }
+					onClose={ handleOnSearchClose }
+					onCancel={ handleCancelAddDot }
+					postType={ WOO_COMMERCE_POST_TYPE }
+					title={ __( 'Select Product', 'wpplugz' ) }
+					placeholder={ __(
+						'Start typeing to search for WooCommerce Product',
+						'wpplugz'
+					) }
+				/>
+			) }
 		</Placeholder>
 	);
 };

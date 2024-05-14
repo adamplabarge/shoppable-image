@@ -33,7 +33,6 @@ const getThumbnail = ( media: iPostTypeMedia | null ) => {
  * The Media component.
  */
 const Media = ( { id = 0 }: iMediaProps ) => {
-
 	// Set the loading state.
 	const [ isLoading, setIsLoading ] = useState( true );
 
