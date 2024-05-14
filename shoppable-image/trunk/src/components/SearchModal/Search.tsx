@@ -14,38 +14,6 @@ const Search = ({
 
     const debouncedSearch = useDebounce(setSearchValue, 500);
 
-    /**
-     * The observer effect is used to trigger the search when the observer target is in view.
-     * This is used to implement infinite scrolling.
-     */
-    // useEffect( () => {
-    // 	const current = observerTarget.current;
-    // 	const observer = new IntersectionObserver(
-    // 		( entries ) => {
-    // 			if ( entries[ 0 ].isIntersecting ) {
-    // 				// If the observer target is in view and not loading and there are more results.
-    // 				// Then search for more results.
-    // 				// If auto load is disabled, then only search if there is a search value.
-    // 				const autoLoad = disableAutoLoad ? Boolean(searchValue) : true;
-    // 				if ( ! isLoading && ! noMoreResults && autoLoad ) {
-    // 					search();
-    // 				}
-    // 			}
-    // 		},
-    // 		{ threshold: 1 }
-    // 	);
-
-    // 	if ( current ) {
-    // 		observer.observe( current );
-    // 	}
-
-    // 	return () => {
-    // 		if ( current ) {
-    // 			observer.unobserve( current );
-    // 		}
-    // 	};
-    // }, [ search, isLoading, observerTarget.current, noMoreResults, searchValue ] );
-
     return (
         <>
             <Flex>
@@ -63,7 +31,7 @@ const Search = ({
                 </FlexItem>
             </Flex>
             <Flex>
-                <SearchHandler postType={postType} searchValue={searchValue} render={({ records, status, hasResolved, isResolving }) => (
+                <SearchHandler postType={postType} searchValue={searchValue} render={({ records, status, hasResolved, isResolving, Observer }) => (
                     <>
                         {
                             isResolving && !hasResolved && (
@@ -91,21 +59,14 @@ const Search = ({
                                 <SearchResultItems records={records} handleOnSelect={handleOnSelect} />
                             )
                         }
+                        {
+                            Observer
+                        }
                     </>
                 )} />
 
             </Flex>
-            {/* <Flex>
-              
 
-                {
-                    ! noMoreResults && (
-                        <FlexItem style={ { justifyContent: 'center' } }>
-                            <div className="observerTarget" ref={ observerTarget }></div>
-                        </FlexItem>
-                    )
-                }
-            </Flex> */}
         </>
     )
 
