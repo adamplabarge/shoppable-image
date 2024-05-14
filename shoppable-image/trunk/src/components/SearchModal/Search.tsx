@@ -47,8 +47,8 @@ const Search = ( { placeholder, postType, handleOnSelect } ) => {
 									<Flex>
 										<FlexItem>
 											<p>
-												__( 'Something went wrong.',
-												'wpplugz' )
+												{ __( 'Something went wrong.',
+												'wpplugz' ) }
 											</p>
 										</FlexItem>
 									</Flex>

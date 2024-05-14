@@ -11,23 +11,34 @@ const SearchHandler = ( { postType, searchValue, render } ) => {
 	// The recordsRef is used to store the records from the API.
 	const [ allRecords, setAllRecords ] = useState< unknown[] | never[] >( [] );
 
+	// The previousSearchValue is used to store the previous search value.
+	const [ previousSearchValue, setPreviousSearchValue ] =
+		useState( searchValue );
+
+	// The useEffect hook is used to reset the page and records when the search value changes.
+	useEffect( () => {
+		if ( searchValue !== previousSearchValue ) {
+			setPage( 1 );
+			setAllRecords( [] );
+			setPreviousSearchValue( searchValue );
+		}
+	}, [ searchValue ] );
+
 	// The query object is used to fetch the records from the API.
-	const query = useMemo(
-		() =>
-			searchValue
-				? {
-						search: searchValue,
-						_embed: true,
-						per_page: 5,
-						page,
-						...( postType === 'product' && {
-							meta_key: 'sku',
-							meta_value: searchValue,
-						} ),
-				  }
-				: {},
-		[ searchValue, page, postType ]
-	);
+	const query = useMemo( () => {
+		if ( searchValue ) {
+			return {
+				search: searchValue,
+				_embed: true,
+				per_page: 5,
+				page,
+				...( postType === 'product' && {
+					meta_key: 'sku',
+					meta_value: searchValue,
+				} ),
+			};
+		}
+	}, [ searchValue, page, postType ] );
 
 	// The options object is used to enable or disable the search.
 	const options = useMemo(
