@@ -1,7 +1,17 @@
 import { useRef, useEffect, useState, useMemo } from 'react';
 import { useEntityRecords } from '@wordpress/core-data';
 
-const SearchHandler = ( { postType, searchValue, render } ) => {
+interface iSearchHandler {
+	postType: string;
+	searchValue: string;
+	render: ( arg0: any ) => any;
+	autoload?: boolean;
+}
+
+/**
+ * The SearchHandler component.
+ */
+const SearchHandler = ( { postType, searchValue, render, autoload = false }: iSearchHandler ) => {
 	// The observer target is used to trigger the search when the observer target is in view.
 	const observerTarget = useRef( null );
 
@@ -43,9 +53,9 @@ const SearchHandler = ( { postType, searchValue, render } ) => {
 	// The options object is used to enable or disable the search.
 	const options = useMemo(
 		() => ( {
-			enabled: Boolean( searchValue ),
+			enabled: Boolean( searchValue ) || autoload,
 		} ),
-		[ searchValue ]
+		[ searchValue, autoload ]
 	);
 
 	// The useEntityRecords hook is used to fetch the records from the API.

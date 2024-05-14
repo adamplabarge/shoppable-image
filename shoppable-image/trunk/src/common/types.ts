@@ -38,6 +38,7 @@ export interface iPost {
 	title: {
 		rendered?: string;
 	};
+	featured_media?: WPPostId;
 }
 
 /** */

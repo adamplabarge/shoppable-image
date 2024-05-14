@@ -18,6 +18,7 @@ interface iPopoverDot {
 	onChange: () => void;
 	editable: boolean;
 	showNoProductDataMessage?: boolean;
+	postType: string;
 }
 
 /**
@@ -32,6 +33,7 @@ const PopoverDot = ( {
 	onChange,
 	editable = false,
 	showNoProductDataMessage = false,
+	postType,
 }: iPopoverDot ) => {
 
 	// Get the global dot settings.
@@ -99,6 +101,7 @@ const PopoverDot = ( {
 						onChange={ onChange }
 						editable={ editable }
 						showNoProductDataMessage={ showNoProductDataMessage }
+						postType={postType}
 					/>
 				</Popover>
 			) }

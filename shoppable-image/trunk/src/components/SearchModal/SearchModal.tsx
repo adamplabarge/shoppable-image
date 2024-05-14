@@ -5,7 +5,6 @@
  * The user will use ths component to select something to add to something else.
  */
 import React from 'react';
-import { useState, useRef } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import { Button, Modal, Flex, FlexItem } from '@wordpress/components';
 import { iPost } from 'common/types';
@@ -20,6 +19,7 @@ interface iSearchModal {
 	postType: string;
 	title: string;
 	placeholder: string;
+	autoload?: boolean;
 }
 
 /**
@@ -33,6 +33,7 @@ const SearchModal = React.memo( function SearchModal( {
 	postType,
 	title,
 	placeholder,
+	autoload
 }: iSearchModal ) {
 	/**
 	 * Handle the close modal event.
@@ -63,6 +64,7 @@ const SearchModal = React.memo( function SearchModal( {
 						postType={ postType }
 						placeholder={ placeholder }
 						handleOnSelect={ handleOnSelect }
+						autoload={ autoload }
 					/>
 
 					<Flex style={ { flexDirection: 'column' } }>

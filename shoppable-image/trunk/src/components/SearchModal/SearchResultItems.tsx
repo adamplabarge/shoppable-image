@@ -3,7 +3,15 @@ import Card from 'components/Card';
 import { getPostMediaId, getPostRenderedTitle } from 'common/utils';
 import { iPost } from 'common/types';
 
-const SearchResultItems = ({ records, handleOnSelect }) => (
+interface iSearchResultItems {
+    records: iPost[];
+    handleOnSelect: ( arg0: iPost ) => void;
+}
+
+/**
+ * The SearchResultItems component.
+ */
+const SearchResultItems = ({ records, handleOnSelect }: iSearchResultItems) => (
     <>
         {
             records.map((record: iPost) => (

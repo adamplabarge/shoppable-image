@@ -412,6 +412,7 @@ const Editor = ( props: iEditor ) => {
 									onRemove={ handleOnRemove }
 									onChange={ handleOnChange }
 									hidePopovers={ showSearch }
+									postType={ WOO_COMMERCE_POST_TYPE }
 									editable
 								/>
 							</FlexItem>

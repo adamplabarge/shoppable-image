@@ -5,9 +5,22 @@ import { useDebounce } from 'hooks/debounce';
 import SearchHandler from './SearchHandler';
 import SearchResultItems from './SearchResultItems';
 
-const Search = ( { placeholder, postType, handleOnSelect } ) => {
+
+interface iSearch {
+	placeholder: string;
+	postType: string;
+	handleOnSelect: ( arg0: any ) => void;
+	autoload?: boolean;
+}
+
+/**
+ * The Search component.
+ */
+const Search = ( { placeholder, postType, handleOnSelect, autoload }: iSearch ) => {
+	// The search value state.
 	const [ searchValue, setSearchValue ] = useState( '' );
 
+	// The debounced search value.
 	const debouncedSearch = useDebounce( setSearchValue, 500 );
 
 	return (
@@ -35,6 +48,7 @@ const Search = ( { placeholder, postType, handleOnSelect } ) => {
 					<SearchHandler
 						postType={ postType }
 						searchValue={ searchValue }
+						autoload={ autoload }
 						render={ ( {
 							records,
 							status,

@@ -17,7 +17,7 @@ import Media from 'components/Card/Media';
 import { iPostTypeMedia } from 'common/types';
 
 interface iCardProps {
-	mediaId: iPostTypeMedia[ 'id' ] | null;
+	mediaId: iPostTypeMedia[ 'id' ];
 	title: string | undefined;
 	onRemove?: () => void;
 	onChange?: () => void;
@@ -49,7 +49,7 @@ const Card = ( {
 	const showSelectControls = editable && onSelect instanceof Function;
 
 	return (
-		<CardBase style={ { width: 180, height: 300 } }>
+		<CardBase style={ { width: 180, height: 'auto', minHeight: 300 } }>
 			<CardMedia
 				style={ {
 					display: 'flex',

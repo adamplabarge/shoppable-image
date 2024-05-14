@@ -15,6 +15,7 @@ interface iViewProps {
 	onChange?: ( dot: iDot ) => void;
 	editable?: boolean;
 	hidePopovers?: boolean;
+	postType: string;
 }
 
 type Ref = HTMLImageElement;
@@ -35,6 +36,7 @@ const View = React.forwardRef< Ref, iViewProps >(
 			onChange,
 			editable = false,
 			hidePopovers = false,
+			postType
 		},
 		ref
 	) => {
@@ -117,6 +119,7 @@ const View = React.forwardRef< Ref, iViewProps >(
 									// TODO: Context instead of prop drilling?
 									// This goes deep into the component tree ending at Card.
 									showNoProductDataMessage={ !editable }
+									postType={postType}
 								/>
 							) ) }
 					</ul>

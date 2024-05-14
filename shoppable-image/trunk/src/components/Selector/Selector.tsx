@@ -75,7 +75,7 @@ const Selector = ( props: iSelectorProps ) => {
 		>
 			<Flex>
 				<FlexItem style={ { flex: 1 } }>
-					<View ref={ null } media={ media } dots={ dots } />
+					<View ref={ null } media={ media } dots={ dots } postType={ SHOPPABLE_IMAGE_POST_TYPE } />
 				</FlexItem>
 			</Flex>
 			{ ! hasResolved ? (
@@ -118,6 +118,7 @@ const Selector = ( props: iSelectorProps ) => {
 						'Search for a Shoppable Image',
 						'wpplugz'
 					) }
+					autoload
 				/>
 			) }
 		</Placeholder>
