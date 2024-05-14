@@ -1,6 +1,6 @@
 /**
  * The Selector component.
- * 
+ *
  * This is the component that is used in a regular post, page or custom post type.
  * Here is where the user can select a published Shoppable Image to display in the post.
  */
@@ -27,7 +27,6 @@ interface iSelectorProps {
  * The Selector component.
  */
 const Selector = ( props: iSelectorProps ) => {
-
 	// Get the setAttributes function from the props.
 	const { setAttributes } = props;
 
@@ -96,10 +95,7 @@ const Selector = ( props: iSelectorProps ) => {
 								onClick={ handleSelectShoppableImage }
 							>
 								{ hasCurrentMedia
-									? __(
-											'Replace Shoppable Image',
-											'wpplugz'
-									  )
+									? __( 'Replace Shoppable Image', 'wpplugz' )
 									: __(
 											'Choose a Shoppable Image',
 											'wpplugz'

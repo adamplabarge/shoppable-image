@@ -1,18 +1,13 @@
 /**
  * The Search Modal component.
- * 
+ *
  * This component is used to display a modal with a search input and a list of cards.
  * The user will use ths component to select something to add to something else.
  */
 import React from 'react';
 import { useState, useRef } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
-import {
-	Button,
-	Modal,
-	Flex,
-	FlexItem,
-} from '@wordpress/components';
+import { Button, Modal, Flex, FlexItem } from '@wordpress/components';
 import { iPost } from 'common/types';
 import Search from './Search';
 
@@ -39,10 +34,9 @@ const SearchModal = React.memo( function SearchModal( {
 	title,
 	placeholder,
 }: iSearchModal ) {
-	
 	/**
 	 * Handle the close modal event.
-	 * 
+	 *
 	 * @returns void
 	 */
 	const handleCloseModal = () => {
@@ -51,7 +45,7 @@ const SearchModal = React.memo( function SearchModal( {
 
 	/**
 	 * Handle the select post from modal event.
-	 * 
+	 *
 	 * @param post The selected post.
 	 * @returns void
 	 */
@@ -60,23 +54,18 @@ const SearchModal = React.memo( function SearchModal( {
 		onSelect( post );
 	};
 
-
 	return (
 		<>
 			{ isOpen && (
-				<Modal
-					title={ title }
-					onRequestClose={ onCancel }
-					isFullScreen
-				>
-					<Search 
+				<Modal title={ title } onRequestClose={ onCancel } isFullScreen>
+					
+					<Search
 						postType={ postType }
 						placeholder={ placeholder }
 						handleOnSelect={ handleOnSelect }
 					/>
 
 					<Flex style={ { flexDirection: 'column' } }>
-			
 						<FlexItem
 							style={ {
 								position: 'fixed',

@@ -1,11 +1,12 @@
-import { Flex, FlexItem } from '@wordpress/components';
+import { FlexItem } from '@wordpress/components';
 import Card from 'components/Card';
 import { getPostMediaId, getPostRenderedTitle } from 'common/utils';
+import { iPost } from 'common/types';
 
 const SearchResultItems = ({ records, handleOnSelect }) => (
     <>
         {
-            records.map((record) => (
+            records.map((record: iPost) => (
                 <FlexItem key={record?.id}>
                     <Card
                         mediaId={getPostMediaId(

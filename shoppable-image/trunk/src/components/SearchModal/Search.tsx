@@ -27,10 +27,10 @@ const Search = ( { placeholder, postType, handleOnSelect } ) => {
 				</FlexItem>
 			</Flex>
 			<Flex
-                style={ {
-                    justifyContent: 'center',
-                } }
-            >
+				style={ {
+					justifyContent: 'center',
+				} }
+			>
 				<FlexItem>
 					<SearchHandler
 						postType={ postType }
@@ -44,44 +44,49 @@ const Search = ( { placeholder, postType, handleOnSelect } ) => {
 						} ) => (
 							<>
 								{ status === 'ERROR' && (
-                                    <Flex>
-                                        <FlexItem>
-                                            <p>
-                                                __( 'Something went wrong.',
-                                                'wpplugz' )
-                                            </p>
-                                        </FlexItem>
-                                    </Flex>
+									<Flex>
+										<FlexItem>
+											<p>
+												__( 'Something went wrong.',
+												'wpplugz' )
+											</p>
+										</FlexItem>
+									</Flex>
 								) }
-                                <Flex
-                                    style={ {
-                                        flexWrap: 'wrap',
-                                        justifyContent: 'center',
-                                    } }
-                                >
-                                    { Array.isArray( records ) &&
-                                        records.length > 0 && (
-                                            <SearchResultItems
-                                                records={ records }
-                                                handleOnSelect={ handleOnSelect }
-                                            />
-                                        ) 
-                                    }
-                                </Flex>
+								<Flex
+									style={ {
+										flexWrap: 'wrap',
+										justifyContent: 'center',
+									} }
+								>
+									{ Array.isArray( records ) &&
+										records.length > 0 && (
+											<SearchResultItems
+												records={ records }
+												handleOnSelect={
+													handleOnSelect
+												}
+											/>
+										) }
+								</Flex>
 								{ isResolving && ! hasResolved && (
 									<Flex
-                                        style={ {
-                                            justifyContent: 'center',
-                                            marginTop: 20,
-                                            width: '100%',
-                                        } }
-                                    >
-                                        <FlexItem>
-                                            <Spinner
-                                                onPointerEnterCapture={ undefined }
-                                                onPointerLeaveCapture={ undefined }
-                                            />
-                                        </FlexItem>
+										style={ {
+											justifyContent: 'center',
+											marginTop: 20,
+											width: '100%',
+										} }
+									>
+										<FlexItem>
+											<Spinner
+												onPointerEnterCapture={
+													undefined
+												}
+												onPointerLeaveCapture={
+													undefined
+												}
+											/>
+										</FlexItem>
 									</Flex>
 								) }
 								<div style={ { height: 200 } }></div>
