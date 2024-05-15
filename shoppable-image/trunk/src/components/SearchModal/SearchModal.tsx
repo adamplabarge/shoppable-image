@@ -10,7 +10,9 @@ import { Button, Modal, Flex, FlexItem } from '@wordpress/components';
 import { iPost } from 'common/types';
 import Search from './Search';
 
-// The interface for the SearchModal component.
+/**
+ * The SearchModal component props.
+ */
 interface iSearchModal {
 	isOpen: boolean;
 	onSelect: ( arg0: iPost ) => void;

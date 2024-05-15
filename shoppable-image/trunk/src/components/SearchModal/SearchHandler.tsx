@@ -1,6 +1,14 @@
+/**
+ * SearchHandler component.
+ * 
+ * The SearchHandler component is used to fetch the records from the API.
+ */
 import { useRef, useEffect, useState, useMemo } from 'react';
 import { useEntityRecords } from '@wordpress/core-data';
 
+/**
+ * The SearchHandler component props.
+ */
 interface iSearchHandler {
 	postType: string;
 	searchValue: string;
