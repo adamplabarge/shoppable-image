@@ -1,6 +1,6 @@
 /**
  * The Card component.
- * 
+ *
  * This component is used to display a card with a media and title.
  * The card can be editable, and show controls to remove or change the media.
  */
@@ -38,7 +38,6 @@ const Card = ( {
 	editable = false,
 	showNoProductDataMessage = false,
 }: iCardProps ) => {
-
 	// Show the edit controls if the card is editable and the onRemove and onChange functions are defined.
 	const showEditControls =
 		editable &&
@@ -49,19 +48,21 @@ const Card = ( {
 	const showSelectControls = editable && onSelect instanceof Function;
 
 	return (
-		<div style={ { 
-			width: 180, 
-			height: '100%',
-			display: 'flex',
-			flexDirection: 'column',
-			justifyContent: 'flex-start',
-			backgroundColor: 'rgb(255, 255, 255)',
-			color: 'rgb(30, 30, 30)',
-			position: 'relative',
-			boxShadow: 'rgba(0, 0, 0, 0.1) 0px 0px 0px 1px',
-			outline: 'none',
-			borderRadius: 'calc(1px)',
-		} }>
+		<div
+			style={ {
+				width: 180,
+				height: '100%',
+				display: 'flex',
+				flexDirection: 'column',
+				justifyContent: 'flex-start',
+				backgroundColor: 'rgb(255, 255, 255)',
+				color: 'rgb(30, 30, 30)',
+				position: 'relative',
+				boxShadow: 'rgba(0, 0, 0, 0.1) 0px 0px 0px 1px',
+				outline: 'none',
+				borderRadius: 'calc(1px)',
+			} }
+		>
 			<CardMedia
 				style={ {
 					display: 'flex',
@@ -85,16 +86,14 @@ const Card = ( {
 				<Flex>
 					<FlexItem style={ { width: '100%', textAlign: 'center' } }>
 						<p style={ { marginBottom: 8 } }>{ title }</p>
-						{
-							showNoProductDataMessage && (
-								<p>
-									{ __(
-										'Product data not available in Edit mode.',
-										'wpplugz'
-									) }
-								</p>
-							)
-						}
+						{ showNoProductDataMessage && (
+							<p>
+								{ __(
+									'Product data not available in Edit mode.',
+									'wpplugz'
+								) }
+							</p>
+						) }
 					</FlexItem>
 				</Flex>
 				{ showSelectControls && (
