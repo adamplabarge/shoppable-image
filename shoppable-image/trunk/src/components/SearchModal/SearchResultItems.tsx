@@ -23,7 +23,7 @@ const SearchResultItems = ({ records, handleOnSelect }: iSearchResultItems) => (
     <>
         {
             records.map((record: iPost) => (
-                <FlexItem key={record?.id}>
+                <FlexItem key={record?.id} style={{minHeight: '100%'}}>
                     <Card
                         mediaId={getPostMediaId(record) || 0}
                         title={getPostRenderedTitle(record)}

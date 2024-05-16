@@ -49,7 +49,7 @@ const Search = ( { placeholder, postType, handleOnSelect, autoload }: iSearch ) 
 			<Flex
 				style={ {
 					justifyContent: 'center',
-				} }
+				}}
 			>
 				<FlexItem>
 					<SearchHandler
@@ -78,6 +78,7 @@ const Search = ( { placeholder, postType, handleOnSelect, autoload }: iSearch ) 
 									style={ {
 										flexWrap: 'wrap',
 										justifyContent: 'center',
+										alignItems: 'stretch',
 									} }
 								>
 									{ Array.isArray( records ) &&

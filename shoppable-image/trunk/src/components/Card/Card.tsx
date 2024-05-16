@@ -49,7 +49,19 @@ const Card = ( {
 	const showSelectControls = editable && onSelect instanceof Function;
 
 	return (
-		<CardBase style={ { width: 180, height: 'auto', minHeight: 300 } }>
+		<div style={ { 
+			width: 180, 
+			height: '100%',
+			display: 'flex',
+			flexDirection: 'column',
+			justifyContent: 'flex-start',
+			backgroundColor: 'rgb(255, 255, 255)',
+			color: 'rgb(30, 30, 30)',
+			position: 'relative',
+			boxShadow: 'rgba(0, 0, 0, 0.1) 0px 0px 0px 1px',
+			outline: 'none',
+			borderRadius: 'calc(1px)',
+		} }>
 			<CardMedia
 				style={ {
 					display: 'flex',
@@ -65,14 +77,14 @@ const Card = ( {
 					marginBottom: 16,
 					display: 'flex',
 					flexDirection: 'column',
-					height: 130,
-					justifyContent: 'space-between',
 					padding: 19,
+					height: '50%',
+					justifyContent: 'space-between',
 				} }
 			>
 				<Flex>
 					<FlexItem style={ { width: '100%', textAlign: 'center' } }>
-						<p style={ { margin: 0 } }>{ title }</p>
+						<p style={ { marginBottom: 8 } }>{ title }</p>
 						{
 							showNoProductDataMessage && (
 								<p>
@@ -123,7 +135,7 @@ const Card = ( {
 					</>
 				) }
 			</CardBody>
-		</CardBase>
+		</div>
 	);
 };
 

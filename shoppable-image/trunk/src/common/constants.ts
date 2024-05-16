@@ -7,3 +7,4 @@ export const DOT = {
 	x: 0,
 	y: 0,
 };
+export const POSTS_PER_PAGE = 10;

@@ -5,7 +5,7 @@
  */
 import { useRef, useEffect, useState, useMemo } from 'react';
 import { useEntityRecords } from '@wordpress/core-data';
-
+import { POSTS_PER_PAGE } from 'common/constants';
 /**
  * The SearchHandler component props.
  */
@@ -48,7 +48,7 @@ const SearchHandler = ( { postType, searchValue, render, autoload = false }: iSe
 			return {
 				search: searchValue,
 				_embed: true,
-				per_page: 5,
+				per_page: POSTS_PER_PAGE,
 				page,
 				...( postType === 'product' && {
 					meta_key: 'sku',
