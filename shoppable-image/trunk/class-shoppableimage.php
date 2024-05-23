@@ -83,10 +83,61 @@ class ShoppableImage {
 		add_filter( 'allowed_block_types_all', array( $this, 'remove_blocks_type' ), 25, 2 );
 
 		// Remove featured image from shoppable-image post.
-		add_filter( 'post_thumbnail_html', array($this, 'remove_shoppable_image_featured_image'), 10, 3);
+		add_filter( 'post_thumbnail_html', array( $this, 'remove_shoppable_image_featured_image' ), 10, 3 );
 
 		// Reposition the block script from header to footer. 
-		add_action('wp_print_scripts', array($this, 'reposition_scripts'), 1);
+		add_action( 'wp_print_scripts', array( $this, 'reposition_scripts' ), 1 );
+
+		// Add shortcode for shoppable image.
+		add_shortcode( 'shoppable_image', array( $this, 'shoppable_image_shortcode' ), 10, 1 );
+	}
+
+	/**
+	 * Add shortcode for shoppable image.
+	 * [shoppable_image post_id="123"]
+	 * @since 1.0.0
+	 * 
+	 * @param array $atts The shortcode attributes.
+	 */
+	public function shoppable_image_shortcode( $atts ) {
+		// Extract shortcode attributes
+    $atts = shortcode_atts(
+				array(
+						'id' => null, // Default value if not provided
+				),
+				$atts,
+				'custom_shortcode'
+		);
+
+		// Get post ID from shortcode attribute
+		$shoppable_image_post_id = $atts['id'];
+
+		// If post ID is not provided, return empty string
+		if ( ! empty( $shoppable_image_post_id ) ) {
+			
+			// Gutenberg block data from the shoppable image post.
+			$blocks = $this->get_shoppable_image_post_blocks($shoppable_image_post_id);
+			
+			// If Shoppable Image blocks are found.
+			if ( count( $blocks ) !== 0 ) {
+				// This is used in the 'templates/shoppable-image.php' file
+				$editor_block_attributes = $this->get_the_block_attributes( $blocks );
+				
+				if ( is_array( $editor_block_attributes ) ) {
+					
+					// Load the template file
+					ob_start(); // Start output buffering
+					
+					include 'templates/shoppable-image.php';
+					
+					$output = ob_get_clean(); // Get the buffered content and clean the buffer
+					
+					return $output;
+				}
+			}
+		}
+
+		return '';
 	}
 
 	/**
@@ -507,15 +558,13 @@ class ShoppableImage {
 
 		$js     = 'build/editor-block/script.js';
 
-		if (has_block('wp-plugz/selector-block') || has_block('wp-plugz/editor-block')) {
-			wp_enqueue_script(
-				'wp-plugz-editor-block-script',
-				plugins_url( $js, __FILE__ ),
-				array('jQuery'),
-				filemtime(plugin_dir_path(__FILE__) . $js),
-				true
-			);
-		}
+		wp_enqueue_script(
+			'wp-plugz-editor-block-script',
+			plugins_url( $js, __FILE__ ),
+			array('jQuery'),
+			filemtime(plugin_dir_path(__FILE__) . $js),
+			true
+		);
 	}
 
 	/**

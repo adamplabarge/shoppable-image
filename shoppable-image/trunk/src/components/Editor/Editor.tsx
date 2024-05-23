@@ -29,8 +29,9 @@ import SearchModal from '../SearchModal';
 import View from '../View';
 import { EditorContext } from './EditorProvider';
 import { iDot, iBlock, iFeaturedMedia } from 'common/types';
-import { useDispatch } from '@wordpress/data';
+import { useDispatch, useSelect } from '@wordpress/data';
 import { iEditorContentProvider } from './EditorProvider/EditorProvider';
+import CopyToClipboard from 'components/CopyToClipboard';
 
 type TAddDotFnStep2 = ( arg0: iDot[ 'product_id' ] | null ) => void;
 type TAddDotFnStep1 = (
@@ -45,6 +46,12 @@ interface iPersistentStorage {
 interface iEditor extends iBlock {
 	attributes: {
 		dots: iDot[];
+	};
+	setattributes: ( arg0: {
+		dots: iDot[];
+	} ) => void;
+	context: {
+		postId: number;
 	};
 }
 /**
@@ -62,6 +69,7 @@ const Editor = ( props: iEditor ) => {
 	const {
 		attributes: { dots = [] },
 		setAttributes,
+		context: { postId },
 	} = props;
 
 	// Create a reference to the image element.
@@ -76,6 +84,9 @@ const Editor = ( props: iEditor ) => {
 
 	// Create a state to handle showing the search modal.
 	const [ showSearch, setShowSearch ] = useState( false );
+
+	// Get the current post id.
+	const { getCurrentPostId } = useSelect((select) => select('core/editor'), []);
 
 	/**
 	 * A util to handle setting the dots attributes.
@@ -443,6 +454,10 @@ const Editor = ( props: iEditor ) => {
 										/>
 									</MediaUploadCheck>
 								</div>
+							</FlexItem>
+							<FlexItem>
+								<span>{ __('Shortcode: ', 'wpplugz') }</span>
+								<CopyToClipboard text={`[shoppable_image id="${postId}"]`} />
 							</FlexItem>
 						</Flex>
 					</>

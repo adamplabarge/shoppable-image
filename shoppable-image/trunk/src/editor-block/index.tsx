@@ -9,6 +9,7 @@ registerBlockType( metadata.name, {
 	title: metadata.title,
 	description: metadata.description,
 	category: metadata.category,
+	usesContext: [ 'postId' ],
 	attributes: {
 		dots: {
 			type: 'array',
