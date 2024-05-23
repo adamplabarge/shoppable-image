@@ -5,7 +5,7 @@
  * Here is where the user can select a published Shoppable Image to display in the post.
  */
 import { useState, useContext } from 'react';
-import { SHOPPABLE_IMAGE_POST_TYPE } from 'common/constants';
+import { SHOPPABLE_IMAGE_POST_TYPE, WOO_COMMERCE_POST_TYPE } from 'common/constants';
 import { __ } from '@wordpress/i18n';
 import {
 	Button,
@@ -19,16 +19,15 @@ import { ShoppableImageContext } from './ShoppableImageProvider';
 import { iShoppableImageProvider } from './ShoppableImageProvider/ShoppableImageProvider';
 import View from '../View';
 
-interface iSelectorProps {
-	setAttributes: ( arg0: { shoppable_image_post_id: number } ) => void;
+export interface iSelectorProps {
+	attributes: { shoppable_image_post_id: number; alignment: string; };
+	setAttributes: (attrs: Partial<{ shoppable_image_post_id: unknown; alignment: unknown; }>) => void; 
 }
 
 /**
  * The Selector component.
  */
-const Selector = ( props: iSelectorProps ) => {
-	// Get the setAttributes function from the props.
-	const { setAttributes } = props;
+const Selector = ( { setAttributes }: iSelectorProps ) => {
 
 	// Get the Shoppable Image context.
 	const { hasResolved, media, dots, postNotFound } =
@@ -75,7 +74,7 @@ const Selector = ( props: iSelectorProps ) => {
 		>
 			<Flex>
 				<FlexItem style={ { flex: 1 } }>
-					<View ref={ null } media={ media } dots={ dots } postType={ SHOPPABLE_IMAGE_POST_TYPE } />
+					<View ref={ null } media={ media } dots={ dots } postType={ WOO_COMMERCE_POST_TYPE } />
 				</FlexItem>
 			</Flex>
 			{ ! hasResolved ? (

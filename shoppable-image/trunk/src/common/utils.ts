@@ -39,7 +39,7 @@ export const getPostMediaId = ( post: iPost, index = 0 ) => {
  * @param {Object} post - The post object.
  * @return {string | null} - The rendered title.
  */
-export const getPostRenderedTitle = ( post: iPost ) => post?.title?.rendered;
+export const getRawTitle = ( post: iPost ) => post?.title?.raw || null;
 
 /**
  * Parses the raw attributes string and returns the attribute value.

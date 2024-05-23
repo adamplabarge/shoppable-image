@@ -5,7 +5,7 @@
  */
 import { FlexItem } from '@wordpress/components';
 import Card from 'components/Card';
-import { getPostMediaId, getPostRenderedTitle } from 'common/utils';
+import { getPostMediaId, getRawTitle } from 'common/utils';
 import { iPost } from 'common/types';
 
 /**
@@ -28,7 +28,7 @@ const SearchResultItems = ( {
 			<FlexItem key={ record?.id } style={ { minHeight: '100%' } }>
 				<Card
 					mediaId={ getPostMediaId( record ) || 0 }
-					title={ getPostRenderedTitle( record ) }
+					title={ getRawTitle( record ) }
 					onSelect={ () => handleOnSelect( record ) }
 					editable
 				/>

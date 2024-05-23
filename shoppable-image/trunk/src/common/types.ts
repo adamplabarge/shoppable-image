@@ -37,6 +37,7 @@ export interface iPost {
 	_embedded?: object;
 	title: {
 		rendered?: string;
+		raw?: string;
 	};
 	featured_media?: WPPostId;
 }

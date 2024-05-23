@@ -1,4 +1,4 @@
-import { registerBlockType } from '@wordpress/blocks';
+import { registerBlockType, BlockAttribute } from '@wordpress/blocks';
 import './style.scss';
 import './index.scss';
 
@@ -7,27 +7,32 @@ import metadata from './block.json';
 
 registerBlockType( metadata.name, {
 	title: metadata.title,
+	description: metadata.description,
+	category: metadata.category,
 	attributes: {
-		dots: [
-			{
-				id: {
-					type: 'number',
-					default: 1,
+		dots: {
+			type: 'array',
+			default: [
+				{
+					id: {
+						type: 'number',
+						default: 1,
+					},
+					product_id: {
+						type: 'number',
+						default: 0,
+					},
+					x: {
+						type: 'number',
+						default: 0,
+					},
+					y: {
+						type: 'number',
+						default: 0,
+					},
 				},
-				product_id: {
-					type: 'number',
-					default: 0,
-				},
-				x: {
-					type: 'number',
-					default: 0,
-				},
-				y: {
-					type: 'number',
-					default: 0,
-				},
-			},
-		],
+			],
+		},
 	},
 	icon: {
 		src: (

@@ -3,9 +3,8 @@
  * 
  * This component is used to display a card in the popover Card component.
  */
-import { useMemo } from 'react';
 import Card from 'components/Card';
-import { getPostRenderedTitle } from 'common/utils';
+import { getRawTitle } from 'common/utils';
 import { useEntityRecord } from '@wordpress/core-data';
 import { Spinner } from '@wordpress/components';
 import { iPost } from 'common/types';
@@ -29,10 +28,10 @@ const PopoverCard = ( {
 	showNoProductDataMessage = false,
 	postType,
 }: iPopoverCardProps ) => {
-
+	
 	const { record, isResolving  } =
 		useEntityRecord( 'postType', postType, id );
-
+	
 	if (isResolving || !record) {
 		return <Spinner onPointerEnterCapture={undefined} onPointerLeaveCapture={undefined} />;
 	}
@@ -40,7 +39,7 @@ const PopoverCard = ( {
 	return (
 		<Card
 			mediaId={(record as iPost).featured_media as number}
-			title={getPostRenderedTitle(record as iPost)}
+			title={getRawTitle(record as iPost)}
 			onRemove={onRemove}
 			onChange={onChange}
 			editable={editable}

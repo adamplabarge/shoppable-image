@@ -73,3 +73,33 @@ function wpplugz_shoppable_image_activate() {
 		ShoppableImage::instance()->init();
 }
 add_action( 'plugins_loaded', 'wpplugz_shoppable_image_activate' );
+
+// Define shortcode function
+function shoppable_image_shortcode( $atts ) {
+	// Parse shortcode attributes
+	$atts = shortcode_atts( array(
+			'shoppable_image_post_id' => '', // Default value
+	), $atts );
+
+	// Extract attributes
+	$shoppable_image_post_id = $atts['shoppable_image_post_id'];
+
+	// If shoppable_image_post_id is not provided, return empty string
+	if ( empty( $shoppable_image_post_id ) ) {
+			return '';
+	}
+
+	// Retrieve post object based on the provided ID
+	$shoppable_image_post = get_post( $shoppable_image_post_id );
+
+	// If post does not exist or is not published, return empty string
+	if ( ! $shoppable_image_post || $shoppable_image_post->post_status !== 'publish' ) {
+			return '';
+	}
+
+	// Output HTML by including the template file
+	ob_start();
+	include( 'shoppable-image-template.php' );
+	return ob_get_clean();
+}
+add_shortcode( 'shoppable_image', 'shoppable_image_shortcode' );

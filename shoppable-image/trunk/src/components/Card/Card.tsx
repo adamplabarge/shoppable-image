@@ -6,7 +6,6 @@
  */
 import { __ } from '@wordpress/i18n';
 import {
-	Card as CardBase,
 	CardBody,
 	CardMedia,
 	Button,
@@ -18,7 +17,7 @@ import { iPostTypeMedia } from 'common/types';
 
 interface iCardProps {
 	mediaId: iPostTypeMedia[ 'id' ];
-	title: string | undefined;
+	title: string | null;
 	onRemove?: () => void;
 	onChange?: () => void;
 	onSelect?: () => void;
@@ -69,6 +68,8 @@ const Card = ( {
 					alignItems: 'center',
 					justifyContent: 'center',
 					paddingTop: 16,
+					height: '53%',
+					paddingBottom: 11,
 				} }
 			>
 				<Media id={ mediaId } />
@@ -78,9 +79,9 @@ const Card = ( {
 					marginBottom: 16,
 					display: 'flex',
 					flexDirection: 'column',
-					padding: 19,
-					height: '50%',
+					height: '47%',
 					justifyContent: 'space-between',
+					padding: 0
 				} }
 			>
 				<Flex>
