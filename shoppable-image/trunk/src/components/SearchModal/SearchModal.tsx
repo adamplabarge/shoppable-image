@@ -87,7 +87,7 @@ const SearchModal = React.memo( function SearchModal( {
 									variant="secondary"
 									onClick={ onCancel }
 								>
-									{ __( 'Cancel', 'wpplugz' ) }
+									{ __( 'Cancel', 'wpplugz-shoppable-image' ) }
 								</Button>
 							</FlexItem>
 						</FlexItem>

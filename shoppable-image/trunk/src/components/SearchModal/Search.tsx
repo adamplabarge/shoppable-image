@@ -69,7 +69,7 @@ const Search = ( { placeholder, postType, handleOnSelect, autoload }: iSearch ) 
 										<FlexItem>
 											<p>
 												{ __( 'Something went wrong.',
-												'wpplugz' ) }
+												'wpplugz-shoppable-image' ) }
 											</p>
 										</FlexItem>
 									</Flex>

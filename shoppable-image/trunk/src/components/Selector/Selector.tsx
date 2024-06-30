@@ -62,12 +62,12 @@ const Selector = ( { setAttributes }: iSelectorProps ) => {
 
 	return (
 		<Placeholder
-			label={ __( 'Shoppable Image', 'wpplugz' ) }
+			label={ __( 'Shoppable Image', 'wpplugz-shoppable-image' ) }
 			instructions={
 				postNotFound
 					? __(
 							'Could not find previously selected Shoppable Image. Please choose a new Shoppable Image.',
-							'wpplugz'
+							'wpplugz-shoppable-image'
 					  )
 					: ''
 			}
@@ -94,10 +94,10 @@ const Selector = ( { setAttributes }: iSelectorProps ) => {
 								onClick={ handleSelectShoppableImage }
 							>
 								{ hasCurrentMedia
-									? __( 'Replace Shoppable Image', 'wpplugz' )
+									? __( 'Replace Shoppable Image', 'wpplugz-shoppable-image' )
 									: __(
 											'Choose a Shoppable Image',
-											'wpplugz'
+											'wpplugz-shoppable-image'
 									  ) }
 							</Button>
 						</FlexItem>
@@ -112,10 +112,10 @@ const Selector = ( { setAttributes }: iSelectorProps ) => {
 					onClose={ handleOnModelClose }
 					onCancel={ handleOnModelClose }
 					postType={ SHOPPABLE_IMAGE_POST_TYPE }
-					title={ __( 'Select Shoppable Image', 'wpplugz' ) }
+					title={ __( 'Select Shoppable Image', 'wpplugz-shoppable-image' ) }
 					placeholder={ __(
 						'Search for a Shoppable Image',
-						'wpplugz'
+						'wpplugz-shoppable-image'
 					) }
 					autoload
 				/>

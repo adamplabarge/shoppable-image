@@ -101,7 +101,7 @@ const ShoppableImageAdminPage = () => {
 						<h1>
 							{ __(
 								'Shoppable Image Plugin Settings',
-								'wpplugz'
+								'wpplugz-shoppable-image'
 							) }{ ' ' }
 							<Icon icon="admin-plugins" />
 						</h1>
@@ -116,7 +116,7 @@ const ShoppableImageAdminPage = () => {
 						<div className="shoppable-image-plugin__container">
 						<div className="shoppable-image-plugin_controls">
 							<div className="shoppable-image-plugin_control">
-								<h2>{ __( 'Dot type', 'wpplugz' ) }</h2>
+								<h2>{ __( 'Dot type', 'wpplugz-shoppable-image' ) }</h2>
 								<RadioControl
 									selected={ dot }
 									options={ [
@@ -128,7 +128,7 @@ const ShoppableImageAdminPage = () => {
 								/>
 							</div>
 							<div className="shoppable-image-plugin_control">
-								<h2>{ __( 'Dot color', 'wpplugz' ) }</h2>
+								<h2>{ __( 'Dot color', 'wpplugz-shoppable-image' ) }</h2>
 								<ColorPicker
 									color={ dotColor }
 									onChange={ setDotColor }
@@ -139,7 +139,7 @@ const ShoppableImageAdminPage = () => {
 						</div>
 						<div className="shoppable-image-plugin_controls">
 							<div className="shoppable-image-plugin_control">
-								<h2>{ __( 'Icon type', 'wpplugz' ) }</h2>
+								<h2>{ __( 'Icon type', 'wpplugz-shoppable-image' ) }</h2>
 								<RadioControl
 									selected={ icon }
 									options={ [
@@ -153,7 +153,7 @@ const ShoppableImageAdminPage = () => {
 								/>	
 							</div>
 							<div className="shoppable-image-plugin_control">
-								<h2>{ __( 'Icon color', 'wpplugz' ) }</h2>
+								<h2>{ __( 'Icon color', 'wpplugz-shoppable-image' ) }</h2>
 								<ColorPicker
 									color={ iconColor }
 									onChange={ setIconColor }
@@ -169,7 +169,7 @@ const ShoppableImageAdminPage = () => {
 								onClick={ handleSaveOptions }
 								disabled={ isSaving }
 							>
-								{ __( 'Save', 'wpplugz' ) }
+								{ __( 'Save', 'wpplugz-shoppable-image' ) }
 							</Button>
 						</div>
 					</div>

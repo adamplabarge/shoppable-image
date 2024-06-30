@@ -332,7 +332,7 @@ const Editor = ( props: iEditor ) => {
 	return (
 		<Placeholder
 			{ ...blockProps }
-			label={ __( 'Shoppable Image', 'wpplugz' ) }
+			label={ __( 'Shoppable Image', 'wpplugz-shoppable-image' ) }
 		>
 			<>
 				{ showLoader && (
@@ -357,7 +357,7 @@ const Editor = ( props: iEditor ) => {
 										>
 											{ __(
 												'Choose an image',
-												'wpplugz'
+												'wpplugz-shoppable-image'
 											) }
 										</Button>
 									) }
@@ -390,8 +390,8 @@ const Editor = ( props: iEditor ) => {
 										}
 									>
 										{ isAddingDot
-											? __( 'Cancel', 'wpplugz' )
-											: __( 'Add Dot', 'wpplugz' ) }
+											? __( 'Cancel', 'wpplugz-shoppable-image' )
+											: __( 'Add Dot', 'wpplugz-shoppable-image' ) }
 									</Button>
 								</div>
 							</FlexItem>
@@ -405,7 +405,7 @@ const Editor = ( props: iEditor ) => {
 											>
 												{ __(
 													'Click on the image where the dot should be located.',
-													'wpplugz'
+													'wpplugz-shoppable-image'
 												) }
 											</Notice>
 										</>
@@ -435,7 +435,7 @@ const Editor = ( props: iEditor ) => {
 										<MediaUpload
 											title={ __(
 												'Replace image',
-												'wpplugz'
+												'wpplugz-shoppable-image'
 											) }
 											value={ currentMedia?.id }
 											onSelect={ handleOnSelectMedia }
@@ -447,7 +447,7 @@ const Editor = ( props: iEditor ) => {
 												>
 													{ __(
 														'Replace image',
-														'wpplugz'
+														'wpplugz-shoppable-image'
 													) }
 												</Button>
 											) }
@@ -456,7 +456,7 @@ const Editor = ( props: iEditor ) => {
 								</div>
 							</FlexItem>
 							<FlexItem>
-								<span>{ __('Shortcode: ', 'wpplugz') }</span>
+								<span>{ __('Shortcode: ', 'wpplugz-shoppable-image') }</span>
 								<CopyToClipboard text={`[shoppable_image id="${postId}"]`} />
 							</FlexItem>
 						</Flex>
@@ -470,10 +470,10 @@ const Editor = ( props: iEditor ) => {
 					onClose={ handleOnSearchClose }
 					onCancel={ handleCancelAddDot }
 					postType={ WOO_COMMERCE_POST_TYPE }
-					title={ __( 'Select Product', 'wpplugz' ) }
+					title={ __( 'Select Product', 'wpplugz-shoppable-image' ) }
 					placeholder={ __(
 						'Start typeing to search for WooCommerce Product',
-						'wpplugz'
+						'wpplugz-shoppable-image'
 					) }
 				/>
 			) }
