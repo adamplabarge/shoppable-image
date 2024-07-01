@@ -196,7 +196,7 @@ class ShoppableImage {
 	 * @param number $post_id   The Shoppable Image post id.
 	 */
 	public function force_featured_image( $post_id ) {
-		$body = file_get_contents( 'php://input' );
+		$body = wp_kses_post( file_get_contents( 'php://input' ) );
 		$json = json_decode( sanitize_text_field( $body ) );
 		
 		if ( null !== $json && property_exists( $json, 'featured_media' ) ) {
