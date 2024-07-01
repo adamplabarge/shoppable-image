@@ -19,7 +19,7 @@ const CopyToClipboard = ({ text }: ICopyToClipboardProps) => {
   };
 
   return (
-    <span style={ { color: 'var(--wp-admin-theme-color, #3858e9)', cursor: 'pointer'} } onClick={handleCopy}>{copied ?  __( 'Copied!', 'wpplugz' ) :  __( 'Copy to Clipboard', 'wpplugz' )}</span>
+    <span style={ { color: 'var(--wp-admin-theme-color, #3858e9)', cursor: 'pointer'} } onClick={handleCopy}>{copied ?  __( 'Copied!', 'wpplugz-shoppable-image' ) :  __( 'Copy to Clipboard', 'wpplugz-shoppable-image' )}</span>
   );
 };
 

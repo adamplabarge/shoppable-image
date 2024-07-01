@@ -8,7 +8,7 @@
  * @version 1.0.0
  */
 
-defined( 'ABSPATH' ) || exit;
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
 /**
  * Shoppable Image Class
@@ -196,7 +196,7 @@ class ShoppableImage {
 	 * @param number $post_id   The Shoppable Image post id.
 	 */
 	public function force_featured_image( $post_id ) {
-		$body = file_get_contents( 'php://input' );
+		$body = wp_kses_post( file_get_contents( 'php://input' ) );
 		$json = json_decode( sanitize_text_field( $body ) );
 		
 		if ( null !== $json && property_exists( $json, 'featured_media' ) ) {
@@ -378,37 +378,37 @@ class ShoppableImage {
 	 */
 	public function add_post_type() {
 		$labels = array(
-			'name'                  => _x( 'Shoppable Images', 'Post Type General Name', 'text_domain' ),
-			'singular_name'         => _x( 'Shoppable', 'Post Type Singular Name', 'text_domain' ),
-			'menu_name'             => __( 'Shoppable Images', 'text_domain' ),
-			'name_admin_bar'        => __( 'Shoppable', 'text_domain' ),
-			'archives'              => __( 'Shoppable Image Archives', 'text_domain' ),
-			'attributes'            => __( 'Shoppable Image Attributes', 'text_domain' ),
-			'parent_item_colon'     => __( 'Parent Shoppable Image:', 'text_domain' ),
-			'all_items'             => __( 'All Shoppable Images', 'text_domain' ),
-			'add_new_item'          => __( 'Add New Shoppable Image', 'text_domain' ),
-			'add_new'               => __( 'Add New', 'text_domain' ),
-			'new_item'              => __( 'New Shoppable Image', 'text_domain' ),
-			'edit_item'             => __( 'Edit Shoppable Image', 'text_domain' ),
-			'update_item'           => __( 'Update Shoppable Image', 'text_domain' ),
-			'view_item'             => __( 'View Shoppable Image', 'text_domain' ),
-			'view_items'            => __( 'View Shoppable Images', 'text_domain' ),
-			'search_items'          => __( 'Search Shoppable Image', 'text_domain' ),
-			'not_found'             => __( 'Not found', 'text_domain' ),
-			'not_found_in_trash'    => __( 'Not found in Trash', 'text_domain' ),
-			'featured_image'        => __( 'Featured Image', 'text_domain' ),
-			'set_featured_image'    => __( 'Set featured image', 'text_domain' ),
-			'remove_featured_image' => __( 'Remove featured image', 'text_domain' ),
-			'use_featured_image'    => __( 'Use as featured image', 'text_domain' ),
-			'insert_into_item'      => __( 'Insert into item', 'text_domain' ),
-			'uploaded_to_this_item' => __( 'Uploaded to this item', 'text_domain' ),
-			'items_list'            => __( 'Shoppable Images list', 'text_domain' ),
-			'items_list_navigation' => __( 'Shoppable Images list navigation', 'text_domain' ),
-			'filter_items_list'     => __( 'Filter items list', 'text_domain' ),
+			'name'                  => _x( 'Shoppable Images', 'Post Type General Name', 'wpplugz-shoppable-image' ),
+			'singular_name'         => _x( 'Shoppable', 'Post Type Singular Name', 'wpplugz-shoppable-image' ),
+			'menu_name'             => __( 'Shoppable Images', 'wpplugz-shoppable-image' ),
+			'name_admin_bar'        => __( 'Shoppable', 'wpplugz-shoppable-image' ),
+			'archives'              => __( 'Shoppable Image Archives', 'wpplugz-shoppable-image' ),
+			'attributes'            => __( 'Shoppable Image Attributes', 'wpplugz-shoppable-image' ),
+			'parent_item_colon'     => __( 'Parent Shoppable Image:', 'wpplugz-shoppable-image' ),
+			'all_items'             => __( 'All Shoppable Images', 'wpplugz-shoppable-image' ),
+			'add_new_item'          => __( 'Add New Shoppable Image', 'wpplugz-shoppable-image' ),
+			'add_new'               => __( 'Add New', 'wpplugz-shoppable-image' ),
+			'new_item'              => __( 'New Shoppable Image', 'wpplugz-shoppable-image' ),
+			'edit_item'             => __( 'Edit Shoppable Image', 'wpplugz-shoppable-image' ),
+			'update_item'           => __( 'Update Shoppable Image', 'wpplugz-shoppable-image' ),
+			'view_item'             => __( 'View Shoppable Image', 'wpplugz-shoppable-image' ),
+			'view_items'            => __( 'View Shoppable Images', 'wpplugz-shoppable-image' ),
+			'search_items'          => __( 'Search Shoppable Image', 'wpplugz-shoppable-image' ),
+			'not_found'             => __( 'Not found', 'wpplugz-shoppable-image' ),
+			'not_found_in_trash'    => __( 'Not found in Trash', 'wpplugz-shoppable-image' ),
+			'featured_image'        => __( 'Featured Image', 'wpplugz-shoppable-image' ),
+			'set_featured_image'    => __( 'Set featured image', 'wpplugz-shoppable-image' ),
+			'remove_featured_image' => __( 'Remove featured image', 'wpplugz-shoppable-image' ),
+			'use_featured_image'    => __( 'Use as featured image', 'wpplugz-shoppable-image' ),
+			'insert_into_item'      => __( 'Insert into item', 'wpplugz-shoppable-image' ),
+			'uploaded_to_this_item' => __( 'Uploaded to this item', 'wpplugz-shoppable-image' ),
+			'items_list'            => __( 'Shoppable Images list', 'wpplugz-shoppable-image' ),
+			'items_list_navigation' => __( 'Shoppable Images list navigation', 'wpplugz-shoppable-image' ),
+			'filter_items_list'     => __( 'Filter items list', 'wpplugz-shoppable-image' ),
 		);
 		$args   = array(
-			'label'               => __( 'Shoppable Image', 'text_domain' ),
-			'description'         => __( 'Shoppable Image Description', 'text_domain' ),
+			'label'               => __( 'Shoppable Image', 'wpplugz-shoppable-image' ),
+			'description'         => __( 'Shoppable Image Description', 'wpplugz-shoppable-image' ),
 			'labels'              => $labels,
 			// 'taxonomies'          => array( 'category' ),
 			'hierarchical'        => false,
@@ -499,8 +499,8 @@ class ShoppableImage {
 	public function admin_settings_page() {
 		add_submenu_page(
 			'edit.php?post_type=shoppable_image',
-			__( 'Settings', 'shoppable-image-plugin' ),
-			__( 'Settings', 'shoppable-image-plugin' ),
+			__( 'Settings', 'wpplugz-shoppable-image' ),
+			__( 'Settings', 'wpplugz-shoppable-image' ),
 			'manage_options',
 			'shoppable_image_plugin',
 			function() {
@@ -576,7 +576,7 @@ class ShoppableImage {
 	 * @return array                    Merged all actions.
 	 */
 	public function settings_link( $actions ) : array {
-		$label = esc_html__( 'Settings', 'shoppable-image-plugin' );
+		$label = esc_html__( 'Settings', 'wpplugz-shoppable-image' );
 
 		$mylinks = array(
 			'<a href="' . admin_url( 'edit.php?post_type=shoppable_image&page=shoppable_image_plugin' ) . '">' . $label . '</a>',

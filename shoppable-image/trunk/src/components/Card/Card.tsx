@@ -91,7 +91,7 @@ const Card = ( {
 							<p>
 								{ __(
 									'Product data not available in Edit mode.',
-									'wpplugz'
+									'wpplugz-shoppable-image'
 								) }
 							</p>
 						) }
@@ -105,7 +105,7 @@ const Card = ( {
 									variant="secondary"
 									onClick={ onSelect }
 								>
-									{ __( `Select`, 'wpplugz' ) }
+									{ __( `Select`, 'wpplugz-shoppable-image' ) }
 								</Button>
 							</FlexItem>
 						</Flex>
@@ -119,7 +119,7 @@ const Card = ( {
 									variant="secondary"
 									onClick={ onRemove }
 								>
-									{ __( 'Remove', 'wpplugz' ) }
+									{ __( 'Remove', 'wpplugz-shoppable-image' ) }
 								</Button>
 							</FlexItem>
 							<span style={ { width: 8 } } />
@@ -128,7 +128,7 @@ const Card = ( {
 									variant="secondary"
 									onClick={ onChange }
 								>
-									{ __( 'Change', 'wpplugz' ) }
+									{ __( 'Change', 'wpplugz-shoppable-image' ) }
 								</Button>
 							</FlexItem>
 						</Flex>
