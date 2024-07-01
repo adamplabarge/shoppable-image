@@ -7,5 +7,6 @@
   "workspaces": [
     "shoppable-image",
     "shoppable-image-pro"
-  ]
+  ],
+  "version": "0.0.1"
 }
