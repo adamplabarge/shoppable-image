@@ -17,6 +17,22 @@
  if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
 /**
+ * Deactivate self with a message.
+ * 
+ * @since 1.0.0
+ * @param string $message
+ * @return void
+ */
+function wpplugz_deactivate_self( $message = '') {
+	deactivate_plugins( plugin_basename( __FILE__ ) );
+	if ( $message ) {
+		$button = '<a href="' . esc_attr( network_admin_url( 'plugins.php' ) ) . '" rel="nofollow ugc">Return to Plugins</a>';
+		$message .= '<br />' . esc_html( $button );
+		wp_die( $message );
+	}
+}
+
+/**
  * Check if WooCommerce is active and Shoppable Image Pro is not active.
  * If WooCommerce is not active, deactivate the plugin.
  * If Shoppable Image Pro is active, deactivate the plugin.
@@ -26,7 +42,7 @@
  */
 function wpplugz_check_plugin_dependency() {
 	// Check if WooCommerce is active.
-	$isProActive = is_plugin_active( 'shoppable-image-pro/shoppable-image.php' );
+	$isProActive = is_plugin_active( 'wpplugz-shoppable-image-pro/shoppable-image.php' );
 
 	// Check if Shoppable Image Pro is active.
 	$isWooCommerceActive = is_plugin_active( 'woocommerce/woocommerce.php' );
@@ -34,19 +50,13 @@ function wpplugz_check_plugin_dependency() {
 	// Deactivate the plugin if WooCommerce is not active.
   if ( ! $isWooCommerceActive ) {
 		// Deactivate this the plugin.
-		deactivate_plugins( 'shoppable-image/shoppable-image.php' );
-		
-    $button = '<a href="' . esc_attr( network_admin_url( 'plugins.php' ) ) . '" rel="nofollow ugc">Return to Plugins</a>';
-    wp_die( 'Shoppable Image requires WooCommerice Plugin to be active, and has therefore been deactivated!' . '<br />' . esc_html( $button ) );
+		wpplugz_deactivate_self('Shoppable Image requires WooCommerice Plugin to be active, and has therefore been deactivated!' );    
   }
 
 	// Deactivate the plugin if Shoppable Image Pro is active.
 	if ( $isProActive ) {
 		// Deactivate this the plugin.
-		deactivate_plugins( 'shoppable-image/shoppable-image.php' );
-		
-    $button = '<a href="' . esc_attr( network_admin_url( 'plugins.php' ) ) . '" rel="nofollow ugc">Return to Plugins</a>';
-    wp_die( 'Shoppable Image is not compatable with Shoppable Image Pro, and has therefore been deactivated!' . '<br />' . esc_html( $button ) );
+		wpplugz_deactivate_self( 'Shoppable Image is not compatable with Shoppable Image Pro, and has therefore been deactivated!' );
   }
 }
 add_action( 'admin_init', 'wpplugz_check_plugin_dependency' );

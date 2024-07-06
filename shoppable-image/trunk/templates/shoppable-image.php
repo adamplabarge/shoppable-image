@@ -11,6 +11,8 @@
  * 
  */
 
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+
 // The WooCommerce product has to be present, otherwise WooCommerce functions fail.
 global $product;
 

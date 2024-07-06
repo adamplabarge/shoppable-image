@@ -2,7 +2,7 @@
 Contributors:      WP-Plugz, LLC
 Tags:              shoppable image, lookbook, ecommerce, shop, shopping cart, sell online, storefront, woo, woo commerce, e-commerce, store
 Tested up to:      6.5.3
-Stable tag:        1.0.0
+Stable tag:        1.0.2
 License:           GPL-3.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-3.0.html
 
