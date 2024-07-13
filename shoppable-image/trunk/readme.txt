@@ -1,14 +1,17 @@
-=== Block ===
+=== Shoppable Image ===
 Contributors:      WP-Plugz, LLC
-Tags:              shoppable image, lookbook, ecommerce, shop, shopping cart, sell online, storefront, woo, woo commerce, e-commerce, store
+Donate link:       
+Tags:              lookbook, ecommerce, shop, shopping cart, sell online, storefront, woo, woo commerce, e-commerce, store, shoppable image
+Requires at least: 6.0
 Tested up to:      6.5.3
+Requires PHP:      7.4
 Stable tag:        1.0.3
-License:           GPL-3.0-or-later
+License:           GPL 3.0 or later
 License URI:       https://www.gnu.org/licenses/gpl-3.0.html
 
-== Description ==
-
 Introducing the Shoppable Lookbook plugin for WooCommerce! Turn stunning product visuals into interactive experiences that drive sales.
+
+== Description ==
 
 **What it does:**
 
@@ -58,4 +61,10 @@ Manual installation method requires downloading the Shoppable Images plugin and 
 
 Automatic updates should work smoothly, but we still recommend you back up your site.
 
+== Frequently Asked Questions ==
+
 == Changelog ==
+
+== Upgrade Notice ==
+
+== Screenshots ==
