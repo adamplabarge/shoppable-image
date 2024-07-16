@@ -15,7 +15,6 @@ import { __ } from '@wordpress/i18n';
 import {
 	Button,
 	Spinner,
-	Placeholder,
 	Flex,
 	FlexItem,
 	Notice,
@@ -29,9 +28,11 @@ import SearchModal from '../SearchModal';
 import View from '../View';
 import { EditorContext } from './EditorProvider';
 import { iDot, iBlock, iFeaturedMedia } from 'common/types';
-import { useDispatch, useSelect } from '@wordpress/data';
+import { useDispatch } from '@wordpress/data';
 import { iEditorContentProvider } from './EditorProvider/EditorProvider';
 import CopyToClipboard from 'components/CopyToClipboard';
+import { ShoppableImage } from 'components/Icons';
+import Placeholder from 'components/Placeholder';
 
 type TAddDotFnStep2 = ( arg0: iDot[ 'product_id' ] | null ) => void;
 type TAddDotFnStep1 = (
@@ -84,9 +85,6 @@ const Editor = ( props: iEditor ) => {
 
 	// Create a state to handle showing the search modal.
 	const [ showSearch, setShowSearch ] = useState( false );
-
-	// Get the current post id.
-	const { getCurrentPostId } = useSelect((select) => select('core/editor'), []);
 
 	/**
 	 * A util to handle setting the dots attributes.
@@ -323,7 +321,9 @@ const Editor = ( props: iEditor ) => {
 	};
 
 	// Get the block props from WrordPress.
-	const blockProps = useBlockProps();
+	const blockProps = useBlockProps({
+		className: 'components-placeholder block-editor-block-list__block wp-block wp-block-wp-plugz-editor-block is-large',
+	});
 
 	const showLoader = ! hasResolved && ! currentMedia;
 	const showMediaUpload = ! currentMedia && hasResolved;
@@ -333,15 +333,14 @@ const Editor = ( props: iEditor ) => {
 		<Placeholder
 			{ ...blockProps }
 			label={ __( 'Shoppable Image', 'wpplugz-shoppable-image' ) }
+			icon={<ShoppableImage style={{width: 34, height: 34}} />}
 		>
 			<>
 				{ showLoader && (
-					<Spinner
-						onPointerEnterCapture={ undefined }
-						onPointerLeaveCapture={ undefined }
-					/>
+					<Spinner />
 				) }
 			</>
+
 			<>
 				{ showMediaUpload && (
 					<Flex>
@@ -457,7 +456,7 @@ const Editor = ( props: iEditor ) => {
 							</FlexItem>
 							<FlexItem>
 								<span>{ __('Shortcode: ', 'wpplugz-shoppable-image') }</span>
-								<CopyToClipboard text={`[shoppable_image id="${postId}"]`} />
+								<CopyToClipboard text={`[wpplugz-shoppable-image id="${postId}"]`} />
 							</FlexItem>
 						</Flex>
 					</>

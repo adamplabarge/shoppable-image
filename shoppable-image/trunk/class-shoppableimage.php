@@ -89,7 +89,7 @@ class ShoppableImage {
 		add_action( 'wp_print_scripts', array( $this, 'reposition_scripts' ), 1 );
 
 		// Add shortcode for shoppable image.
-		add_shortcode( 'shoppable_image', array( $this, 'shoppable_image_shortcode' ), 10, 1 );
+		add_shortcode( 'wpplugz-shoppable-image', array( $this, 'shoppable_image_shortcode' ), 10, 1 );
 	}
 
 	/**
@@ -106,7 +106,7 @@ class ShoppableImage {
 						'id' => null, // Default value if not provided
 				),
 				$atts,
-				'custom_shortcode'
+				'wpplugz-shoppable-image'
 		);
 
 		// Get post ID from shortcode attribute

@@ -33,7 +33,7 @@ const PopoverCard = ( {
 		useEntityRecord( 'postType', postType, id );
 	
 	if (isResolving || !record) {
-		return <Spinner onPointerEnterCapture={undefined} onPointerLeaveCapture={undefined} />;
+		return <Spinner />;
 	}
 
 	return (

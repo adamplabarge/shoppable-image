@@ -5,11 +5,13 @@
  * Here is where the user can select a published Shoppable Image to display in the post.
  */
 import { useState, useContext } from 'react';
+import {
+	useBlockProps
+} from '@wordpress/block-editor';
 import { SHOPPABLE_IMAGE_POST_TYPE, WOO_COMMERCE_POST_TYPE } from 'common/constants';
 import { __ } from '@wordpress/i18n';
 import {
 	Button,
-	Placeholder,
 	Spinner,
 	Flex,
 	FlexItem,
@@ -18,6 +20,8 @@ import SearchModal from '../SearchModal';
 import { ShoppableImageContext } from './ShoppableImageProvider';
 import { iShoppableImageProvider } from './ShoppableImageProvider/ShoppableImageProvider';
 import View from '../View';
+import { ShoppableImage } from '../Icons';
+import Placeholder from 'components/Placeholder';
 
 export interface iSelectorProps {
 	attributes: { shoppable_image_post_id: number; alignment: string; };
@@ -60,9 +64,16 @@ const Selector = ( { setAttributes }: iSelectorProps ) => {
 	// Check if the current media is set.
 	const hasCurrentMedia = Boolean( media );
 
+	// Get the block props from WrordPress.
+	const blockProps = useBlockProps({
+		className: 'components-placeholder block-editor-block-list__block wp-block wp-block-wp-plugz-editor-block is-large',
+	});
+
 	return (
 		<Placeholder
+			{ ...blockProps }
 			label={ __( 'Shoppable Image', 'wpplugz-shoppable-image' ) }
+			icon={<ShoppableImage style={{width: 34, height: 34}} />}
 			instructions={
 				postNotFound
 					? __(
@@ -78,10 +89,7 @@ const Selector = ( { setAttributes }: iSelectorProps ) => {
 				</FlexItem>
 			</Flex>
 			{ ! hasResolved ? (
-				<Spinner
-					onPointerEnterCapture={ undefined }
-					onPointerLeaveCapture={ undefined }
-				/>
+				<Spinner />
 			) : (
 				<>
 					<Flex>

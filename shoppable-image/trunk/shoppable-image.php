@@ -4,7 +4,7 @@
  * Description:			  Add Shoppable Images to your WooCommerce store.
  * Requires at least: 6.1
  * Requires PHP:      7.0
- * Version:           1.0.3
+ * Version:           1.0.4
  * Author:            WP-Plugz, LLC
  * License:           GPL-3.0-or-later
  * License URI:			  https://www.gnu.org/licenses/gpl-3.0.html
@@ -27,7 +27,7 @@ function wpplugz_deactivate_self( $message = '') {
 	deactivate_plugins( plugin_basename( __FILE__ ) );
 	if ( $message ) {
 		$button = '<a href="' . esc_attr( network_admin_url( 'plugins.php' ) ) . '" rel="nofollow ugc">Return to Plugins</a>';
-		$message .= '<br />' . esc_html( $button );
+		$message .= '<br />' . $button;
 		wp_die( $message );
 	}
 }

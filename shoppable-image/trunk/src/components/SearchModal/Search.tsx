@@ -100,14 +100,7 @@ const Search = ( { placeholder, postType, handleOnSelect, autoload }: iSearch ) 
 										} }
 									>
 										<FlexItem>
-											<Spinner
-												onPointerEnterCapture={
-													undefined
-												}
-												onPointerLeaveCapture={
-													undefined
-												}
-											/>
+											<Spinner />
 										</FlexItem>
 									</Flex>
 								) }

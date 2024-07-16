@@ -18,12 +18,10 @@ interface iViewProps {
 	postType: string;
 }
 
-type Ref = HTMLImageElement;
-
 /**
  * The View component.
  */
-const View = React.forwardRef< Ref, iViewProps >(
+const View = React.forwardRef< HTMLImageElement, iViewProps >(
 	(
 		{
 			media = {
@@ -40,6 +38,8 @@ const View = React.forwardRef< Ref, iViewProps >(
 		},
 		ref
 	) => {
+
+		console.log(dots)
 
 		// If there is no media, return an empty fragment.
 		if (!media) return null;
