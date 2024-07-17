@@ -7,6 +7,12 @@ interface iPlaceholderProps {
 	instructions?: ReactNode;
 }
 
+/**
+ * Placeholder component.
+ * A custom placeholder component that doesn't complain if a ref is used in the children.
+ * 
+ * @since 1.0.4
+ */
 export const Placeholder = forwardRef< HTMLDivElement, iPlaceholderProps >(
 	( { children, label, icon, instructions, ...rest }, ref ) => {
 		return (
@@ -15,9 +21,12 @@ export const Placeholder = forwardRef< HTMLDivElement, iPlaceholderProps >(
 					{ icon && icon }
 					{ label && label }
 				</div>
-				<div className="components-placeholder__instructions">
-					{ instructions }
-				</div>
+				{ instructions && (
+					<div className="components-placeholder__instructions">
+						{ instructions }
+					</div>
+				) }
+
 				<div className="components-placeholder__fieldset">
 					{ children }
 				</div>

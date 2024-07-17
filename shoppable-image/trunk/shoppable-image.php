@@ -2,8 +2,8 @@
 /**
  * Plugin Name:       WPPlugz Shoppable Image
  * Description:			  Add Shoppable Images to your WooCommerce store.
- * Requires at least: 6.1
- * Requires PHP:      7.0
+ * Requires at least: 6.4.1
+ * Requires PHP:      7.4
  * Version:           1.0.4
  * Author:            WP-Plugz, LLC
  * License:           GPL-3.0-or-later

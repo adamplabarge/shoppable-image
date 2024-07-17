@@ -1,27 +1,35 @@
-import { useState } from "react";
-
-type Timer = ReturnType<typeof setTimeout>;
-type SomeFunction = (...args: any[]) => void;
+import { useState, useEffect } from "react";
 
 /**
- * Debounce a function
+ *
  * @param func The original, non debounced function (You can pass any number of args to it)
  * @param delay The delay (in ms) for the function to return
  * @returns The debounced function, which will run only if the debounced function has not been called in the last (delay) ms
  */
-export function useDebounce<Func extends SomeFunction>(
-  func: Func,
-  delay = 1000
-) {
-  const [timer, setTimer] = useState<Timer>();
 
-  const debouncedFunction = ((...args) => {
+export function useDebounce<T extends (...args: any[]) => void>(
+  func: T,
+  delay: number = 250
+): T {
+  const [timer, setTimer] = useState<NodeJS.Timeout | null>(null);
+
+  const debouncedFunction = (...args: Parameters<T>) => {
+    if (timer) {
+      clearTimeout(timer);
+    }
     const newTimer = setTimeout(() => {
       func(...args);
     }, delay);
-    clearTimeout(timer);
     setTimer(newTimer);
-  }) as Func;
+  };
 
-  return debouncedFunction;
+  useEffect(() => {
+    return () => {
+      if (timer) {
+        clearTimeout(timer);
+      }
+    };
+  }, [timer]);
+
+  return debouncedFunction as T;
 }

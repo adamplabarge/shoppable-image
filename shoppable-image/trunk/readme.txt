@@ -2,8 +2,8 @@
 Contributors:      WP-Plugz, LLC
 Donate link:       
 Tags:              lookbook, ecommerce, shop, shopping cart, sell online, storefront, woo, woo commerce, e-commerce, store, shoppable image
-Requires at least: 6.0
-Tested up to:      6.5.3
+Requires at least: 6.4.1
+Tested up to:      6.6
 Requires PHP:      7.4
 Stable tag:        1.0.4
 License:           GPL 3.0 or later

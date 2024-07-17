@@ -14,7 +14,7 @@ import {
 	Button,
 	Spinner,
 	Flex,
-	FlexItem,
+	FlexItem
 } from '@wordpress/components';
 import SearchModal from '../SearchModal';
 import { ShoppableImageContext } from './ShoppableImageProvider';
@@ -73,7 +73,7 @@ const Selector = ( { setAttributes }: iSelectorProps ) => {
 		<Placeholder
 			{ ...blockProps }
 			label={ __( 'Shoppable Image', 'wpplugz-shoppable-image' ) }
-			icon={<ShoppableImage style={{width: 34, height: 34}} />}
+			icon={<ShoppableImage style={{width: 20, height: 20}} />}
 			instructions={
 				postNotFound
 					? __(

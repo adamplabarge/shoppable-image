@@ -333,7 +333,7 @@ const Editor = ( props: iEditor ) => {
 		<Placeholder
 			{ ...blockProps }
 			label={ __( 'Shoppable Image', 'wpplugz-shoppable-image' ) }
-			icon={<ShoppableImage style={{width: 34, height: 34}} />}
+			icon={<ShoppableImage style={{width: 20, height: 20}} />}
 		>
 			<>
 				{ showLoader && (

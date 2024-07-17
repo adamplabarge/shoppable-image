@@ -9,6 +9,7 @@ import { SearchControl, FlexItem, Flex, Spinner } from '@wordpress/components';
 import { useDebounce } from 'hooks/debounce';
 import SearchHandler from './SearchHandler';
 import SearchResultItems from './SearchResultItems';
+import { useScriptVersion } from 'hooks/useScriptVersion';
 
 /**
  * The Search component props.
@@ -20,6 +21,9 @@ interface iSearch {
 	autoload?: boolean;
 }
 
+// The minimum version to use the debounce.
+const MIN_VERSION_DEBOUNCE = '6.5.5';
+
 /**
  * The Search component.
  */
@@ -29,6 +33,12 @@ const Search = ( { placeholder, postType, handleOnSelect, autoload }: iSearch ) 
 
 	// The debounced search value.
 	const debouncedSearch = useDebounce( setSearchValue, 500 );
+
+	// The script version.
+	const scriptVersion = useScriptVersion( 'wp-api-js' );
+
+	// For some versions, the debounce doesn't work. In that case, we use the normal search handler.
+	const searchHandler = MIN_VERSION_DEBOUNCE <= (scriptVersion as string) ? debouncedSearch : setSearchValue;
 
 	return (
 		<>
@@ -40,7 +50,7 @@ const Search = ( { placeholder, postType, handleOnSelect, autoload }: iSearch ) 
 					} }
 				>
 					<SearchControl
-						onChange={ debouncedSearch }
+						onChange={ searchHandler }
 						value={ searchValue }
 						placeholder={ placeholder }
 					/>

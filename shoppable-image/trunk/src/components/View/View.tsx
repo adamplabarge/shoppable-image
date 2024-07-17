@@ -39,8 +39,6 @@ const View = React.forwardRef< HTMLImageElement, iViewProps >(
 		ref
 	) => {
 
-		console.log(dots)
-
 		// If there is no media, return an empty fragment.
 		if (!media) return null;
 
