@@ -65,6 +65,9 @@ class ShoppableImage {
 		// Initialize the Gutenberg blocks.
 		add_action( 'init', array( $this, 'block_init' ) );
 
+		// Enqueue the block assets to the front end.
+		add_action( 'enqueue_block_assets', array( $this, 'block_assets' ) );
+
 		// Create the shoppable-image custom post type and handle a Feature Media save.
 		add_action( 'init', array( $this, 'add_post_type' ) );
 		add_action( 'save_post', array( $this, 'force_featured_image' ) );
@@ -171,7 +174,29 @@ class ShoppableImage {
 				'render_callback' => array( $this, 'render_callback_dynamic' ),
 			)
 		);
+	}
 
+	/**
+	 * Enqueue the block assets to the front end.
+	 *
+	 * @since 1.0.6
+	 */
+	public function block_assets() {
+
+		$plugin_dir = plugin_dir_path(__FILE__);
+    $plugin_url = plugin_dir_url(__FILE__);
+    $file_path = $plugin_dir . 'build/editor-block/style-index.css';
+
+		if (file_exists($file_path)) {
+			wp_enqueue_style(
+					'wpplugz-editor-block-style',
+					$plugin_url . 'build/editor-block/style-index.css',
+					array(),
+					filemtime( $file_path )
+			);
+		} else {
+			error_log('File does not exist: ' . $file_path);
+		}
 	}
 
 	/**
@@ -182,7 +207,7 @@ class ShoppableImage {
 	public function remove_blocks_type() {
 		$blocks = WP_Block_Type_Registry::get_instance()->get_all_registered();
 
-		unset( $blocks['wp-plugz/editor-block'] );
+		unset( $blocks['wpplugz/editor-block'] );
 
 		return array_keys( $blocks );
 	}
@@ -231,7 +256,7 @@ class ShoppableImage {
 	 * @param string $target    The target block to find. Default to editor-block.
 	 * @return array
 	 */
-	public function find_blocks( $blocks, $target = 'wp-plugz/editor-block' ) {
+	public function find_blocks( $blocks, $target = 'wpplugz/editor-block' ) {
 		$matches = array();
 
 		foreach ( $blocks as $block ) {
@@ -428,7 +453,7 @@ class ShoppableImage {
 			'template_lock'       => 'all',
 			'template'            => array(
 				array(
-					'wp-plugz/editor-block',
+					'wpplugz/editor-block',
 					array(
 						'placeholder' => 'Shoppable Image',
 					),
@@ -505,7 +530,7 @@ class ShoppableImage {
 			'shoppable_image_plugin',
 			function() {
 				?>
-			<div id="shoppable-image-settings"></div>
+			<div id="wpplugz-shoppable-image-admin"></div>
 				<?php
 			},
 		);
@@ -543,7 +568,7 @@ class ShoppableImage {
 			filemtime( "$dir/$admin_css" )
 		);
 
-		wp_dequeue_script( 'wp-plugz-editor-block-script' );
+		wp_dequeue_script( 'wpplugz-editor-block-script' );
 	}
 
 	/**
@@ -554,12 +579,12 @@ class ShoppableImage {
 	 * @since 1.0.0
 	 */
 	public function reposition_scripts() {
-		wp_dequeue_script( 'wp-plugz-editor-block-script' );
+		wp_dequeue_script( 'wpplugz-editor-block-script' );
 
 		$js     = 'build/editor-block/script.js';
 
 		wp_enqueue_script(
-			'wp-plugz-editor-block-script',
+			'wpplugz-editor-block-script',
 			plugins_url( $js, __FILE__ ),
 			array('jQuery'),
 			filemtime(plugin_dir_path(__FILE__) . $js),

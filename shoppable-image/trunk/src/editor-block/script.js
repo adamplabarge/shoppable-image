@@ -340,6 +340,7 @@ window.WPPlugzShoppableImage = ( function () {
 	 */
 	function init() {
 		const contexts = utils.getContexts();
+
 		if ( contexts.length > 0 ) {
 			common.init( contexts );
 			if ( utils.isTouchEnabled() ) {
@@ -351,7 +352,6 @@ window.WPPlugzShoppableImage = ( function () {
 	}
 
 	return {
-		version: '1.0.0',
 		init,
 	};
 } )();

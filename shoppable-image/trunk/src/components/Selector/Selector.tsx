@@ -66,7 +66,7 @@ const Selector = ( { setAttributes }: iSelectorProps ) => {
 
 	// Get the block props from WrordPress.
 	const blockProps = useBlockProps({
-		className: 'components-placeholder block-editor-block-list__block wp-block wp-block-wp-plugz-editor-block is-large',
+		className: 'components-placeholder block-editor-block-list__block wp-block wp-block-wpplugz-editor-block is-large',
 	});
 
 	return (

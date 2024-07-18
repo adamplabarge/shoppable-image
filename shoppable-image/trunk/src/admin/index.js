@@ -181,7 +181,7 @@ const ShoppableImageAdminPage = () => {
 
 //	Render the admin page.
 document.addEventListener( 'DOMContentLoaded', () => {
-	const htmlOutput = document.getElementById( 'shoppable-image-settings' );
+	const htmlOutput = document.getElementById( 'wpplugz-shoppable-image-admin' );
 
 	if ( htmlOutput ) {
 		render( <ShoppableImageAdminPage />, htmlOutput );
