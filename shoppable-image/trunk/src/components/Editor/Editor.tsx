@@ -91,14 +91,14 @@ const Editor = ( props: iEditor ) => {
 	 * Can either be a single dot or all dots.
 	 * @param data
 	 */
-	const setDotAttribute = ( data: Partial< iDot > | Partial< iDot[] > ) => {
+	const setDotAttribute = ( data: Partial< iDot > | Partial< iDot[] >, isRemove: boolean ) => {
 		if ( data instanceof Array ) {
 			setAttributes( {
 				dots: [ ...data ],
 			} );
 		} else if ( data instanceof Object ) {
 			setAttributes( {
-				dots: [ ...dots, data ],
+				dots: isRemove ? data : [ ...dots, data ],
 			} );
 		}
 	};

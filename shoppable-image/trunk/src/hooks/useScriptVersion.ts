@@ -8,10 +8,7 @@ export const useScriptVersion = (scriptId: string): string | null => {
     if (scriptElement) {
       const src = scriptElement.getAttribute('src');
       const version = getVersionFromSrc(src);
-      console.log(`Script ${scriptId} version:`, version);
       setScriptVersion(version);
-    } else {
-      console.error(`Script element with ID ${scriptId} not found.`);
     }
   }, [scriptId]);
 
