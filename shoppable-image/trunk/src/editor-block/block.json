@@ -2,7 +2,7 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 2,
 	"name": "wpplugz/editor-block",
-	"version": "1.0.0",
+	"version": "1.0.6",
 	"title": "Shoppable Image - Editor",
 	"category": "widgets",
 	"description": "The Shoppable Image block allows you to create a Shoppable Image from the Shoppable Image post type.",

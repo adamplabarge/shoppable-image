@@ -182,15 +182,14 @@ class ShoppableImage {
 	 * @since 1.0.6
 	 */
 	public function block_assets() {
-
 		$plugin_dir = plugin_dir_path(__FILE__);
     $plugin_url = plugin_dir_url(__FILE__);
-    $file_path = $plugin_dir . 'build/editor-block/style-index.css';
+    $file_path = $plugin_dir . 'build/selector-block/style-index.css';
 
 		if (file_exists($file_path)) {
 			wp_enqueue_style(
-					'wpplugz-editor-block-style',
-					$plugin_url . 'build/editor-block/style-index.css',
+					'wpplugz-selector-block-style',
+					$plugin_url . 'build/selector-block/style-index.css',
 					array(),
 					filemtime( $file_path )
 			);
