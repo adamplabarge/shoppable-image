@@ -1,17 +1,17 @@
 import { parse } from '@wordpress/block-serialization-default-parser';
-import { iPost, iPostTypeMedia, iFeaturedMedia } from 'common/types';
+import { Post, PostTypeMedia, FeaturedMedia } from 'common/types';
 
 /**
  * Get the featured media from the post object.
  *
  * @param  post  - The post object.
  * @param  index - The index of the featured media.
- * @return {iFeaturedMedia | null} - The featured media object.
+ * @return {FeaturedMedia | null} - The featured media object.
  */
 export const getPostMedia = (
-	post: iPostTypeMedia,
+	post: PostTypeMedia,
 	index = 0
-): iFeaturedMedia | null => {
+): FeaturedMedia | null => {
 	const _embedded = post?._embedded;
 	if ( _embedded ) {
 		if ( 'wp:featuredmedia' in _embedded ) {
@@ -28,8 +28,8 @@ export const getPostMedia = (
  * @param  index - The index of the featured media.
  * @return {number | null} - The featured media id.
  */
-export const getPostMediaId = ( post: iPost, index = 0 ) => {
-	const media = getPostMedia( <iPostTypeMedia>post, index );
+export const getPostMediaId = ( post: Post, index = 0 ): number | null => {
+	const media = getPostMedia( <PostTypeMedia>post, index );
 	if ( media ) return media.id;
 	return null;
 };
@@ -39,7 +39,7 @@ export const getPostMediaId = ( post: iPost, index = 0 ) => {
  * @param {Object} post - The post object.
  * @return {string | null} - The rendered title.
  */
-export const getRawTitle = ( post: iPost ) => post?.title?.raw || null;
+export const getRawTitle = ( post: Post ): string | null => post?.title?.raw || null;
 
 /**
  * Parses the raw attributes string and returns the attribute value.
@@ -51,12 +51,12 @@ export const getRawTitle = ( post: iPost ) => post?.title?.raw || null;
 export const parseFor = (
 	raw: string | undefined,
 	attr: string | undefined,
-	all = false
-) => {
+	all: boolean = false
+): string | Array<any> | null => {
 	if ( ! raw || ! attr ) return null;
 	try {
 		const parsed = parse( raw );
-		if ( all ) return parsed;
+		if ( all && Array.isArray(parsed) ) return parsed;
 
 		if ( parsed[ 0 ] ) {
 			const attrs = parsed[ 0 ].attrs;

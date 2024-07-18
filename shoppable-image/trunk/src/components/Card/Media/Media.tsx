@@ -7,11 +7,12 @@ import { useState, useEffect } from '@wordpress/element';
 import { useSelect } from '@wordpress/data';
 import { store as coreDataStore } from '@wordpress/core-data';
 import { Spinner } from '@wordpress/components';
-import { iPostTypeMedia } from 'common/types';
+import { PostTypeMedia } from 'common/types';
 
-type TGetMediaFn = ( id: number | null ) => iPostTypeMedia;
-interface iMediaProps {
-	id: iPostTypeMedia[ 'id' ] | null;
+type TGetMediaFn = ( id: number | null ) => PostTypeMedia;
+
+type MediaProps = {
+	id: PostTypeMedia[ 'id' ] | null;
 }
 
 /**
@@ -20,7 +21,7 @@ interface iMediaProps {
  * @param media The media.
  * @return The thumbnail.
  */
-const getThumbnail = ( media: iPostTypeMedia | null ) => {
+const getThumbnail = ( media: PostTypeMedia | null ) => {
 	if ( ! media ) return '';
 	if ( media.media_details?.sizes?.thumbnail?.source_url)
 		return media.media_details.sizes.thumbnail.source_url;
@@ -32,7 +33,7 @@ const getThumbnail = ( media: iPostTypeMedia | null ) => {
 /**
  * The Media component.
  */
-const Media = ( { id = 0 }: iMediaProps ) => {
+const Media = ( { id = 0 }: MediaProps ) => {
 	// Set the loading state.
 	const [ isLoading, setIsLoading ] = useState( true );
 

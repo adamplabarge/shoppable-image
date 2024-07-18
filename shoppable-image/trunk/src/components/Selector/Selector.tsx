@@ -23,7 +23,7 @@ import View from '../View';
 import { ShoppableImage } from '../Icons';
 import Placeholder from 'components/Placeholder';
 
-export interface iSelectorProps {
+export type SelectorProps = {
 	attributes: { shoppable_image_post_id: number; alignment: string; };
 	setAttributes: (attrs: Partial<{ shoppable_image_post_id: unknown; alignment: unknown; }>) => void; 
 }
@@ -31,7 +31,7 @@ export interface iSelectorProps {
 /**
  * The Selector component.
  */
-const Selector = ( { setAttributes }: iSelectorProps ) => {
+const Selector = ( { setAttributes }: SelectorProps ) => {
 
 	// Get the Shoppable Image context.
 	const { hasResolved, media, dots, postNotFound } =

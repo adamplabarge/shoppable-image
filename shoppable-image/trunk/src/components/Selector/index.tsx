@@ -7,8 +7,8 @@
  */
 import { default as SelectorComponent } from './Selector';
 import { ShoppableImageProvider } from './ShoppableImageProvider';
-import { iBlock } from 'common/types';
-interface iSelector extends iBlock {
+import { Block } from 'common/types';
+interface iSelector extends Block {
 	attributes: {
 		shoppable_image_post_id: number;
 	};

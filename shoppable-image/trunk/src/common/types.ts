@@ -32,7 +32,7 @@ type MediaDetails = {
 type WPPostId = number;
 
 /** */
-export interface iPost {
+export type Post = {
 	id: number;
 	_embedded?: object;
 	title: {
@@ -43,14 +43,14 @@ export interface iPost {
 }
 
 /** */
-export interface iFeaturedMedia {
+export type FeaturedMedia = {
 	id: number;
 }
 
 /** */
-export interface iPostTypeMedia {
+export type PostTypeMedia = {
 	_embedded?: {
-		'wp:featuredmedia': iFeaturedMedia[];
+		'wp:featuredmedia': FeaturedMedia[];
 	};
 	content?: {
 		raw?: string;
@@ -63,7 +63,7 @@ export interface iPostTypeMedia {
 }
 
 /** */
-export interface iDot {
+export type Dot = {
 	id: DotId;
 	product_id: WooCommerceproduct_id;
 	x: xCoordinate;
@@ -71,7 +71,7 @@ export interface iDot {
 }
 
 /** */
-export interface iDotStyle {
+export type DotStyle = {
 	type: string;
 	icon: string;
 	color: string;
@@ -79,7 +79,7 @@ export interface iDotStyle {
 }
 
 /** */
-export interface iBlock {
+export type Block = {
 	attributes: any; // eslint-disable-line @typescript-eslint/no-explicit-any
 	setAttributes: ( arg0: any ) => any; // eslint-disable-line @typescript-eslint/no-explicit-any
 }

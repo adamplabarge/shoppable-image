@@ -27,29 +27,29 @@ import {
 import SearchModal from '../SearchModal';
 import View from '../View';
 import { EditorContext } from './EditorProvider';
-import { iDot, iBlock, iFeaturedMedia } from 'common/types';
+import { Dot, Block, FeaturedMedia } from 'common/types';
 import { useDispatch } from '@wordpress/data';
 import { iEditorContentProvider } from './EditorProvider/EditorProvider';
 import CopyToClipboard from 'components/CopyToClipboard';
 import { ShoppableImage } from 'components/Icons';
 import Placeholder from 'components/Placeholder';
 
-type TAddDotFnStep2 = ( arg0: iDot[ 'product_id' ] | null ) => void;
+type TAddDotFnStep2 = ( arg0: Dot[ 'product_id' ] | null ) => void;
 type TAddDotFnStep1 = (
 	arg0: MouseEvent< HTMLImageElement >
 ) => TAddDotFnStep2;
 
 interface iPersistentStorage {
 	buildDotFn: TAddDotFnStep1 | TAddDotFnStep2 | void;
-	updatingDot?: Partial< iDot > | null;
+	updatingDot?: Partial< Dot > | null;
 }
 
-interface iEditor extends iBlock {
+type EditorProps = Block & {
 	attributes: {
-		dots: iDot[];
+		dots: Dot[];
 	};
 	setattributes: ( arg0: {
-		dots: iDot[];
+		dots: Dot[];
 	} ) => void;
 	context: {
 		postId: number;
@@ -59,7 +59,7 @@ interface iEditor extends iBlock {
  * The Editor component.
  * @param props
  */
-const Editor = ( props: iEditor ) => {
+const Editor = ( props: EditorProps ) => {
 	// Get the dispatch function from the editor store.
 	const dispatch = useDispatch( 'core/editor' );
 
@@ -91,7 +91,7 @@ const Editor = ( props: iEditor ) => {
 	 * Can either be a single dot or all dots.
 	 * @param data
 	 */
-	const setDotAttribute = ( data: Partial< iDot > | Partial< iDot[] >, isRemove?: boolean ) => {
+	const setDotAttribute = ( data: Partial< Dot > | Partial< Dot[] >, isRemove?: boolean ) => {
 		if ( data instanceof Array ) {
 			setAttributes( {
 				dots: [ ...data ],
@@ -121,13 +121,13 @@ const Editor = ( props: iEditor ) => {
 	 * @param product_id
 	 */
 	const createNewDot = (
-		x: iDot[ 'x' ],
-		y: iDot[ 'y' ],
-		product_id: iDot[ 'product_id' ] // eslint-disable-line camelcase
+		x: Dot[ 'x' ],
+		y: Dot[ 'y' ],
+		product_id: Dot[ 'product_id' ] // eslint-disable-line camelcase
 	) => {
 		const id = createDotIndex();
 
-		const dot: iDot = {
+		const dot: Dot = {
 			...DOT,
 			x,
 			y,
@@ -171,7 +171,7 @@ const Editor = ( props: iEditor ) => {
 	const buildDot: iPersistentStorage[ 'buildDotFn' ] =
 		( e: MouseEvent< HTMLImageElement > ) =>
 		// eslint-disable-next-line camelcase
-		( product_id: iDot[ 'product_id' ] | null ) => {
+		( product_id: Dot[ 'product_id' ] | null ) => {
 			// eslint-disable-line camelcase
 			const [ x, y ] = ! persistentStorage.current.updatingDot
 				? getClickXY( e )
@@ -190,7 +190,7 @@ const Editor = ( props: iEditor ) => {
 				};
 				persistentStorage.current.updatingDot = null;
 
-				setDotAttribute( dot as iDot );
+				setDotAttribute( dot as Dot );
 
 				// eslint-disable-next-line camelcase
 			} else if ( product_id ) {
@@ -251,7 +251,7 @@ const Editor = ( props: iEditor ) => {
 	 * Event handler for the media select from the WordPress add media modal.
 	 * @param media
 	 */
-	const handleOnSelectMedia = ( media: iFeaturedMedia ) => {
+	const handleOnSelectMedia = ( media: FeaturedMedia ) => {
 		const { id } = media;
 
 		setCurrentMedia( media );
@@ -266,7 +266,7 @@ const Editor = ( props: iEditor ) => {
 	 * @param root0
 	 * @param root0.id
 	 */
-	const handleOnSearchSelect = ( { id }: iFeaturedMedia ) => {
+	const handleOnSearchSelect = ( { id }: FeaturedMedia ) => {
 		const next = nextBuildStep() as TAddDotFnStep2;
 		persistentStorage.current.buildDotFn = next( id );
 	};
@@ -311,7 +311,7 @@ const Editor = ( props: iEditor ) => {
 	 * Event handler to change the product associated with a dot.
 	 * @param dot
 	 */
-	const handleOnChange = ( dot: iDot ) => {
+	const handleOnChange = ( dot: Dot ) => {
 		persistentStorage.current.updatingDot = dot;
 
 		const next = nextBuildStep() as TAddDotFnStep2;

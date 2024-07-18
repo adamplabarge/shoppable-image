@@ -7,8 +7,9 @@ import Card from 'components/Card';
 import { getRawTitle } from 'common/utils';
 import { useEntityRecord } from '@wordpress/core-data';
 import { Spinner } from '@wordpress/components';
-import { iPost } from 'common/types';
-interface iPopoverCardProps {
+import { Post } from 'common/types';
+
+type PopoverCardProps = {
 	id: number;
 	onRemove: () => void;
 	onChange: () => void;
@@ -27,7 +28,7 @@ const PopoverCard = ( {
 	editable = false,
 	showNoProductDataMessage = false,
 	postType,
-}: iPopoverCardProps ) => {
+}: PopoverCardProps ) => {
 	
 	const { record, isResolving  } =
 		useEntityRecord( 'postType', postType, id );
@@ -38,8 +39,8 @@ const PopoverCard = ( {
 
 	return (
 		<Card
-			mediaId={(record as iPost).featured_media as number}
-			title={getRawTitle(record as iPost)}
+			mediaId={(record as Post).featured_media as number}
+			title={getRawTitle(record as Post)}
 			onRemove={onRemove}
 			onChange={onChange}
 			editable={editable}

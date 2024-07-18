@@ -14,7 +14,7 @@ import { useScriptVersion } from 'hooks/useScriptVersion';
 /**
  * The Search component props.
  */
-interface iSearch {
+type SearchProps = {
 	placeholder: string;
 	postType: string;
 	handleOnSelect: ( arg0: any ) => void;
@@ -27,7 +27,12 @@ const MIN_VERSION_DEBOUNCE = '6.5.5';
 /**
  * The Search component.
  */
-const Search = ( { placeholder, postType, handleOnSelect, autoload }: iSearch ) => {
+const Search = ( { 
+	placeholder, 
+	postType, 
+	handleOnSelect, 
+	autoload 
+}: SearchProps ) => {
 	// The search value state.
 	const [ searchValue, setSearchValue ] = useState( '' );
 
