@@ -45,9 +45,8 @@ const SearchHandler = ( { postType, searchValue, render, autoload = false }: iSe
 	// The query object is used to fetch the records from the API.
 	const query = useMemo( () => {
 		if ( searchValue ) {
-			const stripTags = ((window as any).wp.sanitize.stripTags);
 			return {
-				search: stripTags(searchValue),
+				search: searchValue,
 				_embed: true,
 				per_page: POSTS_PER_PAGE,
 				page,
