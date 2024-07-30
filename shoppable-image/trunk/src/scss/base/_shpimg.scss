@@ -12,6 +12,11 @@
 
 	z-index: 10;
 
+	img {
+		max-width: 100%;
+  	height: auto;
+	}
+
 	//* <a> tag wrapping .shpimg__aspect wrapping img
 	//* Links to image attachment page on pro version.
 	.shpimg__image {
@@ -260,6 +265,12 @@
 							}
 							.reset_variations {
 								font-size: 0.875em;
+							}
+							.woocommerce-variation-description {
+								visibility: hidden;
+								overflow: hidden;
+								height: 0px;
+								width: 0px;
 							}
 							.woocommerce-variation-add-to-cart {
 								display: grid;

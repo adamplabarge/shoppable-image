@@ -597,7 +597,7 @@ class ShoppableImage {
 	 * @since 1.0.0
 	 *
 	 * @param array $actions    Actions from plugins activation card.
-	 * @return array                    Merged all actions.
+	 * @return array            Merged all actions.
 	 */
 	public function settings_link( $actions ) : array {
 		$label = esc_html__( 'Settings', 'wpplugz-shoppable-image' );
