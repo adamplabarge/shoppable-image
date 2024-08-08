@@ -332,7 +332,7 @@ const Editor = ( props: EditorProps ) => {
 	return (
 		<Placeholder
 			{ ...blockProps }
-			label={ __( 'Shoppable Image', 'wpplugz-shoppable-image' ) }
+			label={ __( 'Shoppable Image - Editor', 'wpplugz-shoppable-image' ) }
 			icon={<ShoppableImage style={{width: 20, height: 20}} />}
 		>
 			<>
@@ -389,12 +389,12 @@ const Editor = ( props: EditorProps ) => {
 										}
 									>
 										{ isAddingDot
-											? __( 'Cancel', 'wpplugz-shoppable-image' )
+											? __( 'Cancel Adding Dot', 'wpplugz-shoppable-image' )
 											: __( 'Add Dot', 'wpplugz-shoppable-image' ) }
 									</Button>
 								</div>
 							</FlexItem>
-							<FlexItem style={ { width: '100%' } }>
+							<FlexItem style={ { width: '80%' } }>
 								<div>
 									{ isAddingDot && (
 										<>
