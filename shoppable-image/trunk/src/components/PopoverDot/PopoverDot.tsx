@@ -6,14 +6,14 @@
 import { useState } from '@wordpress/element';
 import { Popover } from '@wordpress/components';
 import PopoverCard from 'components/PopoverCard';
-import { iDot, iDotStyle } from 'common/types';
+import { Dot, DotStyle } from 'common/types';
 import { useEntityProp } from '@wordpress/core-data';
 
-interface iPopoverDot {
-	id: iDot[ 'id' ];
-	x: iDot[ 'x' ];
-	y: iDot[ 'y' ];
-	product_id: iDot[ 'product_id' ]; // eslint-disable-line camelcase
+type PopoverDotProps = {
+	id: Dot[ 'id' ];
+	x: Dot[ 'x' ];
+	y: Dot[ 'y' ];
+	product_id: Dot[ 'product_id' ]; // eslint-disable-line camelcase
 	onRemove: () => void;
 	onChange: () => void;
 	editable: boolean;
@@ -34,7 +34,7 @@ const PopoverDot = ( {
 	editable = false,
 	showNoProductDataMessage = false,
 	postType,
-}: iPopoverDot ) => {
+}: PopoverDotProps ) => {
 
 	// Get the global dot settings.
 	const [ dotType ] = useEntityProp(
@@ -65,7 +65,7 @@ const PopoverDot = ( {
 	);
 
 	// Set the dot style.
-	const dotStyle: iDotStyle = {
+	const dotStyle: DotStyle = {
 		type: dotType,
 		icon: dotIcon,
 		color: dotColor,

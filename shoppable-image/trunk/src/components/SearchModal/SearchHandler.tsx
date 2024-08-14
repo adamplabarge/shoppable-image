@@ -9,7 +9,7 @@ import { POSTS_PER_PAGE } from 'common/constants';
 /**
  * The SearchHandler component props.
  */
-interface iSearchHandler {
+type SearchHandlerProps = {
 	postType: string;
 	searchValue: string;
 	render: ( arg0: any ) => any;
@@ -19,7 +19,12 @@ interface iSearchHandler {
 /**
  * The SearchHandler component.
  */
-const SearchHandler = ( { postType, searchValue, render, autoload = false }: iSearchHandler ) => {
+const SearchHandler = ( { 
+	postType, 
+	searchValue, 
+	render, 
+	autoload = false 
+}: SearchHandlerProps ) => {
 	// The observer target is used to trigger the search when the observer target is in view.
 	const observerTarget = useRef( null );
 

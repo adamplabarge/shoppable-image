@@ -1,5 +1,10 @@
 import { useEffect, useState } from 'react';
 
+/**
+ * This hook returns the version of a script element by its id.
+ * @param scriptId 
+ * @returns string | null
+ */
 export const useScriptVersion = (scriptId: string): string | null => {
   const [scriptVersion, setScriptVersion] = useState<string | null>(null);
 

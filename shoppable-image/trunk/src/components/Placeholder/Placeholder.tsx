@@ -1,6 +1,6 @@
 import { forwardRef, ReactNode } from 'react';
 
-interface iPlaceholderProps {
+type PlaceholderProps = {
 	children: ReactNode;
 	label?: string;
 	icon?: ReactNode;
@@ -13,7 +13,7 @@ interface iPlaceholderProps {
  * 
  * @since 1.0.4
  */
-export const Placeholder = forwardRef< HTMLDivElement, iPlaceholderProps >(
+export const Placeholder = forwardRef< HTMLDivElement, PlaceholderProps >(
 	( { children, label, icon, instructions, ...rest }, ref ) => {
 		return (
 			<div ref={ ref } { ...rest }>

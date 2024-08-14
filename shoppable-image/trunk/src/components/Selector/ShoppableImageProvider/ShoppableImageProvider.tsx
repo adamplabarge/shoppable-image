@@ -1,16 +1,16 @@
-import { createContext } from 'react';
+import { createContext, ReactNode } from 'react';
 import { useEntityRecords } from '@wordpress/core-data';
 import { getPostMedia, parseFor } from 'common/utils';
 import { SHOPPABLE_IMAGE_POST_TYPE } from 'common/constants';
-import { iPostTypeMedia, iDot } from 'common/types';
+import { PostTypeMedia, Dot } from 'common/types';
 export interface iShoppableImageProvider {
-	media: iPostTypeMedia | null;
-	dots: iDot[];
+	media: PostTypeMedia | null;
+	dots: Dot[];
 	hasResolved: boolean;
 	postNotFound: boolean;
 }
 
-export type iUseEntityRecords = iPostTypeMedia;
+export type iUseEntityRecords = PostTypeMedia;
 
 /** */
 const ShoppableImageContext = createContext< iShoppableImageProvider >( {
@@ -27,7 +27,7 @@ const ShoppableImageContext = createContext< iShoppableImageProvider >( {
  * @param root0.children
  */
 // eslint-disable-next-line camelcase
-const ShoppableImageProvider = ( { shoppable_image_post_id, children } ) => {
+const ShoppableImageProvider = ( { shoppable_image_post_id, children }: { shoppable_image_post_id: number, children: ReactNode} ) => {
 	const { hasResolved, records } = useEntityRecords< iUseEntityRecords >(
 		'postType',
 		SHOPPABLE_IMAGE_POST_TYPE,
@@ -40,12 +40,13 @@ const ShoppableImageProvider = ( { shoppable_image_post_id, children } ) => {
 	const post =
 		Array.isArray( records ) && records.length ? records[ 0 ] : null;
 	const media = post ? getPostMedia( post ) : null;
-	const dots = post ? parseFor( post?.content?.raw, 'dots' ) : null;
+	const dots = post ? (parseFor( post?.content?.raw, 'dots' ) as Dot[]) : [] as Dot[];
+
 
 	const postNotFound =
 		Array.isArray( records ) &&
 		records.length === 0 &&
-		shoppable_image_post_id; // eslint-disable-line camelcase
+		Boolean(shoppable_image_post_id); // eslint-disable-line camelcase
 
 	return (
 		<ShoppableImageContext.Provider

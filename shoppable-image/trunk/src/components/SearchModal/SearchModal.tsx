@@ -7,15 +7,15 @@
 import React from 'react';
 import { __ } from '@wordpress/i18n';
 import { Button, Modal, Flex, FlexItem } from '@wordpress/components';
-import { iPost } from 'common/types';
+import { Post } from 'common/types';
 import Search from './Search';
 
 /**
  * The SearchModal component props.
  */
-interface iSearchModal {
+type SearchModalProps = {
 	isOpen: boolean;
-	onSelect: ( arg0: iPost ) => void;
+	onSelect: ( arg0: Post ) => void;
 	onClose: ( arg0: boolean ) => void;
 	onCancel: () => void;
 	postType: string;
@@ -36,7 +36,7 @@ const SearchModal = React.memo( function SearchModal( {
 	title,
 	placeholder,
 	autoload
-}: iSearchModal ) {
+}: SearchModalProps ) {
 	/**
 	 * Handle the close modal event.
 	 *
@@ -52,7 +52,7 @@ const SearchModal = React.memo( function SearchModal( {
 	 * @param post The selected post.
 	 * @returns void
 	 */
-	const handleOnSelect = ( post: iPost ) => {
+	const handleOnSelect = ( post: Post ) => {
 		handleCloseModal();
 		onSelect( post );
 	};

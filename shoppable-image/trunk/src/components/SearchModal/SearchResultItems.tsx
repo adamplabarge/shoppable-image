@@ -6,14 +6,14 @@
 import { FlexItem } from '@wordpress/components';
 import Card from 'components/Card';
 import { getPostMediaId, getRawTitle } from 'common/utils';
-import { iPost } from 'common/types';
+import { Post } from 'common/types';
 
 /**
  * The SearchResultItems component props.
  */
-interface iSearchResultItems {
-	records: iPost[];
-	handleOnSelect: ( arg0: iPost ) => void;
+type SearchResultItemsProps = {
+	records: Post[];
+	handleOnSelect: ( arg0: Post ) => void;
 }
 
 /**
@@ -22,9 +22,9 @@ interface iSearchResultItems {
 const SearchResultItems = ( {
 	records,
 	handleOnSelect,
-}: iSearchResultItems ) => (
+}: SearchResultItemsProps ) => (
 	<>
-		{ records.map( ( record: iPost ) => (
+		{ records.map( ( record: Post ) => (
 			<FlexItem key={ record?.id } style={ { minHeight: '100%' } }>
 				<Card
 					mediaId={ getPostMediaId( record ) || 0 }

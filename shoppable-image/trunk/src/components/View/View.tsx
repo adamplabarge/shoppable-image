@@ -5,14 +5,14 @@
  */
 import React from 'react';
 import PopoverDot from 'components/PopoverDot';
-import { iDot, iPostTypeMedia } from 'common/types';
+import { Dot, PostTypeMedia } from 'common/types';
 
-interface iViewProps {
-	media: iPostTypeMedia | null;
-	dots: iDot[];
+interface ViewProps {
+	media: PostTypeMedia | null;
+	dots: Dot[];
 	onClick?: React.MouseEventHandler< HTMLImageElement >;
 	onRemove?: ( id: number ) => void;
-	onChange?: ( dot: iDot ) => void;
+	onChange?: ( dot: Dot ) => void;
 	editable?: boolean;
 	hidePopovers?: boolean;
 	postType: string;
@@ -21,7 +21,7 @@ interface iViewProps {
 /**
  * The View component.
  */
-const View = React.forwardRef< HTMLImageElement, iViewProps >(
+const View = React.forwardRef< HTMLImageElement, ViewProps >(
 	(
 		{
 			media = {
@@ -50,7 +50,7 @@ const View = React.forwardRef< HTMLImageElement, iViewProps >(
 				width: 1,
 			},
 			alt_text = '', // eslint-disable-line camelcase
-		} = media as iPostTypeMedia;
+		} = media as PostTypeMedia;
 
 		// Get the height and width from the media details.
 		const { height, width } = media_details; // eslint-disable-line camelcase
@@ -77,7 +77,7 @@ const View = React.forwardRef< HTMLImageElement, iViewProps >(
 		/**
 		 * Handle the on change event.
 		 */
-		const handleOnChange = ( dot: iDot ) => {
+		const handleOnChange = ( dot: Dot ) => {
 			if ( onChange instanceof Function ) onChange( dot );
 		};
 

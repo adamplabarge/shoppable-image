@@ -2,12 +2,12 @@ import { useState } from 'react';
 import { __ } from '@wordpress/i18n';
 
 // CopyToClipboard component props
-interface ICopyToClipboardProps {
+type CopyToClipboardProps = {
   text: string;
 }
 
 // CopyToClipboard component
-const CopyToClipboard = ({ text }: ICopyToClipboardProps) => {
+const CopyToClipboard = ({ text }: CopyToClipboardProps) => {
   // State to manage copied state
   const [copied, setCopied] = useState(false);
 

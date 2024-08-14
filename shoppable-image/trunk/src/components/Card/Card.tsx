@@ -13,10 +13,10 @@ import {
 	FlexItem,
 } from '@wordpress/components';
 import Media from 'components/Card/Media';
-import { iPostTypeMedia } from 'common/types';
+import { PostTypeMedia } from 'common/types';
 
-interface iCardProps {
-	mediaId: iPostTypeMedia[ 'id' ];
+type CardProps = {
+	mediaId: PostTypeMedia[ 'id' ];
 	title: string | null;
 	onRemove?: () => void;
 	onChange?: () => void;
@@ -36,7 +36,7 @@ const Card = ( {
 	onSelect,
 	editable = false,
 	showNoProductDataMessage = false,
-}: iCardProps ) => {
+}: CardProps ) => {
 	// Show the edit controls if the card is editable and the onRemove and onChange functions are defined.
 	const showEditControls =
 		editable &&
