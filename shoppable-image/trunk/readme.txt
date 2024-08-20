@@ -1,9 +1,9 @@
-=== Shoppable Image ===
+=== Shoppable Images ===
 Contributors:      WP-Plugz, LLC
 Donate link:       
 Tags:              lookbook, ecommerce, shop, shopping cart, sell online, storefront, woo, woo commerce, e-commerce, store, shoppable image
 Requires at least: 6.4.1
-Tested up to:      6.6
+Tested up to: 6.6
 Requires PHP:      7.4
 Stable tag:        1.0.0
 License:           GPL 3.0 or later
