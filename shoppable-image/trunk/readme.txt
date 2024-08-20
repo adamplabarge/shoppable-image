@@ -5,7 +5,7 @@ Tags:              lookbook, ecommerce, shop, shopping cart, sell online, storef
 Requires at least: 6.4.1
 Tested up to:      6.6
 Requires PHP:      7.4
-Stable tag:        1.0.6
+Stable tag:        1.0.0
 License:           GPL 3.0 or later
 License URI:       https://www.gnu.org/licenses/gpl-3.0.html
 
