@@ -9,9 +9,9 @@ Stable tag:        1.0.0
 License:           GPL 3.0 or later
 License URI:       https://www.gnu.org/licenses/gpl-3.0.html
 
-Introducing the Shoppable Lookbook plugin for WooCommerce! Turn stunning product visuals into interactive experiences that drive sales.
-
 == Description ==
+
+Introducing the Shoppable Images plugin for WooCommerce! Turn stunning product visuals into interactive experiences that drive sales.
 
 **What it does:**
 
