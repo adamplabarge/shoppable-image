@@ -1,7 +1,7 @@
-=== Shoppable Images ===
-Contributors:      WP-Plugz, LLC
+=== WooCommerce Shoppable Images by WP-Plugz -  Increase Engagement and Conversions ===
+Contributors:      wpplugz
 Donate link:       
-Tags:              lookbook, ecommerce, shop, shopping cart, sell online, storefront, woo, woo commerce, e-commerce, store, shoppable image
+Tags:              Shoppable image, Lookbook, Image hotspots, Woocommerce, Ecommerce
 Requires at least: 6.4.1
 Tested up to: 6.6
 Requires PHP:      7.4
@@ -39,6 +39,10 @@ Introducing the Shoppable Lookbook plugin for WooCommerce! Turn stunning product
 - Or embed the shoppable image **shortcode** anywhere on your WooCommerce website.
 - Watch your sales soar!
 
+**Documentation**
+Visit the [plugin documentation](https://www.shoppableimageswc.com/documentation/) for more information.
+Visit the [homepage](https://www.shoppableimageswc.com).
+
 == Installation ==
 
 = Minimum Requirements =
@@ -65,6 +69,12 @@ Automatic updates should work smoothly, but we still recommend you back up your 
 
 == Changelog ==
 
+= 1.0.0 =
+* Initial release.
+
 == Upgrade Notice ==
+
+= 1.0.0 =
+Initial release of WooCommerce Shoppable Images by WP-Plugz.
 
 == Screenshots ==

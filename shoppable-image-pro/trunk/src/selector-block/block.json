@@ -1,0 +1,16 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 2,
+	"name": "wpplugz/selector-block",
+	"version": "1.0.0",
+	"title": "Shoppable Image",
+	"category": "widgets",
+	"description": "The Shoppable Image block allows you to add a shoppable image to your post or page.",
+	"supports": {
+		"html": false
+	},
+	"textdomain": "shoppable-image",
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css"
+}

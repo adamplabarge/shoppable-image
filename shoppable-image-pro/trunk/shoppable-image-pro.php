@@ -1,43 +1,94 @@
 <?php
 /**
  * Plugin Name:       WPPlugz Shoppable Image Pro
- * Description:
- * Requires at least: 6.1
- * Requires PHP:      7.0
+ * Description:			  Add Shoppable Images to your WooCommerce store.
+ * Requires at least: 6.4.1
+ * Requires PHP:      7.4
  * Version:           1.0.0
  * Author:            WP-Plugz, LLC
- * License:           GPLv2 or later
- * License URI:
- * Text Domain:       wpplugz
+ * Author URI:        https://www.shoppableimageswc.com/
+ * License:           GPL-3.0-or-later
+ * License URI:			  https://www.gnu.org/licenses/gpl-3.0.html
+ * Text Domain:       wpplugz-shoppable-image-pro
+ * Requires Plugins:  woocommerce
  *
  * @package           wpplugz-shoppable-image-pro
  */
 
-defined( 'ABSPATH' ) || exit;
+ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
+/**
+ * Deactivate self with a message.
+ * 
+ * @since 1.0.0
+ * @param string $message
+ * @return void
+ */
+function wpplugz_deactivate_self( $message = '') {
+	deactivate_plugins( plugin_basename( __FILE__ ) );
+	if ( $message ) {
+		$button = '<a href="' . esc_attr( network_admin_url( 'plugins.php' ) ) . '" rel="nofollow ugc">Return to Plugins</a>';
+		$message .= '<br />' . $button;
+		wp_die( $message );
+	}
+}
+
+/**
+ * Check if WooCommerce is active and Shoppable Image Pro is not active.
+ * If WooCommerce is not active, deactivate the plugin.
+ * If Shoppable Image Pro is active, deactivate the plugin.
+ * 
+ * @since 1.0.0
+ * @return void
+ */
+function wpplugz_check_plugin_dependency() {
+	// Check if WooCommerce is active.
+	$isProActive = is_plugin_active( 'wpplugz-shoppable-image-pro-pro/shoppable-image.php' );
+
+	// Check if Shoppable Image Pro is active.
+	$isWooCommerceActive = is_plugin_active( 'woocommerce/woocommerce.php' );
+
+	// Deactivate the plugin if WooCommerce is not active.
+  if ( ! $isWooCommerceActive ) {
+		// Deactivate this the plugin.
+		wpplugz_deactivate_self('Shoppable Image requires WooCommerice Plugin to be active, and has therefore been deactivated!' );    
+  }
+
+	// Deactivate the plugin if Shoppable Image Pro is active.
+	if ( $isProActive ) {
+		// Deactivate this the plugin.
+		wpplugz_deactivate_self( 'Shoppable Image is not compatable with Shoppable Image Pro, and has therefore been deactivated!' );
+  }
+}
+add_action( 'admin_init', 'wpplugz_check_plugin_dependency' );
+
+
+// Include the plugin file for access to is_plugin_active() function.
 if ( ! function_exists( 'is_plugin_active' ) ) {
 	require_once( ABSPATH . '/wp-admin/includes/plugin.php' );
 }
 
-// if ( ! defined( 'WPPLUGZ_PLUGIN_FILE' ) ) {
-// 	define( 'WPPLUGZ_PLUGIN_FILE', __FILE__ );
-// }
+// Define WPPLUGZ_PLUGIN_FILE.
+if ( ! defined( 'WPPLUGZ_PLUGIN_FILE' ) ) {
+	define( 'WPPLUGZ_PLUGIN_FILE', __FILE__ );
+}
 
-// if ( ! class_exists( 'ShoppableImage', false ) ) {
-// 	include_once dirname( WPPLUGZ_PLUGIN_FILE ) . '/class-shoppableimage.php';
-// }
+// Include the main Shoppable Image class.
+if ( ! class_exists( 'ShoppableImage', false ) ) {
+	include_once dirname( WPPLUGZ_PLUGIN_FILE ) . '/class-shoppableimage.php';
+}
 
 /**
- * Creates the main instance of WPPlugz Shoppable-Image.
+ * Initialize the Shoppable Image plugin.
  */
-function wpplugz_shoppable_image_pro_activate() {
-	$isFreeActive = is_plugin_active( 'shoppable-image' );
-	
-	if (!$isFreeActive) {
-		error_log('wpplugz_shoppable_image_pro_activate');
-		// ShoppableImage::instance()->init();
-	}
-	
+function wpplugz_shoppable_image_activate() {
+	// Check if WooCommerce is active.
+	$isProActive = is_plugin_active( 'shoppable-image-pro/shoppable-image.php' );
+	// Check if Shoppable Image Pro is active.
+	$isWooCommerceActive = is_plugin_active( 'woocommerce/woocommerce.php' );
 
+	// Initialize the plugin if WooCommerce is active and Shoppable Image Pro is not active.
+	if (!$isProActive && $isWooCommerceActive)
+		ShoppableImage::instance()->init();
 }
-add_action( 'plugins_loaded', 'wpplugz_shoppable_image_pro_activate' );
+add_action( 'plugins_loaded', 'wpplugz_shoppable_image_activate' );

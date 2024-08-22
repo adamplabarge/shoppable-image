@@ -1,0 +1,10 @@
+{
+	"compilerOptions": {
+		"baseUrl": "src",
+		"paths": {
+			"@component/*": [ "src/components/*" ]
+		}
+	},
+	"include": [ "src" ],
+	"exclude": [ "build", "build-module", "node_modules" ]
+}

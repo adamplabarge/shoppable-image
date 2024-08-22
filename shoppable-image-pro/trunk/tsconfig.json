@@ -1,23 +1,22 @@
 {
-  "compilerOptions": {
-    "outDir": "./build/",
-    "jsx": "react-jsx",
-    "module": "ESNext",
-    "target": "ES2016",
-    "strict": true,
-    "allowSyntheticDefaultImports": true,
-    "moduleResolution": "node",
-    "noImplicitAny": false,
-    "strictNullChecks": true,
-    "lib": [
-      "dom",
-      "ES2015"
-    ],
-    "esModuleInterop": true,
-    "baseUrl": "src/",
-    "declaration": true,
-    "declarationMap": true,
-    "sourceMap": true
-  },
-  "include": ["src/**/*"]
+	"compilerOptions": {
+		"outDir": "./build/",
+		"jsx": "react-jsx",
+		"module": "ESNext",
+		"target": "ES2016",
+		"strict": true,
+		"allowSyntheticDefaultImports": true,
+		"moduleResolution": "node",
+		"noImplicitAny": false,
+		"strictNullChecks": true,
+		"lib": [ "dom", "dom.iterable", "ES2015" ],
+		"esModuleInterop": true,
+		"baseUrl": "src/",
+		"declaration": true,
+		"declarationMap": true,
+		"sourceMap": true,
+		"resolveJsonModule": true,
+	},
+	"include": [ "src/**/*" ],
+	"exclude": [ "node_modules", "build" ]
 }
