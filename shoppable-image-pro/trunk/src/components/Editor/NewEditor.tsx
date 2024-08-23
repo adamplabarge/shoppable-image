@@ -18,4 +18,17 @@ const Editor = (props: EditorProps) => {
   };
 
   // JSX structure remains the same.
+
+  {/* Conditional rendering of the InspectorControls for the selected dot */}
+  {selectedDot && (
+    <DotInspectorControls
+        dot={selectedDot}
+        onChangeDot={(updatedDot) => {
+            const updatedDots = dots.map(dot =>
+                dot.id === selectedDot.id ? updatedDot : dot
+            );
+            setAttributes({ dots: updatedDots });
+        }}
+    />
+)}
 };
