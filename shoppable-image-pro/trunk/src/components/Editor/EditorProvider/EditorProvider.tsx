@@ -11,7 +11,7 @@ import { getPostMedia } from 'common/utils';
 import { select } from '@wordpress/data';
 import { Post, PostTypeMedia } from 'common/types';
 
-export interface iEditorContentProvider {
+export type EditorContentProviderProps = {
 	currentMedia: PostTypeMedia | null;
 	hasResolved: boolean;
 	setCurrentMedia: ( arg0: PostTypeMedia | null ) => void;
@@ -22,7 +22,7 @@ export type UseEntityRecords = Partial< Post >;
 /**
  * The EditorContext. 
  */
-const EditorContext = createContext< iEditorContentProvider >( {
+const EditorContext = createContext< EditorContentProviderProps >( {
 	currentMedia: null,
 	hasResolved: false,
 	setCurrentMedia: () => {

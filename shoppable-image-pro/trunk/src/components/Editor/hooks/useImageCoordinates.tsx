@@ -1,4 +1,4 @@
-function useImageCoordinates(imgRef) {
+export function useImageCoordinates(imgRef) {
   const getClickXY = (e) => {
       const { current } = imgRef;
       if (!current) return [0, 0];

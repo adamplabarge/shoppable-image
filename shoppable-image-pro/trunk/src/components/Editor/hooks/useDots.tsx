@@ -1,4 +1,4 @@
-function useDots(dots, setAttributes) {
+export function useDots(dots, setAttributes) {
   const createDotIndex = () => {
       if (!dots.length) return 1;
       return Math.max(...dots.map(({ id }) => id)) + 1;

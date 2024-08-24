@@ -1,7 +1,7 @@
 import { InspectorControls } from '@wordpress/block-editor';
-import { PanelBody, SelectControl, ColorPicker } from '@wordpress/components';
+import { PanelBody, SelectControl, ColorPicker, __experimentalText as Text, } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
-import { Dot } from './types'; // Adjust the path accordingly
+import { Dot } from 'common/types';
 
 type InspectorProps = {
 	dot: Dot;
@@ -9,18 +9,18 @@ type InspectorProps = {
 };
 
 const dotShapes = [
-	{ label: __('Circle', 'your-text-domain'), value: 'circle' },
-	{ label: __('Square', 'your-text-domain'), value: 'square' },
+	{ label: __('Circle', 'wpplugz-shoppable-image-pro'), value: 'circle' },
+	{ label: __('Square', 'wpplugz-shoppable-image-pro'), value: 'square' },
 	// Add more shapes as needed
 ];
 
 const iconShapes = [
-	{ label: __('Plus', 'your-text-domain'), value: 'plus' },
-	{ label: __('Arrow', 'your-text-domain'), value: 'arrow' },
+	{ label: __('Plus', 'wpplugz-shoppable-image-pro'), value: 'plus' },
+	{ label: __('Arrow', 'wpplugz-shoppable-image-pro'), value: 'arrow' },
 	// Add more shapes as needed
 ];
 
-const DotInspectorControls = ({ dot, onChangeDot }: InspectorProps) => {
+export const DotInspectorControls = ({ dot, onChangeDot }: InspectorProps) => {
 	const { dotColor, iconColor, dotShape, iconShape } = dot;
 
 	const updateDotAttribute = (attribute: Partial<Dot>) => {
@@ -29,27 +29,40 @@ const DotInspectorControls = ({ dot, onChangeDot }: InspectorProps) => {
 
 	return (
 		<InspectorControls>
-			<PanelBody title={__('Dot Settings', 'your-text-domain')} initialOpen={true}>
+			<PanelBody title={__('Dot Settings', 'wpplugz-shoppable-image-pro')} initialOpen={true}>
+				<Text as="label" htmlFor="dot-color">
+					{__('Dot Color', 'wpplugz-shoppable-image-pro')}
+				</Text>
 				<ColorPicker
+					id="dot-color"
 					color={dotColor}
-					onChangeComplete={(value) => updateDotAttribute({ dotColor: value.hex })}
-					label={__('Dot Color', 'your-text-domain')}
+					onChangeComplete={(value) => updateDotAttribute({ dotColor: value })}
 					disableAlpha
 				/>
+				<Text as="label" htmlFor="icon-color">
+					{__('Icon Color', 'wpplugz-shoppable-image-pro')}
+				</Text>
 				<ColorPicker
+					id="icon-color"
 					color={iconColor}
-					onChangeComplete={(value) => updateDotAttribute({ iconColor: value.hex })}
-					label={__('Icon Color', 'your-text-domain')}
+					onChangeComplete={(value) => updateDotAttribute({ iconColor: value })}
 					disableAlpha
 				/>
+				<Text as="label" htmlFor="dot-shape">
+				{__('Dot Shape', 'wpplugz-shoppable-image-pro')}
+				</Text>
 				<SelectControl
-					label={__('Dot Shape', 'your-text-domain')}
+					id="dot-shape"
 					value={dotShape}
 					options={dotShapes}
 					onChange={(value) => updateDotAttribute({ dotShape: value })}
 				/>
+				<Text as="label" htmlFor="icon-shape">
+					{__('Icon Shape', 'wpplugz-shoppable-image-pro')}
+				</Text>
 				<SelectControl
-					label={__('Icon Shape', 'your-text-domain')}
+					id="icon-shape"
+					label={__('Icon Shape', 'wpplugz-shoppable-image-pro')}
 					value={iconShape}
 					options={iconShapes}
 					onChange={(value) => updateDotAttribute({ iconShape: value })}
