@@ -5,13 +5,13 @@
   "author": "WP Plugz, LLC",
   "license": "GPL-3.0-or-later",
   "scripts": {
-    "build": "wp-scripts build",
+    "build": "wp-scripts build --webpack-copy-php",
     "format": "wp-scripts format",
     "lint:css": "wp-scripts lint-style",
     "lint:js": "wp-scripts lint-js",
     "packages-update": "wp-scripts packages-update",
     "plugin-zip": "wp-scripts plugin-zip",
-    "start": "wp-scripts start --webpack-src-dir=src",
+    "start": "wp-scripts start --webpack-src-dir=src --webpack-copy-php",
     "version": "node update-version.mjs"
   },
   "devDependencies": {
@@ -23,7 +23,6 @@
     "@wordpress/eslint-plugin": "^20.3.0",
     "@wordpress/prettier-config": "^4.6.0",
     "@wordpress/scripts": "^28.6.0",
-    "eslint-plugin-no-complex-evaluation-in-jsx": "1.0.0-7",
     "eslint-plugin-prettier": "5.2.1",
     "replace-in-file": "^8.1.0",
     "ts-loader": "^9.5.1",
@@ -32,7 +31,7 @@
   "dependencies": {
     "@wordpress/components": "^28.6.0",
     "@wordpress/core-data": "^7.6.0",
-    "react": "^18.2.0"
+    "react": "^18.3.1"
   },
   "files": [
     "src",

@@ -1,11 +1,10 @@
 const path = require( 'path' );
 const defaults = require( '@wordpress/scripts/config/webpack.config' );
-const { getWebpackEntryPoints } = require( '@wordpress/scripts/utils/config' );
 
 module.exports = {
 	...defaults,
 	entry: {
-		...getWebpackEntryPoints(),
+		...defaults.entry(),
 		admin: './src/admin/index.js',
 	},
 	output: {
