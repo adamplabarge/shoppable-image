@@ -1,27 +1,21 @@
-import { useContext, useRef } from 'react'
+import { useContext, useRef } from 'react';
 import {
 	useBlockProps,
 	MediaUpload,
 	MediaUploadCheck,
 } from '@wordpress/block-editor';
 import { __ } from '@wordpress/i18n';
+import { Button, Spinner, Flex, FlexItem, Notice } from '@wordpress/components';
+import { ALLOWED_MEDIA_TYPES, WOO_COMMERCE_POST_TYPE } from 'common/constants';
 import {
-	Button,
-	Spinner,
-	Flex,
-	FlexItem,
-	Notice,
-} from '@wordpress/components';
-import {
-	ALLOWED_MEDIA_TYPES,
-	WOO_COMMERCE_POST_TYPE,
-} from 'common/constants';
-import { EditorContext, EditorContentProviderProps } from './EditorProvider/EditorProvider'
-import { useDots } from './hooks/useDots'
-import { useImageCoordinates } from './hooks/useImageCoordinates'
-import { useMedia } from './hooks/useMedia'
-import { useEditorState } from './hooks/useEditorState'
-import { Dot, Block } from 'common/types';
+	EditorContext,
+	EditorContentProviderProps,
+} from './EditorProvider/EditorProvider';
+import { useDots } from './hooks/useDots';
+import { useImageCoordinates } from './hooks/useImageCoordinates';
+import { useMedia } from './hooks/useMedia';
+import { useEditorState } from './hooks/useEditorState';
+import { Dot, Block, FeaturedMedia } from 'common/types';
 import SearchModal from '../SearchModal';
 import View from '../View';
 import CopyToClipboard from 'components/CopyToClipboard';
@@ -33,71 +27,140 @@ type EditorProps = Block & {
 	attributes: {
 		dots: Dot[];
 	};
-	setattributes: ( arg0: {
-		dots: Dot[];
-	} ) => void;
+	setattributes: ( arg0: { dots: Dot[] } ) => void;
 	context: {
 		postId: number;
 	};
-}
+};
 
 export const Editor = ( props: EditorProps ) => {
 	const {
 		attributes: { dots },
 		setAttributes,
 		context: { postId },
-	} = props
+	} = props;
 
-	// Create a reference to the image element.
-	const imgRef = useRef< HTMLImageElement >( null )
+	const imgRef = useRef< HTMLImageElement >( null );
 
-	// Get the editor context.
-	const { hasResolved, currentMedia, setCurrentMedia } =
-		useContext< EditorContentProviderProps >( EditorContext )
+	const { 
+		hasResolved,
+		currentMedia,
+		setCurrentMedia
+	} = useContext< EditorContentProviderProps >( EditorContext );
 
-	const { createNewDot, setDotAttribute, removeDot } = useDots(
+	const { 
+		createNewDot,
+		setDotAttribute, 
+		removeDot
+	} = useDots(
 		dots,
 		setAttributes
-	)
-	const { getClickXY } = useImageCoordinates( imgRef )
-	const { handleOnSelectMedia } = useMedia( setCurrentMedia )
-	const { isAddingDot, showSearch, toggleAddDot, closeSearch, openSearch } =
-		useEditorState()
+	);
 
+	const { 
+		captureClickXY,
+		resetClickXY,
+		clickXY
+	} = useImageCoordinates( imgRef );
 
-	const handleAddNewDot = ( e ) => {
-		e.preventDefault()
-		const [ x, y ] = getClickXY( e )
-		openSearch()
-	}
+	const { handleOnSelectMedia } = useMedia( setCurrentMedia );
 
-	const blockProps = useBlockProps({
-		className: 'components-placeholder block-editor-block-list__block wp-block wp-block-wpplugz-editor-block is-large',
-	});
+	const { 
+		isAddingDot,
+		showSearch,
+		isEditingDot,
+		editingDotId,
+		toggleAddDot,
+		toggleSearch,
+		toggleIsEditingDot,
+		setEditingDotId
+	} = useEditorState();
+
+	const handleAddNewDot = ( e: React.MouseEvent< HTMLImageElement > ) => {
+		e.preventDefault();
+		captureClickXY( e );
+		toggleSearch();
+	};
+
+	const blockProps = useBlockProps( {
+		className:
+			'components-placeholder block-editor-block-list__block wp-block wp-block-wpplugz-editor-block is-large',
+	} );
 
 	const showLoader = ! hasResolved && ! currentMedia;
 	const showMediaUpload = ! currentMedia && hasResolved;
 	const showCurrentMedia = currentMedia && hasResolved;
 
-  const handleAddDot = () => {}
-  const handleCancelAddDot = () => {}
-  const handleOnRemove = () => {}
-  const handleOnChange = () => {}
-  const handleOnSearchSelect = () => {}
-  const handleOnSearchClose = () => {}
-  const selectedDot = { id: 1, product_id: 1, x: 1, y: 1, dotColor: 'red', iconColor: 'blue', dotShape: 'circle', iconShape: 'plus' }
+	const handleAddDot = () => {
+		toggleAddDot();
+	};
+
+	const handleCancelAddDot = () => {
+		toggleAddDot();
+		resetClickXY();
+	};
+
+	const handleEditingDot = ( id: Dot['id'] ) => {
+		const updatedDots = dots.map( ( dot: Dot ) =>
+			dot.id === editingDotId ? { ...dot, product_id: id } : dot
+		);
+		setDotAttribute( updatedDots );
+		toggleIsEditingDot();
+		setEditingDotId( null );
+	}
+
+	const handleCreateNewDot = ( id: Dot['id'] ) => {
+		const dot = createNewDot( clickXY, id );
+		setDotAttribute( [ ...dots, dot ] );
+		resetClickXY();
+		toggleSearch();
+		toggleAddDot();;
+	}
+
+	const handleOnSearchSelect = ( { id }: FeaturedMedia ) => {
+		if (isEditingDot) {
+			handleEditingDot( id );
+		} else {
+			handleCreateNewDot( id );
+		}
+	};
+
+	const handleOnSearchClose = () => {
+		resetClickXY();
+		toggleSearch();
+	};
+
+	const handleOnRemove = ( id: Dot['id'] ) => {
+		removeDot( id );
+	};
+
+	const handleOnChange = ( dot: Dot ) => {
+		toggleIsEditingDot();
+		setEditingDotId( dot.id );
+		toggleSearch();
+	};
+
+	const selectedDot = {
+		id: 1,
+		product_id: 1,
+		x: 1,
+		y: 1,
+		dotColor: 'red',
+		iconColor: 'blue',
+		dotShape: 'circle',
+		iconShape: 'plus',
+	};
 
 	return (
 		<Placeholder
 			{ ...blockProps }
-			label={ __( 'Shoppable Image Pro - Editor', 'wpplugz-shoppable-image-pro' ) }
-			icon={<ShoppableImage style={{width: 20, height: 20}} />}
+			label={ __(
+				'Shoppable Image Pro - Editor',
+				'wpplugz-shoppable-image-pro'
+			) }
+			icon={ <ShoppableImage style={ { width: 20, height: 20 } } /> }
 		>
-			<>
-				{ showLoader && (
-					<Spinner />
-				) }
-			</>
+			<>{ showLoader && <Spinner /> }</>
 
 			<>
 				{ showMediaUpload && (
@@ -147,8 +210,14 @@ export const Editor = ( props: EditorProps ) => {
 										}
 									>
 										{ isAddingDot
-											? __( 'Cancel Adding Dot', 'wpplugz-shoppable-image-pro' )
-											: __( 'Add Dot', 'wpplugz-shoppable-image-pro' ) }
+											? __(
+													'Cancel Adding Dot',
+													'wpplugz-shoppable-image-pro'
+											  )
+											: __(
+													'Add Dot',
+													'wpplugz-shoppable-image-pro'
+											  ) }
 									</Button>
 								</div>
 							</FlexItem>
@@ -213,8 +282,15 @@ export const Editor = ( props: EditorProps ) => {
 								</div>
 							</FlexItem>
 							<FlexItem>
-								<span>{ __('Shortcode: ', 'wpplugz-shoppable-image-pro') }</span>
-								<CopyToClipboard text={`[wpplugz-shoppable-image-pro id="${postId}"]`} />
+								<span>
+									{ __(
+										'Shortcode: ',
+										'wpplugz-shoppable-image-pro'
+									) }
+								</span>
+								<CopyToClipboard
+									text={ `[wpplugz-shoppable-image-pro id="${ postId }"]` }
+								/>
 							</FlexItem>
 						</Flex>
 					</>
@@ -225,26 +301,29 @@ export const Editor = ( props: EditorProps ) => {
 					isOpen={ showSearch }
 					onSelect={ handleOnSearchSelect }
 					onClose={ handleOnSearchClose }
-					onCancel={ handleCancelAddDot }
+					onCancel={ toggleSearch }
 					postType={ WOO_COMMERCE_POST_TYPE }
-					title={ __( 'Select Product', 'wpplugz-shoppable-image-pro' ) }
+					title={ __(
+						'Select Product',
+						'wpplugz-shoppable-image-pro'
+					) }
 					placeholder={ __(
 						'Start typeing to search for WooCommerce Product',
 						'wpplugz-shoppable-image-pro'
 					) }
 				/>
 			) }
-      { selectedDot && (
-        <DotInspectorControl
-          dot={ selectedDot }
-          onChangeDot={ ( updatedDot ) => {
-            const updatedDots = dots.map( ( dot ) =>
-              dot.id === selectedDot.id ? updatedDot : dot
-            )
-            setAttributes( { dots: updatedDots } )
-          } }
-        />
-      ) }
+			{ selectedDot && (
+				<DotInspectorControl
+					dot={ selectedDot }
+					onChangeDot={ ( updatedDot ) => {
+						const updatedDots = dots.map( ( dot ) =>
+							dot.id === selectedDot.id ? updatedDot : dot
+						);
+						setAttributes( { dots: updatedDots } );
+					} }
+				/>
+			) }
 		</Placeholder>
 	);
-}
+};

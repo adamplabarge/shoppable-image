@@ -31,11 +31,11 @@ type MediaDetails = {
 };
 
 /** */
-type WPPostId = number;
+export type WPPostId = number;
 
 /** */
 export type Post = {
-	id: number;
+	id: WPPostId;
 	_embedded?: object;
 	title: {
 		rendered?: string;
@@ -76,6 +76,8 @@ export type Dot = {
 	iconShape: string;
 }
 
+export type Dots = Dot[];
+
 /** */
 export type DotStyle = {
 	type: string;
@@ -89,3 +91,5 @@ export type Block = {
 	attributes: any; // eslint-disable-line @typescript-eslint/no-explicit-any
 	setAttributes: ( arg0: any ) => any; // eslint-disable-line @typescript-eslint/no-explicit-any
 }
+
+export type ClickXY = [ number, number ];

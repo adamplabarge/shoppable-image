@@ -1,4 +1,5 @@
 import { useDispatch } from '@wordpress/data';
+import { PostTypeMedia } from 'common/types';
 
 export function useMedia(setCurrentMedia) {
 
@@ -8,7 +9,7 @@ export function useMedia(setCurrentMedia) {
 	// Destructure the dispatch functions.
 	const { editPost, unlockPostSaving } = dispatch;
 
-  const handleOnSelectMedia = (media) => {
+  const handleOnSelectMedia = (media: PostTypeMedia) => {
       const { id } = media;
       setCurrentMedia(media);
       editPost({ featured_media: id });
