@@ -90,7 +90,7 @@ export const Editor = ( props: EditorProps ) => {
 	return (
 		<Placeholder
 			{ ...blockProps }
-			label={ __( 'Shoppable Image - Editor', 'wpplugz-shoppable-image-pro' ) }
+			label={ __( 'Shoppable Image Pro - Editor', 'wpplugz-shoppable-image-pro' ) }
 			icon={<ShoppableImage style={{width: 20, height: 20}} />}
 		>
 			<>

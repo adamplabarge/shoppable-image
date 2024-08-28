@@ -32,14 +32,14 @@ class ShoppableImageBlocks
     public function block_init()
     {
         register_block_type(
-            __DIR__ . '/build/selector-block',
+            WPPLUGZ_SHOPPABLE_IMAGE_PRO_PLUGIN_DIR . '/build/selector-block',
             array(
                 'render_callback' => array($this, 'render_callback_dynamic'),
             )
         );
 
         register_block_type(
-            __DIR__ . '/build/editor-block',
+            WPPLUGZ_SHOPPABLE_IMAGE_PRO_PLUGIN_DIR . '/build/editor-block',
             array(
                 'render_callback' => array($this, 'render_callback_dynamic'),
             )
