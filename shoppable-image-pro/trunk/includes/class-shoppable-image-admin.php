@@ -74,9 +74,9 @@ class ShoppableImageAdmin
 
     public function admin_scripts()
     {
-        $dir = __DIR__;
+        $plugin_dir = WPPLUGZ_SHOPPABLE_IMAGE_PRO_PLUGIN_DIR;
 
-        $script_asset_path = "$dir/build/admin.asset.php";
+        $script_asset_path = "$plugin_dir/build/admin.asset.php";
 
         $admin_js     = 'build/admin.js';
         $script_asset = require $script_asset_path;

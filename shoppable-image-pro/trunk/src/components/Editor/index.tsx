@@ -6,7 +6,7 @@
  * Here the Editor component is wrapped in the EditorProvider component.
  * This is done to provide the editor context to the Editor component.
  */
-import { default as EditorComponent } from './Editor';
+import { Editor as EditorComponent } from './Editor';
 import { EditorProvider } from './EditorProvider';
 
 /**

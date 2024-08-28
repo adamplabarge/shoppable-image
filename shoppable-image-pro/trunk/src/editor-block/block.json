@@ -3,9 +3,9 @@
 	"apiVersion": 2,
 	"name": "wpplugz/editor-block",
 	"version": "1.0.0",
-	"title": "Shoppable Image - Editor",
+	"title": "Shoppable Image Pro - Editor",
 	"category": "widgets",
-	"description": "The Shoppable Image block allows you to create a Shoppable Image from the Shoppable Image post type.",
+	"description": "The Shoppable Image Pro block allows you to create a Shoppable Image from the Shoppable Image post type.",
 	"supports": {
 		"html": false
 	},

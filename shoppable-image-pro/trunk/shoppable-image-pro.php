@@ -68,14 +68,19 @@ if ( ! function_exists( 'is_plugin_active' ) ) {
 	require_once( ABSPATH . '/wp-admin/includes/plugin.php' );
 }
 
-// Define WPPLUGZ_PLUGIN_FILE.
-if ( ! defined( 'WPPLUGZ_PLUGIN_FILE' ) ) {
-	define( 'WPPLUGZ_PLUGIN_FILE', __FILE__ );
+// Define WPPLUGZ_SHOPPABLE_IMAGE_PRO_PLUGIN_FILE.
+if ( ! defined( 'WPPLUGZ_SHOPPABLE_IMAGE_PRO_PLUGIN_FILE' ) ) {
+	define( 'WPPLUGZ_SHOPPABLE_IMAGE_PRO_PLUGIN_FILE', __FILE__ );
+}
+
+// Define WPPLUGZ_SHOPPABLE_IMAGE_PRO_PLUGIN_DIR.
+if ( ! defined( 'WPPLUGZ_SHOPPABLE_IMAGE_PRO_PLUGIN_DIR' ) ) {
+	define( 'WPPLUGZ_SHOPPABLE_IMAGE_PRO_PLUGIN_DIR', plugin_dir_path( WPPLUGZ_SHOPPABLE_IMAGE_PRO_PLUGIN_FILE ) );
 }
 
 // Include the main Shoppable Image class.
 if ( ! class_exists( 'ShoppableImagePro', false ) ) {
-	include_once dirname( WPPLUGZ_PLUGIN_FILE ) . '/class-shoppableimagepro.php';
+	include_once WPPLUGZ_SHOPPABLE_IMAGE_PRO_PLUGIN_DIR . '/class-shoppableimagepro.php';
 }
 
 /**

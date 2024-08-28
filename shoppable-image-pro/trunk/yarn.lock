@@ -2823,7 +2823,7 @@
     "@wordpress/data" "^9.13.0"
     "@wordpress/element" "^5.0.0"
 
-"@types/wordpress__shortcode@*":
+"@types/wordpress__shortcode@*", "@types/wordpress__shortcode@^2.3.6":
   version "2.3.6"
   resolved "https://registry.yarnpkg.com/@types/wordpress__shortcode/-/wordpress__shortcode-2.3.6.tgz#6032d1415355a6a4c0a962f4f53934f8cc5a05d8"
   integrity sha512-H8BVov7QWyLLoxCaI9QyZVC4zTi1mFkZ+eEKiXBCFlaJ0XV8UVfQk+cAetqD5mWOeWv2d4b8uzzyn0TTQ/ep2g==
