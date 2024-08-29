@@ -1,3 +1,4 @@
+// BlockEditProps is exported from @wordpress/blocks but lint doesn't think so.
 // eslint-disable-next-line import/named
 import { registerBlockType, BlockEditProps } from '@wordpress/blocks';
 import {
