@@ -12,10 +12,22 @@
 		"lib": [ "dom", "dom.iterable", "ES2015" ],
 		"esModuleInterop": true,
 		"baseUrl": "src/",
-		"declaration": true,
-		"declarationMap": true,
 		"sourceMap": true,
 		"resolveJsonModule": true,
+		"types": [
+      "@wordpress/shortcode",
+      "@wordpress/blocks",
+      "@wordpress/editor",
+      "@wordpress/components",
+			"@wordpress/data",
+			"@wordpress/i18n",
+			"@wordpress/element",
+			"@wordpress/api-fetch",
+			"@wordpress/hooks",
+			"@wordpress/block-editor",
+			"@wordpress/edit-post",
+			"@wordpress/core-data"
+    ]
 	},
 	"include": ["src", "src/selector-block/block.json", "src/editor-block/block.json"],
 	"exclude": [ "node_modules", "build" ]

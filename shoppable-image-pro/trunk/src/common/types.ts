@@ -1,39 +1,38 @@
-import { LegacyColor } from '@wordpress/components/build/utils/colors';
+import { Properties } from 'csstype';
 
-/** */
 type DotId = number;
 
-/** */
+
 type WooCommerceproduct_id = number;
 
-/** */
+
 type xCoordinate = number;
 
-/** */
+
 type yCoordinate = number;
 
-/** */
+
 type MediaThumbnail = {
 	source_url: string;
 };
 
-/** */
+
 type MeidaSizes = {
 	thumbnail: MediaThumbnail;
 	woocommerce_thumbnail: MediaThumbnail;
 };
 
-/** */
+
 type MediaDetails = {
 	width: number;
 	height: number;
 	sizes: MeidaSizes;
 };
 
-/** */
+
 export type WPPostId = number;
 
-/** */
+
 export type Post = {
 	id: WPPostId;
 	_embedded?: object;
@@ -44,12 +43,12 @@ export type Post = {
 	featured_media?: WPPostId;
 };
 
-/** */
+
 export type FeaturedMedia = {
 	id: number;
 };
 
-/** */
+
 export type PostTypeMedia = {
 	_embedded?: {
 		'wp:featuredmedia': FeaturedMedia[];
@@ -64,21 +63,21 @@ export type PostTypeMedia = {
 	alt_text?: string;
 };
 
-/** */
+
 export type Dot = {
 	id: DotId;
 	product_id: WooCommerceproduct_id;
 	x: xCoordinate;
 	y: yCoordinate;
-	dotColor: LegacyColor;
-	iconColor: LegacyColor;
+	dotColor: Properties['color'];
+	iconColor: Properties['color'];
 	dotShape: string;
 	iconShape: string;
 };
 
 export type Dots = Dot[];
 
-/** */
+
 export type DotStyle = {
 	type: string;
 	icon: string;
@@ -86,7 +85,7 @@ export type DotStyle = {
 	iconColor: string;
 };
 
-/** */
+
 export type Block = {
 	attributes: any; // eslint-disable-line @typescript-eslint/no-explicit-any
 	setAttributes: ( arg0: any ) => any; // eslint-disable-line @typescript-eslint/no-explicit-any
