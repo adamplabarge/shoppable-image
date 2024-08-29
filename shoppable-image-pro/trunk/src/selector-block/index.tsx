@@ -1,4 +1,5 @@
-import { registerBlockType } from '@wordpress/blocks';
+// eslint-disable-next-line import/named
+import { registerBlockType, BlockEditProps } from '@wordpress/blocks';
 import {
 	useBlockProps,
 	AlignmentToolbar,
@@ -6,13 +7,16 @@ import {
 } from '@wordpress/block-editor';
 import './style.scss';
 import './index.scss';
-import { iSelectorProps } from 'components/Selector/Selector';
 import Selector from '../components/Selector';
 import metadata from './block.json';
 import { ShoppableImage } from 'components/Icons';
 
-// @ts-ignore disable-next-line
-registerBlockType( metadata.name, {
+interface CustomBlockAttributes {
+	shoppable_image_post_id: number;
+	alignment: string;
+}
+
+registerBlockType< CustomBlockAttributes >( metadata.name, {
 	title: metadata.title,
 	description: metadata.description,
 	category: metadata.category,
@@ -30,7 +34,7 @@ registerBlockType( metadata.name, {
 	icon: {
 		src: <ShoppableImage />,
 	},
-	edit: ( props: iSelectorProps ) => {
+	edit: ( props: BlockEditProps< CustomBlockAttributes > ) => {
 		const { attributes, setAttributes } = props;
 
 		const onChangeAlignment = ( newAlignment: string ) => {

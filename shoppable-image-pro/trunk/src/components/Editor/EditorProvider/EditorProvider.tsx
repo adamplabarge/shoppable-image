@@ -1,6 +1,6 @@
 /**
  * The EditorProvider component.
- * 
+ *
  * This component provides the editor context to the Editor component.
  * It uses the useEntityRecords hook to get the records of the post type with _embed: true.
  * This gets the media from the post and sets the current media.
@@ -15,12 +15,12 @@ export type EditorContentProviderProps = {
 	currentMedia: PostTypeMedia | null;
 	hasResolved: boolean;
 	setCurrentMedia: ( arg0: PostTypeMedia | null ) => void;
-}
+};
 
 export type UseEntityRecords = Partial< Post >;
 
 /**
- * The EditorContext. 
+ * The EditorContext.
  */
 const EditorContext = createContext< EditorContentProviderProps >( {
 	currentMedia: null,
@@ -32,9 +32,10 @@ const EditorContext = createContext< EditorContentProviderProps >( {
 
 /**
  * The EditorProvider component.
+ * @param root0
+ * @param root0.children
  */
-const EditorProvider = ( { children }: { children: ReactNode} ) => {
-
+const EditorProvider = ( { children }: { children: ReactNode } ) => {
 	// Get the current post id, status, and type.
 	const { id, status, type } = select( 'core/editor' ).getCurrentPost();
 
@@ -63,7 +64,9 @@ const EditorProvider = ( { children }: { children: ReactNode} ) => {
 
 	// Set the current media when the media is loaded.
 	useEffect( () => {
-		if ( media ) setCurrentMedia( media );
+		if ( media ) {
+			setCurrentMedia( media );
+		}
 	}, [ media ] );
 
 	// The context value.

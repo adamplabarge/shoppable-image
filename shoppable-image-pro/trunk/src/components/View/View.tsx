@@ -1,6 +1,6 @@
 /**
  * The View component.
- * 
+ *
  * This component shows the selected Media and shoppale image dots.
  */
 import React from 'react';
@@ -34,13 +34,14 @@ const View = React.forwardRef< HTMLImageElement, ViewProps >(
 			onChange,
 			editable = false,
 			hidePopovers = false,
-			postType
+			postType,
 		},
 		ref
 	) => {
-
 		// If there is no media, return an empty fragment.
-		if (!media) return null;
+		if ( ! media ) {
+			return null;
+		}
 
 		// Get the media details and alt text.
 		const {
@@ -69,16 +70,22 @@ const View = React.forwardRef< HTMLImageElement, ViewProps >(
 
 		/**
 		 * Handle the on remove event.
+		 * @param id
 		 */
 		const handleOnRemove = ( id: number ) => {
-			if ( onRemove instanceof Function ) onRemove( id );
+			if ( onRemove instanceof Function ) {
+				onRemove( id );
+			}
 		};
 
 		/**
 		 * Handle the on change event.
+		 * @param dot
 		 */
 		const handleOnChange = ( dot: Dot ) => {
-			if ( onChange instanceof Function ) onChange( dot );
+			if ( onChange instanceof Function ) {
+				onChange( dot );
+			}
 		};
 
 		return (
@@ -116,8 +123,8 @@ const View = React.forwardRef< HTMLImageElement, ViewProps >(
 									editable={ editable }
 									// TODO: Context instead of prop drilling?
 									// This goes deep into the component tree ending at Card.
-									showNoProductDataMessage={ !editable }
-									postType={postType}
+									showNoProductDataMessage={ ! editable }
+									postType={ postType }
 								/>
 							) ) }
 					</ul>

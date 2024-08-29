@@ -6,11 +6,13 @@ export function useDots(
 	setAttributes: ( attributes: Partial< { dots: Dots } > ) => void
 ) {
 	const createDotIndex = () => {
-		if ( ! dots.length ) return 1;
+		if ( ! dots.length ) {
+			return 1;
+		}
 		return Math.max( ...dots.map( ( { id } ) => id ) ) + 1;
 	};
 
-	const createNewDot = ( clickXY: ClickXY, productId: Post['id'] ) => {
+	const createNewDot = ( clickXY: ClickXY, productId: Post[ 'id' ] ) => {
 		const [ x, y ] = clickXY;
 		const id = createDotIndex();
 		return { ...DOT, x, y, product_id: productId, id };
@@ -24,7 +26,7 @@ export function useDots(
 		}
 	};
 
-	const removeDot = ( id: Dot['id'] ) => {
+	const removeDot = ( id: Dot[ 'id' ] ) => {
 		setDotAttribute(
 			dots.filter( ( dot ) => dot.id !== id ),
 			true

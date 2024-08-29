@@ -23,7 +23,7 @@ import { ShoppableImage } from 'components/Icons';
 import Placeholder from 'components/Placeholder';
 import DotInspectorControl from './DotInspectorControl/DotInspectorControl';
 
-type EditorProps = Block & {
+export type EditorProps = Block & {
 	attributes: {
 		dots: Dot[];
 	};
@@ -42,30 +42,20 @@ export const Editor = ( props: EditorProps ) => {
 
 	const imgRef = useRef< HTMLImageElement >( null );
 
-	const { 
-		hasResolved,
-		currentMedia,
-		setCurrentMedia
-	} = useContext< EditorContentProviderProps >( EditorContext );
+	const { hasResolved, currentMedia, setCurrentMedia } =
+		useContext< EditorContentProviderProps >( EditorContext );
 
-	const { 
-		createNewDot,
-		setDotAttribute, 
-		removeDot
-	} = useDots(
+	const { createNewDot, setDotAttribute, removeDot } = useDots(
 		dots,
 		setAttributes
 	);
 
-	const { 
-		captureClickXY,
-		resetClickXY,
-		clickXY
-	} = useImageCoordinates( imgRef );
+	const { captureClickXY, resetClickXY, clickXY } =
+		useImageCoordinates( imgRef );
 
 	const { handleOnSelectMedia } = useMedia( setCurrentMedia );
 
-	const { 
+	const {
 		isAddingDot,
 		showSearch,
 		isEditingDot,
@@ -73,7 +63,7 @@ export const Editor = ( props: EditorProps ) => {
 		toggleAddDot,
 		toggleSearch,
 		toggleIsEditingDot,
-		setEditingDotId
+		setEditingDotId,
 	} = useEditorState();
 
 	const handleAddNewDot = ( e: React.MouseEvent< HTMLImageElement > ) => {
@@ -100,25 +90,25 @@ export const Editor = ( props: EditorProps ) => {
 		resetClickXY();
 	};
 
-	const handleEditingDot = ( id: Dot['id'] ) => {
+	const handleEditingDot = ( id: Dot[ 'id' ] ) => {
 		const updatedDots = dots.map( ( dot: Dot ) =>
 			dot.id === editingDotId ? { ...dot, product_id: id } : dot
 		);
 		setDotAttribute( updatedDots );
 		toggleIsEditingDot();
 		setEditingDotId( null );
-	}
+	};
 
-	const handleCreateNewDot = ( id: Dot['id'] ) => {
+	const handleCreateNewDot = ( id: Dot[ 'id' ] ) => {
 		const dot = createNewDot( clickXY, id );
 		setDotAttribute( [ ...dots, dot ] );
 		resetClickXY();
 		toggleSearch();
-		toggleAddDot();;
-	}
+		toggleAddDot();
+	};
 
 	const handleOnSearchSelect = ( { id }: FeaturedMedia ) => {
-		if (isEditingDot) {
+		if ( isEditingDot ) {
 			handleEditingDot( id );
 		} else {
 			handleCreateNewDot( id );
@@ -130,7 +120,7 @@ export const Editor = ( props: EditorProps ) => {
 		toggleSearch();
 	};
 
-	const handleOnRemove = ( id: Dot['id'] ) => {
+	const handleOnRemove = ( id: Dot[ 'id' ] ) => {
 		removeDot( id );
 	};
 

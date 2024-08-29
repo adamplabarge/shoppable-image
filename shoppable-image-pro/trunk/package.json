@@ -23,7 +23,7 @@
     "@wordpress/eslint-plugin": "^20.3.0",
     "@wordpress/prettier-config": "^4.6.0",
     "@wordpress/scripts": "^28.6.0",
-    "eslint-plugin-prettier": "5.2.1",
+    "eslint-plugin-prettier": "5.0.0",
     "replace-in-file": "^8.1.0",
     "ts-loader": "^9.5.1",
     "typescript": "^5.5.4"
