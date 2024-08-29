@@ -110,7 +110,7 @@ const Search = ( {
 									{ Array.isArray( records ) &&
 										records.length > 0 && (
 											<SearchResultItems
-												records={ records }
+												records={ records as Post[] }
 												handleOnSelect={
 													handleOnSelect
 												}

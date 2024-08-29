@@ -12,7 +12,7 @@ import { Post } from 'common/types';
 type PopoverCardProps = {
 	id: number;
 	onRemove: () => void;
-	onChange: () => void;
+	onEdit: () => void;
 	editable: boolean;
 	showNoProductDataMessage?: boolean;
 	postType: string;
@@ -23,7 +23,7 @@ type PopoverCardProps = {
  * @param root0
  * @param root0.id
  * @param root0.onRemove
- * @param root0.onChange
+ * @param root0.onEdit
  * @param root0.editable
  * @param root0.showNoProductDataMessage
  * @param root0.postType
@@ -31,7 +31,7 @@ type PopoverCardProps = {
 const PopoverCard = ( {
 	id = 0,
 	onRemove,
-	onChange,
+	onEdit,
 	editable = false,
 	showNoProductDataMessage = false,
 	postType,
@@ -47,7 +47,7 @@ const PopoverCard = ( {
 			mediaId={ ( record as Post ).featured_media as number }
 			title={ getRawTitle( record as Post ) }
 			onRemove={ onRemove }
-			onChange={ onChange }
+			onEdit={ onEdit }
 			editable={ editable }
 			showNoProductDataMessage={ showNoProductDataMessage }
 		/>

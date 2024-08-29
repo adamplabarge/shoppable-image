@@ -1,10 +1,12 @@
 import { InspectorControls } from '@wordpress/block-editor';
 import {
 	PanelBody,
+	PanelRow,
 	SelectControl,
 	ColorPicker,
 	/* eslint-disable @wordpress/no-unsafe-wp-apis */
 	__experimentalText as Text,
+	Panel,
 } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 import { Dot } from 'common/types';
@@ -36,60 +38,68 @@ export const DotInspectorControls = ( {
 		onChangeDot( { ...dot, ...attribute } );
 	};
 
-	return (
-		<InspectorControls>
+	return ([
+		<InspectorControls key="dot-editor">
 			<PanelBody
 				title={ __( 'Dot Settings', 'wpplugz-shoppable-image-pro' ) }
 				initialOpen={ true }
 			>
-				<Text as="label" htmlFor="dot-color">
-					{ __( 'Dot Color', 'wpplugz-shoppable-image-pro' ) }
-				</Text>
-				<ColorPicker
-					id="dot-color"
-					color={ dotColor }
-					onChangeComplete={ ( value ) =>
-						updateDotAttribute( { dotColor: value } )
-					}
-					disableAlpha
-				/>
-				<Text as="label" htmlFor="icon-color">
-					{ __( 'Icon Color', 'wpplugz-shoppable-image-pro' ) }
-				</Text>
-				<ColorPicker
-					id="icon-color"
-					color={ iconColor }
-					onChangeComplete={ ( value ) =>
-						updateDotAttribute( { iconColor: value } )
-					}
-					disableAlpha
-				/>
-				<Text as="label" htmlFor="dot-shape">
-					{ __( 'Dot Shape', 'wpplugz-shoppable-image-pro' ) }
-				</Text>
-				<SelectControl
-					id="dot-shape"
-					value={ dotShape }
-					options={ dotShapes }
-					onChange={ ( value ) =>
-						updateDotAttribute( { dotShape: value } )
-					}
-				/>
-				<Text as="label" htmlFor="icon-shape">
-					{ __( 'Icon Shape', 'wpplugz-shoppable-image-pro' ) }
-				</Text>
-				<SelectControl
-					id="icon-shape"
-					label={ __( 'Icon Shape', 'wpplugz-shoppable-image-pro' ) }
-					value={ iconShape }
-					options={ iconShapes }
-					onChange={ ( value ) =>
-						updateDotAttribute( { iconShape: value } )
-					}
-				/>
+				<PanelRow>
+					<Text as="label" htmlFor="dot-color">
+						{ __( 'Dot Color', 'wpplugz-shoppable-image-pro' ) }
+					</Text>
+					<ColorPicker
+						id="dot-color"
+						color={ dotColor }
+						onChangeComplete={ ( value ) =>
+							updateDotAttribute( { dotColor: value } )
+						}
+						disableAlpha
+					/>
+				</PanelRow>
+				<PanelRow>
+					<Text as="label" htmlFor="icon-color">
+						{ __( 'Icon Color', 'wpplugz-shoppable-image-pro' ) }
+					</Text>
+					<ColorPicker
+						id="icon-color"
+						color={ iconColor }
+						onChangeComplete={ ( value ) =>
+							updateDotAttribute( { iconColor: value } )
+						}
+						disableAlpha
+					/>
+				</PanelRow>
+				<PanelRow>
+					<Text as="label" htmlFor="dot-shape">
+						{ __( 'Dot Shape', 'wpplugz-shoppable-image-pro' ) }
+					</Text>
+					<SelectControl
+						id="dot-shape"
+						value={ dotShape }
+						options={ dotShapes }
+						onChange={ ( value ) =>
+							updateDotAttribute( { dotShape: value } )
+						}
+					/>
+				</PanelRow>
+				<PanelRow>
+					<Text as="label" htmlFor="icon-shape">
+						{ __( 'Icon Shape', 'wpplugz-shoppable-image-pro' ) }
+					</Text>
+					<SelectControl
+						id="icon-shape"
+						label={ __( 'Icon Shape', 'wpplugz-shoppable-image-pro' ) }
+						value={ iconShape }
+						options={ iconShapes }
+						onChange={ ( value ) =>
+							updateDotAttribute( { iconShape: value } )
+						}
+					/>
+				</PanelRow>
 			</PanelBody>
 		</InspectorControls>
-	);
+	]);
 };
 
 export default DotInspectorControls;

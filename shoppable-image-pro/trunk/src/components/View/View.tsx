@@ -11,8 +11,8 @@ interface ViewProps {
 	media: PostTypeMedia | null;
 	dots: Dot[];
 	onClick?: React.MouseEventHandler< HTMLImageElement >;
-	onRemove?: ( id: number ) => void;
-	onChange?: ( dot: Dot ) => void;
+	onRemove?: ( id: Dot['id'] ) => void;
+	onEdit?: ( dot: Dot['id'] ) => void;
 	editable?: boolean;
 	hidePopovers?: boolean;
 	postType: string;
@@ -31,7 +31,7 @@ const View = React.forwardRef< HTMLImageElement, ViewProps >(
 			dots = [],
 			onClick,
 			onRemove,
-			onChange,
+			onEdit,
 			editable = false,
 			hidePopovers = false,
 			postType,
@@ -82,9 +82,9 @@ const View = React.forwardRef< HTMLImageElement, ViewProps >(
 		 * Handle the on change event.
 		 * @param dot
 		 */
-		const handleOnChange = ( dot: Dot ) => {
-			if ( onChange instanceof Function ) {
-				onChange( dot );
+		const handleOnEdit = ( id: Dot['id'] ) => {
+			if ( onEdit instanceof Function ) {
+				onEdit( id );
 			}
 		};
 
@@ -119,7 +119,7 @@ const View = React.forwardRef< HTMLImageElement, ViewProps >(
 									key={ dot.id }
 									{ ...dot }
 									onRemove={ () => handleOnRemove( dot.id ) }
-									onChange={ () => handleOnChange( dot ) }
+									onEdit={ () => handleOnEdit( dot.id ) }
 									editable={ editable }
 									// TODO: Context instead of prop drilling?
 									// This goes deep into the component tree ending at Card.

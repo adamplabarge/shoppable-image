@@ -17,6 +17,6 @@
 		"sourceMap": true,
 		"resolveJsonModule": true,
 	},
-	"include": [ "src/**/*" ],
+	"include": ["src", "src/selector-block/block.json", "src/editor-block/block.json"],
 	"exclude": [ "node_modules", "build" ]
 }

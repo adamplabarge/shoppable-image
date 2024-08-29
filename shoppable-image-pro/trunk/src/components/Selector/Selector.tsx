@@ -18,13 +18,14 @@ import { iShoppableImageProvider } from './ShoppableImageProvider/ShoppableImage
 import View from '../View';
 import { ShoppableImage } from '../Icons';
 import Placeholder from 'components/Placeholder';
+import { Post } from 'common/types';
 
 export type SelectorProps = {
 	attributes: { shoppable_image_post_id: number; alignment: string };
 	setAttributes: (
 		attrs: Partial< {
-			shoppable_image_post_id: unknown;
-			alignment: unknown;
+			shoppable_image_post_id: Post['id'];
+			alignment: string;
 		} >
 	) => void;
 };

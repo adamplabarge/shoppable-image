@@ -67,19 +67,12 @@ export const Editor = ( props: EditorProps ) => {
 	} = useEditorState();
 
 	const handleAddNewDot = ( e: React.MouseEvent< HTMLImageElement > ) => {
-		e.preventDefault();
-		captureClickXY( e );
-		toggleSearch();
+		if (isAddingDot	) {
+			e.preventDefault();
+			captureClickXY( e );
+			toggleSearch();
+		}
 	};
-
-	const blockProps = useBlockProps( {
-		className:
-			'components-placeholder block-editor-block-list__block wp-block wp-block-wpplugz-editor-block is-large',
-	} );
-
-	const showLoader = ! hasResolved && ! currentMedia;
-	const showMediaUpload = ! currentMedia && hasResolved;
-	const showCurrentMedia = currentMedia && hasResolved;
 
 	const handleAddDot = () => {
 		toggleAddDot();
@@ -124,22 +117,21 @@ export const Editor = ( props: EditorProps ) => {
 		removeDot( id );
 	};
 
-	const handleOnChange = ( dot: Dot ) => {
+	const handleOnEdit = ( id: Dot['id'] ) => {
 		toggleIsEditingDot();
-		setEditingDotId( dot.id );
-		toggleSearch();
+		setEditingDotId( id );
 	};
 
-	const selectedDot = {
-		id: 1,
-		product_id: 1,
-		x: 1,
-		y: 1,
-		dotColor: 'red',
-		iconColor: 'blue',
-		dotShape: 'circle',
-		iconShape: 'plus',
-	};
+	const blockProps = useBlockProps( {
+		className:
+			'components-placeholder block-editor-block-list__block wp-block wp-block-wpplugz-editor-block is-large',
+	} );
+
+	const showLoader = ! hasResolved && ! currentMedia;
+	const showMediaUpload = ! currentMedia && hasResolved;
+	const showCurrentMedia = currentMedia && hasResolved;
+
+	const selectedDot = dots.find( ( dot: Dot ) => dot.id === editingDotId );
 
 	return (
 		<Placeholder
@@ -237,7 +229,7 @@ export const Editor = ( props: EditorProps ) => {
 									media={ currentMedia }
 									dots={ dots }
 									onRemove={ handleOnRemove }
-									onChange={ handleOnChange }
+									onEdit={ handleOnEdit }
 									hidePopovers={ showSearch }
 									postType={ WOO_COMMERCE_POST_TYPE }
 									editable
@@ -303,11 +295,11 @@ export const Editor = ( props: EditorProps ) => {
 					) }
 				/>
 			) }
-			{ selectedDot && (
+			{ isEditingDot && selectedDot && (
 				<DotInspectorControl
 					dot={ selectedDot }
 					onChangeDot={ ( updatedDot ) => {
-						const updatedDots = dots.map( ( dot ) =>
+						const updatedDots = dots.map( ( dot: Dot ) =>
 							dot.id === selectedDot.id ? updatedDot : dot
 						);
 						setAttributes( { dots: updatedDots } );

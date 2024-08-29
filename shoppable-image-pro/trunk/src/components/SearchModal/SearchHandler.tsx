@@ -11,7 +11,7 @@ import { POSTS_PER_PAGE } from 'common/constants';
  */
 
 type Render = {
-	records: unknown[];
+	records: any[];
 	status: string;
 	isResolving: boolean;
 	hasResolved: boolean;
@@ -21,7 +21,7 @@ type Render = {
 type SearchHandlerProps = {
 	postType: string;
 	searchValue: string;
-	render: ( arg0: Render ) => Render;
+	render: ( arg0: Render ) => React.ReactNode;
 	autoload?: boolean;
 };
 
@@ -46,7 +46,7 @@ const SearchHandler = ( {
 	const [ page, setPage ] = useState( 1 );
 
 	// The recordsRef is used to store the records from the API.
-	const [ allRecords, setAllRecords ] = useState< unknown[] | never[] >( [] );
+	const [ allRecords, setAllRecords ] = useState< any[] | never[] >( [] );
 
 	// The previousSearchValue is used to store the previous search value.
 	const [ previousSearchValue, setPreviousSearchValue ] =
