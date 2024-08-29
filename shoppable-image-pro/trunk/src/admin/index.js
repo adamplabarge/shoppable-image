@@ -9,7 +9,7 @@ import {
 	RadioControl,
 	Icon,
 	Button,
-	Spinner
+	Spinner,
 } from '@wordpress/components';
 import { render, useState, useEffect } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
@@ -21,19 +21,18 @@ import api from '@wordpress/api';
  * The Shoppable Image admin page.
  */
 const ShoppableImageAdminPage = () => {
-
 	// State for the saving status.
 	const [ isSaving, setIsSaving ] = useState( false );
 
 	// State for the dot type.
 	const [ dot, setDotOption ] = useState( 'one' );
-	
+
 	// State for the icon type.
 	const [ icon, setIconOption ] = useState( 'one' );
 
 	// State for the dot color.
 	const [ dotColor, setDotColor ] = useState( '##fff' );
-	
+
 	// State for the icon color.
 	const [ iconColor, setIconColor ] = useState( '#000' );
 
@@ -43,10 +42,10 @@ const ShoppableImageAdminPage = () => {
 	//	Function to get the options from the database.
 	const getOptions = useCallback( () => {
 		setIsLoading( true );
-		
+
 		// TODO: Convert to @wordpress/api-fetch
 		const settings = new api.models.Settings();
-		
+
 		settings
 			.fetch()
 			.then( ( res ) => {
@@ -85,7 +84,9 @@ const ShoppableImageAdminPage = () => {
 			wpplugz_shoppable_image_dot_color_global: dotColor,
 			wpplugz_shoppable_image_dot_icon_color_global: iconColor,
 		} );
-		settings.save().then( () => { setIsSaving( false ) } );
+		settings.save().then( () => {
+			setIsSaving( false );
+		} );
 	};
 
 	//	Get the options when the component mounts.
@@ -114,58 +115,99 @@ const ShoppableImageAdminPage = () => {
 				<div className="shoppable-image-plugin__main">
 					<div>
 						<div className="shoppable-image-plugin__container">
-						<div className="shoppable-image-plugin_controls">
-							<div className="shoppable-image-plugin_control">
-								<h2>{ __( 'Dot type', 'wpplugz-shoppable-image-pro' ) }</h2>
-								<RadioControl
-									selected={ dot }
-									options={ [
-										{ label: 'Circle', value: 'circle' },
-										{ label: 'Square', value: 'square' },
-										{ label: 'Diamond', value: 'diamond' },
-									] }
-									onChange={ setDotOption }
-								/>
+							<div className="shoppable-image-plugin_controls">
+								<div className="shoppable-image-plugin_control">
+									<h2>
+										{ __(
+											'Dot type',
+											'wpplugz-shoppable-image-pro'
+										) }
+									</h2>
+									<RadioControl
+										selected={ dot }
+										options={ [
+											{
+												label: 'Circle',
+												value: 'circle',
+											},
+											{
+												label: 'Square',
+												value: 'square',
+											},
+											{
+												label: 'Diamond',
+												value: 'diamond',
+											},
+										] }
+										onChange={ setDotOption }
+									/>
+								</div>
+								<div className="shoppable-image-plugin_control">
+									<h2>
+										{ __(
+											'Dot color',
+											'wpplugz-shoppable-image-pro'
+										) }
+									</h2>
+									<ColorPicker
+										color={ dotColor }
+										onChange={ setDotColor }
+										enableAlpha
+										defaultValue={ dotColor }
+									/>
+								</div>
 							</div>
-							<div className="shoppable-image-plugin_control">
-								<h2>{ __( 'Dot color', 'wpplugz-shoppable-image-pro' ) }</h2>
-								<ColorPicker
-									color={ dotColor }
-									onChange={ setDotColor }
-									enableAlpha
-									defaultValue={ dotColor }
-								/>
+							<div className="shoppable-image-plugin_controls">
+								<div className="shoppable-image-plugin_control">
+									<h2>
+										{ __(
+											'Icon type',
+											'wpplugz-shoppable-image-pro'
+										) }
+									</h2>
+									<RadioControl
+										selected={ icon }
+										options={ [
+											{
+												label: 'Point',
+												value: 'icon-point',
+											},
+											{
+												label: 'Plus',
+												value: 'icon-plus',
+											},
+											{ label: 'x', value: 'icon-x' },
+											{
+												label: 'Star',
+												value: 'icon-star',
+											},
+											{
+												label: 'Heart',
+												value: 'icon-heart',
+											},
+										] }
+										onChange={ setIconOption }
+									/>
+								</div>
+								<div className="shoppable-image-plugin_control">
+									<h2>
+										{ __(
+											'Icon color',
+											'wpplugz-shoppable-image-pro'
+										) }
+									</h2>
+									<ColorPicker
+										color={ iconColor }
+										onChange={ setIconColor }
+										enableAlpha
+										defaultValue={ iconColor }
+									/>
+								</div>
 							</div>
-						</div>
-						<div className="shoppable-image-plugin_controls">
-							<div className="shoppable-image-plugin_control">
-								<h2>{ __( 'Icon type', 'wpplugz-shoppable-image-pro' ) }</h2>
-								<RadioControl
-									selected={ icon }
-									options={ [
-										{ label: 'Point', value: 'icon-point' },
-										{ label: 'Plus', value: 'icon-plus' },
-										{ label: 'x', value: 'icon-x' },
-										{ label: 'Star', value: 'icon-star' },
-										{ label: 'Heart', value: 'icon-heart' },
-									] }
-									onChange={ setIconOption }
-								/>	
-							</div>
-							<div className="shoppable-image-plugin_control">
-								<h2>{ __( 'Icon color', 'wpplugz-shoppable-image-pro' ) }</h2>
-								<ColorPicker
-									color={ iconColor }
-									onChange={ setIconColor }
-									enableAlpha
-									defaultValue={ iconColor }
-								/>
-							</div>
-						</div>
 						</div>
 						<div className="shoppable-image-plugin__footer">
-							<Button 
-								variant="primary" 
+							<Button
+								variant="primary"
 								onClick={ handleSaveOptions }
 								disabled={ isSaving }
 							>
@@ -181,7 +223,9 @@ const ShoppableImageAdminPage = () => {
 
 //	Render the admin page.
 document.addEventListener( 'DOMContentLoaded', () => {
-	const htmlOutput = document.getElementById( 'wpplugz-shoppable-image-pro-admin' );
+	const htmlOutput = document.getElementById(
+		'wpplugz-shoppable-image-pro-admin'
+	);
 
 	if ( htmlOutput ) {
 		render( <ShoppableImageAdminPage />, htmlOutput );

@@ -14,10 +14,13 @@ import { Post } from 'common/types';
 type SearchResultItemsProps = {
 	records: Post[];
 	handleOnSelect: ( arg0: Post ) => void;
-}
+};
 
 /**
  * The SearchResultItems component.
+ * @param root0
+ * @param root0.records
+ * @param root0.handleOnSelect
  */
 const SearchResultItems = ( {
 	records,

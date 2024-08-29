@@ -1,6 +1,6 @@
 /**
  * Search component.
- * 
+ *
  * The Search component is used to search for posts, products.
  */
 import { useState } from 'react';
@@ -10,6 +10,7 @@ import { useDebounce } from 'hooks/debounce';
 import SearchHandler from './SearchHandler';
 import SearchResultItems from './SearchResultItems';
 import { useScriptVersion } from 'hooks/useScriptVersion';
+import { Post } from 'common/types';
 
 /**
  * The Search component props.
@@ -17,21 +18,26 @@ import { useScriptVersion } from 'hooks/useScriptVersion';
 type SearchProps = {
 	placeholder: string;
 	postType: string;
-	handleOnSelect: ( arg0: any ) => void;
+	handleOnSelect: ( arg0: Post ) => void;
 	autoload?: boolean;
-}
+};
 
 // The minimum version to use the debounce.
 const MIN_VERSION_DEBOUNCE = '6.5.5';
 
 /**
  * The Search component.
+ * @param root0
+ * @param root0.placeholder
+ * @param root0.postType
+ * @param root0.handleOnSelect
+ * @param root0.autoload
  */
-const Search = ( { 
-	placeholder, 
-	postType, 
-	handleOnSelect, 
-	autoload 
+const Search = ( {
+	placeholder,
+	postType,
+	handleOnSelect,
+	autoload,
 }: SearchProps ) => {
 	// The search value state.
 	const [ searchValue, setSearchValue ] = useState( '' );
@@ -43,7 +49,10 @@ const Search = ( {
 	const scriptVersion = useScriptVersion( 'wp-api-js' );
 
 	// For some versions, the debounce doesn't work. In that case, we use the normal search handler.
-	const searchHandler = MIN_VERSION_DEBOUNCE <= (scriptVersion as string) ? debouncedSearch : setSearchValue;
+	const searchHandler =
+		MIN_VERSION_DEBOUNCE <= ( scriptVersion as string )
+			? debouncedSearch
+			: setSearchValue;
 
 	return (
 		<>
@@ -64,7 +73,7 @@ const Search = ( {
 			<Flex
 				style={ {
 					justifyContent: 'center',
-				}}
+				} }
 			>
 				<FlexItem>
 					<SearchHandler
@@ -83,8 +92,10 @@ const Search = ( {
 									<Flex>
 										<FlexItem>
 											<p>
-												{ __( 'Something went wrong.',
-												'wpplugz-shoppable-image-pro' ) }
+												{ __(
+													'Something went wrong.',
+													'wpplugz-shoppable-image-pro'
+												) }
 											</p>
 										</FlexItem>
 									</Flex>

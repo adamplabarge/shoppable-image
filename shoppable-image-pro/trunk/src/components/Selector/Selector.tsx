@@ -5,17 +5,13 @@
  * Here is where the user can select a published Shoppable Image to display in the post.
  */
 import { useState, useContext } from 'react';
+import { useBlockProps } from '@wordpress/block-editor';
 import {
-	useBlockProps
-} from '@wordpress/block-editor';
-import { SHOPPABLE_IMAGE_POST_TYPE, WOO_COMMERCE_POST_TYPE } from 'common/constants';
+	SHOPPABLE_IMAGE_POST_TYPE,
+	WOO_COMMERCE_POST_TYPE,
+} from 'common/constants';
 import { __ } from '@wordpress/i18n';
-import {
-	Button,
-	Spinner,
-	Flex,
-	FlexItem
-} from '@wordpress/components';
+import { Button, Spinner, Flex, FlexItem } from '@wordpress/components';
 import SearchModal from '../SearchModal';
 import { ShoppableImageContext } from './ShoppableImageProvider';
 import { iShoppableImageProvider } from './ShoppableImageProvider/ShoppableImageProvider';
@@ -24,15 +20,21 @@ import { ShoppableImage } from '../Icons';
 import Placeholder from 'components/Placeholder';
 
 export type SelectorProps = {
-	attributes: { shoppable_image_post_id: number; alignment: string; };
-	setAttributes: (attrs: Partial<{ shoppable_image_post_id: unknown; alignment: unknown; }>) => void; 
-}
+	attributes: { shoppable_image_post_id: number; alignment: string };
+	setAttributes: (
+		attrs: Partial< {
+			shoppable_image_post_id: unknown;
+			alignment: unknown;
+		} >
+	) => void;
+};
 
 /**
  * The Selector component.
+ * @param root0
+ * @param root0.setAttributes
  */
 const Selector = ( { setAttributes }: SelectorProps ) => {
-
 	// Get the Shoppable Image context.
 	const { hasResolved, media, dots, postNotFound } =
 		useContext< iShoppableImageProvider >( ShoppableImageContext );
@@ -49,6 +51,8 @@ const Selector = ( { setAttributes }: SelectorProps ) => {
 
 	/**
 	 * Handle the search select event.
+	 * @param post
+	 * @param post.id
 	 */
 	const handleOnSearchSelect = ( post: { id: number } ) => {
 		setAttributes( { shoppable_image_post_id: post?.id } );
@@ -65,15 +69,16 @@ const Selector = ( { setAttributes }: SelectorProps ) => {
 	const hasCurrentMedia = Boolean( media );
 
 	// Get the block props from WrordPress.
-	const blockProps = useBlockProps({
-		className: 'components-placeholder block-editor-block-list__block wp-block wp-block-wpplugz-editor-block is-large',
-	});
+	const blockProps = useBlockProps( {
+		className:
+			'components-placeholder block-editor-block-list__block wp-block wp-block-wpplugz-editor-block is-large',
+	} );
 
 	return (
 		<Placeholder
 			{ ...blockProps }
 			label={ __( 'Shoppable Image', 'wpplugz-shoppable-image-pro' ) }
-			icon={<ShoppableImage style={{width: 20, height: 20}} />}
+			icon={ <ShoppableImage style={ { width: 20, height: 20 } } /> }
 			instructions={
 				postNotFound
 					? __(
@@ -85,7 +90,12 @@ const Selector = ( { setAttributes }: SelectorProps ) => {
 		>
 			<Flex>
 				<FlexItem style={ { flex: 1 } }>
-					<View ref={ null } media={ media } dots={ dots } postType={ WOO_COMMERCE_POST_TYPE } />
+					<View
+						ref={ null }
+						media={ media }
+						dots={ dots }
+						postType={ WOO_COMMERCE_POST_TYPE }
+					/>
 				</FlexItem>
 			</Flex>
 			{ ! hasResolved ? (
@@ -102,7 +112,10 @@ const Selector = ( { setAttributes }: SelectorProps ) => {
 								onClick={ handleSelectShoppableImage }
 							>
 								{ hasCurrentMedia
-									? __( 'Replace Shoppable Image', 'wpplugz-shoppable-image-pro' )
+									? __(
+											'Replace Shoppable Image',
+											'wpplugz-shoppable-image-pro'
+									  )
 									: __(
 											'Choose a Shoppable Image',
 											'wpplugz-shoppable-image-pro'
@@ -120,7 +133,10 @@ const Selector = ( { setAttributes }: SelectorProps ) => {
 					onClose={ handleOnModelClose }
 					onCancel={ handleOnModelClose }
 					postType={ SHOPPABLE_IMAGE_POST_TYPE }
-					title={ __( 'Select Shoppable Image', 'wpplugz-shoppable-image-pro' ) }
+					title={ __(
+						'Select Shoppable Image',
+						'wpplugz-shoppable-image-pro'
+					) }
 					placeholder={ __(
 						'Search for a Shoppable Image',
 						'wpplugz-shoppable-image-pro'

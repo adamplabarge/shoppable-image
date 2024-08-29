@@ -1,3 +1,5 @@
+import { LegacyColor } from '@wordpress/components/build/utils/colors';
+
 /** */
 type DotId = number;
 
@@ -29,23 +31,23 @@ type MediaDetails = {
 };
 
 /** */
-type WPPostId = number;
+export type WPPostId = number;
 
 /** */
 export type Post = {
-	id: number;
+	id: WPPostId;
 	_embedded?: object;
 	title: {
 		rendered?: string;
 		raw?: string;
 	};
 	featured_media?: WPPostId;
-}
+};
 
 /** */
 export type FeaturedMedia = {
 	id: number;
-}
+};
 
 /** */
 export type PostTypeMedia = {
@@ -60,7 +62,7 @@ export type PostTypeMedia = {
 	media_details?: MediaDetails;
 	id: WPPostId;
 	alt_text?: string;
-}
+};
 
 /** */
 export type Dot = {
@@ -68,7 +70,13 @@ export type Dot = {
 	product_id: WooCommerceproduct_id;
 	x: xCoordinate;
 	y: yCoordinate;
-}
+	dotColor: LegacyColor;
+	iconColor: LegacyColor;
+	dotShape: string;
+	iconShape: string;
+};
+
+export type Dots = Dot[];
 
 /** */
 export type DotStyle = {
@@ -76,10 +84,12 @@ export type DotStyle = {
 	icon: string;
 	color: string;
 	iconColor: string;
-}
+};
 
 /** */
 export type Block = {
 	attributes: any; // eslint-disable-line @typescript-eslint/no-explicit-any
 	setAttributes: ( arg0: any ) => any; // eslint-disable-line @typescript-eslint/no-explicit-any
-}
+};
+
+export type ClickXY = [ number, number ];

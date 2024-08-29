@@ -1,7 +1,7 @@
 /**
  * The PopoverDot component.
- * 
- * 
+ *
+ *
  */
 import { useState } from '@wordpress/element';
 import { Popover } from '@wordpress/components';
@@ -19,10 +19,20 @@ type PopoverDotProps = {
 	editable: boolean;
 	showNoProductDataMessage?: boolean;
 	postType: string;
-}
+};
 
 /**
  * The PopoverDot component.
+ * @param root0
+ * @param root0.id
+ * @param root0.x
+ * @param root0.y
+ * @param root0.product_id
+ * @param root0.onRemove
+ * @param root0.onChange
+ * @param root0.editable
+ * @param root0.showNoProductDataMessage
+ * @param root0.postType
  */
 const PopoverDot = ( {
 	id = 0,
@@ -35,7 +45,6 @@ const PopoverDot = ( {
 	showNoProductDataMessage = false,
 	postType,
 }: PopoverDotProps ) => {
-
 	// Get the global dot settings.
 	const [ dotType ] = useEntityProp(
 		'root',
@@ -101,7 +110,7 @@ const PopoverDot = ( {
 						onChange={ onChange }
 						editable={ editable }
 						showNoProductDataMessage={ showNoProductDataMessage }
-						postType={postType}
+						postType={ postType }
 					/>
 				</Popover>
 			) }

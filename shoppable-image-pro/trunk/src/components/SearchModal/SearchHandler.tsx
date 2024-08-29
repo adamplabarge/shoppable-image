@@ -1,6 +1,6 @@
 /**
  * SearchHandler component.
- * 
+ *
  * The SearchHandler component is used to fetch the records from the API.
  */
 import { useRef, useEffect, useState, useMemo } from 'react';
@@ -9,21 +9,35 @@ import { POSTS_PER_PAGE } from 'common/constants';
 /**
  * The SearchHandler component props.
  */
+
+type Render = {
+	records: unknown[];
+	status: string;
+	isResolving: boolean;
+	hasResolved: boolean;
+	Observer: JSX.Element;
+};
+
 type SearchHandlerProps = {
 	postType: string;
 	searchValue: string;
-	render: ( arg0: any ) => any;
+	render: ( arg0: Render ) => Render;
 	autoload?: boolean;
-}
+};
 
 /**
  * The SearchHandler component.
+ * @param root0
+ * @param root0.postType
+ * @param root0.searchValue
+ * @param root0.render
+ * @param root0.autoload
  */
-const SearchHandler = ( { 
-	postType, 
-	searchValue, 
-	render, 
-	autoload = false 
+const SearchHandler = ( {
+	postType,
+	searchValue,
+	render,
+	autoload = false,
 }: SearchHandlerProps ) => {
 	// The observer target is used to trigger the search when the observer target is in view.
 	const observerTarget = useRef( null );
@@ -45,7 +59,7 @@ const SearchHandler = ( {
 			setAllRecords( [] );
 			setPreviousSearchValue( searchValue );
 		}
-	}, [ searchValue ] );
+	}, [ searchValue, previousSearchValue ] );
 
 	// The query object is used to fetch the records from the API.
 	const query = useMemo( () => {
@@ -80,7 +94,7 @@ const SearchHandler = ( {
 		if ( Array.isArray( records ) ) {
 			setAllRecords( [ ...allRecords, ...records ] );
 		}
-	}, [ records ] );
+	}, [ records, allRecords ] );
 
 	/**
 	 * The observer effect is used to trigger the search when the observer target is in view.
@@ -113,7 +127,7 @@ const SearchHandler = ( {
 				observer.unobserve( current );
 			}
 		};
-	}, [ observerTarget.current, page, searchValue, status, totalPages ] );
+	}, [ page, searchValue, status, totalPages ] );
 
 	// The Observer component is used to trigger the search when the observer target is in view.
 	const Observer = (

@@ -22,7 +22,7 @@ type SearchModalProps = {
 	title: string;
 	placeholder: string;
 	autoload?: boolean;
-}
+};
 
 /**
  * The SearchModal component.
@@ -35,12 +35,10 @@ const SearchModal = React.memo( function SearchModal( {
 	postType,
 	title,
 	placeholder,
-	autoload
+	autoload,
 }: SearchModalProps ) {
 	/**
 	 * Handle the close modal event.
-	 *
-	 * @returns void
 	 */
 	const handleCloseModal = () => {
 		onClose( false );
@@ -50,7 +48,6 @@ const SearchModal = React.memo( function SearchModal( {
 	 * Handle the select post from modal event.
 	 *
 	 * @param post The selected post.
-	 * @returns void
 	 */
 	const handleOnSelect = ( post: Post ) => {
 		handleCloseModal();
@@ -61,7 +58,6 @@ const SearchModal = React.memo( function SearchModal( {
 		<>
 			{ isOpen && (
 				<Modal title={ title } onRequestClose={ onCancel } isFullScreen>
-					
 					<Search
 						postType={ postType }
 						placeholder={ placeholder }
@@ -87,7 +83,10 @@ const SearchModal = React.memo( function SearchModal( {
 									variant="secondary"
 									onClick={ onCancel }
 								>
-									{ __( 'Cancel', 'wpplugz-shoppable-image-pro' ) }
+									{ __(
+										'Cancel',
+										'wpplugz-shoppable-image-pro'
+									) }
 								</Button>
 							</FlexItem>
 						</FlexItem>
