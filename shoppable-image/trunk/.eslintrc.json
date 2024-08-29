@@ -8,8 +8,7 @@
 	"parser": "@typescript-eslint/parser",
 	"parserOptions": { "project": [ "./tsconfig.json" ] },
 	"plugins": [ 
-		"@typescript-eslint",
-		"no-complex-evaluation-in-jsx"
+		"@typescript-eslint"
 	],
 	"rules": {
 		"import/extensions": "off",

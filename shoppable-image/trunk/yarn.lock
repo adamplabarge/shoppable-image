@@ -5415,11 +5415,6 @@ eslint-plugin-jsx-a11y@^6.5.1:
     safe-regex-test "^1.0.3"
     string.prototype.includes "^2.0.0"
 
-eslint-plugin-no-complex-evaluation-in-jsx@1.0.0-6:
-  version "1.0.0-6"
-  resolved "https://registry.yarnpkg.com/eslint-plugin-no-complex-evaluation-in-jsx/-/eslint-plugin-no-complex-evaluation-in-jsx-1.0.0-6.tgz#5404f41b00d46f05b4a3f6cd1ba6cc411de345fe"
-  integrity sha512-QjKEEUx9qUzoVttpkkjTjuT5lpYXT/fYghjbj4SKC6sNaU3NQf0i82tPaMBZmIpI6dMhG0Wsr5VmIPfVqKNMDA==
-
 eslint-plugin-playwright@^0.15.3:
   version "0.15.3"
   resolved "https://registry.yarnpkg.com/eslint-plugin-playwright/-/eslint-plugin-playwright-0.15.3.tgz#9fd8753688351bcaf41797eb6a7df8807fd5eb1b"

@@ -3,7 +3,7 @@ Contributors:      wpplugz
 Donate link:       
 Tags:              Shoppable image, Lookbook, Image hotspots, Woocommerce, Ecommerce
 Requires at least: 6.4.1
-Tested up to: 6.6
+Tested up to: 6.6.1
 Requires PHP:      7.4
 Stable tag:        1.0.0
 License:           GPL 3.0 or later
@@ -76,5 +76,8 @@ Automatic updates should work smoothly, but we still recommend you back up your 
 
 = 1.0.0 =
 Initial release of WooCommerce Shoppable Images by WP-Plugz.
+
+* Known Issues:
+ - Using a Shoppable Image without any dots will crash the block in the admin Post editor. But the Shoppable Image will work in the user facing front-end.
 
 == Screenshots ==
