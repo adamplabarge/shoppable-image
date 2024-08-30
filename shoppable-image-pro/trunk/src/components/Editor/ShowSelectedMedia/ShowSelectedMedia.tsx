@@ -8,17 +8,17 @@ import CopyToClipboard from 'components/CopyToClipboard';
 
 export type ShowSelectedMediaProps = {
 	isAddingDot: boolean;
-	handleCancelAddDot: () => void;
-	handleAddDot: () => void;
 	imgRef: React.RefObject< HTMLImageElement >;
 	currentMedia: FeaturedMedia | null;
 	dots: Dot[];
-	hidePopovers: boolean;
+	isHidePopovers: boolean;
+	postId: number;
+	handleCancelAddDot: () => void;
+	handleAddDot: () => void;
 	handleAddNewDot: ( e: React.MouseEvent< HTMLImageElement > ) => void;
 	handleOnRemove: ( id: Dot[ 'id' ] ) => void;
 	handleOnEdit: ( id: Dot[ 'id' ] ) => void;
 	handleOnSelectMedia: ( media: FeaturedMedia ) => void;
-	postId: number;
 };
 
 export const ShowSelectedMedia = ( {
@@ -28,7 +28,7 @@ export const ShowSelectedMedia = ( {
 	imgRef,
 	currentMedia,
 	dots,
-	hidePopovers,
+	isHidePopovers,
 	handleAddNewDot,
 	handleOnRemove,
 	handleOnEdit,
@@ -86,7 +86,7 @@ export const ShowSelectedMedia = ( {
 						dots={ dots }
 						onRemove={ handleOnRemove }
 						onEdit={ handleOnEdit }
-						hidePopovers={ hidePopovers }
+						isHidePopovers={ isHidePopovers }
 						postType={ WOO_COMMERCE_POST_TYPE }
 						editable
 					/>

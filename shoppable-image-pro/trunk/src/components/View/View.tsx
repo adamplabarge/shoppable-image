@@ -14,7 +14,7 @@ interface ViewProps {
 	onRemove?: ( id: Dot['id'] ) => void;
 	onEdit?: ( dot: Dot['id'] ) => void;
 	editable?: boolean;
-	hidePopovers?: boolean;
+	isHidePopovers?: boolean;
 	postType: string;
 }
 
@@ -33,7 +33,7 @@ const View = React.forwardRef< HTMLImageElement, ViewProps >(
 			onRemove,
 			onEdit,
 			editable = false,
-			hidePopovers = false,
+			isHidePopovers = false,
 			postType,
 		},
 		ref
@@ -113,7 +113,7 @@ const View = React.forwardRef< HTMLImageElement, ViewProps >(
 					style={ { paddingBottom: `${ mediaPaddingBottom }%` } }
 				>
 					<ul>
-						{ ! hidePopovers &&
+						{ ! isHidePopovers &&
 							dots.map( ( dot ) => (
 								<PopoverDot
 									key={ dot.id }

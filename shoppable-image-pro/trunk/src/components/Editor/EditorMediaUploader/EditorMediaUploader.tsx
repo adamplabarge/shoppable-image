@@ -4,11 +4,11 @@ import { Button, Flex, FlexItem } from '@wordpress/components';
 import { ALLOWED_MEDIA_TYPES } from 'common/constants';
 import { PostTypeMedia } from 'common/types';
 
-export type MediaUploaderProps = {
+export type EditorMediaUploaderProps = {
 	onSelect: ( arg0: PostTypeMedia ) => void;
 };
 
-export const MediaUploader = ( { onSelect }: MediaUploaderProps ) => {
+export const EditorMediaUploader = ( { onSelect }: EditorMediaUploaderProps ) => {
 	return (
 		<Flex>
 			<FlexItem>

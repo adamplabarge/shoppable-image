@@ -16,7 +16,7 @@ import SearchModal from '../SearchModal';
 import { ShoppableImage } from 'components/Icons';
 import Placeholder from 'components/Placeholder';
 import { EditDotModal } from './EditDotModal/EditDotModal';
-import { MediaUploader } from './MediaUploader/MediaUploader';
+import { EditorMediaUploader } from './EditorMediaUploader/EditorMediaUploader';
 import { ShowSelectedMedia } from './ShowSelectedMedia/ShowSelectedMedia';
 
 export type EditorProps = Block & {
@@ -42,7 +42,7 @@ export const Editor = ( {
 	const {
 		toggleSearch,
 		toggleEditingDot,
-		handleAddDot,
+		toggleAddDot,
 		handleAddNewDot,
 		handleCancelAddDot,
 		handleEditingDot,
@@ -51,7 +51,10 @@ export const Editor = ( {
 		handleOnRemove,
 		handleOnEdit,
 		getEditingDot,
-		isAddingDot, isEditingDot, editingDotId, isShowSearch
+		isAddingDot, 
+		isEditingDot, 
+		editingDotId, 
+		isShowSearch
 	} = useEditorActions( dots, setAttributes, imgRef, setCurrentMedia );
 
 	const { handleOnSelectMedia } = useMedia( setCurrentMedia );
@@ -80,23 +83,23 @@ export const Editor = ( {
 			{ showLoader && <Spinner /> }
 
 			{ showMediaUpload && (
-				<MediaUploader onSelect={ handleOnSelectMedia } />
+				<EditorMediaUploader onSelect={ handleOnSelectMedia } />
 			) }
 
 			{ showCurrentMedia && (
 				<ShowSelectedMedia
-					isAddingDot={ isAddingDot }
-					handleCancelAddDot={ handleCancelAddDot }
-					handleAddDot={ handleAddDot }
 					imgRef={ imgRef }
+					isAddingDot={ isAddingDot }
 					currentMedia={ currentMedia }
+					isHidePopovers={ isAddingDot || isEditingDot }
 					dots={ dots }
-					hidePopovers={ isAddingDot || isEditingDot }
+					postId={ postId }
+					handleCancelAddDot={ handleCancelAddDot }
+					handleAddDot={ toggleAddDot }
 					handleAddNewDot={ handleAddNewDot }
 					handleOnRemove={ handleOnRemove }
 					handleOnEdit={ handleOnEdit }
 					handleOnSelectMedia={ handleOnSelectMedia }
-					postId={ postId }
 				/>
 			) }
 

@@ -25,10 +25,6 @@ export const useEditorActions = (
     [captureClickXY]
   );
 
-  const handleAddDot = useCallback(() => {
-    toggleAddDot();
-  }, []);
-
   const handleCancelAddDot = useCallback(() => {
     toggleAddDot();
     resetClickXY();
@@ -101,7 +97,7 @@ export const useEditorActions = (
     isAddingDot, isEditingDot, editingDotId, isShowSearch,
     toggleEditingDot,
     toggleSearch,
-    handleAddDot,
+    toggleAddDot,
     handleAddNewDot,
     handleCancelAddDot,
     handleEditingDot,
