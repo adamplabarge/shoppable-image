@@ -1,33 +1,38 @@
-import { useState } from 'react';
+// hooks/useEditorVisibility.ts
+import { useState, useCallback } from 'react';
 import { Dot } from 'common/types';
 
-export function useEditorState() {
-	const [ isAddingDot, setAddingDot ] = useState( false );
-	const [ isEditingDot, setEditingDot ] = useState( false );
-	const [ showSearch, setShowSearch ] = useState( false );
-	const [ editingDotId, setEditingDotId ] = useState< null | Dot[ 'id' ] >(
-		null
-	);
+export const useEditorState = () => {
+  const [isAddingDot, setIsAddingDot] = useState(false);
+  const [isShowSearch, setIsShowSearch] = useState(false);
+  const [isEditingDot, setIsEditingDot] = useState(false);
+  const [editingDotId, setEditingDotId] = useState<null | Dot['id']>(null);
 
-	const toggleAddDot = () => setAddingDot( ! isAddingDot );
-	const toggleSearch = () => setShowSearch( ! showSearch );
-	const toggleIsEditingDot = (id?: Dot['id']) => {
-		if (id) {
-			setEditingDot( true );
+  const toggleAddDot = useCallback(() => {
+    setIsAddingDot((prev) => !prev);
+  }, []);
+
+  const toggleSearch = useCallback(() => {
+    setIsShowSearch((prev) => !prev);
+  }, []);
+
+  const toggleEditingDot = useCallback((id?: Dot['id']) => {
+    if (id) {
+			setIsEditingDot( true );
 			setEditingDotId( id );
 		} else {
-			setEditingDot( false );
+			setIsEditingDot( false );
 			setEditingDotId( null );
 		}
-	}
+  }, []);
 
-	return {
-		isAddingDot,
-		isEditingDot,
-		showSearch,
-		editingDotId,
-		toggleAddDot,
-		toggleSearch,
-		toggleIsEditingDot,
-	};
-}
+  return {
+    isAddingDot,
+    isShowSearch,
+    isEditingDot,
+    editingDotId,
+    toggleAddDot,
+    toggleSearch,
+    toggleEditingDot,
+  };
+};

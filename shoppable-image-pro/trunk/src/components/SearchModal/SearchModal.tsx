@@ -14,7 +14,6 @@ import Search from './Search';
  * The SearchModal component props.
  */
 type SearchModalProps = {
-	isOpen: boolean;
 	onSelect: ( arg0: Post ) => void;
 	onClose: ( arg0: boolean ) => void;
 	onCancel: () => void;
@@ -28,7 +27,6 @@ type SearchModalProps = {
  * The SearchModal component.
  */
 const SearchModal = memo( function SearchModal( {
-	isOpen,
 	onSelect,
 	onClose,
 	onCancel,
@@ -56,43 +54,38 @@ const SearchModal = memo( function SearchModal( {
 
 	return (
 		<>
-			{ isOpen && (
-				<Modal title={ title } onRequestClose={ onCancel } isFullScreen>
-					<Search
-						postType={ postType }
-						placeholder={ placeholder }
-						handleOnSelect={ handleOnSelect }
-						autoload={ autoload }
-					/>
+			<Modal title={ title } onRequestClose={ onCancel } isFullScreen>
+				<Search
+					postType={ postType }
+					placeholder={ placeholder }
+					handleOnSelect={ handleOnSelect }
+					autoload={ autoload }
+				/>
 
-					<Flex style={ { flexDirection: 'column' } }>
-						<FlexItem
-							style={ {
-								position: 'fixed',
-								bottom: 0,
-								right: 0,
-								padding: '20px 40px',
-								backgroundColor: '#FFF',
-								borderTop: '1px solid #dddddd',
-								width: '100%',
-								textAlign: 'right',
-							} }
-						>
-							<FlexItem>
-								<Button
-									variant="secondary"
-									onClick={ onCancel }
-								>
-									{ __(
-										'Cancel',
-										'wpplugz-shoppable-image-pro'
-									) }
-								</Button>
-							</FlexItem>
+				<Flex style={ { flexDirection: 'column' } }>
+					<FlexItem
+						style={ {
+							position: 'fixed',
+							bottom: 0,
+							right: 0,
+							padding: '20px 40px',
+							backgroundColor: '#FFF',
+							borderTop: '1px solid #dddddd',
+							width: '100%',
+							textAlign: 'right',
+						} }
+					>
+						<FlexItem>
+							<Button variant="secondary" onClick={ onCancel }>
+								{ __(
+									'Cancel',
+									'wpplugz-shoppable-image-pro'
+								) }
+							</Button>
 						</FlexItem>
-					</Flex>
-				</Modal>
-			) }
+					</FlexItem>
+				</Flex>
+			</Modal>
 		</>
 	);
 } );

@@ -129,7 +129,6 @@ const Selector = ( { setAttributes }: SelectorProps ) => {
 
 			{ showSearch && (
 				<SearchModal
-					isOpen={ showSearch }
 					onSelect={ handleOnSearchSelect }
 					onClose={ handleOnModelClose }
 					onCancel={ handleOnModelClose }
