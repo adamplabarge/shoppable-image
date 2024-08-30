@@ -1,3 +1,4 @@
+import { LegacyColor } from '@wordpress/components/build-types/color-picker/types';
 import { Properties } from 'csstype';
 
 type DotId = number;
@@ -69,8 +70,8 @@ export type Dot = {
 	product_id: WooCommerceproduct_id;
 	x: xCoordinate;
 	y: yCoordinate;
-	dotColor: Properties['color'];
-	iconColor: Properties['color'];
+	dotColor: Properties['color'] | LegacyColor;
+	iconColor: Properties['color'] | LegacyColor;
 	dotShape: string;
 	iconShape: string;
 };

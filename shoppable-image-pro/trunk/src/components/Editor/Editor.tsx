@@ -1,12 +1,10 @@
 import { useContext, useRef } from 'react';
 import {
 	useBlockProps,
-	MediaUpload,
-	MediaUploadCheck,
 } from '@wordpress/block-editor';
 import { __ } from '@wordpress/i18n';
-import { Button, Spinner, Flex, FlexItem, Notice } from '@wordpress/components';
-import { ALLOWED_MEDIA_TYPES, WOO_COMMERCE_POST_TYPE } from 'common/constants';
+import { Spinner } from '@wordpress/components';
+import { WOO_COMMERCE_POST_TYPE } from 'common/constants';
 import {
 	EditorContext,
 	EditorContentProviderProps,
@@ -17,11 +15,11 @@ import { useMedia } from './hooks/useMedia';
 import { useEditorState } from './hooks/useEditorState';
 import { Dot, Block, FeaturedMedia } from 'common/types';
 import SearchModal from '../SearchModal';
-import View from '../View';
-import CopyToClipboard from 'components/CopyToClipboard';
 import { ShoppableImage } from 'components/Icons';
 import Placeholder from 'components/Placeholder';
-import DotInspectorControl from './DotInspectorControl/DotInspectorControl';
+import { EditDotModal } from './EditDotModal/EditDotModal';
+import { MediaUploader } from './MediaUploader/MediaUploader';
+import { ShowSelectedMedia } from './ShowSelectedMedia/ShowSelectedMedia';
 
 export type EditorProps = Block & {
 	attributes: {
@@ -63,11 +61,10 @@ export const Editor = ( props: EditorProps ) => {
 		toggleAddDot,
 		toggleSearch,
 		toggleIsEditingDot,
-		setEditingDotId,
 	} = useEditorState();
 
 	const handleAddNewDot = ( e: React.MouseEvent< HTMLImageElement > ) => {
-		if (isAddingDot	) {
+		if ( isAddingDot ) {
 			e.preventDefault();
 			captureClickXY( e );
 			toggleSearch();
@@ -83,13 +80,12 @@ export const Editor = ( props: EditorProps ) => {
 		resetClickXY();
 	};
 
-	const handleEditingDot = ( id: Dot[ 'id' ] ) => {
+	const handleEditingDot = ( editedDot: Dot ) => {
 		const updatedDots = dots.map( ( dot: Dot ) =>
-			dot.id === editingDotId ? { ...dot, product_id: id } : dot
+			editedDot.id === editingDotId ? editedDot : dot
 		);
 		setDotAttribute( updatedDots );
 		toggleIsEditingDot();
-		setEditingDotId( null );
 	};
 
 	const handleCreateNewDot = ( id: Dot[ 'id' ] ) => {
@@ -101,11 +97,7 @@ export const Editor = ( props: EditorProps ) => {
 	};
 
 	const handleOnSearchSelect = ( { id }: FeaturedMedia ) => {
-		if ( isEditingDot ) {
-			handleEditingDot( id );
-		} else {
-			handleCreateNewDot( id );
-		}
+		handleCreateNewDot( id );
 	};
 
 	const handleOnSearchClose = () => {
@@ -117,9 +109,19 @@ export const Editor = ( props: EditorProps ) => {
 		removeDot( id );
 	};
 
-	const handleOnEdit = ( id: Dot['id'] ) => {
-		toggleIsEditingDot();
-		setEditingDotId( id );
+	const handleOnEdit = ( id: Dot[ 'id' ] ) => {
+		toggleIsEditingDot( id );
+	};
+
+	const findDot = ( id: Dot[ 'id' ] ) => {
+		return dots.find( ( dot: Dot ) => dot.id === id );
+	};
+
+	const getEditingDot = () => {
+		if ( editingDotId ) {
+			return findDot( editingDotId );
+		}
+		return null;
 	};
 
 	const blockProps = useBlockProps( {
@@ -130,8 +132,9 @@ export const Editor = ( props: EditorProps ) => {
 	const showLoader = ! hasResolved && ! currentMedia;
 	const showMediaUpload = ! currentMedia && hasResolved;
 	const showCurrentMedia = currentMedia && hasResolved;
+	const hidePopovers = isAddingDot || isEditingDot;
 
-	const selectedDot = dots.find( ( dot: Dot ) => dot.id === editingDotId );
+	const selectedDot = getEditingDot();
 
 	return (
 		<Placeholder
@@ -142,142 +145,29 @@ export const Editor = ( props: EditorProps ) => {
 			) }
 			icon={ <ShoppableImage style={ { width: 20, height: 20 } } /> }
 		>
-			<>{ showLoader && <Spinner /> }</>
+			{ showLoader && <Spinner /> }
 
-			<>
-				{ showMediaUpload && (
-					<Flex>
-						<FlexItem>
-							<MediaUploadCheck>
-								<MediaUpload
-									onSelect={ handleOnSelectMedia }
-									allowedTypes={ ALLOWED_MEDIA_TYPES }
-									render={ ( { open } ) => (
-										<Button
-											variant="primary"
-											onClick={ open }
-										>
-											{ __(
-												'Choose an image',
-												'wpplugz-shoppable-image-pro'
-											) }
-										</Button>
-									) }
-								/>
-							</MediaUploadCheck>
-						</FlexItem>
-					</Flex>
-				) }
-			</>
-			<>
-				{ showCurrentMedia && (
-					<>
-						<Flex
-							justify="flex-start"
-							align="center"
-							style={ { height: 50, marginBottom: 10 } }
-						>
-							<FlexItem>
-								<div style={ { paddingTop: 5 } }>
-									<Button
-										onClick={
-											isAddingDot
-												? handleCancelAddDot
-												: handleAddDot
-										}
-										variant={
-											isAddingDot
-												? 'secondary'
-												: 'primary'
-										}
-									>
-										{ isAddingDot
-											? __(
-													'Cancel Adding Dot',
-													'wpplugz-shoppable-image-pro'
-											  )
-											: __(
-													'Add Dot',
-													'wpplugz-shoppable-image-pro'
-											  ) }
-									</Button>
-								</div>
-							</FlexItem>
-							<FlexItem style={ { width: '80%' } }>
-								<div>
-									{ isAddingDot && (
-										<>
-											<Notice
-												status="info"
-												isDismissible={ false }
-											>
-												{ __(
-													'Click on the image where the dot should be located.',
-													'wpplugz-shoppable-image-pro'
-												) }
-											</Notice>
-										</>
-									) }
-								</div>
-							</FlexItem>
-						</Flex>
-						<Flex>
-							<FlexItem style={ { flex: 1 } }>
-								<View
-									ref={ imgRef }
-									onClick={ handleAddNewDot }
-									media={ currentMedia }
-									dots={ dots }
-									onRemove={ handleOnRemove }
-									onEdit={ handleOnEdit }
-									hidePopovers={ showSearch }
-									postType={ WOO_COMMERCE_POST_TYPE }
-									editable
-								/>
-							</FlexItem>
-						</Flex>
-						<Flex>
-							<FlexItem>
-								<div style={ { paddingTop: 10 } }>
-									<MediaUploadCheck>
-										<MediaUpload
-											title={ __(
-												'Replace image',
-												'wpplugz-shoppable-image-pro'
-											) }
-											value={ currentMedia?.id }
-											onSelect={ handleOnSelectMedia }
-											allowedTypes={ [ 'image' ] }
-											render={ ( { open } ) => (
-												<Button
-													onClick={ open }
-													variant="secondary"
-												>
-													{ __(
-														'Replace image',
-														'wpplugz-shoppable-image-pro'
-													) }
-												</Button>
-											) }
-										/>
-									</MediaUploadCheck>
-								</div>
-							</FlexItem>
-							<FlexItem>
-								<span>
-									{ __(
-										'Shortcode: ',
-										'wpplugz-shoppable-image-pro'
-									) }
-								</span>
-								<CopyToClipboard
-									text={ `[wpplugz-shoppable-image-pro id="${ postId }"]` }
-								/>
-							</FlexItem>
-						</Flex>
-					</>
-				) }
-			</>
+			{ showMediaUpload && (
+				<MediaUploader onSelect={ handleOnSelectMedia } />
+			) }
+
+			{ showCurrentMedia && (
+				<ShowSelectedMedia
+					isAddingDot={ isAddingDot }
+					handleCancelAddDot={ handleCancelAddDot }
+					handleAddDot={ handleAddDot }
+					imgRef={ imgRef }
+					currentMedia={ currentMedia }
+					dots={ dots }
+					hidePopovers={ hidePopovers }
+					handleAddNewDot={ handleAddNewDot }
+					handleOnRemove={ handleOnRemove }
+					handleOnEdit={ handleOnEdit }
+					handleOnSelectMedia={ handleOnSelectMedia }
+					postId={ postId }
+				/>
+			) }
+
 			{ showSearch && (
 				<SearchModal
 					isOpen={ showSearch }
@@ -295,15 +185,13 @@ export const Editor = ( props: EditorProps ) => {
 					) }
 				/>
 			) }
-			{ isEditingDot && selectedDot && (
-				<DotInspectorControl
+
+			{ isEditingDot && (
+				<EditDotModal
+					isOpen={ isEditingDot }
+					onClose={ toggleIsEditingDot }
+					onSave={ handleEditingDot }
 					dot={ selectedDot }
-					onChangeDot={ ( updatedDot ) => {
-						const updatedDots = dots.map( ( dot: Dot ) =>
-							dot.id === selectedDot.id ? updatedDot : dot
-						);
-						setAttributes( { dots: updatedDots } );
-					} }
 				/>
 			) }
 		</Placeholder>

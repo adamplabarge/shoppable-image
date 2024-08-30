@@ -136,14 +136,13 @@ const Card = ( {
 									) }
 								</Button>
 							</FlexItem>
-							<span style={ { width: 8 } } />
 							<FlexItem>
 								<Button
 									variant="secondary"
 									onClick={ onEdit }
 								>
 									{ __(
-										'Edit',
+										'Edit Dot',
 										'wpplugz-shoppable-image-pro'
 									) }
 								</Button>

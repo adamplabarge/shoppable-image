@@ -11,7 +11,15 @@ export function useEditorState() {
 
 	const toggleAddDot = () => setAddingDot( ! isAddingDot );
 	const toggleSearch = () => setShowSearch( ! showSearch );
-	const toggleIsEditingDot = () => setEditingDot( ! isEditingDot );
+	const toggleIsEditingDot = (id?: Dot['id']) => {
+		if (id) {
+			setEditingDot( true );
+			setEditingDotId( id );
+		} else {
+			setEditingDot( false );
+			setEditingDotId( null );
+		}
+	}
 
 	return {
 		isAddingDot,
@@ -21,6 +29,5 @@ export function useEditorState() {
 		toggleAddDot,
 		toggleSearch,
 		toggleIsEditingDot,
-		setEditingDotId,
 	};
 }
