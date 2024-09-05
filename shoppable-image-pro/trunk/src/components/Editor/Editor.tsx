@@ -7,28 +7,21 @@ import Placeholder from 'components/Placeholder';
 import { EditorMediaUploader } from './EditorMediaUploader';
 import { EditorContext, EditorContextProps } from './EditorContext';
 import { Spinner } from '@wordpress/components';
+import { EditorCore } from './EditorCore';
 
 export type EditorProps = Block & {
-	attributes: {
-		dots: Dot[];
-	};
-	setAttributes: ( arg0: { dots: Dot[] } ) => void;
-	context: {
-		postId: number;
-	};
+	
 };
 
-export const Editor = ( {
-	attributes: { dots },
-	setAttributes,
-	context: { postId },
-}: EditorProps ) => {
+export const Editor = ( {}: EditorProps ) => {
 
-  const {
+	const { 
     showMediaUpload,
-    isLoading
-  } = useContext< EditorContextProps >( EditorContext );
-	
+    isLoading,
+    hasCurrentMedia,
+  } =
+		useContext< EditorContextProps >( EditorContext );
+
 	const blockProps = useBlockProps( {
 		className:
 			'components-placeholder block-editor-block-list__block wp-block wp-block-wpplugz-editor-block is-large',
@@ -43,12 +36,11 @@ export const Editor = ( {
 			) }
 			icon={ <ShoppableImage style={ { width: 20, height: 20 } } /> }
 		>
+			{ isLoading && <Spinner /> }
 
-      { isLoading && <Spinner /> }
+			{ showMediaUpload && <EditorMediaUploader /> }
 
-      { showMediaUpload && (
-				<EditorMediaUploader onSelect={ () => {} } />
-			) }
+			{ hasCurrentMedia && <EditorCore /> }
 		</Placeholder>
 	);
 };

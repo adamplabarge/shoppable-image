@@ -11,10 +11,12 @@ import { getPostMedia } from 'common/utils';
 import { select } from '@wordpress/data';
 import { Post, PostTypeMedia } from 'common/types';
 
+export type SetCurrentMediaFn = ( arg0: PostTypeMedia | null ) => void;
+
 export type EditorMediaProviderProps = {
 	currentMedia: PostTypeMedia | null;
 	hasResolved: boolean;
-	setCurrentMedia: ( arg0: PostTypeMedia | null ) => void;
+	setCurrentMedia: SetCurrentMediaFn;
 };
 
 export type UseEntityRecords = Partial< Post >;

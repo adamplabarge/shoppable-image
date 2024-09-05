@@ -1,40 +1,38 @@
+import { useRef, useContext } from 'react';
 import { MediaUpload, MediaUploadCheck } from '@wordpress/block-editor';
 import { __ } from '@wordpress/i18n';
 import { Button, Flex, FlexItem, Notice } from '@wordpress/components';
 import { WOO_COMMERCE_POST_TYPE } from 'common/constants';
-import { Dot, FeaturedMedia } from 'common/types';
+import { Dot, FeaturedMedia, PostTypeMedia } from 'common/types';
 import View from '../../View';
 import CopyToClipboard from 'components/CopyToClipboard';
+import { EditorContext, EditorContextProps } from '../EditorContext';
 
-export type ShowSelectedMediaProps = {
-	isAddingDot: boolean;
-	imgRef: React.RefObject< HTMLImageElement >;
-	currentMedia: FeaturedMedia | null;
-	dots: Dot[];
-	isHidePopovers: boolean;
-	postId: number;
-	handleCancelAddDot: () => void;
-	handleAddDot: () => void;
-	handleAddNewDot: ( e: React.MouseEvent< HTMLImageElement > ) => void;
-	handleOnRemove: ( id: Dot[ 'id' ] ) => void;
-	handleOnEdit: ( id: Dot[ 'id' ] ) => void;
-	handleOnSelectMedia: ( media: FeaturedMedia ) => void;
-};
+export type EditorCoreProps = {};
 
-export const ShowSelectedMedia = ( {
-	isAddingDot,
-	handleCancelAddDot,
-	handleAddDot,
-	imgRef,
-	currentMedia,
-	dots,
-	isHidePopovers,
-	handleAddNewDot,
-	handleOnRemove,
-	handleOnEdit,
-	handleOnSelectMedia,
-	postId,
-}: ShowSelectedMediaProps ) => {
+export const EditorCore = ( {}: EditorCoreProps ) => {
+
+	const { 
+		imgRef,
+		isAddingDot,
+		currentMedia,
+		dots,
+		postId,
+		setIsAddingDot,
+		handleAddNewDot,
+		handleOnRemoveDot,
+		handleOnEditDot,
+	 } =
+		useContext< EditorContextProps >( EditorContext );
+
+	const handleAddDot = () => {
+		setIsAddingDot( true );
+	}
+
+	const handleCancelAddDot = () => {
+		setIsAddingDot( false );
+	}
+
 	return (
 		<>
 			<Flex
@@ -46,7 +44,7 @@ export const ShowSelectedMedia = ( {
 					<div style={ { paddingTop: 5 } }>
 						<Button
 							onClick={
-								isAddingDot ? handleCancelAddDot : handleAddDot
+								isAddingDot ? (handleCancelAddDot) : handleAddDot
 							}
 							variant={ isAddingDot ? 'secondary' : 'primary' }
 						>
@@ -84,9 +82,9 @@ export const ShowSelectedMedia = ( {
 						onClick={ handleAddNewDot }
 						media={ currentMedia }
 						dots={ dots }
-						onRemove={ handleOnRemove }
-						onEdit={ handleOnEdit }
-						isHidePopovers={ isHidePopovers }
+						onRemove={ handleOnRemoveDot }
+						onEdit={ handleOnEditDot }
+						isHidePopovers={ true }
 						postType={ WOO_COMMERCE_POST_TYPE }
 						editable
 					/>
@@ -95,7 +93,7 @@ export const ShowSelectedMedia = ( {
 			<Flex>
 				<FlexItem>
 					<div style={ { paddingTop: 10 } }>
-						<MediaUploadCheck>
+						{/* <MediaUploadCheck>
 							<MediaUpload
 								title={ __(
 									'Replace image',
@@ -116,7 +114,7 @@ export const ShowSelectedMedia = ( {
 									</Button>
 								) }
 							/>
-						</MediaUploadCheck>
+						</MediaUploadCheck> */}
 					</div>
 				</FlexItem>
 				<FlexItem>

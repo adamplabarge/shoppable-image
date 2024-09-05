@@ -8,7 +8,7 @@
  */
 import { Editor as EditorComponent, EditorProps } from './Editor';
 import { EditorMediaProvider } from './EditorMediaProvider';
-import { EditorProvider } from './EditorContext';
+import { EditorProvider, EditorProviderProps } from './EditorContext';
 
 /**
  * The Editor component with the editor context provider.
@@ -18,7 +18,7 @@ import { EditorProvider } from './EditorContext';
 const Editor = ( props: EditorProps ) => {
 	return (
 		<EditorMediaProvider>
-			<EditorProvider>
+			<EditorProvider { ...props as EditorProviderProps}>
 				<EditorComponent { ...props } />
 			</EditorProvider>
 		</EditorMediaProvider>

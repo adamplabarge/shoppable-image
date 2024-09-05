@@ -17,7 +17,7 @@ import { ShoppableImage } from 'components/Icons';
 import Placeholder from 'components/Placeholder';
 import { EditDotModal } from './EditDotModal/EditDotModal';
 import { EditorMediaUploader } from './EditorMediaUploader/EditorMediaUploader';
-import { ShowSelectedMedia } from './ShowSelectedMedia/ShowSelectedMedia';
+import { ShowSelectedMedia } from './EditorCore/EditorCore';
 
 export type EditorProps = Block & {
 	attributes: {
