@@ -11,7 +11,7 @@ import { getPostMedia } from 'common/utils';
 import { select } from '@wordpress/data';
 import { Post, PostTypeMedia } from 'common/types';
 
-export type EditorContentProviderProps = {
+export type EditorMediaProviderProps = {
 	currentMedia: PostTypeMedia | null;
 	hasResolved: boolean;
 	setCurrentMedia: ( arg0: PostTypeMedia | null ) => void;
@@ -22,7 +22,7 @@ export type UseEntityRecords = Partial< Post >;
 /**
  * The EditorContext.
  */
-const EditorContext = createContext< EditorContentProviderProps >( {
+const EditorMediaContext = createContext< EditorMediaProviderProps >( {
 	currentMedia: null,
 	hasResolved: false,
 	setCurrentMedia: () => {
@@ -35,7 +35,7 @@ const EditorContext = createContext< EditorContentProviderProps >( {
  * @param root0
  * @param root0.children
  */
-const EditorProvider = ( { children }: { children: ReactNode } ) => {
+const EditorMediaProvider = ( { children }: { children: ReactNode } ) => {
 	// Get the current post id, status, and type.
 	const { id, status, type } = select( 'core/editor' ).getCurrentPost();
 
@@ -77,10 +77,10 @@ const EditorProvider = ( { children }: { children: ReactNode } ) => {
 	};
 
 	return (
-		<EditorContext.Provider value={ contextValue }>
+		<EditorMediaContext.Provider value={ contextValue }>
 			{ children }
-		</EditorContext.Provider>
+		</EditorMediaContext.Provider>
 	);
 };
 
-export { EditorContext, EditorProvider };
+export { EditorMediaContext, EditorMediaProvider };
