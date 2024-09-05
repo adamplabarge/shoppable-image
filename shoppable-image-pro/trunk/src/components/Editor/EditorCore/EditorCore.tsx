@@ -19,7 +19,7 @@ export const EditorCore = ( {}: EditorCoreProps ) => {
 		dots,
 		postId,
 		setIsAddingDot,
-		handleAddNewDot,
+		handleCaptureClickXY,
 		handleOnRemoveDot,
 		handleOnEditDot,
 	 } =
@@ -79,7 +79,7 @@ export const EditorCore = ( {}: EditorCoreProps ) => {
 				<FlexItem style={ { flex: 1 } }>
 					<View
 						ref={ imgRef }
-						onClick={ handleAddNewDot }
+						onClick={ handleCaptureClickXY }
 						media={ currentMedia }
 						dots={ dots }
 						onRemove={ handleOnRemoveDot }
@@ -93,28 +93,6 @@ export const EditorCore = ( {}: EditorCoreProps ) => {
 			<Flex>
 				<FlexItem>
 					<div style={ { paddingTop: 10 } }>
-						{/* <MediaUploadCheck>
-							<MediaUpload
-								title={ __(
-									'Replace image',
-									'wpplugz-shoppable-image-pro'
-								) }
-								value={ currentMedia?.id }
-								onSelect={ handleOnSelectMedia }
-								allowedTypes={ [ 'image' ] }
-								render={ ( { open } ) => (
-									<Button
-										onClick={ open }
-										variant="secondary"
-									>
-										{ __(
-											'Replace image',
-											'wpplugz-shoppable-image-pro'
-										) }
-									</Button>
-								) }
-							/>
-						</MediaUploadCheck> */}
 					</div>
 				</FlexItem>
 				<FlexItem>

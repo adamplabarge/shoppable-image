@@ -87,10 +87,4 @@ export type DotStyle = {
 	iconColor: string;
 };
 
-
-export type Block = {
-	attributes: any; // eslint-disable-line @typescript-eslint/no-explicit-any
-	setAttributes: ( arg0: any ) => any; // eslint-disable-line @typescript-eslint/no-explicit-any
-};
-
 export type ClickXY = [ number, number ];

@@ -12,13 +12,15 @@ import SearchResultItems from './SearchResultItems';
 import { useScriptVersion } from 'hooks/useScriptVersion';
 import { Post } from 'common/types';
 
+export type OnSearchSelectFn = ( arg0: Post ) => void;
+
 /**
  * The Search component props.
  */
-type SearchProps = {
+export type SearchProps = {
 	placeholder: string;
 	postType: string;
-	handleOnSelect: ( arg0: Post ) => void;
+	onSelect: OnSearchSelectFn;
 	autoload?: boolean;
 };
 
@@ -30,13 +32,13 @@ const MIN_VERSION_DEBOUNCE = '6.5.5';
  * @param root0
  * @param root0.placeholder
  * @param root0.postType
- * @param root0.handleOnSelect
+ * @param root0.onSelect
  * @param root0.autoload
  */
-const Search = ( {
+export const Search = ( {
 	placeholder,
 	postType,
-	handleOnSelect,
+	onSelect,
 	autoload,
 }: SearchProps ) => {
 	// The search value state.
@@ -112,7 +114,7 @@ const Search = ( {
 											<SearchResultItems
 												records={ records as Post[] }
 												handleOnSelect={
-													handleOnSelect
+													onSelect
 												}
 											/>
 										) }
@@ -140,5 +142,3 @@ const Search = ( {
 		</>
 	);
 };
-
-export default Search;

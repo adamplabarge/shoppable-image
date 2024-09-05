@@ -1,3 +1,13 @@
-import SearchModal from './SearchModal';
+import {
+  OnSearchSelectFn
+} from './Search';
+import {
+  SearchModal,
+  SearchModalProps
+} from './SearchModal';
 
-export default SearchModal;
+export {
+  SearchModal,
+  SearchModalProps,
+  OnSearchSelectFn
+}

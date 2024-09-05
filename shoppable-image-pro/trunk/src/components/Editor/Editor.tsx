@@ -1,17 +1,16 @@
 import { useContext } from 'react';
 import { useBlockProps } from '@wordpress/block-editor';
 import { __ } from '@wordpress/i18n';
-import { Dot, Block } from 'common/types';
+import { BlockEditProps } from '@wordpress/blocks';
 import { ShoppableImage } from 'components/Icons';
 import Placeholder from 'components/Placeholder';
 import { EditorMediaUploader } from './EditorMediaUploader';
 import { EditorContext, EditorContextProps } from './EditorContext';
 import { Spinner } from '@wordpress/components';
 import { EditorCore } from './EditorCore';
+import { SearchModal } from 'components/SearchModal';
 
-export type EditorProps = Block & {
-	
-};
+export type EditorProps = BlockEditProps< {} >;
 
 export const Editor = ( {}: EditorProps ) => {
 
@@ -19,6 +18,9 @@ export const Editor = ( {}: EditorProps ) => {
     showMediaUpload,
     isLoading,
     hasCurrentMedia,
+		showSearchModal,
+		setShowSearchModal,
+		onSearchSelect,
   } =
 		useContext< EditorContextProps >( EditorContext );
 
@@ -41,6 +43,21 @@ export const Editor = ( {}: EditorProps ) => {
 			{ showMediaUpload && <EditorMediaUploader /> }
 
 			{ hasCurrentMedia && <EditorCore /> }
+
+			{ showSearchModal && <SearchModal
+					onSelect={ onSearchSelect }
+					onClose={ () => setShowSearchModal( false ) }
+					onCancel={ () => setShowSearchModal( false ) }
+					postType="product"
+					title={ __(
+						'Select Product',
+						'wpplugz-shoppable-image-pro'
+					) }
+					placeholder={ __(
+						'Start typing to search for WooCommerce Product',
+						'wpplugz-shoppable-image-pro'
+					) }
+				/> }
 		</Placeholder>
 	);
 };

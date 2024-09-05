@@ -1,82 +1,151 @@
-import React, { createContext, ReactNode, useContext, useState, useRef, LegacyRef, MouseEvent } from 'react';
-import { EditorMediaContext, EditorMediaProviderProps, SetCurrentMediaFn } from '../EditorMediaProvider';
-import { useMedia } from '../hooks/useMedia';
-import { Dots, Post } from 'common/types';
-
+import {
+	createContext,
+	useContext,
+	useState,
+	useRef,
+	LegacyRef,
+	MouseEvent,
+  useEffect
+} from 'react';
+import {
+	EditorMediaContext,
+	EditorMediaProviderProps,
+	SetCurrentMediaFn,
+} from '../EditorMediaProvider';
+import { Dots, Post, Dot } from 'common/types';
+import { useImageCoordinates, useMedia, useDots } from '../hooks';
+import { OnSearchSelectFn } from 'components/SearchModal/Search';
 
 export type EditorContextProps = {
-  showMediaUpload: boolean;
-  isLoading: boolean;
-  hasCurrentMedia: boolean;
-  isAddingDot: boolean;
-  imgRef: LegacyRef<HTMLImageElement>;
-  currentMedia: EditorMediaProviderProps['currentMedia'];
-  dots: Dots;
-  postId: Post['id'];
-  setIsAddingDot: React.Dispatch< React.SetStateAction< boolean > >;
-  handleOnSelectMedia: SetCurrentMediaFn;
-  handleAddNewDot: (e: MouseEvent<HTMLImageElement>) => void;
-  handleOnRemoveDot: (dotId: number) => void;
-  handleOnEditDot: (dotId: number) => void;
-}
+	showMediaUpload: boolean;
+	isLoading: boolean;
+	hasCurrentMedia: boolean;
+	isAddingDot: boolean;
+	imgRef: LegacyRef< HTMLImageElement >;
+	currentMedia: EditorMediaProviderProps[ 'currentMedia' ];
+	dots: Dots;
+	postId: Post[ 'id' ];
+  showSearchModal: boolean;
+  setShowSearchModal: React.Dispatch< React.SetStateAction< boolean > >;
+	setIsAddingDot: React.Dispatch< React.SetStateAction< boolean > >;
+	handleOnSelectMedia: SetCurrentMediaFn;
+	handleCaptureClickXY: ( e: MouseEvent< HTMLImageElement > ) => void;
+	handleOnRemoveDot: ( dotId: number ) => void;
+	handleOnEditDot: ( dotId: number ) => void;
+  onSearchSelect: OnSearchSelectFn;
+};
 
-const EditorContext = createContext< EditorContextProps >({} as EditorContextProps);
+const EditorContext = createContext< EditorContextProps >(
+	{} as EditorContextProps
+);
 
 export type EditorProviderProps = {
-  children: ReactNode;
-  attributes: {
+	children: React.ReactNode;
+	attributes: {
 		dots: Dots;
 	};
 	setAttributes: ( arg0: { dots: Dots } ) => void;
 	context: {
 		postId: number;
 	};
-}
+};
 
-const EditorProvider: React.FC<EditorProviderProps> = ({ children, attributes, setAttributes, context }) => {
+const EditorProvider: React.FC< EditorProviderProps > = ( {
+	children,
+	attributes,
+	setAttributes,
+	context,
+} ) => {
+	// Attributes and context.
+	const { dots } = attributes;
+	const { postId } = context;
 
-  const { dots } = attributes;
-  const { postId } = context;
+	// Create ref for image element.
+	const imgRef = useRef< HTMLImageElement >( null );
 
-  const imgRef = useRef<HTMLImageElement>( null );
-  
-  const { hasResolved, currentMedia, setCurrentMedia } =
-    useContext< EditorMediaProviderProps >( EditorMediaContext );
+	// EditorMediaContext.
+	const { hasResolved, currentMedia, setCurrentMedia } =
+		useContext< EditorMediaProviderProps >( EditorMediaContext );
 
-  const [ isAddingDot, setIsAddingDot ] = useState( false );
+	// Local state for context.
+	const [ newDot, setNewDot ] = useState< Dot | null >( null );
+	const [ isAddingDot, setIsAddingDot ] = useState( false );
+	const [ showSearchModal, setShowSearchModal ] = useState( false );
+	const [ selectedProduct, setSelectedProduct ] = useState<Post | null>( null );
+	
+	// Hooks.
+	const { createNewDot, setAttributeDots } = useDots( dots, setAttributes );
+	const { handleOnSelectMedia } = useMedia( setCurrentMedia );
+	const { captureClickXY, clickXY, resetClickXY } =
+		useImageCoordinates( imgRef );
 
-  const { handleOnSelectMedia } = useMedia( setCurrentMedia );
+	const handleCaptureClickXY = ( e: MouseEvent< HTMLImageElement > ) => {
+		if ( ! isAddingDot ) return;
+		captureClickXY( e );
+	};
 
-  const handleAddNewDot = (e: MouseEvent<HTMLImageElement>) => {
-  }
-
-  const handleOnRemoveDot = (dotId: number) => {
-  }
-
-  const handleOnEditDot = (dotId: number) => {
-  }
-
-  const editorContext = {
-    showMediaUpload: hasResolved && !currentMedia ? true : false,
-    isLoading: !hasResolved,
-    hasCurrentMedia: hasResolved && currentMedia ? true : false,
-    isAddingDot,
-    imgRef,
-    currentMedia,
-    dots,
-    postId,
-    setIsAddingDot,
-    handleOnSelectMedia,
-    handleAddNewDot,
-    handleOnRemoveDot,
-    handleOnEditDot
+  const onSearchSelect = (post: Post) => {
+    setSelectedProduct(post);
   };
 
-  return (
-    <EditorContext.Provider value={editorContext}>
-      {children}
-    </EditorContext.Provider>
-  );
+	const handleOnRemoveDot = ( dotId: number ) => {};
+
+	const handleOnEditDot = ( dotId: number ) => {};
+
+  // Show search modal when adding dot, clickXY is set and search modal is not shown.
+  useEffect( () => {
+    const [x, y] = clickXY || [0, 0];
+    const shouldShowSearchModal = isAddingDot && x && y && ! showSearchModal;
+    if ( shouldShowSearchModal ) {
+      setShowSearchModal( true );
+    }
+  }, [ isAddingDot, clickXY, showSearchModal] );
+
+  // Create the dot when selected product is set new dot.
+  useEffect( () => {
+    if ( isAddingDot && selectedProduct ) {
+      setShowSearchModal( false );
+			setIsAddingDot( false );
+			setSelectedProduct( null );
+			resetClickXY();
+      const newDot = createNewDot(clickXY, selectedProduct.id);
+			// Can't set setAttributes here because it will cause infinite loop.
+      setNewDot(newDot);
+    }
+  }, [ selectedProduct, isAddingDot, clickXY, dots ] );
+
+	// When a new dot is set, update the dots attribute.
+	useEffect( () => {
+		if ( newDot ) {
+			setAttributeDots( newDot );
+			setNewDot( null );
+		}
+	}, [ newDot ] );
+
+	const editorContext = {
+		showMediaUpload: hasResolved && ! currentMedia ? true : false,
+		isLoading: ! hasResolved,
+		hasCurrentMedia: hasResolved && currentMedia ? true : false,
+		isAddingDot,
+		imgRef,
+		currentMedia,
+		dots,
+		postId,
+    showSearchModal,
+    setShowSearchModal,
+		setIsAddingDot,
+		handleOnSelectMedia,
+		handleCaptureClickXY,
+		handleOnRemoveDot,
+		handleOnEditDot,
+    onSearchSelect,
+	};
+
+	return (
+		<EditorContext.Provider value={ editorContext }>
+			{ children }
+		</EditorContext.Provider>
+	);
 };
 
 export { EditorContext, EditorProvider };

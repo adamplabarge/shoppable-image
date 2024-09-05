@@ -91,10 +91,10 @@ const SearchHandler = ( {
 
 	// The useEffect hook is used to store the records from the API.
 	useEffect( () => {
-		if ( Array.isArray( records ) ) {
-			setAllRecords( [ ...allRecords, ...records ] );
-		}
-	}, [ records, allRecords ] );
+    if ( Array.isArray( records ) && records.length ) {
+        setAllRecords( prevRecords => [ ...prevRecords, ...records ] );
+    }
+}, [ records ] );
 
 	/**
 	 * The observer effect is used to trigger the search when the observer target is in view.

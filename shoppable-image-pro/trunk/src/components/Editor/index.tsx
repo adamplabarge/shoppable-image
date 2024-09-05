@@ -15,10 +15,12 @@ import { EditorProvider, EditorProviderProps } from './EditorContext';
  * The props are left as any to allow for any props from WordPress API.
  * @param props
  */
+
 const Editor = ( props: EditorProps ) => {
+	console.log(props.attributes);
 	return (
 		<EditorMediaProvider>
-			<EditorProvider { ...props as EditorProviderProps}>
+			<EditorProvider { ...props as unknown as EditorProviderProps}>
 				<EditorComponent { ...props } />
 			</EditorProvider>
 		</EditorMediaProvider>

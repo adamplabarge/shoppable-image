@@ -8,25 +8,21 @@ import { memo } from 'react';
 import { __ } from '@wordpress/i18n';
 import { Button, Modal, Flex, FlexItem } from '@wordpress/components';
 import { Post } from 'common/types';
-import Search from './Search';
+import { Search, SearchProps } from './Search';
 
 /**
  * The SearchModal component props.
  */
-type SearchModalProps = {
-	onSelect: ( arg0: Post ) => void;
+export type SearchModalProps = {
 	onClose: ( arg0: boolean ) => void;
 	onCancel: () => void;
-	postType: string;
 	title: string;
-	placeholder: string;
-	autoload?: boolean;
-};
+} & SearchProps;
 
 /**
  * The SearchModal component.
  */
-const SearchModal = memo( function SearchModal( {
+export const SearchModal = memo( function SearchModal( {
 	onSelect,
 	onClose,
 	onCancel,
@@ -58,7 +54,7 @@ const SearchModal = memo( function SearchModal( {
 				<Search
 					postType={ postType }
 					placeholder={ placeholder }
-					handleOnSelect={ handleOnSelect }
+					onSelect={ handleOnSelect }
 					autoload={ autoload }
 				/>
 
@@ -89,5 +85,3 @@ const SearchModal = memo( function SearchModal( {
 		</>
 	);
 } );
-
-export default SearchModal;
