@@ -7,6 +7,7 @@ import { Dot, FeaturedMedia, PostTypeMedia } from 'common/types';
 import View from '../../View';
 import CopyToClipboard from 'components/CopyToClipboard';
 import { EditorContext, EditorContextProps } from '../EditorContext';
+import { EditDotModal } from '../EditDotModal';
 
 export type EditorCoreProps = {};
 
@@ -18,10 +19,16 @@ export const EditorCore = ( {}: EditorCoreProps ) => {
 		currentMedia,
 		dots,
 		postId,
+		isHidePopovers,
+		showEditModal,
+		editingDot,
+		setShowSearchModal,
 		setIsAddingDot,
 		handleCaptureClickXY,
 		handleOnRemoveDot,
 		handleOnEditDot,
+		handleCloseEditModal,
+		handleSaveEditModal
 	 } =
 		useContext< EditorContextProps >( EditorContext );
 
@@ -84,7 +91,7 @@ export const EditorCore = ( {}: EditorCoreProps ) => {
 						dots={ dots }
 						onRemove={ handleOnRemoveDot }
 						onEdit={ handleOnEditDot }
-						isHidePopovers={ true }
+						isHidePopovers={ isHidePopovers }
 						postType={ WOO_COMMERCE_POST_TYPE }
 						editable
 					/>
@@ -104,6 +111,16 @@ export const EditorCore = ( {}: EditorCoreProps ) => {
 					/>
 				</FlexItem>
 			</Flex>
+
+			{
+				showEditModal && editingDot && (
+					<EditDotModal 
+						dot={editingDot} 
+						onClose={handleCloseEditModal}
+						onSave={handleSaveEditModal}
+					/>
+				)
+			}
 		</>
 	);
 };

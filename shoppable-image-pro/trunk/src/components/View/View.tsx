@@ -122,8 +122,6 @@ const View = React.forwardRef< HTMLImageElement, ViewProps >(
 									onRemove={ () => handleOnRemove( dot.id ) }
 									onEdit={ () => handleOnEdit( dot.id ) }
 									editable={ editable }
-									// TODO: Context instead of prop drilling?
-									// This goes deep into the component tree ending at Card.
 									showNoProductDataMessage={ ! editable }
 									postType={ postType }
 								/>

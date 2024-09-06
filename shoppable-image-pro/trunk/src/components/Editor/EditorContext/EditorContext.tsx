@@ -25,7 +25,10 @@ export type EditorContextProps = {
 	currentMedia: EditorMediaProviderProps[ 'currentMedia' ];
 	dots: Dots;
 	postId: Post[ 'id' ];
+	isHidePopovers: boolean;
   showSearchModal: boolean;
+	showEditModal: boolean;
+	editingDot: Dot | null;
   setShowSearchModal: React.Dispatch< React.SetStateAction< boolean > >;
 	setIsAddingDot: React.Dispatch< React.SetStateAction< boolean > >;
 	handleOnSelectMedia: SetCurrentMediaFn;
@@ -33,6 +36,8 @@ export type EditorContextProps = {
 	handleOnRemoveDot: ( dotId: number ) => void;
 	handleOnEditDot: ( dotId: number ) => void;
   onSearchSelect: OnSearchSelectFn;
+	handleCloseEditModal: () => void;
+	handleSaveEditModal: (editedDot: Dot) => void;
 };
 
 const EditorContext = createContext< EditorContextProps >(
@@ -72,6 +77,9 @@ const EditorProvider: React.FC< EditorProviderProps > = ( {
 	const [ isAddingDot, setIsAddingDot ] = useState( false );
 	const [ showSearchModal, setShowSearchModal ] = useState( false );
 	const [ selectedProduct, setSelectedProduct ] = useState<Post | null>( null );
+	const [ isHidePopovers, setIsHidePopovers ] = useState( false );
+	const [ showEditModal, setShowEditModal ] = useState( false );
+	const [ editingDot, setEditingDot ] = useState< Dot | null >( null );
 	
 	// Hooks.
 	const { createNewDot, setAttributeDots } = useDots( dots, setAttributes );
@@ -88,9 +96,38 @@ const EditorProvider: React.FC< EditorProviderProps > = ( {
     setSelectedProduct(post);
   };
 
-	const handleOnRemoveDot = ( dotId: number ) => {};
+	const handleOnRemoveDot = ( dotId: number ) => {
+		const newDots = dots.filter( ( dot ) => dot.id !== dotId );
+		setAttributeDots( newDots );
+	};
 
-	const handleOnEditDot = ( dotId: number ) => {};
+	const handleOnEditDot = ( dotId: number ) => {
+		const dot = dots.find( ( dot: Dot ) => dot.id === dotId );
+		if ( dot ) {
+			setEditingDot( dot );
+			setIsHidePopovers( true );
+			setShowEditModal( true );
+		} else {
+			// TODO: Handle error.
+		}
+	};
+
+	const handleCloseEditModal = () => {
+		setEditingDot( null );
+		setIsHidePopovers( false );
+		setShowEditModal( false );
+	}
+
+	const handleSaveEditModal = (editedDot: Dot) => {
+		const newDots = dots.map((dot) => {
+			if (dot.id === editedDot.id) {
+				return editedDot;
+			}
+			return dot;
+		});
+		setAttributeDots(newDots);
+		handleCloseEditModal();
+	}
 
   // Show search modal when adding dot, clickXY is set and search modal is not shown.
   useEffect( () => {
@@ -132,6 +169,9 @@ const EditorProvider: React.FC< EditorProviderProps > = ( {
 		dots,
 		postId,
     showSearchModal,
+		isHidePopovers,
+		showEditModal,
+		editingDot,
     setShowSearchModal,
 		setIsAddingDot,
 		handleOnSelectMedia,
@@ -139,6 +179,8 @@ const EditorProvider: React.FC< EditorProviderProps > = ( {
 		handleOnRemoveDot,
 		handleOnEditDot,
     onSearchSelect,
+		handleCloseEditModal,
+		handleSaveEditModal
 	};
 
 	return (

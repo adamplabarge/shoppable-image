@@ -17,7 +17,6 @@ import { EditorProvider, EditorProviderProps } from './EditorContext';
  */
 
 const Editor = ( props: EditorProps ) => {
-	console.log(props.attributes);
 	return (
 		<EditorMediaProvider>
 			<EditorProvider { ...props as unknown as EditorProviderProps}>
