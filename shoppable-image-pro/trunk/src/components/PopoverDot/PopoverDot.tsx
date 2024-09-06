@@ -15,7 +15,7 @@ type PopoverDotProps = {
 	y: Dot[ 'y' ];
 	product_id: Dot[ 'product_id' ]; // eslint-disable-line camelcase
 	onRemove: () => void;
-	onChange: () => void;
+	onEdit: () => void;
 	editable: boolean;
 	showNoProductDataMessage?: boolean;
 	postType: string;
@@ -29,7 +29,7 @@ type PopoverDotProps = {
  * @param root0.y
  * @param root0.product_id
  * @param root0.onRemove
- * @param root0.onChange
+ * @param root0.onEdit
  * @param root0.editable
  * @param root0.showNoProductDataMessage
  * @param root0.postType
@@ -40,7 +40,7 @@ const PopoverDot = ( {
 	y = 0,
 	product_id = 0, // eslint-disable-line camelcase
 	onRemove,
-	onChange,
+	onEdit,
 	editable = false,
 	showNoProductDataMessage = false,
 	postType,
@@ -107,7 +107,7 @@ const PopoverDot = ( {
 					<PopoverCard
 						id={ product_id } // eslint-disable-line camelcase
 						onRemove={ onRemove }
-						onChange={ onChange }
+						onEdit={ onEdit }
 						editable={ editable }
 						showNoProductDataMessage={ showNoProductDataMessage }
 						postType={ postType }

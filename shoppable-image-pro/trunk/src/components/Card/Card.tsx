@@ -19,7 +19,7 @@ type CardProps = {
 	mediaId: PostTypeMedia[ 'id' ];
 	title: string | null;
 	onRemove?: () => void;
-	onChange?: () => void;
+	onEdit?: () => void;
 	onSelect?: () => void;
 	editable: boolean;
 	showNoProductDataMessage?: boolean;
@@ -31,7 +31,7 @@ type CardProps = {
  * @param root0.mediaId
  * @param root0.title
  * @param root0.onRemove
- * @param root0.onChange
+ * @param root0.onEdit
  * @param root0.onSelect
  * @param root0.editable
  * @param root0.showNoProductDataMessage
@@ -40,16 +40,16 @@ const Card = ( {
 	mediaId = 0,
 	title = '',
 	onRemove,
-	onChange,
+	onEdit,
 	onSelect,
 	editable = false,
 	showNoProductDataMessage = false,
 }: CardProps ) => {
-	// Show the edit controls if the card is editable and the onRemove and onChange functions are defined.
+	// Show the edit controls if the card is editable and the onRemove and onEdit functions are defined.
 	const showEditControls =
 		editable &&
 		onRemove instanceof Function &&
-		onChange instanceof Function;
+		onEdit instanceof Function;
 
 	// Show the select controls if the card is editable and the onSelect function is defined.
 	const showSelectControls = editable && onSelect instanceof Function;
@@ -136,14 +136,13 @@ const Card = ( {
 									) }
 								</Button>
 							</FlexItem>
-							<span style={ { width: 8 } } />
 							<FlexItem>
 								<Button
 									variant="secondary"
-									onClick={ onChange }
+									onClick={ onEdit }
 								>
 									{ __(
-										'Change',
+										'Edit Dot',
 										'wpplugz-shoppable-image-pro'
 									) }
 								</Button>

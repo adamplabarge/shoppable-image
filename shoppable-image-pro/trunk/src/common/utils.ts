@@ -49,13 +49,13 @@ export const getRawTitle = ( post: Post ): string | null =>
  * @param {string}  raw  - The raw attributes string.
  * @param {string}  attr - The attribute to parse.
  * @param {boolean} all  - If true, returns all the parsed attributes.
- * @return {string | Array<unknown> | null} - The parsed attribute value.
+ * @return {string | Array<any> | null} - The parsed attribute value.
  */
 export const parseFor = (
 	raw: string | undefined,
 	attr: string | undefined,
 	all: boolean = false
-): string | Array< unknown > | null => {
+): string | Array< any > | null => {
 	if ( ! raw || ! attr ) {
 		return null;
 	}

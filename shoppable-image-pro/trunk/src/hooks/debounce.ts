@@ -7,7 +7,7 @@ import { useState, useEffect } from 'react';
  * @return The debounced function, which will run only if the debounced function has not been called in the last (delay) ms
  */
 
-export function useDebounce< T extends ( ...args: unknown[] ) => void >(
+export function useDebounce< T extends ( ...args: any[] ) => void >(
 	func: T,
 	delay: number = 250
 ): T {

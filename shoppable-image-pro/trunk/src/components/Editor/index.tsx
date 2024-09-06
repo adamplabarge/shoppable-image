@@ -7,18 +7,22 @@
  * This is done to provide the editor context to the Editor component.
  */
 import { Editor as EditorComponent, EditorProps } from './Editor';
-import { EditorProvider } from './EditorProvider';
+import { EditorMediaProvider } from './EditorMediaProvider';
+import { EditorProvider, EditorProviderProps } from './EditorContext';
 
 /**
  * The Editor component with the editor context provider.
  * The props are left as any to allow for any props from WordPress API.
  * @param props
  */
+
 const Editor = ( props: EditorProps ) => {
 	return (
-		<EditorProvider>
-			<EditorComponent { ...props } />
-		</EditorProvider>
+		<EditorMediaProvider>
+			<EditorProvider { ...props as unknown as EditorProviderProps}>
+				<EditorComponent { ...props } />
+			</EditorProvider>
+		</EditorMediaProvider>
 	);
 };
 

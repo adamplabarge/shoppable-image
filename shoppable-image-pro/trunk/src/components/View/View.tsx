@@ -3,7 +3,7 @@
  *
  * This component shows the selected Media and shoppale image dots.
  */
-import React from 'react';
+import React, { LegacyRef } from 'react';
 import PopoverDot from 'components/PopoverDot';
 import { Dot, PostTypeMedia } from 'common/types';
 
@@ -11,10 +11,10 @@ interface ViewProps {
 	media: PostTypeMedia | null;
 	dots: Dot[];
 	onClick?: React.MouseEventHandler< HTMLImageElement >;
-	onRemove?: ( id: number ) => void;
-	onChange?: ( dot: Dot ) => void;
+	onRemove?: ( id: Dot['id'] ) => void;
+	onEdit?: ( dot: Dot['id'] ) => void;
 	editable?: boolean;
-	hidePopovers?: boolean;
+	isHidePopovers?: boolean;
 	postType: string;
 }
 
@@ -31,9 +31,9 @@ const View = React.forwardRef< HTMLImageElement, ViewProps >(
 			dots = [],
 			onClick,
 			onRemove,
-			onChange,
+			onEdit,
 			editable = false,
-			hidePopovers = false,
+			isHidePopovers = false,
 			postType,
 		},
 		ref
@@ -82,9 +82,9 @@ const View = React.forwardRef< HTMLImageElement, ViewProps >(
 		 * Handle the on change event.
 		 * @param dot
 		 */
-		const handleOnChange = ( dot: Dot ) => {
-			if ( onChange instanceof Function ) {
-				onChange( dot );
+		const handleOnEdit = ( id: Dot['id'] ) => {
+			if ( onEdit instanceof Function ) {
+				onEdit( id );
 			}
 		};
 
@@ -105,6 +105,7 @@ const View = React.forwardRef< HTMLImageElement, ViewProps >(
 							height={ height }
 							{ ...( editable && editableProps ) }
 							alt={ alt_text } // eslint-disable-line camelcase
+							ref={ ref as LegacyRef<HTMLImageElement> } // Add the ref prop with the correct type
 						/>
 					</span>
 				</span>
@@ -113,16 +114,14 @@ const View = React.forwardRef< HTMLImageElement, ViewProps >(
 					style={ { paddingBottom: `${ mediaPaddingBottom }%` } }
 				>
 					<ul>
-						{ ! hidePopovers &&
+						{ ! isHidePopovers &&
 							dots.map( ( dot ) => (
 								<PopoverDot
 									key={ dot.id }
 									{ ...dot }
 									onRemove={ () => handleOnRemove( dot.id ) }
-									onChange={ () => handleOnChange( dot ) }
+									onEdit={ () => handleOnEdit( dot.id ) }
 									editable={ editable }
-									// TODO: Context instead of prop drilling?
-									// This goes deep into the component tree ending at Card.
 									showNoProductDataMessage={ ! editable }
 									postType={ postType }
 								/>
