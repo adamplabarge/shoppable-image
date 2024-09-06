@@ -7,7 +7,7 @@ import React, { LegacyRef } from 'react';
 import PopoverDot from 'components/PopoverDot';
 import { Dot, PostTypeMedia } from 'common/types';
 
-interface ViewProps {
+export type ViewProps = {
 	media: PostTypeMedia | null;
 	dots: Dot[];
 	onClick?: React.MouseEventHandler< HTMLImageElement >;

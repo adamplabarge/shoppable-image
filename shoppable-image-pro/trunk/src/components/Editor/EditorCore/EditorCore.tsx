@@ -118,6 +118,8 @@ export const EditorCore = ( {}: EditorCoreProps ) => {
 						dot={editingDot} 
 						onClose={handleCloseEditModal}
 						onSave={handleSaveEditModal}
+						media={ currentMedia }
+						postType={ WOO_COMMERCE_POST_TYPE }
 					/>
 				)
 			}
