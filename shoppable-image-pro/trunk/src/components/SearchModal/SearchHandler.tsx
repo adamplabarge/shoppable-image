@@ -6,6 +6,7 @@
 import { useRef, useEffect, useState, useMemo } from 'react';
 import { useEntityRecords } from '@wordpress/core-data';
 import { POSTS_PER_PAGE } from 'common/constants';
+
 /**
  * The SearchHandler component props.
  */
@@ -65,12 +66,13 @@ const SearchHandler = ( {
 	const query = useMemo( () => {
 		if ( searchValue ) {
 			return {
-				search: searchValue,
+				// DON'T USE search param and search by name and sku seem to work fine.
+				// search: searchValue,
 				_embed: true,
 				per_page: POSTS_PER_PAGE,
 				page,
 				...( postType === 'product' && {
-					meta_key: 'sku',
+					meta_key: '_sku',
 					meta_value: searchValue,
 				} ),
 			};
