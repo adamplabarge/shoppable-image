@@ -12,6 +12,7 @@ class ShoppableImagePostType
 		add_action('save_post', array($this, 'force_featured_image'));
 		add_filter('post_thumbnail_html', array($this, 'remove_shoppable_image_featured_image'), 10, 3);
 		add_filter('rest_product_query', array($this, 'rest_meta_key_query'), 10, 2);
+		add_filter('rest_product_variation_query', array($this, 'rest_meta_key_query'), 10, 2);
 	}
 
 	private function get_is_shoppable_image_post($id = false)
@@ -30,13 +31,36 @@ class ShoppableImagePostType
 
 	public function rest_meta_key_query($args, $request)
 	{
-		if (null !== $request->get_param('metaKey')) {
-			$meta_key           = $request->get_param('metaKey');
-			$args['meta_key']   = $meta_key;
-			$args['meta_value'] = $request->get_param('metaValue');
-		}
-		return $args;
-	}
+    $search = $request->get_param('search');
+    $meta_key = $request->get_param('meta_key');
+    $meta_value = $request->get_param('meta_value');
+
+    // If both search and meta_query are present
+    if ($search && $meta_key && $meta_value) {
+        $args['post_type'] = array('product', 'product_variation');
+        $args['s'] = $search; // Set the search parameter
+        $args['meta_query'] = array(
+            array(
+                'key'     => $meta_key,
+                'value'   => $meta_value,
+                'compare' => 'LIKE'
+            )
+        );
+    } elseif ($meta_key && $meta_value) { // If only meta query
+        $args['post_type'] = array('product', 'product_variation');
+        $args['meta_query'] = array(
+            array(
+                'key'     => $meta_key,
+                'value'   => $meta_value,
+                'compare' => 'LIKE'
+            )
+        );
+    } elseif ($search) { // If only search
+        $args['s'] = $search; // Set the search parameter
+    }
+
+    return $args;
+}
 
 	public function add_post_type()
 	{

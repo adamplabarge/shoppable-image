@@ -95,7 +95,7 @@ class ShoppableImageAdmin
             'wpplugz-shoppable-image-pro-plugin-admin',
             plugins_url($admin_css, __FILE__),
             array('wp-components'),
-            filemtime("$dir/$admin_css")
+            filemtime("$plugin_dir/$admin_css")
         );
 
         wp_dequeue_script('wpplugz-editor-block-script');
