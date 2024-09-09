@@ -71,10 +71,10 @@ export type Dot = {
 	product_id: WooCommerceproduct_id;
 	x: xCoordinate;
 	y: yCoordinate;
-	dotColor: Properties['color'] | LegacyColor;
-	iconColor: Properties['color'] | LegacyColor;
-	dotShape: string;
-	iconShape: string;
+	dot_color: Properties['color'] | LegacyColor;
+	icon_color: Properties['color'] | LegacyColor;
+	dot_type: string;
+	icon_type: string;
 };
 
 export type Dots = Dot[];

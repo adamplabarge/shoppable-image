@@ -53,10 +53,12 @@ $shoppable_image_media_padding_bottom = ( ( $shoppable_image_media_height - $sho
 						$x_pos            = property_exists( $dot, 'x' ) ? floatval( $dot->x ) * 100 : 0;
 						$y_pos            = property_exists( $dot, 'y' ) ? floatval( $dot->y ) * 100 : 0;
 						$show_description = property_exists( $dot, 'show_description' ) ? $dot->show_description : false;
-						$dot_type         = 'shpimg__dot--' . get_option( 'wpplugz_shoppable_image_dot_global' );
-						$dot_color        = 'background-color: ' . get_option( 'wpplugz_shoppable_image_dot_color_global' );
-						$icon_type        = 'shpimg__dot--' . get_option( 'wpplugz_shoppable_image_dot_icon_global' );
-						$icon_color       = 'background-color: ' . get_option( 'wpplugz_shoppable_image_dot_icon_color_global' );
+						
+						// Using $dot properties or falling back to get_option
+						$dot_type         = property_exists( $dot, 'dot_type' ) ? 'shpimg__dot--' . $dot->dot_type : 'shpimg__dot--' . get_option( 'wpplugz_shoppable_image_dot_global' );
+						$dot_color        = property_exists( $dot, 'dot_color' ) ? 'background-color: ' . $dot->dot_color : 'background-color: ' . get_option( 'wpplugz_shoppable_image_dot_color_global' );
+						$icon_type        = property_exists( $dot, 'icon_type' ) ? 'shpimg__dot--' . $dot->icon_type : 'shpimg__dot--' . get_option( 'wpplugz_shoppable_image_dot_icon_global' );
+						$icon_color       = property_exists( $dot, 'icon_color' ) ? 'background-color: ' . $dot->icon_color : 'background-color: ' . get_option( 'wpplugz_shoppable_image_dot_icon_color_global' );
 
 						// If no product id for dot, skip iteration.
 						if ( ! $product_id ) {

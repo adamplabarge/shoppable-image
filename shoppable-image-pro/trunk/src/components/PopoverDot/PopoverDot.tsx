@@ -10,30 +10,13 @@ import { Dot, DotStyle } from 'common/types';
 import { useEntityProp } from '@wordpress/core-data';
 
 type PopoverDotProps = {
-	id: Dot[ 'id' ];
-	x: Dot[ 'x' ];
-	y: Dot[ 'y' ];
-	product_id: Dot[ 'product_id' ]; // eslint-disable-line camelcase
 	onRemove: () => void;
 	onEdit: () => void;
 	editable: boolean;
 	showNoProductDataMessage?: boolean;
 	postType: string;
-};
+} & Dot;
 
-/**
- * The PopoverDot component.
- * @param root0
- * @param root0.id
- * @param root0.x
- * @param root0.y
- * @param root0.product_id
- * @param root0.onRemove
- * @param root0.onEdit
- * @param root0.editable
- * @param root0.showNoProductDataMessage
- * @param root0.postType
- */
 const PopoverDot = ( {
 	id = 0,
 	x = 0,
@@ -44,30 +27,34 @@ const PopoverDot = ( {
 	editable = false,
 	showNoProductDataMessage = false,
 	postType,
+	dot_color,
+	icon_color,
+	dot_type,
+	icon_type,
 }: PopoverDotProps ) => {
 	// Get the global dot settings.
-	const [ dotType ] = useEntityProp(
+	const [ globalDotType ] = useEntityProp(
 		'root',
 		'site',
 		'wpplugz_shoppable_image_dot_global'
 	);
 
 	// Get the global dot icon.
-	const [ dotIcon ] = useEntityProp(
+	const [ glabelDotIcon ] = useEntityProp(
 		'root',
 		'site',
 		'wpplugz_shoppable_image_dot_icon_global'
 	);
 
 	// Get the global dot color.
-	const [ dotColor ] = useEntityProp(
+	const [ globalDotColor ] = useEntityProp(
 		'root',
 		'site',
 		'wpplugz_shoppable_image_dot_color_global'
 	);
 
 	// Get the global dot icon color.
-	const [ dotIconColor ] = useEntityProp(
+	const [ globalDotIconColor ] = useEntityProp(
 		'root',
 		'site',
 		'wpplugz_shoppable_image_dot_icon_color_global'
@@ -75,10 +62,10 @@ const PopoverDot = ( {
 
 	// Set the dot style.
 	const dotStyle: DotStyle = {
-		type: dotType,
-		icon: dotIcon,
-		color: dotColor,
-		iconColor: dotIconColor,
+		type: dot_type || globalDotType,
+		icon: icon_type || glabelDotIcon,
+		color: dot_color || globalDotColor,
+		iconColor: icon_color || globalDotIconColor,
 	};
 
 	// Set the visibility state.
