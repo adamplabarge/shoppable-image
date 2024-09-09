@@ -27,10 +27,10 @@ const PopoverDot = ( {
 	editable = false,
 	showNoProductDataMessage = false,
 	postType,
-	dotShape,
-	iconShape,
-	iconColor,
-	dotColor,
+	dot_color,
+	icon_color,
+	dot_type,
+	icon_type,
 }: PopoverDotProps ) => {
 	// Get the global dot settings.
 	const [ globalDotType ] = useEntityProp(
@@ -62,10 +62,10 @@ const PopoverDot = ( {
 
 	// Set the dot style.
 	const dotStyle: DotStyle = {
-		type: dotShape || globalDotType,
-		icon: iconShape || glabelDotIcon,
-		color: dotColor || globalDotColor,
-		iconColor: iconColor || globalDotIconColor,
+		type: dot_type || globalDotType,
+		icon: icon_type || glabelDotIcon,
+		color: dot_color || globalDotColor,
+		iconColor: icon_color || globalDotIconColor,
 	};
 
 	// Set the visibility state.

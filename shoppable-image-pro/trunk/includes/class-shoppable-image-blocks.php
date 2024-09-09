@@ -165,7 +165,7 @@ class ShoppableImageBlocks
                 // Capture the template output.
                 ob_start();
 
-                include 'templates/shoppable-image.php';
+                include WPPLUGZ_SHOPPABLE_IMAGE_PRO_PLUGIN_DIR . '/templates/shoppable-image.php';
 
                 $output = ob_get_clean();
 

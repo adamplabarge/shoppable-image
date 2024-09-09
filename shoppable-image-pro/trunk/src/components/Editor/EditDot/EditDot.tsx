@@ -10,20 +10,20 @@ export type EditDotProps = {
 };
 
 export const EditDot: React.FC<EditDotProps> = ({ dot, onDotChange }) => {
-	const updateDotColor = (color: Dot['dotColor']) => {
-		onDotChange({ ...dot, dotColor: color });
+	const updateDotColor = (color: Dot['dot_color']) => {
+		onDotChange({ ...dot, dot_color: color });
 	};
 
-	const updateIconColor = (color: Dot['iconColor']) => {
-		onDotChange({ ...dot, iconColor: color });
+	const updateIconColor = (color: Dot['icon_color']) => {
+		onDotChange({ ...dot, icon_color: color });
 	};
 
-	const updateDotShape = (shape: string) => {
-		onDotChange({ ...dot, dotShape: shape });
+	const updateDotType = (type: Dot['dot_type']) => {
+		onDotChange({ ...dot, dot_type: type });
 	};
 
-	const updateIconShape = (shape: string) => {
-		onDotChange({ ...dot, iconShape: shape });
+	const updateIconType = (type: Dot['icon_type']) => {
+		onDotChange({ ...dot, icon_type: type });
 	};
 
 	return (
@@ -32,17 +32,17 @@ export const EditDot: React.FC<EditDotProps> = ({ dot, onDotChange }) => {
 				<Flex direction="column" style={{ gap: '16px' }}>
 					<h2>{__('Dot Type', 'wpplugz-shoppable-image-pro')}</h2>
 					<RadioControl
-						selected={dot.dotShape || 'circle'}
+						selected={dot.dot_type || 'circle'}
 						options={[
 							{ label: 'Circle', value: 'circle' },
 							{ label: 'Square', value: 'square' },
 							{ label: 'Diamond', value: 'diamond' },
 						]}
-						onChange={updateDotShape}
+						onChange={updateDotType}
 					/>
 					<h2>{__('Dot Color', 'wpplugz-shoppable-image-pro')}</h2>
 					<ColorPicker
-						color={dot.dotColor as string || '#ffffff'}
+						color={dot.dot_color as string || '#ffffff'}
 						onChange={updateDotColor}
 						enableAlpha
 					/>
@@ -52,19 +52,19 @@ export const EditDot: React.FC<EditDotProps> = ({ dot, onDotChange }) => {
 				<Flex direction="column" style={{ gap: '16px' }}>
 					<h2>{__('Icon Type', 'wpplugz-shoppable-image-pro')}</h2>
 					<RadioControl
-						selected={dot.iconShape || 'icon-point'}
+						selected={dot.icon_type || 'icon-plus'}
 						options={[
-							{ label: 'Point', value: 'icon-point' },
 							{ label: 'Plus', value: 'icon-plus' },
+							{ label: 'Point', value: 'icon-point' },
 							{ label: 'X', value: 'icon-x' },
 							{ label: 'Star', value: 'icon-star' },
 							{ label: 'Heart', value: 'icon-heart' },
 						]}
-						onChange={updateIconShape}
+						onChange={updateIconType}
 					/>
 					<h2>{__('Icon Color', 'wpplugz-shoppable-image-pro')}</h2>
 					<ColorPicker
-						color={dot.iconColor as string || '#000000'}
+						color={dot.icon_color as string || '#000000'}
 						onChange={updateIconColor}
 						enableAlpha
 					/>
