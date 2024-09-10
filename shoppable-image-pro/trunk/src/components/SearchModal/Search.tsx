@@ -7,8 +7,8 @@ import { useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { SearchControl, FlexItem, Flex, Spinner } from '@wordpress/components';
 import { useDebounce } from 'hooks/debounce';
-import SearchHandler from './SearchHandler';
-import SearchResultItems from './SearchResultItems';
+import { SearchHandler } from './SearchHandler';
+import { SearchResultItems } from './SearchResultItems';
 import { useScriptVersion } from 'hooks/useScriptVersion';
 import { Post } from 'common/types';
 

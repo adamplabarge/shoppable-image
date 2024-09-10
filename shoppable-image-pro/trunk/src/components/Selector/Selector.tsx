@@ -12,10 +12,10 @@ import {
 } from 'common/constants';
 import { __ } from '@wordpress/i18n';
 import { Button, Spinner, Flex, FlexItem } from '@wordpress/components';
-import SearchModal from '../SearchModal';
+import { SearchModal } from '../SearchModal';
 import { ShoppableImageContext } from './ShoppableImageProvider';
 import { iShoppableImageProvider } from './ShoppableImageProvider/ShoppableImageProvider';
-import View from '../View';
+import { View } from '../View';
 import { ShoppableImage } from '../Icons';
 import Placeholder from 'components/Placeholder';
 import { Post } from 'common/types';
@@ -32,10 +32,8 @@ export type SelectorProps = {
 
 /**
  * The Selector component.
- * @param root0
- * @param root0.setAttributes
  */
-const Selector = ( { setAttributes }: SelectorProps ) => {
+export const Selector = ( { setAttributes }: SelectorProps ) => {
 	// Get the Shoppable Image context.
 	const { hasResolved, media, dots, postNotFound } =
 		useContext< iShoppableImageProvider >( ShoppableImageContext );
@@ -147,5 +145,3 @@ const Selector = ( { setAttributes }: SelectorProps ) => {
 		</Placeholder>
 	);
 };
-
-export default Selector;

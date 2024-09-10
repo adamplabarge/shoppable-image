@@ -2,7 +2,7 @@ import { useContext } from 'react';
 import { __ } from '@wordpress/i18n';
 import { Button, Flex, FlexItem, Notice } from '@wordpress/components';
 import { WOO_COMMERCE_POST_TYPE } from 'common/constants';
-import View from '../../View';
+import { View } from '../../View';
 import CopyToClipboard from 'components/CopyToClipboard';
 import { EditorContext, EditorContextProps } from '../EditorContext';
 import { EditDotModal } from '../EditDotModal';
@@ -91,6 +91,7 @@ export const EditorCore = ( {}: EditorCoreProps ) => {
 						isHidePopovers={ isHidePopovers }
 						postType={ WOO_COMMERCE_POST_TYPE }
 						editable
+						draggable
 					/>
 				</FlexItem>
 			</Flex>

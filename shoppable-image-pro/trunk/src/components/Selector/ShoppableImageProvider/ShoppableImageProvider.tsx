@@ -1,6 +1,6 @@
 import { createContext, ReactNode } from 'react';
 import { useEntityRecords } from '@wordpress/core-data';
-import { getPostMedia, parseFor } from 'common/utils';
+import { getMediaFromPost, parseFor } from 'common/utils';
 import { SHOPPABLE_IMAGE_POST_TYPE } from 'common/constants';
 import { PostTypeMedia, Dot } from 'common/types';
 export interface iShoppableImageProvider {
@@ -46,7 +46,7 @@ const ShoppableImageProvider = ( {
 
 	const post =
 		Array.isArray( records ) && records.length ? records[ 0 ] : null;
-	const media = post ? getPostMedia( post ) : null;
+	const media = post ? getMediaFromPost( post ) : null;
 	const dots = post
 		? ( parseFor( post?.content?.raw, 'dots' ) as Dot[] )
 		: ( [] as Dot[] );

@@ -6,24 +6,28 @@
 import React, { LegacyRef, useContext } from 'react';
 import PopoverDot from 'components/PopoverDot';
 import { Dot, PostTypeMedia } from 'common/types';
-import {DndContext} from '@dnd-kit/core';
-import { EditorContext, EditorContextProps } from 'components/Editor/EditorContext';
+import { DndContext } from '@dnd-kit/core';
+import {
+	EditorContext,
+	EditorContextProps,
+} from 'components/Editor/EditorContext';
 
 export type ViewProps = {
 	media: PostTypeMedia | null;
 	dots: Dot[];
 	onClick?: React.MouseEventHandler< HTMLImageElement >;
-	onRemove?: ( id: Dot['id'] ) => void;
-	onEdit?: ( dot: Dot['id'] ) => void;
+	onRemove?: ( id: Dot[ 'id' ] ) => void;
+	onEdit?: ( dot: Dot[ 'id' ] ) => void;
 	editable?: boolean;
 	isHidePopovers?: boolean;
 	postType: string;
-}
+	draggable?: boolean;
+};
 
 /**
  * The View component.
  */
-const View = React.forwardRef< HTMLImageElement, ViewProps >(
+export const View = React.forwardRef< HTMLImageElement, ViewProps >(
 	(
 		{
 			media = {
@@ -37,12 +41,12 @@ const View = React.forwardRef< HTMLImageElement, ViewProps >(
 			editable = false,
 			isHidePopovers = false,
 			postType,
+			draggable = false,
 		},
 		ref
 	) => {
-		const {
-			handleCaptureDropEvent,
-		} = useContext< EditorContextProps >( EditorContext );
+		const { handleCaptureDropEvent } =
+			useContext< EditorContextProps >( EditorContext );
 
 		// If there is no media, return an empty fragment.
 		if ( ! media ) {
@@ -88,62 +92,63 @@ const View = React.forwardRef< HTMLImageElement, ViewProps >(
 		 * Handle the on change event.
 		 * @param dot
 		 */
-		const handleOnEdit = ( id: Dot['id'] ) => {
+		const handleOnEdit = ( id: Dot[ 'id' ] ) => {
 			if ( onEdit instanceof Function ) {
 				onEdit( id );
 			}
 		};
 
-		const handleDragEnd = (event: any) => {
-			const id = parseInt(event.active.id.split('-')[1]);
-			handleCaptureDropEvent(event, id);
-		}
-	
+		const handleDragEnd = ( event: any ) => {
+			const id = parseInt( event.active.id.split( '-' )[ 1 ] );
+			handleCaptureDropEvent( event, id );
+		};
+
 		return (
-			<DndContext onDragEnd={handleDragEnd}>
-			<div className="shpimg shpimg-editor shpimg-editor-view">
-				<span className="shpimg__image">
-					<span
-						className="shpimg__aspect"
-						style={ {
-							paddingBottom: `${ mediaPaddingBottom }%`,
-							overflow: 'hidden',
-						} }
-					>
-						<img
-							className={ `wp-image` }
-							src={ url }
-							width={ width }
-							height={ height }
-							{ ...( editable && editableProps ) }
-							alt={ alt_text } // eslint-disable-line camelcase
-							ref={ ref as LegacyRef<HTMLImageElement> } // Add the ref prop with the correct type
-						/>
+			<DndContext onDragEnd={ handleDragEnd }>
+				<div className="shpimg shpimg-editor shpimg-editor-view">
+					<span className="shpimg__image">
+						<span
+							className="shpimg__aspect"
+							style={ {
+								paddingBottom: `${ mediaPaddingBottom }%`,
+								overflow: 'hidden',
+							} }
+						>
+							<img
+								className={ `wp-image` }
+								src={ url }
+								width={ width }
+								height={ height }
+								{ ...( editable && editableProps ) }
+								alt={ alt_text } // eslint-disable-line camelcase
+								ref={ ref as LegacyRef< HTMLImageElement > } // Add the ref prop with the correct type
+							/>
+						</span>
 					</span>
-				</span>
-				<div
-					className="shpimg__dots-list"
-					style={ { paddingBottom: `${ mediaPaddingBottom }%` } }
-				>
-					<ul>
-						{ ! isHidePopovers &&
-							dots.map( ( dot ) => (
-								<PopoverDot
-									key={ dot.id }
-									{ ...dot }
-									onRemove={ () => handleOnRemove( dot.id ) }
-									onEdit={ () => handleOnEdit( dot.id ) }
-									editable={ editable }
-									showNoProductDataMessage={ ! editable }
-									postType={ postType }
-								/>
-							) ) }
-					</ul>
+					<div
+						className="shpimg__dots-list"
+						style={ { paddingBottom: `${ mediaPaddingBottom }%` } }
+					>
+						<ul>
+							{ ! isHidePopovers &&
+								dots.map( ( dot ) => (
+									<PopoverDot
+										key={ dot.id }
+										{ ...dot }
+										onRemove={ () =>
+											handleOnRemove( dot.id )
+										}
+										onEdit={ () => handleOnEdit( dot.id ) }
+										editable={ editable }
+										showNoProductDataMessage={ ! editable }
+										postType={ postType }
+										draggable={ draggable }
+									/>
+								) ) }
+						</ul>
+					</div>
 				</div>
-			</div>
 			</DndContext>
 		);
 	}
 );
-
-export default View;

@@ -7,7 +7,7 @@
  */
 import { useState, useEffect, createContext, ReactNode } from 'react';
 import { useEntityRecords } from '@wordpress/core-data';
-import { getPostMedia } from 'common/utils';
+import { getMediaFromPost } from 'common/utils';
 import { select } from '@wordpress/data';
 import { Post, PostTypeMedia } from 'common/types';
 
@@ -34,8 +34,6 @@ const EditorMediaContext = createContext< EditorMediaProviderProps >( {
 
 /**
  * The EditorProvider component.
- * @param root0
- * @param root0.children
  */
 const EditorMediaProvider = ( { children }: { children: ReactNode } ) => {
 	// Get the current post id, status, and type.
@@ -57,17 +55,17 @@ const EditorMediaProvider = ( { children }: { children: ReactNode } ) => {
 		Array.isArray( records ) && records.length ? records[ 0 ] : null;
 
 	// Get the media from the post.
-	const media = post ? getPostMedia( post as PostTypeMedia ) : null;
+	const media = post ? getMediaFromPost( post as PostTypeMedia ) : null;
 
 	//	Set the current media.
 	const [ currentMedia, setCurrentMedia ] = useState< PostTypeMedia | null >(
-		media
+		media as PostTypeMedia
 	);
 
 	// Set the current media when the media is loaded.
 	useEffect( () => {
 		if ( media ) {
-			setCurrentMedia( media );
+			setCurrentMedia( media as PostTypeMedia );
 		}
 	}, [ media ] );
 
