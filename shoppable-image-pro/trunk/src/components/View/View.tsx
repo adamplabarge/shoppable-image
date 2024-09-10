@@ -3,9 +3,11 @@
  *
  * This component shows the selected Media and shoppale image dots.
  */
-import React, { LegacyRef } from 'react';
+import React, { LegacyRef, useContext } from 'react';
 import PopoverDot from 'components/PopoverDot';
 import { Dot, PostTypeMedia } from 'common/types';
+import {DndContext} from '@dnd-kit/core';
+import { EditorContext, EditorContextProps } from 'components/Editor/EditorContext';
 
 export type ViewProps = {
 	media: PostTypeMedia | null;
@@ -38,6 +40,10 @@ const View = React.forwardRef< HTMLImageElement, ViewProps >(
 		},
 		ref
 	) => {
+		const {
+			handleCaptureDropEvent,
+		} = useContext< EditorContextProps >( EditorContext );
+
 		// If there is no media, return an empty fragment.
 		if ( ! media ) {
 			return null;
@@ -88,7 +94,13 @@ const View = React.forwardRef< HTMLImageElement, ViewProps >(
 			}
 		};
 
+		const handleDragEnd = (event: any) => {
+			const id = parseInt(event.active.id.split('-')[1]);
+			handleCaptureDropEvent(event, id);
+		}
+	
 		return (
+			<DndContext onDragEnd={handleDragEnd}>
 			<div className="shpimg shpimg-editor shpimg-editor-view">
 				<span className="shpimg__image">
 					<span
@@ -129,6 +141,7 @@ const View = React.forwardRef< HTMLImageElement, ViewProps >(
 					</ul>
 				</div>
 			</div>
+			</DndContext>
 		);
 	}
 );

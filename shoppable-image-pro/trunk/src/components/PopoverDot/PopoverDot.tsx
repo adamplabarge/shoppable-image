@@ -3,11 +3,13 @@
  *
  *
  */
+import { useContext } from 'react';
 import { useState } from '@wordpress/element';
 import { Popover } from '@wordpress/components';
 import PopoverCard from 'components/PopoverCard';
 import { Dot, DotStyle } from 'common/types';
 import { useEntityProp } from '@wordpress/core-data';
+import {useDraggable} from '@dnd-kit/core';
 
 type PopoverDotProps = {
 	onRemove: () => void;
@@ -32,6 +34,7 @@ const PopoverDot = ( {
 	dot_type,
 	icon_type,
 }: PopoverDotProps ) => {
+
 	// Get the global dot settings.
 	const [ globalDotType ] = useEntityProp(
 		'root',
@@ -79,12 +82,21 @@ const PopoverDot = ( {
 	// Set the dot wrap class name with the id.
 	const className = `shpimg__dot-wrap shpble-img__dot--${ id }`;
 
+	const {attributes, listeners, setNodeRef, transform} = useDraggable({
+    id: `draggable-${id}`,
+  });
+  const style = transform ? {
+    transform: `translate3d(${transform.x}px, ${transform.y}px, 0)`,
+  } : undefined;
+
 	return (
 		<li
+			ref={setNodeRef} {...listeners} {...attributes}
 			onMouseEnter={ toggleVisible }
 			onMouseLeave={ toggleVisible }
 			className={ className }
 			style={ {
+				...style,
 				top: `calc(${ y * 100 }% - 1rem)`,
 				left: `calc(${ x * 100 }% - 1rem)`,
 			} }

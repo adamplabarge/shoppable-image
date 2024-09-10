@@ -38,6 +38,7 @@ export type EditorContextProps = {
   onSearchSelect: OnSearchSelectFn;
 	handleCloseEditModal: () => void;
 	handleSaveEditModal: (editedDot: Dot) => void;
+	handleCaptureDropEvent: ( e: PointerEvent, id: Dot['id'] ) => void;
 };
 
 const EditorContext = createContext< EditorContextProps >(
@@ -80,12 +81,30 @@ const EditorProvider: React.FC< EditorProviderProps > = ( {
 	const [ isHidePopovers, setIsHidePopovers ] = useState( false );
 	const [ showEditModal, setShowEditModal ] = useState( false );
 	const [ editingDot, setEditingDot ] = useState< Dot | null >( null );
+	const [ isDropEvent, setIsDropEvent ] = useState( false );
+	const [ updatedDots, setUpdatedDots ] = useState<Dots | null>(null);
 	
 	// Hooks.
 	const { createNewDot, setAttributeDots } = useDots( dots, setAttributes );
 	const { handleOnSelectMedia } = useMedia( setCurrentMedia );
 	const { captureClickXY, clickXY, resetClickXY } =
 		useImageCoordinates( imgRef );
+
+	const handleCaptureDropEvent = ( e: any, id: Dot['id'] ) => {
+		const dot = dots.find( ( dot ) => dot.id === id );
+		if ( dot ) {
+	
+			const event = {
+				...e.activatorEvent,
+				pageX: e.activatorEvent.pageX + e.delta.x,
+				pageY: e.activatorEvent.pageY + e.delta.y
+			}
+	
+			setIsDropEvent( true );
+			setEditingDot( dot );
+			captureClickXY( event );
+		}
+	}
 
 	const handleCaptureClickXY = ( e: MouseEvent< HTMLImageElement > ) => {
 		if ( ! isAddingDot ) return;
@@ -159,6 +178,31 @@ const EditorProvider: React.FC< EditorProviderProps > = ( {
 		}
 	}, [ newDot ] );
 
+	useEffect(() => {
+		if (isDropEvent && editingDot) {
+			setIsDropEvent(false);
+			const nextDots = dots.map((dot) => {
+				if (dot.id === editingDot.id) {
+					const updatedDot = {
+						...editingDot,
+						x: clickXY[0],
+						y: clickXY[1]
+					}
+					return updatedDot;
+				}
+				return dot;
+			});
+			setUpdatedDots(nextDots)
+		}
+	}, [isDropEvent, editingDot, clickXY]);
+
+	useEffect(() => {
+		if (updatedDots && updatedDots.length > 0) {
+			setAttributeDots(updatedDots);
+			setUpdatedDots(null);
+		}
+	}, [updatedDots]);
+
 	const editorContext = {
 		showMediaUpload: hasResolved && ! currentMedia ? true : false,
 		isLoading: ! hasResolved,
@@ -180,7 +224,8 @@ const EditorProvider: React.FC< EditorProviderProps > = ( {
 		handleOnEditDot,
     onSearchSelect,
 		handleCloseEditModal,
-		handleSaveEditModal
+		handleSaveEditModal,
+		handleCaptureDropEvent
 	};
 
 	return (
