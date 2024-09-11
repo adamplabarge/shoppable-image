@@ -106,7 +106,7 @@ const View = React.forwardRef< HTMLImageElement, ViewProps >(
 					style={ { paddingBottom: `${ mediaPaddingBottom }%` } }
 				>
 					<ul>
-						{ ! hidePopovers &&
+						{ ! hidePopovers && Array.isArray(dots) &&
 							dots.map( ( dot ) => (
 								<PopoverDot
 									key={ dot.id }
@@ -114,8 +114,6 @@ const View = React.forwardRef< HTMLImageElement, ViewProps >(
 									onRemove={ () => handleOnRemove( dot.id ) }
 									onChange={ () => handleOnChange( dot ) }
 									editable={ editable }
-									// TODO: Context instead of prop drilling?
-									// This goes deep into the component tree ending at Card.
 									showNoProductDataMessage={ !editable }
 									postType={postType}
 								/>

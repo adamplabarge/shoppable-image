@@ -143,8 +143,8 @@ const ShoppableImageAdminPage = () => {
 								<RadioControl
 									selected={ icon }
 									options={ [
-										{ label: 'Point', value: 'icon-point' },
 										{ label: 'Plus', value: 'icon-plus' },
+										{ label: 'Point', value: 'icon-point' },
 										{ label: 'x', value: 'icon-x' },
 										{ label: 'Star', value: 'icon-star' },
 										{ label: 'Heart', value: 'icon-heart' },

@@ -181,16 +181,19 @@ const Editor = ( props: EditorProps ) => {
 				  ];
 
 			if ( persistentStorage.current.updatingDot ) {
-				const foundDot = dots.find(
-					( d ) => d.id === persistentStorage.current?.updatingDot?.id
-				);
-				const dot = {
-					...foundDot,
-					product_id, // eslint-disable-line camelcase
-				};
+				const nextDots = dots.map(( dot: Dot ) => {
+					if (dot.id === persistentStorage.current?.updatingDot?.id) {
+						return {
+							...dot,
+							product_id
+						}
+					}
+					return dot;
+				});
+
 				persistentStorage.current.updatingDot = null;
 
-				setDotAttribute( dot as Dot );
+				setDotAttribute( nextDots );
 
 				// eslint-disable-next-line camelcase
 			} else if ( product_id ) {
