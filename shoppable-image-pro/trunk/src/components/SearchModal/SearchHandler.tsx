@@ -11,7 +11,7 @@ import { POSTS_PER_PAGE } from 'common/constants';
  * The SearchHandler component props.
  */
 
-type Render = {
+export type Render = {
 	records: any[];
 	status: string;
 	isResolving: boolean;
@@ -19,7 +19,7 @@ type Render = {
 	Observer: JSX.Element;
 };
 
-type SearchHandlerProps = {
+export type SearchHandlerProps = {
 	postType: string;
 	searchValue: string;
 	render: ( arg0: Render ) => React.ReactNode;
@@ -28,13 +28,8 @@ type SearchHandlerProps = {
 
 /**
  * The SearchHandler component.
- * @param root0
- * @param root0.postType
- * @param root0.searchValue
- * @param root0.render
- * @param root0.autoload
  */
-const SearchHandler = ( {
+export const SearchHandler = ( {
 	postType,
 	searchValue,
 	render,
@@ -145,5 +140,3 @@ const SearchHandler = ( {
 		Observer,
 	} );
 };
-
-export default SearchHandler;

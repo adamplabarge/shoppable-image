@@ -24,7 +24,7 @@ class ShoppableImageBlocks
             'wpplugz-editor-block-script',
             plugins_url($js, __FILE__),
             array('jQuery'),
-            filemtime(plugin_dir_path(__FILE__) . $js),
+            filemtime(WPPLUGZ_SHOPPABLE_IMAGE_PRO_PLUGIN_DIR . $js),
             true
         );
     }
@@ -48,14 +48,12 @@ class ShoppableImageBlocks
 
     public function block_assets()
     {
-        $plugin_dir = plugin_dir_path(__FILE__);
-        $plugin_url = plugin_dir_url(__FILE__);
-        $file_path = $plugin_dir . 'build/selector-block/style-index.css';
+        $file_path = WPPLUGZ_SHOPPABLE_IMAGE_PRO_PLUGIN_DIR . 'build/selector-block/style-index.css';
 
         if (file_exists($file_path)) {
             wp_enqueue_style(
                 'wpplugz-selector-block-style',
-                $plugin_url . 'build/selector-block/style-index.css',
+                WPPLUGZ_SHOPPABLE_IMAGE_PRO_PLUGIN_DIR . 'build/selector-block/style-index.css',
                 array(),
                 filemtime($file_path)
             );
@@ -152,23 +150,27 @@ class ShoppableImageBlocks
         $blocks = $this->get_shoppable_image_post_blocks($shoppable_image_post_id);
 
         // Use the new helper function.
-        return $this->render_shoppable_image($blocks, $content);
+        return $this->render_shoppable_image($blocks, $shoppable_image_post_id, $content);
     }
 
 
-    private function render_shoppable_image($blocks, $content = '')
+    private function render_shoppable_image($blocks, $shoppable_image_post_id, $content = '')
     {
         if (count($blocks) !== 0) {
             $editor_block_attributes = $this->get_the_block_attributes($blocks);
 
             if (is_array($editor_block_attributes)) {
-                // Capture the template output.
-                ob_start();
+                // Define the variables you need in the template
+                $template_data = [
+                    'shoppable_image_post_id' => $shoppable_image_post_id,
+                    'editor_block_attributes' => $editor_block_attributes,
+                    'content' => $content,
+                ];
 
-                include WPPLUGZ_SHOPPABLE_IMAGE_PRO_PLUGIN_DIR . '/templates/shoppable-image.php';
+                // Capture the template output
+                $output = $this->get_template_output('shoppable-image.php', $template_data);
 
-                $output = ob_get_clean();
-
+                // Fallback to content if the template output is empty
                 if ($output === '' && $content !== '') {
                     $output = $content;
                 }
@@ -178,5 +180,27 @@ class ShoppableImageBlocks
         }
 
         return $content;
+    }
+
+    /**
+     * Function to include a template and pass data to it.
+     *
+     * @param string $template_name Name of the template file.
+     * @param array  $data          Data to be passed to the template.
+     * @return string               The captured output from the template.
+     */
+    private function get_template_output($template_name, array $data = [])
+    {
+        // Extract data to variables
+        extract($data);
+
+        // Start output buffering
+        ob_start();
+
+        // Include the template file
+        include WPPLUGZ_SHOPPABLE_IMAGE_PRO_PLUGIN_DIR . '/templates/' . $template_name;
+
+        // Get the captured output
+        return ob_get_clean();
     }
 }

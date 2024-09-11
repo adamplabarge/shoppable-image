@@ -8,6 +8,7 @@ import { Popover } from '@wordpress/components';
 import PopoverCard from 'components/PopoverCard';
 import { Dot, DotStyle } from 'common/types';
 import { useEntityProp } from '@wordpress/core-data';
+import { useDraggable } from '@dnd-kit/core';
 
 type PopoverDotProps = {
 	onRemove: () => void;
@@ -15,6 +16,7 @@ type PopoverDotProps = {
 	editable: boolean;
 	showNoProductDataMessage?: boolean;
 	postType: string;
+	draggable?: boolean;
 } & Dot;
 
 const PopoverDot = ( {
@@ -31,7 +33,9 @@ const PopoverDot = ( {
 	icon_color,
 	dot_type,
 	icon_type,
+	draggable = false,
 }: PopoverDotProps ) => {
+
 	// Get the global dot settings.
 	const [ globalDotType ] = useEntityProp(
 		'root',
@@ -79,12 +83,25 @@ const PopoverDot = ( {
 	// Set the dot wrap class name with the id.
 	const className = `shpimg__dot-wrap shpble-img__dot--${ id }`;
 
+	const {attributes, listeners, setNodeRef, transform} = useDraggable({
+		disabled: !draggable,
+    id: `draggable-${id}`,
+  });
+
+  const style = transform ? {
+    transform: `translate3d(${transform.x}px, ${transform.y}px, 0)`,
+  } : undefined;
+
 	return (
 		<li
+			ref={setNodeRef} 
+			{...listeners} 
+			{...attributes}
 			onMouseEnter={ toggleVisible }
 			onMouseLeave={ toggleVisible }
 			className={ className }
 			style={ {
+				...style,
 				top: `calc(${ y * 100 }% - 1rem)`,
 				left: `calc(${ x * 100 }% - 1rem)`,
 			} }

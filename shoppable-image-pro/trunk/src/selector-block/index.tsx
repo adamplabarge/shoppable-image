@@ -8,21 +8,18 @@ import {
 } from '@wordpress/block-editor';
 import './style.scss';
 import './index.scss';
-import Selector from '../components/Selector';
+import { Selector } from '../components/Selector';
 import metadata from './block.json';
 import { ShoppableImage } from 'components/Icons';
+import { BlockConfiguration } from '@wordpress/blocks';
 
-interface CustomBlockAttributes {
+export type SelectorBlockProps = {
 	shoppable_image_post_id: number;
 	alignment: string;
 }
 
-registerBlockType< CustomBlockAttributes >( metadata.name, {
-	title: metadata.title,
-	description: metadata.description,
-	category: metadata.category,
+const selectorBlockConfig: BlockConfiguration<SelectorBlockProps> = ({
 	attributes: {
-		// the post id of the selected Shoppable-Image
 		shoppable_image_post_id: {
 			type: 'number',
 			default: 0,
@@ -32,29 +29,33 @@ registerBlockType< CustomBlockAttributes >( metadata.name, {
 			default: 'none',
 		},
 	},
+	title: metadata.title,
+	description: metadata.description,
+	category: metadata.category,
 	icon: {
-		src: <ShoppableImage />,
+			src: <ShoppableImage />,
 	},
-	edit: ( props: BlockEditProps< CustomBlockAttributes > ) => {
-		const { attributes, setAttributes } = props;
+	edit: (props: BlockEditProps<SelectorBlockProps>) => {
+			const { attributes, setAttributes } = props;
 
-		const onChangeAlignment = ( newAlignment: string ) => {
-			setAttributes( {
-				alignment: newAlignment === undefined ? 'none' : newAlignment,
-			} );
-		};
+			const onChangeAlignment = (newAlignment: string) => {
+					setAttributes({
+							alignment: newAlignment === undefined ? 'none' : newAlignment,
+					});
+			};
 
-		return (
-			// eslint-disable-next-line react-hooks/rules-of-hooks
-			<div { ...useBlockProps() }>
-				<BlockControls>
-					<AlignmentToolbar
-						value={ attributes.alignment }
-						onChange={ onChangeAlignment }
-					/>
-				</BlockControls>
-				<Selector { ...props } />
-			</div>
-		);
+			return (
+					<div {...useBlockProps()}>
+							<BlockControls>
+									<AlignmentToolbar
+											value={attributes.alignment}
+											onChange={onChangeAlignment}
+									/>
+							</BlockControls>
+							<Selector {...props} />
+					</div>
+			);
 	},
-} );
+});
+
+registerBlockType<SelectorBlockProps>(metadata.name, selectorBlockConfig);

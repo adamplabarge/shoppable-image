@@ -3,14 +3,10 @@ import { Post, PostTypeMedia, FeaturedMedia } from 'common/types';
 
 /**
  * Get the featured media from the post object.
- *
- * @param  post  - The post object.
- * @param  index - The index of the featured media.
- * @return {FeaturedMedia | null} - The featured media object.
  */
-export const getPostMedia = (
+export const getMediaFromPost = (
 	post: PostTypeMedia,
-	index = 0
+	index: number = 0
 ): FeaturedMedia | null => {
 	const _embedded = post?._embedded;
 	if ( _embedded ) {
@@ -28,8 +24,8 @@ export const getPostMedia = (
  * @param  index - The index of the featured media.
  * @return {number | null} - The featured media id.
  */
-export const getPostMediaId = ( post: Post, index = 0 ): number | null => {
-	const media = getPostMedia( < PostTypeMedia >post, index );
+export const getIdFromPostMedia = ( post: Post, index = 0 ): number | null => {
+	const media = getMediaFromPost( < PostTypeMedia >post, index );
 	if ( media ) {
 		return media.id;
 	}

@@ -25,7 +25,6 @@ $shoppable_image_media_height = array_key_exists(2, $shoppable_image_media) ? $s
 
 // Used to force the image into landscape layout.
 $shoppable_image_media_padding_bottom = ( ( $shoppable_image_media_height - $shoppable_image_media_width ) / $shoppable_image_media_width + 1 ) * 100;
-
 ?>
 
 

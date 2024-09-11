@@ -5,13 +5,13 @@
  */
 import { FlexItem } from '@wordpress/components';
 import Card from 'components/Card';
-import { getPostMediaId, getRawTitle } from 'common/utils';
+import { getIdFromPostMedia, getRawTitle } from 'common/utils';
 import { Post } from 'common/types';
 
 /**
  * The SearchResultItems component props.
  */
-type SearchResultItemsProps = {
+export type SearchResultItemsProps = {
 	records: Post[];
 	handleOnSelect: ( arg0: Post ) => void;
 };
@@ -22,7 +22,7 @@ type SearchResultItemsProps = {
  * @param root0.records
  * @param root0.handleOnSelect
  */
-const SearchResultItems = ( {
+export const SearchResultItems = ( {
 	records,
 	handleOnSelect,
 }: SearchResultItemsProps ) => (
@@ -30,7 +30,7 @@ const SearchResultItems = ( {
 		{ records.map( ( record: Post ) => (
 			<FlexItem key={ record?.id } style={ { minHeight: '100%' } }>
 				<Card
-					mediaId={ getPostMediaId( record ) || 0 }
+					mediaId={ getIdFromPostMedia( record ) || 0 }
 					title={ getRawTitle( record ) }
 					onSelect={ () => handleOnSelect( record ) }
 					editable
@@ -39,5 +39,3 @@ const SearchResultItems = ( {
 		) ) }
 	</>
 );
-
-export default SearchResultItems;

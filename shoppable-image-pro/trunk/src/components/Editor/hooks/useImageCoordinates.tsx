@@ -6,7 +6,7 @@ export function useImageCoordinates(
 ) {
 	const [ clickXY, setClickXY ] = useState< ClickXY >( [ 0, 0 ] );
 
-	const captureClickXY = ( e: React.MouseEvent< HTMLImageElement > ) => {
+	const captureClickXY = ( e: React.MouseEvent< HTMLImageElement > | PointerEvent) => {
 		const { current } = imgRef;
 
 		if ( current ) {

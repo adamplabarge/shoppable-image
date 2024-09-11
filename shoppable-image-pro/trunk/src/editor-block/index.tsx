@@ -1,11 +1,16 @@
-import { registerBlockType } from '@wordpress/blocks';
+import { registerBlockType, BlockConfiguration } from '@wordpress/blocks';
 import './style.scss';
 import './index.scss';
 import { ShoppableImage } from 'components/Icons';
 import Editor from '../components/Editor';
 import metadata from './block.json';
+import { Dots } from '../common/types';
 
-registerBlockType( metadata.name, {
+type EditorBlockAttributes = {
+	dots: Dots;
+};
+
+const editorBlockConfigs: BlockConfiguration<EditorBlockAttributes> = ( metadata.name, {
 	title: metadata.title,
 	description: metadata.description,
 	category: metadata.category,
@@ -21,3 +26,5 @@ registerBlockType( metadata.name, {
 	},
 	edit: Editor,
 } );
+
+registerBlockType<EditorBlockAttributes>(metadata.name, editorBlockConfigs);
