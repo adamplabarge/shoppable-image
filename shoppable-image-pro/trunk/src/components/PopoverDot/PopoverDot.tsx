@@ -35,7 +35,7 @@ const PopoverDot = ( {
 	icon_type,
 	draggable = false,
 }: PopoverDotProps ) => {
-
+	
 	// Get the global dot settings.
 	const [ globalDotType ] = useEntityProp(
 		'root',
@@ -73,40 +73,38 @@ const PopoverDot = ( {
 	};
 
 	// Set the visibility state.
-	const [ isVisible, setIsVisible ] = useState( false );
+	const [ isPopupVisible, setIsPopupVisiable ] = useState( false );
 
 	// Toggle the visibility.
 	const toggleVisible = () => {
-		setIsVisible( ( state ) => ! state );
+		setIsPopupVisiable( ( state ) => ! state );
 	};
 
 	// Set the dot wrap class name with the id.
 	const className = `shpimg__dot-wrap shpble-img__dot--${ id }`;
 
-	const {attributes, listeners, setNodeRef, transform} = useDraggable({
-		disabled: !draggable,
-    id: `draggable-${id}`,
-  });
+	const { attributes, listeners, setNodeRef, transform, isDragging } = useDraggable( {
+		disabled: ! draggable,
+		id: `draggable-${ id }`,
+	} );
 
-  const style = transform ? {
-    transform: `translate3d(${transform.x}px, ${transform.y}px, 0)`,
-  } : undefined;
+	const style = transform
+		? {
+				transform: `translate3d(${ transform.x }px, ${ transform.y }px, 0)`,
+		  }
+		: undefined;
 
 	return (
 		<li
-			ref={setNodeRef} 
-			{...listeners} 
-			{...attributes}
 			onMouseEnter={ toggleVisible }
 			onMouseLeave={ toggleVisible }
 			className={ className }
-			style={ {
-				...style,
+			style={{
 				top: `calc(${ y * 100 }% - 1rem)`,
 				left: `calc(${ x * 100 }% - 1rem)`,
-			} }
+			}}
 		>
-			{ isVisible && (
+			{ ! isDragging && isPopupVisible && (
 				<Popover placement="top">
 					<PopoverCard
 						id={ product_id } // eslint-disable-line camelcase
@@ -119,7 +117,13 @@ const PopoverDot = ( {
 				</Popover>
 			) }
 			<span
-				style={ { backgroundColor: dotStyle.color } }
+				ref={ setNodeRef }
+				{ ...listeners }
+				{ ...attributes }
+				style={ {
+					...style,
+					backgroundColor: dotStyle.color
+				} }
 				className={ `shpimg__dot shpimg__editor-dot shpimg__dot--${ dotStyle.type }` }
 			>
 				<div

@@ -19,7 +19,7 @@ export const Editor = ( {}: EditorProps ) => {
     isLoading,
     hasCurrentMedia,
 		showSearchModal,
-		setShowSearchModal,
+		handleCloseSearchModal,
 		onSearchSelect,
   } =
 		useContext< EditorContextProps >( EditorContext );
@@ -46,8 +46,8 @@ export const Editor = ( {}: EditorProps ) => {
 
 			{ showSearchModal && <SearchModal
 					onSelect={ onSearchSelect }
-					onClose={ () => setShowSearchModal( false ) }
-					onCancel={ () => setShowSearchModal( false ) }
+					onClose={ handleCloseSearchModal }
+					onCancel={ handleCloseSearchModal }
 					postType="product"
 					title={ __(
 						'Select Product',

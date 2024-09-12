@@ -29,7 +29,6 @@ export type EditorContextProps = {
   showSearchModal: boolean;
 	showEditModal: boolean;
 	editingDot: Dot | null;
-  setShowSearchModal: React.Dispatch< React.SetStateAction< boolean > >;
 	setIsAddingDot: React.Dispatch< React.SetStateAction< boolean > >;
 	handleOnSelectMedia: SetCurrentMediaFn;
 	handleCaptureClickXY: ( e: MouseEvent< HTMLImageElement > ) => void;
@@ -37,6 +36,7 @@ export type EditorContextProps = {
 	handleOnEditDot: ( dotId: number ) => void;
   onSearchSelect: OnSearchSelectFn;
 	handleCloseEditModal: () => void;
+	handleCloseSearchModal: () => void;
 	handleSaveEditModal: (editedDot: Dot) => void;
 	handleCaptureDropEvent: ( e: PointerEvent, id: Dot['id'] ) => void;
 };
@@ -148,6 +148,11 @@ const EditorProvider: React.FC< EditorProviderProps > = ( {
 		handleCloseEditModal();
 	}
 
+	const handleCloseSearchModal = () => {
+		resetClickXY();
+		setShowSearchModal( false );
+	}
+
   // Show search modal when adding dot, clickXY is set and search modal is not shown.
   useEffect( () => {
     const [x, y] = clickXY || [0, 0];
@@ -216,7 +221,7 @@ const EditorProvider: React.FC< EditorProviderProps > = ( {
 		isHidePopovers,
 		showEditModal,
 		editingDot,
-    setShowSearchModal,
+    handleCloseSearchModal,
 		setIsAddingDot,
 		handleOnSelectMedia,
 		handleCaptureClickXY,
