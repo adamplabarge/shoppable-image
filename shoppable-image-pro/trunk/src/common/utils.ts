@@ -3,6 +3,8 @@ import { Post, PostTypeMedia, FeaturedMedia } from 'common/types';
 
 /**
  * Get the featured media from the post object.
+ * @param post
+ * @param index
  */
 export const getMediaFromPost = (
 	post: PostTypeMedia,

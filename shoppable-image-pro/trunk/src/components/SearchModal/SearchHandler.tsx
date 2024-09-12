@@ -28,6 +28,11 @@ export type SearchHandlerProps = {
 
 /**
  * The SearchHandler component.
+ * @param root0
+ * @param root0.postType
+ * @param root0.searchValue
+ * @param root0.render
+ * @param root0.autoload
  */
 export const SearchHandler = ( {
 	postType,
@@ -88,10 +93,10 @@ export const SearchHandler = ( {
 
 	// The useEffect hook is used to store the records from the API.
 	useEffect( () => {
-    if ( Array.isArray( records ) && records.length ) {
-        setAllRecords( prevRecords => [ ...prevRecords, ...records ] );
-    }
-}, [ records ] );
+		if ( Array.isArray( records ) && records.length ) {
+			setAllRecords( ( prevRecords ) => [ ...prevRecords, ...records ] );
+		}
+	}, [ records ] );
 
 	/**
 	 * The observer effect is used to trigger the search when the observer target is in view.

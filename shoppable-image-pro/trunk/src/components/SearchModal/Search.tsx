@@ -113,9 +113,7 @@ export const Search = ( {
 										records.length > 0 && (
 											<SearchResultItems
 												records={ records as Post[] }
-												handleOnSelect={
-													onSelect
-												}
+												handleOnSelect={ onSelect }
 											/>
 										) }
 								</Flex>

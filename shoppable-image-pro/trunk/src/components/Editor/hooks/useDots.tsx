@@ -3,7 +3,7 @@ import { Dots, Dot, ClickXY, Post } from 'common/types';
 
 export function useDots(
 	dots: Dots,
-	setAttributes: ( arg0: { dots: Dots } ) => void,
+	setAttributes: ( arg0: { dots: Dots } ) => void
 ) {
 	const createDotIndex = () => {
 		if ( ! dots.length ) {
@@ -21,17 +21,13 @@ export function useDots(
 	const setAttributeDots = ( data: Dots | Dot, isRemove?: boolean ) => {
 		if ( Array.isArray( data ) ) {
 			setAttributes( { dots: [ ...data ] } );
+		} else if ( isRemove ) {
+			const nextDots = dots.filter( ( dot ) => dot.id !== data.id );
+			setAttributes( { dots: nextDots } );
 		} else {
-			if (isRemove) {
-				const nextDots = dots.filter( ( dot ) => dot.id !== data.id )
-				setAttributes( { dots: nextDots } );
-			} else {
-				setAttributes( { dots: [ ...dots, data ] } );
-			}
+			setAttributes( { dots: [ ...dots, data ] } );
 		}
 	};
-
-
 
 	return { createNewDot, setAttributeDots };
 }

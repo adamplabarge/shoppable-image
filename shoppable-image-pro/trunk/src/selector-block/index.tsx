@@ -16,9 +16,9 @@ import { BlockConfiguration } from '@wordpress/blocks';
 export type SelectorBlockProps = {
 	shoppable_image_post_id: number;
 	alignment: string;
-}
+};
 
-const selectorBlockConfig: BlockConfiguration<SelectorBlockProps> = ({
+const selectorBlockConfig: BlockConfiguration< SelectorBlockProps > = {
 	attributes: {
 		shoppable_image_post_id: {
 			type: 'number',
@@ -33,29 +33,29 @@ const selectorBlockConfig: BlockConfiguration<SelectorBlockProps> = ({
 	description: metadata.description,
 	category: metadata.category,
 	icon: {
-			src: <ShoppableImage />,
+		src: <ShoppableImage />,
 	},
-	edit: (props: BlockEditProps<SelectorBlockProps>) => {
-			const { attributes, setAttributes } = props;
+	edit: ( props: BlockEditProps< SelectorBlockProps > ) => {
+		const { attributes, setAttributes } = props;
 
-			const onChangeAlignment = (newAlignment: string) => {
-					setAttributes({
-							alignment: newAlignment === undefined ? 'none' : newAlignment,
-					});
-			};
+		const onChangeAlignment = ( newAlignment: string ) => {
+			setAttributes( {
+				alignment: newAlignment === undefined ? 'none' : newAlignment,
+			} );
+		};
 
-			return (
-					<div {...useBlockProps()}>
-							<BlockControls>
-									<AlignmentToolbar
-											value={attributes.alignment}
-											onChange={onChangeAlignment}
-									/>
-							</BlockControls>
-							<Selector {...props} />
-					</div>
-			);
+		return (
+			<div { ...useBlockProps() }>
+				<BlockControls>
+					<AlignmentToolbar
+						value={ attributes.alignment }
+						onChange={ onChangeAlignment }
+					/>
+				</BlockControls>
+				<Selector { ...props } />
+			</div>
+		);
 	},
-});
+};
 
-registerBlockType<SelectorBlockProps>(metadata.name, selectorBlockConfig);
+registerBlockType< SelectorBlockProps >( metadata.name, selectorBlockConfig );

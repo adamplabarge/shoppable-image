@@ -91,6 +91,7 @@ export const View = React.forwardRef< HTMLImageElement, ViewProps >(
 		/**
 		 * Handle the on change event.
 		 * @param dot
+		 * @param id
 		 */
 		const handleOnEdit = ( id: Dot[ 'id' ] ) => {
 			if ( onEdit instanceof Function ) {

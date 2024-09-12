@@ -24,7 +24,7 @@ export type SelectorProps = {
 	attributes: { shoppable_image_post_id: number; alignment: string };
 	setAttributes: (
 		attrs: Partial< {
-			shoppable_image_post_id: Post['id'];
+			shoppable_image_post_id: Post[ 'id' ];
 			alignment: string;
 		} >
 	) => void;
@@ -32,6 +32,8 @@ export type SelectorProps = {
 
 /**
  * The Selector component.
+ * @param root0
+ * @param root0.setAttributes
  */
 export const Selector = ( { setAttributes }: SelectorProps ) => {
 	// Get the Shoppable Image context.

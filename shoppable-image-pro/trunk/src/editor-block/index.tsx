@@ -10,21 +10,23 @@ type EditorBlockAttributes = {
 	dots: Dots;
 };
 
-const editorBlockConfigs: BlockConfiguration<EditorBlockAttributes> = ( metadata.name, {
-	title: metadata.title,
-	description: metadata.description,
-	category: metadata.category,
-	usesContext: [ 'postId' ],
-	attributes: {
-		dots: {
-			type: 'array',
-			default: [],
+const editorBlockConfigs: BlockConfiguration< EditorBlockAttributes > =
+	( metadata.name,
+	{
+		title: metadata.title,
+		description: metadata.description,
+		category: metadata.category,
+		usesContext: [ 'postId' ],
+		attributes: {
+			dots: {
+				type: 'array',
+				default: [],
+			},
 		},
-	},
-	icon: {
-		src: <ShoppableImage />,
-	},
-	edit: Editor,
-} );
+		icon: {
+			src: <ShoppableImage />,
+		},
+		edit: Editor,
+	} );
 
-registerBlockType<EditorBlockAttributes>(metadata.name, editorBlockConfigs);
+registerBlockType< EditorBlockAttributes >( metadata.name, editorBlockConfigs );

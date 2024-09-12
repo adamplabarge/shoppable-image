@@ -7,13 +7,12 @@ import { EditorContext, EditorContextProps } from '../EditorContext';
 
 export type EditorMediaUploaderProps = {};
 
-type MediaUploadOnSelect = ( value: { id: number } & { [k: string]: any } ) => void;
+type MediaUploadOnSelect = (
+	value: { id: number } & { [ k: string ]: any }
+) => void;
 
-export const EditorMediaUploader = ( { }: EditorMediaUploaderProps ) => {
-
-	const { 
-	handleOnSelectMedia
-  } =
+export const EditorMediaUploader = ( {}: EditorMediaUploaderProps ) => {
+	const { handleOnSelectMedia } =
 		useContext< EditorContextProps >( EditorContext );
 
 	return (

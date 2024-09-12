@@ -1,5 +1,3 @@
 import { EditorMediaUploader } from './EditorMediaUploader';
 
-export {
-  EditorMediaUploader
-};
+export { EditorMediaUploader };

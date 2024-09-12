@@ -9,8 +9,8 @@ export function useMedia( setCurrentMedia: SetCurrentMediaFn ) {
 	// Destructure the dispatch functions.
 	const { editPost, unlockPostSaving } = dispatch;
 
-	const handleOnSelectMedia = ( media: PostTypeMedia | null) => {
-		if ( !media ) {
+	const handleOnSelectMedia = ( media: PostTypeMedia | null ) => {
+		if ( ! media ) {
 			return;
 		}
 		const { id } = media;

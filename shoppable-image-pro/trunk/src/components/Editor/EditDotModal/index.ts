@@ -1,5 +1,3 @@
-import { EditDotModal } from "./EditDotModal";
+import { EditDotModal } from './EditDotModal';
 
-export {
-  EditDotModal
-}
+export { EditDotModal };

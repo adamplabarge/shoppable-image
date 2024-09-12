@@ -34,6 +34,8 @@ const EditorMediaContext = createContext< EditorMediaProviderProps >( {
 
 /**
  * The EditorProvider component.
+ * @param root0
+ * @param root0.children
  */
 const EditorMediaProvider = ( { children }: { children: ReactNode } ) => {
 	// Get the current post id, status, and type.

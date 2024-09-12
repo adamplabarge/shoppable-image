@@ -1,5 +1,3 @@
-import { EditorCore } from "./EditorCore";
+import { EditorCore } from './EditorCore';
 
-export {
-  EditorCore
-}
+export { EditorCore };

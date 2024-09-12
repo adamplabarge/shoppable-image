@@ -10,8 +10,7 @@ import { EditDotModal } from '../EditDotModal';
 export type EditorCoreProps = {};
 
 export const EditorCore = ( {}: EditorCoreProps ) => {
-
-	const { 
+	const {
 		imgRef,
 		isAddingDot,
 		currentMedia,
@@ -25,17 +24,16 @@ export const EditorCore = ( {}: EditorCoreProps ) => {
 		handleOnRemoveDot,
 		handleOnEditDot,
 		handleCloseEditModal,
-		handleSaveEditModal
-	 } =
-		useContext< EditorContextProps >( EditorContext );
+		handleSaveEditModal,
+	} = useContext< EditorContextProps >( EditorContext );
 
 	const handleAddDot = () => {
 		setIsAddingDot( true );
-	}
+	};
 
 	const handleCancelAddDot = () => {
 		setIsAddingDot( false );
-	}
+	};
 
 	return (
 		<>
@@ -48,7 +46,7 @@ export const EditorCore = ( {}: EditorCoreProps ) => {
 					<div style={ { paddingTop: 5 } }>
 						<Button
 							onClick={
-								isAddingDot ? (handleCancelAddDot) : handleAddDot
+								isAddingDot ? handleCancelAddDot : handleAddDot
 							}
 							variant={ isAddingDot ? 'secondary' : 'primary' }
 						>
@@ -97,8 +95,7 @@ export const EditorCore = ( {}: EditorCoreProps ) => {
 			</Flex>
 			<Flex>
 				<FlexItem>
-					<div style={ { paddingTop: 10 } }>
-					</div>
+					<div style={ { paddingTop: 10 } }></div>
 				</FlexItem>
 				<FlexItem>
 					<span>
@@ -110,17 +107,15 @@ export const EditorCore = ( {}: EditorCoreProps ) => {
 				</FlexItem>
 			</Flex>
 
-			{
-				showEditModal && editingDot && (
-					<EditDotModal 
-						dot={editingDot} 
-						onClose={handleCloseEditModal}
-						onSave={handleSaveEditModal}
-						media={ currentMedia }
-						postType={ WOO_COMMERCE_POST_TYPE }
-					/>
-				)
-			}
+			{ showEditModal && editingDot && (
+				<EditDotModal
+					dot={ editingDot }
+					onClose={ handleCloseEditModal }
+					onSave={ handleSaveEditModal }
+					media={ currentMedia }
+					postType={ WOO_COMMERCE_POST_TYPE }
+				/>
+			) }
 		</>
 	);
 };
