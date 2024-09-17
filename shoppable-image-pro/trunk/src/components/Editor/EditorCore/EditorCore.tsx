@@ -7,9 +7,7 @@ import CopyToClipboard from 'components/CopyToClipboard';
 import { EditorContext, EditorContextProps } from '../EditorContext';
 import { EditDotModal } from '../EditDotModal';
 
-export type EditorCoreProps = {};
-
-export const EditorCore = ( {}: EditorCoreProps ) => {
+export const EditorCore = () => {
 	const {
 		imgRef,
 		isAddingDot,

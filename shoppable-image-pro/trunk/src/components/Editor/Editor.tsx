@@ -10,9 +10,9 @@ import { Spinner } from '@wordpress/components';
 import { EditorCore } from './EditorCore';
 import { SearchModal } from 'components/SearchModal';
 
-export type EditorProps = BlockEditProps< {} >;
+export type EditorProps = BlockEditProps< object >;
 
-export const Editor = ( {}: EditorProps ) => {
+export const Editor = () => {
 	const {
 		showMediaUpload,
 		isLoading,

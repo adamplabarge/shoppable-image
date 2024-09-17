@@ -1,6 +1,10 @@
 // BlockEditProps is exported from @wordpress/blocks but lint doesn't think so.
 // eslint-disable-next-line import/named
-import { registerBlockType, BlockEditProps } from '@wordpress/blocks';
+import {
+	registerBlockType,
+	BlockEditProps,
+	BlockConfiguration,
+} from '@wordpress/blocks';
 import {
 	useBlockProps,
 	AlignmentToolbar,
@@ -11,11 +15,34 @@ import './index.scss';
 import { Selector } from '../components/Selector';
 import metadata from './block.json';
 import { ShoppableImage } from 'components/Icons';
-import { BlockConfiguration } from '@wordpress/blocks';
 
 export type SelectorBlockProps = {
 	shoppable_image_post_id: number;
 	alignment: string;
+};
+
+const Edit = ( props: BlockEditProps< SelectorBlockProps > ) => {
+	const { attributes, setAttributes } = props;
+
+	const onChangeAlignment = ( newAlignment: string ) => {
+		setAttributes( {
+			alignment: newAlignment === undefined ? 'none' : newAlignment,
+		} );
+	};
+
+	const blockProps = useBlockProps();
+
+	return (
+		<div { ...blockProps }>
+			<BlockControls>
+				<AlignmentToolbar
+					value={ attributes.alignment }
+					onChange={ onChangeAlignment }
+				/>
+			</BlockControls>
+			<Selector { ...props } />
+		</div>
+	);
 };
 
 const selectorBlockConfig: BlockConfiguration< SelectorBlockProps > = {
@@ -35,27 +62,7 @@ const selectorBlockConfig: BlockConfiguration< SelectorBlockProps > = {
 	icon: {
 		src: <ShoppableImage />,
 	},
-	edit: ( props: BlockEditProps< SelectorBlockProps > ) => {
-		const { attributes, setAttributes } = props;
-
-		const onChangeAlignment = ( newAlignment: string ) => {
-			setAttributes( {
-				alignment: newAlignment === undefined ? 'none' : newAlignment,
-			} );
-		};
-
-		return (
-			<div { ...useBlockProps() }>
-				<BlockControls>
-					<AlignmentToolbar
-						value={ attributes.alignment }
-						onChange={ onChangeAlignment }
-					/>
-				</BlockControls>
-				<Selector { ...props } />
-			</div>
-		);
-	},
+	edit: Edit,
 };
 
 registerBlockType< SelectorBlockProps >( metadata.name, selectorBlockConfig );

@@ -20,7 +20,7 @@ const Editor = ( props: EditorProps ) => {
 	return (
 		<EditorMediaProvider>
 			<EditorProvider { ...( props as unknown as EditorProviderProps ) }>
-				<EditorComponent { ...props } />
+				<EditorComponent />
 			</EditorProvider>
 		</EditorMediaProvider>
 	);

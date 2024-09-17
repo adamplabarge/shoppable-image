@@ -11,7 +11,8 @@
 	"rules": {
 		"import/extensions": "off",
 		"import/no-unresolved": "off",
-		"@typescript-eslint/no-explicit-any": 1
+		"@typescript-eslint/no-explicit-any": 2,
+		"camelcase": "off"
 	},
 	"ignorePatterns": [ "src/**/*.test.ts", "webpack.config.js" ],
 	"env": {

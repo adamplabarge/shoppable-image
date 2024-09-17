@@ -1,6 +1,6 @@
 import { LegacyColor } from '@wordpress/components/build-types/color-picker/types';
 import { Properties } from 'csstype';
-import { Post as WordPressPost } from '@wordpress/core-data';
+import { WP_Post } from 'wp-types';
 
 type DotId = number;
 
@@ -35,7 +35,7 @@ export type Post = {
 		raw?: string;
 	};
 	featured_media?: WPPostId;
-} & WordPressPost;
+} & WP_Post;
 
 export type FeaturedMedia = {
 	id: number;
@@ -53,7 +53,7 @@ export type PostTypeMedia = {
 	media_details?: MediaDetails;
 	id: WPPostId;
 	alt_text?: string;
-} & WordPressPost;
+} & WP_Post;
 
 export type Dot = {
 	id: DotId;

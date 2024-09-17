@@ -10,11 +10,11 @@ import {
 import {
 	EditorMediaContext,
 	EditorMediaProviderProps,
-	SetCurrentMediaFn,
 } from '../EditorMediaProvider';
-import { Dots, Post, Dot } from 'common/types';
+import { Dots, Post, Dot, PostTypeMedia } from 'common/types';
 import { useImageCoordinates, useMedia, useDots } from '../hooks';
 import { OnSearchSelectFn } from 'components/SearchModal/Search';
+import { DragEndEvent } from '@dnd-kit/core';
 
 export type EditorContextProps = {
 	showMediaUpload: boolean;
@@ -30,7 +30,7 @@ export type EditorContextProps = {
 	showEditModal: boolean;
 	editingDot: Dot | null;
 	setIsAddingDot: React.Dispatch< React.SetStateAction< boolean > >;
-	handleOnSelectMedia: SetCurrentMediaFn;
+	handleOnSelectMedia: ( media: PostTypeMedia ) => void;
 	handleCaptureClickXY: ( e: MouseEvent< HTMLImageElement > ) => void;
 	handleOnRemoveDot: ( dotId: number ) => void;
 	handleOnEditDot: ( dotId: number ) => void;
@@ -38,7 +38,7 @@ export type EditorContextProps = {
 	handleCloseEditModal: () => void;
 	handleCloseSearchModal: () => void;
 	handleSaveEditModal: ( editedDot: Dot ) => void;
-	handleCaptureDropEvent: ( e: PointerEvent, id: Dot[ 'id' ] ) => void;
+	handleCaptureDropEvent: ( e: DragEndEvent, id: Dot[ 'id' ] ) => void;
 };
 
 const EditorContext = createContext< EditorContextProps >(
@@ -92,14 +92,15 @@ const EditorProvider: React.FC< EditorProviderProps > = ( {
 	const { captureClickXY, clickXY, resetClickXY } =
 		useImageCoordinates( imgRef );
 
-	const handleCaptureDropEvent = ( e: any, id: Dot[ 'id' ] ) => {
-		const dot = dots.find( ( dot ) => dot.id === id );
+	const handleCaptureDropEvent = ( e: DragEndEvent, id: Dot[ 'id' ] ) => {
+		const dot = dots.find( ( d ) => d.id === id );
 		if ( dot ) {
+			const activatorEvent = e.activatorEvent as unknown as MouseEvent;
 			const event = {
-				...e.activatorEvent,
-				pageX: e.activatorEvent.pageX + e.delta.x,
-				pageY: e.activatorEvent.pageY + e.delta.y,
-			};
+				...activatorEvent,
+				pageX: activatorEvent.pageX + e.delta.x,
+				pageY: activatorEvent.pageY + e.delta.y,
+			} as React.MouseEvent< HTMLImageElement > | PointerEvent;
 
 			setIsDropEvent( true );
 			setEditingDot( dot );
@@ -124,7 +125,7 @@ const EditorProvider: React.FC< EditorProviderProps > = ( {
 	};
 
 	const handleOnEditDot = ( dotId: number ) => {
-		const dot = dots.find( ( dot: Dot ) => dot.id === dotId );
+		const dot = dots.find( ( d: Dot ) => d.id === dotId );
 		if ( dot ) {
 			setEditingDot( dot );
 			setIsHidePopovers( true );
@@ -173,11 +174,18 @@ const EditorProvider: React.FC< EditorProviderProps > = ( {
 			setIsAddingDot( false );
 			setSelectedProduct( null );
 			resetClickXY();
-			const newDot = createNewDot( clickXY, selectedProduct.id );
+			const dot = createNewDot( clickXY, selectedProduct.id );
 			// Can't set setAttributes here because it will cause infinite loop.
-			setNewDot( newDot );
+			setNewDot( dot );
 		}
-	}, [ selectedProduct, isAddingDot, clickXY, dots ] );
+	}, [
+		selectedProduct,
+		isAddingDot,
+		clickXY,
+		dots,
+		resetClickXY,
+		createNewDot,
+	] );
 
 	// When a new dot is set, update the dots attribute.
 	useEffect( () => {
@@ -185,7 +193,7 @@ const EditorProvider: React.FC< EditorProviderProps > = ( {
 			setAttributeDots( newDot );
 			setNewDot( null );
 		}
-	}, [ newDot ] );
+	}, [ newDot, setAttributeDots, setNewDot ] );
 
 	useEffect( () => {
 		if ( isDropEvent && editingDot ) {
@@ -203,14 +211,14 @@ const EditorProvider: React.FC< EditorProviderProps > = ( {
 			} );
 			setUpdatedDots( nextDots );
 		}
-	}, [ isDropEvent, editingDot, clickXY ] );
+	}, [ isDropEvent, editingDot, clickXY, dots ] );
 
 	useEffect( () => {
 		if ( updatedDots && updatedDots.length > 0 ) {
 			setAttributeDots( updatedDots );
 			setUpdatedDots( null );
 		}
-	}, [ updatedDots ] );
+	}, [ updatedDots, setAttributeDots ] );
 
 	const editorContext = {
 		showMediaUpload: hasResolved && ! currentMedia ? true : false,

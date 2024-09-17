@@ -15,6 +15,7 @@
 		"sourceMap": true,
 		"resolveJsonModule": true,
 		"types": [
+			"node",
 			"@wordpress/shortcode",
 			"@wordpress/blocks",
 			"@wordpress/editor",

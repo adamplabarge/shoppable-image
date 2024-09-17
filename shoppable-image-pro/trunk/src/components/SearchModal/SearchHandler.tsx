@@ -6,13 +6,14 @@
 import { useRef, useEffect, useState, useMemo } from 'react';
 import { useEntityRecords } from '@wordpress/core-data';
 import { POSTS_PER_PAGE } from 'common/constants';
+import type { WP_REST_API_Posts } from 'wp-types';
 
 /**
  * The SearchHandler component props.
  */
 
 export type Render = {
-	records: any[];
+	records: WP_REST_API_Posts;
 	status: string;
 	isResolving: boolean;
 	hasResolved: boolean;
@@ -47,7 +48,9 @@ export const SearchHandler = ( {
 	const [ page, setPage ] = useState( 1 );
 
 	// The recordsRef is used to store the records from the API.
-	const [ allRecords, setAllRecords ] = useState< any[] | never[] >( [] );
+	const [ allRecords, setAllRecords ] = useState<
+		WP_REST_API_Posts | never[]
+	>( [] );
 
 	// The previousSearchValue is used to store the previous search value.
 	const [ previousSearchValue, setPreviousSearchValue ] =
@@ -89,12 +92,20 @@ export const SearchHandler = ( {
 
 	// The useEntityRecords hook is used to fetch the records from the API.
 	const { hasResolved, isResolving, records, status, totalPages } =
-		useEntityRecords( 'postType', postType, query, options );
+		useEntityRecords< WP_REST_API_Posts >(
+			'postType',
+			postType,
+			query,
+			options
+		);
 
 	// The useEffect hook is used to store the records from the API.
 	useEffect( () => {
 		if ( Array.isArray( records ) && records.length ) {
-			setAllRecords( ( prevRecords ) => [ ...prevRecords, ...records ] );
+			setAllRecords(
+				( prevRecords ) =>
+					[ ...prevRecords, ...records ] as WP_REST_API_Posts
+			);
 		}
 	}, [ records ] );
 

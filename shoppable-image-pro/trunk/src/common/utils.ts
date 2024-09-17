@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+
 import { parse } from '@wordpress/block-serialization-default-parser';
 import { Post, PostTypeMedia, FeaturedMedia } from 'common/types';
 
