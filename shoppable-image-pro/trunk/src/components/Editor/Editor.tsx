@@ -10,19 +10,17 @@ import { Spinner } from '@wordpress/components';
 import { EditorCore } from './EditorCore';
 import { SearchModal } from 'components/SearchModal';
 
-export type EditorProps = BlockEditProps< {} >;
+export type EditorProps = BlockEditProps< object >;
 
-export const Editor = ( {}: EditorProps ) => {
-
-	const { 
-    showMediaUpload,
-    isLoading,
-    hasCurrentMedia,
+export const Editor = () => {
+	const {
+		showMediaUpload,
+		isLoading,
+		hasCurrentMedia,
 		showSearchModal,
 		handleCloseSearchModal,
 		onSearchSelect,
-  } =
-		useContext< EditorContextProps >( EditorContext );
+	} = useContext< EditorContextProps >( EditorContext );
 
 	const blockProps = useBlockProps( {
 		className:
@@ -44,7 +42,8 @@ export const Editor = ( {}: EditorProps ) => {
 
 			{ hasCurrentMedia && <EditorCore /> }
 
-			{ showSearchModal && <SearchModal
+			{ showSearchModal && (
+				<SearchModal
 					onSelect={ onSearchSelect }
 					onClose={ handleCloseSearchModal }
 					onCancel={ handleCloseSearchModal }
@@ -57,7 +56,8 @@ export const Editor = ( {}: EditorProps ) => {
 						'Start typing to search for WooCommerce Product',
 						'wpplugz-shoppable-image-pro'
 					) }
-				/> }
+				/>
+			) }
 		</Placeholder>
 	);
 };

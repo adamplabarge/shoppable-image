@@ -1,9 +1,10 @@
+import { useCallback } from 'react';
 import { DOT } from 'common/constants';
 import { Dots, Dot, ClickXY, Post } from 'common/types';
 
 export function useDots(
 	dots: Dots,
-	setAttributes: ( arg0: { dots: Dots } ) => void,
+	setAttributes: ( arg0: { dots: Dots } ) => void
 ) {
 	const createDotIndex = () => {
 		if ( ! dots.length ) {
@@ -18,20 +19,19 @@ export function useDots(
 		return { ...DOT, x, y, product_id: productId, id } as Dot;
 	};
 
-	const setAttributeDots = ( data: Dots | Dot, isRemove?: boolean ) => {
-		if ( Array.isArray( data ) ) {
-			setAttributes( { dots: [ ...data ] } );
-		} else {
-			if (isRemove) {
-				const nextDots = dots.filter( ( dot ) => dot.id !== data.id )
-				setAttributes( { dots: nextDots } );
+	const setAttributeDots = useCallback(
+		(data: Dots | Dot, isRemove?: boolean) => {
+			if (Array.isArray(data)) {
+				setAttributes({ dots: [...data] });
+			} else if (isRemove) {
+				const nextDots = dots.filter((dot) => dot.id !== data.id);
+				setAttributes({ dots: nextDots });
 			} else {
-				setAttributes( { dots: [ ...dots, data ] } );
+				setAttributes({ dots: [...dots, data] });
 			}
-		}
-	};
-
-
+		},
+		[dots]
+	);
 
 	return { createNewDot, setAttributeDots };
 }

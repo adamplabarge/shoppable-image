@@ -1,47 +1,49 @@
 {
-  "name": "wpplugz-shoppable-image-pro",
-  "version": "1.0.0",
-  "description": "Add Shoppable Images to your WooCommerce store.",
-  "author": "WP Plugz, LLC",
-  "license": "GPL-3.0-or-later",
-  "scripts": {
-    "build": "wp-scripts build --webpack-copy-php",
-    "format": "wp-scripts format",
-    "lint:css": "wp-scripts lint-style",
-    "lint:js": "wp-scripts lint-js",
-    "packages-update": "wp-scripts packages-update",
-    "plugin-zip": "wp-scripts plugin-zip",
-    "start": "wp-scripts start --webpack-src-dir=src --webpack-copy-php",
-    "version": "node update-version.mjs"
-  },
-  "devDependencies": {
-    "@types/react": "^18.3.4",
-    "@types/react-dom": "^18.3.0",
-    "@types/wordpress__block-editor": "^11.5.15",
-    "@types/wordpress__blocks": "^12.5.14",
-    "@types/wordpress__edit-post": "^7.5.7",
-    "@types/wordpress__editor": "^13.6.8",
-    "@types/wordpress__shortcode": "^2.3.6",
-    "@wordpress/eslint-plugin": "^20.3.0",
-    "@wordpress/prettier-config": "^4.6.0",
-    "@wordpress/scripts": "^28.6.0",
-    "eslint-plugin-prettier": "5.0.0",
-    "replace-in-file": "^8.1.0",
-    "ts-loader": "^9.5.1",
-    "typescript": "^5.5.4"
-  },
-  "dependencies": {
-    "@dnd-kit/core": "^6.1.0",
-    "@wordpress/components": "^28.6.0",
-    "@wordpress/core-data": "^7.6.0",
-    "react": "^18.3.1"
-  },
-  "files": [
-    "src",
-    "build",
-    "shoppable-image.php",
-    "class-shoppableimage.php",
-    "templates/shoppable-image.php"
-  ],
-  "prettier": "@wordpress/prettier-config"
+	"name": "wpplugz-shoppable-image-pro",
+	"version": "1.0.0",
+	"description": "Add Shoppable Images to your WooCommerce store.",
+	"author": "WP Plugz, LLC",
+	"license": "GPL-3.0-or-later",
+	"scripts": {
+		"build": "wp-scripts build --webpack-copy-php",
+		"format": "wp-scripts format",
+		"lint:css": "wp-scripts lint-style",
+		"lint:js": "wp-scripts lint-js",
+		"packages-update": "wp-scripts packages-update",
+		"plugin-zip": "wp-scripts plugin-zip",
+		"start": "wp-scripts start --webpack-src-dir=src --webpack-copy-php",
+		"version": "node update-version.mjs"
+	},
+	"devDependencies": {
+		"@types/node": "^22.5.5",
+		"@types/react": "^18.3.4",
+		"@types/react-dom": "^18.3.0",
+		"@types/wordpress__block-editor": "^11.5.15",
+		"@types/wordpress__blocks": "^12.5.14",
+		"@types/wordpress__edit-post": "^7.5.7",
+		"@types/wordpress__editor": "^13.6.8",
+		"@types/wordpress__shortcode": "^2.3.6",
+		"@wordpress/eslint-plugin": "^20.3.0",
+		"@wordpress/prettier-config": "^4.6.0",
+		"@wordpress/scripts": "^28.6.0",
+		"eslint-plugin-prettier": "5.0.0",
+		"replace-in-file": "^8.1.0",
+		"ts-loader": "^9.5.1",
+		"typescript": "^5.5.4",
+		"wp-types": "^4.66.1"
+	},
+	"dependencies": {
+		"@dnd-kit/core": "^6.1.0",
+		"@wordpress/components": "^28.6.0",
+		"@wordpress/core-data": "^7.6.0",
+		"react": "^18.3.1"
+	},
+	"files": [
+		"src",
+		"build",
+		"shoppable-image.php",
+		"class-shoppableimage.php",
+		"templates/shoppable-image.php"
+	],
+	"prettier": "@wordpress/prettier-config"
 }

@@ -1,29 +1,23 @@
 import { LegacyColor } from '@wordpress/components/build-types/color-picker/types';
 import { Properties } from 'csstype';
-import { Post as WordPressPost } from '@wordpress/core-data';
+import { WP_Post } from 'wp-types';
 
 type DotId = number;
 
-
 type WooCommerceproduct_id = number;
-
 
 type xCoordinate = number;
 
-
 type yCoordinate = number;
-
 
 type MediaThumbnail = {
 	source_url: string;
 };
 
-
 type MeidaSizes = {
 	thumbnail: MediaThumbnail;
 	woocommerce_thumbnail: MediaThumbnail;
 };
-
 
 type MediaDetails = {
 	width: number;
@@ -31,9 +25,7 @@ type MediaDetails = {
 	sizes: MeidaSizes;
 };
 
-
 export type WPPostId = number;
-
 
 export type Post = {
 	id: WPPostId;
@@ -43,13 +35,11 @@ export type Post = {
 		raw?: string;
 	};
 	featured_media?: WPPostId;
-} & WordPressPost;
-
+} & WP_Post;
 
 export type FeaturedMedia = {
 	id: number;
 };
-
 
 export type PostTypeMedia = {
 	_embedded?: {
@@ -63,22 +53,20 @@ export type PostTypeMedia = {
 	media_details?: MediaDetails;
 	id: WPPostId;
 	alt_text?: string;
-} & WordPressPost;
-
+} & WP_Post;
 
 export type Dot = {
 	id: DotId;
 	product_id: WooCommerceproduct_id;
 	x: xCoordinate;
 	y: yCoordinate;
-	dot_color: Properties['color'] | LegacyColor;
-	icon_color: Properties['color'] | LegacyColor;
+	dot_color: Properties[ 'color' ] | LegacyColor;
+	icon_color: Properties[ 'color' ] | LegacyColor;
 	dot_type: string;
 	icon_type: string;
 };
 
 export type Dots = Dot[];
-
 
 export type DotStyle = {
 	type: string;

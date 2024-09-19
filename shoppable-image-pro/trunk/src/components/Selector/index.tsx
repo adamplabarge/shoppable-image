@@ -5,13 +5,17 @@
  * It is used to display a modal with a search input and a list of Shoppable Image cards.
  * This is the component that is used in a regular post, page or custom post type.
  */
-import { Selector as SelectorComponent, SelectorProps as SelectorComponentProps } from './Selector';
+import {
+	Selector as SelectorComponent,
+	SelectorProps as SelectorComponentProps,
+} from './Selector';
 import { ShoppableImageProvider } from './ShoppableImageProvider';
 
-export type SelectorProps = SelectorComponentProps
+export type SelectorProps = SelectorComponentProps;
 
 /**
  * The Selector component.
+ * @param props
  */
 export const Selector = ( props: SelectorProps ) => {
 	// Get the attributes from the props.

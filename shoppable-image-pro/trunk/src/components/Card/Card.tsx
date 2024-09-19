@@ -47,9 +47,7 @@ const Card = ( {
 }: CardProps ) => {
 	// Show the edit controls if the card is editable and the onRemove and onEdit functions are defined.
 	const showEditControls =
-		editable &&
-		onRemove instanceof Function &&
-		onEdit instanceof Function;
+		editable && onRemove instanceof Function && onEdit instanceof Function;
 
 	// Show the select controls if the card is editable and the onSelect function is defined.
 	const showSelectControls = editable && onSelect instanceof Function;
@@ -137,10 +135,7 @@ const Card = ( {
 								</Button>
 							</FlexItem>
 							<FlexItem>
-								<Button
-									variant="secondary"
-									onClick={ onEdit }
-								>
+								<Button variant="secondary" onClick={ onEdit }>
 									{ __(
 										'Edit Dot',
 										'wpplugz-shoppable-image-pro'

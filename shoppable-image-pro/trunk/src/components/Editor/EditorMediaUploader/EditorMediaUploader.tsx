@@ -5,15 +5,8 @@ import { ALLOWED_MEDIA_TYPES } from 'common/constants';
 import { useContext } from 'react';
 import { EditorContext, EditorContextProps } from '../EditorContext';
 
-export type EditorMediaUploaderProps = {};
-
-type MediaUploadOnSelect = ( value: { id: number } & { [k: string]: any } ) => void;
-
-export const EditorMediaUploader = ( { }: EditorMediaUploaderProps ) => {
-
-	const { 
-	handleOnSelectMedia
-  } =
+export const EditorMediaUploader = () => {
+	const { handleOnSelectMedia } =
 		useContext< EditorContextProps >( EditorContext );
 
 	return (
@@ -21,7 +14,7 @@ export const EditorMediaUploader = ( { }: EditorMediaUploaderProps ) => {
 			<FlexItem>
 				<MediaUploadCheck>
 					<MediaUpload
-						onSelect={ handleOnSelectMedia as MediaUploadOnSelect }
+						onSelect={ handleOnSelectMedia }
 						allowedTypes={ ALLOWED_MEDIA_TYPES }
 						render={ ( { open } ) => (
 							<Button variant="primary" onClick={ open }>

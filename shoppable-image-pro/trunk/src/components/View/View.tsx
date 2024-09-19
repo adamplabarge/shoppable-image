@@ -6,7 +6,7 @@
 import React, { LegacyRef, useContext } from 'react';
 import PopoverDot from 'components/PopoverDot';
 import { Dot, PostTypeMedia } from 'common/types';
-import { DndContext } from '@dnd-kit/core';
+import { DndContext, DragEndEvent } from '@dnd-kit/core';
 import {
 	EditorContext,
 	EditorContextProps,
@@ -90,7 +90,7 @@ export const View = React.forwardRef< HTMLImageElement, ViewProps >(
 
 		/**
 		 * Handle the on change event.
-		 * @param dot
+		 * @param id
 		 */
 		const handleOnEdit = ( id: Dot[ 'id' ] ) => {
 			if ( onEdit instanceof Function ) {
@@ -98,8 +98,10 @@ export const View = React.forwardRef< HTMLImageElement, ViewProps >(
 			}
 		};
 
-		const handleDragEnd = ( event: any ) => {
-			const id = parseInt( event.active.id.split( '-' )[ 1 ] );
+		const handleDragEnd = ( event: DragEndEvent ) => {
+			const id = parseInt(
+				( event.active.id as string ).split( '-' )[ 1 ]
+			);
 			handleCaptureDropEvent( event, id );
 		};
 

@@ -35,7 +35,6 @@ const PopoverDot = ( {
 	icon_type,
 	draggable = false,
 }: PopoverDotProps ) => {
-	
 	// Get the global dot settings.
 	const [ globalDotType ] = useEntityProp(
 		'root',
@@ -83,10 +82,11 @@ const PopoverDot = ( {
 	// Set the dot wrap class name with the id.
 	const className = `shpimg__dot-wrap shpble-img__dot--${ id }`;
 
-	const { attributes, listeners, setNodeRef, transform, isDragging } = useDraggable( {
-		disabled: ! draggable,
-		id: `draggable-${ id }`,
-	} );
+	const { attributes, listeners, setNodeRef, transform, isDragging } =
+		useDraggable( {
+			disabled: ! draggable,
+			id: `draggable-${ id }`,
+		} );
 
 	const style = transform
 		? {
@@ -99,10 +99,10 @@ const PopoverDot = ( {
 			onMouseEnter={ toggleVisible }
 			onMouseLeave={ toggleVisible }
 			className={ className }
-			style={{
+			style={ {
 				top: `calc(${ y * 100 }% - 1rem)`,
 				left: `calc(${ x * 100 }% - 1rem)`,
-			}}
+			} }
 		>
 			{ ! isDragging && isPopupVisible && (
 				<Popover placement="top">
@@ -122,7 +122,7 @@ const PopoverDot = ( {
 				{ ...attributes }
 				style={ {
 					...style,
-					backgroundColor: dotStyle.color
+					backgroundColor: dotStyle.color,
 				} }
 				className={ `shpimg__dot shpimg__editor-dot shpimg__dot--${ dotStyle.type }` }
 			>
