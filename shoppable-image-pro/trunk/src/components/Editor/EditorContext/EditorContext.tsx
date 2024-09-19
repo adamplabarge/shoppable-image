@@ -92,6 +92,7 @@ const EditorProvider: React.FC< EditorProviderProps > = ( {
 	const { captureClickXY, clickXY, resetClickXY } =
 		useImageCoordinates( imgRef );
 
+	// Capture drop event on image.
 	const handleCaptureDropEvent = ( e: DragEndEvent, id: Dot[ 'id' ] ) => {
 		const dot = dots.find( ( d ) => d.id === id );
 		if ( dot ) {
@@ -108,6 +109,7 @@ const EditorProvider: React.FC< EditorProviderProps > = ( {
 		}
 	};
 
+	// Capture click event on image.
 	const handleCaptureClickXY = ( e: MouseEvent< HTMLImageElement > ) => {
 		if ( ! isAddingDot ) {
 			return;
@@ -115,15 +117,18 @@ const EditorProvider: React.FC< EditorProviderProps > = ( {
 		captureClickXY( e );
 	};
 
+	// Set selected product.
 	const onSearchSelect = ( post: Post ) => {
 		setSelectedProduct( post );
 	};
 
+	// Remove dot.
 	const handleOnRemoveDot = ( dotId: number ) => {
 		const newDots = dots.filter( ( dot ) => dot.id !== dotId );
 		setAttributeDots( newDots );
 	};
 
+	// Edit dot.
 	const handleOnEditDot = ( dotId: number ) => {
 		const dot = dots.find( ( d: Dot ) => d.id === dotId );
 		if ( dot ) {
@@ -135,12 +140,14 @@ const EditorProvider: React.FC< EditorProviderProps > = ( {
 		}
 	};
 
+	// Close edit modal.
 	const handleCloseEditModal = () => {
 		setEditingDot( null );
 		setIsHidePopovers( false );
 		setShowEditModal( false );
 	};
 
+	// Save edited dot.
 	const handleSaveEditModal = ( editedDot: Dot ) => {
 		const newDots = dots.map( ( dot ) => {
 			if ( dot.id === editedDot.id ) {
@@ -151,9 +158,9 @@ const EditorProvider: React.FC< EditorProviderProps > = ( {
 		setAttributeDots( newDots );
 		handleCloseEditModal();
 	};
-
+	
+	// Close search modal.
 	const handleCloseSearchModal = () => {
-		resetClickXY();
 		setShowSearchModal( false );
 	};
 
@@ -173,10 +180,10 @@ const EditorProvider: React.FC< EditorProviderProps > = ( {
 			setShowSearchModal( false );
 			setIsAddingDot( false );
 			setSelectedProduct( null );
-			resetClickXY();
 			const dot = createNewDot( clickXY, selectedProduct.id );
 			// Can't set setAttributes here because it will cause infinite loop.
 			setNewDot( dot );
+			resetClickXY();
 		}
 	}, [
 		selectedProduct,
@@ -193,8 +200,9 @@ const EditorProvider: React.FC< EditorProviderProps > = ( {
 			setAttributeDots( newDot );
 			setNewDot( null );
 		}
-	}, [ newDot, setAttributeDots, setNewDot ] );
+	}, [ newDot, setNewDot ] );
 
+	// When drop event is captured and editing dot is set, update the dots attribute.
 	useEffect( () => {
 		if ( isDropEvent && editingDot ) {
 			setIsDropEvent( false );
@@ -211,14 +219,17 @@ const EditorProvider: React.FC< EditorProviderProps > = ( {
 			} );
 			setUpdatedDots( nextDots );
 		}
+	// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [ isDropEvent, editingDot, clickXY, dots ] );
 
+	// When updated dots is set, update the dots attribute.
 	useEffect( () => {
 		if ( updatedDots && updatedDots.length > 0 ) {
 			setAttributeDots( updatedDots );
 			setUpdatedDots( null );
 		}
-	}, [ updatedDots, setAttributeDots ] );
+	// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [ updatedDots ] );
 
 	const editorContext = {
 		showMediaUpload: hasResolved && ! currentMedia ? true : false,
