@@ -5,7 +5,6 @@ import { WOO_COMMERCE_POST_TYPE } from 'common/constants';
 import { View } from '../../View';
 import CopyToClipboard from 'components/CopyToClipboard';
 import { EditorContext, EditorContextProps } from '../EditorContext';
-import { EditDotModal } from '../EditDotModal';
 
 export const EditorCore = () => {
 	const {
@@ -15,14 +14,10 @@ export const EditorCore = () => {
 		dots,
 		postId,
 		isHidePopovers,
-		showEditModal,
-		editingDot,
 		setIsAddingDot,
 		handleCaptureClickXY,
 		handleOnRemoveDot,
 		handleOnEditDot,
-		handleCloseEditModal,
-		handleSaveEditModal,
 	} = useContext< EditorContextProps >( EditorContext );
 
 	const handleAddDot = () => {
@@ -104,16 +99,6 @@ export const EditorCore = () => {
 					/>
 				</FlexItem>
 			</Flex>
-
-			{ showEditModal && editingDot && (
-				<EditDotModal
-					dot={ editingDot }
-					onClose={ handleCloseEditModal }
-					onSave={ handleSaveEditModal }
-					media={ currentMedia }
-					postType={ WOO_COMMERCE_POST_TYPE }
-				/>
-			) }
 		</>
 	);
 };

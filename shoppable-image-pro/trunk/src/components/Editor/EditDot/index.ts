@@ -1,1 +1,3 @@
-export * from './EditDot';
+import { EditDot } from './EditDot';
+
+export { EditDot };

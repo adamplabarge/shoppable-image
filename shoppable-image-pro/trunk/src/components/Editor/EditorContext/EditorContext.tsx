@@ -17,28 +17,30 @@ import { OnSearchSelectFn } from 'components/SearchModal/Search';
 import { DragEndEvent } from '@dnd-kit/core';
 
 export type EditorContextProps = {
-	showMediaUpload: boolean;
-	isLoading: boolean;
-	hasCurrentMedia: boolean;
-	isAddingDot: boolean;
 	imgRef: LegacyRef< HTMLImageElement >;
 	currentMedia: EditorMediaProviderProps[ 'currentMedia' ];
 	dots: Dots;
 	postId: Post[ 'id' ];
-	isHidePopovers: boolean;
+	editingDot: Dot | null;
+	hasCurrentMedia: boolean;
+	showMediaUpload: boolean;
 	showSearchModal: boolean;
 	showEditModal: boolean;
-	editingDot: Dot | null;
+	showModal: boolean;
+	isLoading: boolean;
+	isAddingDot: boolean;
+	isHidePopovers: boolean;
 	setIsAddingDot: React.Dispatch< React.SetStateAction< boolean > >;
+	handleOnSearchSelect: OnSearchSelectFn;
 	handleOnSelectMedia: ( media: PostTypeMedia ) => void;
 	handleCaptureClickXY: ( e: MouseEvent< HTMLImageElement > ) => void;
 	handleOnRemoveDot: ( dotId: number ) => void;
 	handleOnEditDot: ( dotId: number ) => void;
-	onSearchSelect: OnSearchSelectFn;
 	handleCloseEditModal: () => void;
 	handleCloseSearchModal: () => void;
 	handleSaveEditModal: ( editedDot: Dot ) => void;
 	handleCaptureDropEvent: ( e: DragEndEvent, id: Dot[ 'id' ] ) => void;
+	handleCloseModal: () => void;
 };
 
 const EditorContext = createContext< EditorContextProps >(
@@ -75,16 +77,17 @@ const EditorProvider: React.FC< EditorProviderProps > = ( {
 
 	// Local state for context.
 	const [ newDot, setNewDot ] = useState< Dot | null >( null );
-	const [ isAddingDot, setIsAddingDot ] = useState( false );
-	const [ showSearchModal, setShowSearchModal ] = useState( false );
+	const [ editingDot, setEditingDot ] = useState< Dot | null >( null );
+	const [ updatedDots, setUpdatedDots ] = useState< Dots | null >( null );
 	const [ selectedProduct, setSelectedProduct ] = useState< Post | null >(
 		null
 	);
+	const [ isAddingDot, setIsAddingDot ] = useState( false );
 	const [ isHidePopovers, setIsHidePopovers ] = useState( false );
-	const [ showEditModal, setShowEditModal ] = useState( false );
-	const [ editingDot, setEditingDot ] = useState< Dot | null >( null );
 	const [ isDropEvent, setIsDropEvent ] = useState( false );
-	const [ updatedDots, setUpdatedDots ] = useState< Dots | null >( null );
+	const [ showModal, setShowModal ] = useState( false );
+	const [ showEditModal, setShowEditModal ] = useState( false );
+	const [ showSearchModal, setShowSearchModal ] = useState( false );
 
 	// Hooks.
 	const { createNewDot, setAttributeDots } = useDots( dots, setAttributes );
@@ -118,7 +121,7 @@ const EditorProvider: React.FC< EditorProviderProps > = ( {
 	};
 
 	// Set selected product.
-	const onSearchSelect = ( post: Post ) => {
+	const handleOnSearchSelect = ( post: Post ) => {
 		setSelectedProduct( post );
 	};
 
@@ -163,6 +166,11 @@ const EditorProvider: React.FC< EditorProviderProps > = ( {
 	const handleCloseSearchModal = () => {
 		setShowSearchModal( false );
 	};
+
+	// Close modal.
+	const handleCloseModal = () => {
+		setShowModal( false );
+	}
 
 	// Show search modal when adding dot, clickXY is set and search modal is not shown.
 	useEffect( () => {
@@ -232,28 +240,30 @@ const EditorProvider: React.FC< EditorProviderProps > = ( {
 	}, [ updatedDots ] );
 
 	const editorContext = {
-		showMediaUpload: hasResolved && ! currentMedia ? true : false,
-		isLoading: ! hasResolved,
-		hasCurrentMedia: hasResolved && currentMedia ? true : false,
-		isAddingDot,
 		imgRef,
+		editingDot,
 		currentMedia,
 		dots,
 		postId,
+		showMediaUpload: hasResolved && ! currentMedia ? true : false,
 		showSearchModal,
-		isHidePopovers,
 		showEditModal,
-		editingDot,
+		showModal,
+		isAddingDot,
+		isLoading: ! hasResolved,
+		isHidePopovers,
+		hasCurrentMedia: hasResolved && currentMedia ? true : false,
 		handleCloseSearchModal,
 		setIsAddingDot,
 		handleOnSelectMedia,
 		handleCaptureClickXY,
 		handleOnRemoveDot,
 		handleOnEditDot,
-		onSearchSelect,
+		handleOnSearchSelect,
 		handleCloseEditModal,
 		handleSaveEditModal,
 		handleCaptureDropEvent,
+		handleCloseModal
 	};
 
 	return (

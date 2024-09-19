@@ -112,7 +112,7 @@ export const Search = ( {
 									{ Array.isArray( records ) &&
 										records.length > 0 && (
 											<SearchResultItems
-												records={ records as Post[] }
+												records={ records as unknown as Post[] }
 												handleOnSelect={ onSelect }
 											/>
 										) }
