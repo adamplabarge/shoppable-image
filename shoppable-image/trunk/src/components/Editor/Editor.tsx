@@ -212,6 +212,8 @@ const Editor = ( props: EditorProps ) => {
 		e.preventDefault();
 		e.stopPropagation();
 
+		if ( ! isAddingDot ) return;
+
 		const next = nextBuildStep() as TAddDotFnStep1;
 		persistentStorage.current.buildDotFn = next( e );
 
