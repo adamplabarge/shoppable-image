@@ -1,51 +1,41 @@
 import {
 	createContext,
 	useContext,
-	useState,
 	useRef,
 	LegacyRef,
 	MouseEvent,
 	useEffect,
+	useReducer
 } from 'react';
 import {
 	EditorMediaContext,
-	EditorMediaProviderProps,
+  EditorMediaProviderProps
 } from '../EditorMediaProvider';
 import { Dots, Post, Dot, PostTypeMedia } from 'common/types';
 import { useImageCoordinates, useMedia, useDots } from '../hooks';
 import { OnSearchSelectFn } from 'components/SearchModal/Search';
 import { DragEndEvent } from '@dnd-kit/core';
+import { reducer, initialState, State } from './reducer';
 
 export type EditorContextProps = {
-	imgRef: LegacyRef< HTMLImageElement >;
-	currentMedia: EditorMediaProviderProps[ 'currentMedia' ];
-	dots: Dots;
-	postId: Post[ 'id' ];
-	editingDot: Dot | null;
-	hasCurrentMedia: boolean;
-	showMediaUpload: boolean;
-	showSearchModal: boolean;
-	showEditModal: boolean;
-	showModal: boolean;
-	isLoading: boolean;
-	isAddingDot: boolean;
-	isHidePopovers: boolean;
-	setIsAddingDot: React.Dispatch< React.SetStateAction< boolean > >;
-	handleOnSearchSelect: OnSearchSelectFn;
-	handleOnSelectMedia: ( media: PostTypeMedia ) => void;
-	handleCaptureClickXY: ( e: MouseEvent< HTMLImageElement > ) => void;
-	handleOnRemoveDot: ( dotId: number ) => void;
-	handleOnEditDot: ( dotId: number ) => void;
-	handleCloseEditModal: () => void;
-	handleCloseSearchModal: () => void;
-	handleSaveEditModal: ( editedDot: Dot ) => void;
-	handleCaptureDropEvent: ( e: DragEndEvent, id: Dot[ 'id' ] ) => void;
-	handleCloseModal: () => void;
-};
+  imgRef: LegacyRef<HTMLImageElement>;
+  dots: Dots;
+  postId: Post['id'];
+  
+  // Actions
+  onSelectMedia: (media: PostTypeMedia) => void;
+  onSearchSelect: OnSearchSelectFn;
+  onEditDot: (dotId: number) => void;
+  onViewClick: (e: MouseEvent<HTMLImageElement>) => void;
+  onRemoveDot: (dotId: number) => void;
+  closeEditModal: () => void;
+  saveEditModal: (editedDot: Dot) => void;
+  closeSearchModal: () => void;
+  closeModal: () => void;
+  captureDropEvent: (e: DragEndEvent, id: Dot['id']) => void;
+  addingDot: (isAdding: boolean) => void;
+} & State & Omit<EditorMediaProviderProps, 'setCurrentMedia'>;
 
-const EditorContext = createContext< EditorContextProps >(
-	{} as EditorContextProps
-);
 
 export type EditorProviderProps = {
 	children: React.ReactNode;
@@ -58,145 +48,114 @@ export type EditorProviderProps = {
 	};
 };
 
-const EditorProvider: React.FC< EditorProviderProps > = ( {
-	children,
-	attributes,
-	setAttributes,
-	context,
-} ) => {
-	// Attributes and context.
-	const { dots } = attributes;
-	const { postId } = context;
+const EditorContext = createContext<Partial<EditorContextProps>>(initialState);
 
-	// Create ref for image element.
-	const imgRef = useRef< HTMLImageElement >( null );
+const EditorProvider: React.FC<EditorProviderProps> = ({ children, attributes, setAttributes, context }) => {
+  // Attributes and context.
+  const { dots } = attributes;
+  const { postId } = context;
 
-	// EditorMediaContext.
-	const { hasResolved, currentMedia, setCurrentMedia } =
-		useContext< EditorMediaProviderProps >( EditorMediaContext );
+  // Create ref for image element.
+  const imgRef = useRef<HTMLImageElement>(null);
 
-	// Local state for context.
-	const [ newDot, setNewDot ] = useState< Dot | null >( null );
-	const [ editingDot, setEditingDot ] = useState< Dot | null >( null );
-	const [ updatedDots, setUpdatedDots ] = useState< Dots | null >( null );
-	const [ selectedProduct, setSelectedProduct ] = useState< Post | null >(
-		null
-	);
-	const [ isAddingDot, setIsAddingDot ] = useState( false );
-	const [ isHidePopovers, setIsHidePopovers ] = useState( false );
-	const [ isDropEvent, setIsDropEvent ] = useState( false );
-	const [ showModal, setShowModal ] = useState( false );
-	const [ showEditModal, setShowEditModal ] = useState( false );
-	const [ showSearchModal, setShowSearchModal ] = useState( false );
+  // EditorMediaContext.
+  const { hasResolved, currentMedia, setCurrentMedia } = useContext(EditorMediaContext);
 
-	// Hooks.
-	const { createNewDot, setAttributeDots } = useDots( dots, setAttributes );
-	const { handleOnSelectMedia } = useMedia( setCurrentMedia );
-	const { captureClickXY, clickXY, resetClickXY } =
-		useImageCoordinates( imgRef );
+  // UseReducer for local state.
+  const [state, dispatch] = useReducer(reducer, initialState);
 
-	// Capture drop event on image.
-	const handleCaptureDropEvent = ( e: DragEndEvent, id: Dot[ 'id' ] ) => {
-		const dot = dots.find( ( d ) => d.id === id );
-		if ( dot ) {
-			const activatorEvent = e.activatorEvent as unknown as MouseEvent;
-			const event = {
-				...activatorEvent,
-				pageX: activatorEvent.pageX + e.delta.x,
-				pageY: activatorEvent.pageY + e.delta.y,
-			} as React.MouseEvent< HTMLImageElement > | PointerEvent;
+  // Hooks.
+  const { createNewDot, setAttributeDots } = useDots(dots, setAttributes);
+  const { onSelectMedia } = useMedia(setCurrentMedia);
+  const { captureClickXY, resetClickXY } = useImageCoordinates(imgRef);
 
-			setIsDropEvent( true );
-			setEditingDot( dot );
-			captureClickXY( event );
-		}
+  // Dispatch actions for state changes.
+  const handleCaptureDropEvent = (e: DragEndEvent, id: Dot['id']) => {
+    const dot = dots.find(d => d.id === id);
+    if (dot) {
+      const activatorEvent = e.activatorEvent as unknown as MouseEvent;
+      const event = {
+        ...activatorEvent,
+        pageX: activatorEvent.pageX + e.delta.x,
+        pageY: activatorEvent.pageY + e.delta.y,
+      };
+      dispatch({ type: 'SET_IS_DROP_EVENT', payload: true });
+      dispatch({ type: 'SET_EDITING_DOT', payload: dot });
+      captureClickXY(event as React.MouseEvent<HTMLImageElement>);
+    }
+  };
+
+  const handleOnViewClick = (e: React.MouseEvent<HTMLImageElement>) => {
+    if (!state.isAddingDot) return;
+    captureClickXY(e);
+  };
+
+  const handleOnSearchSelect: OnSearchSelectFn = (post: Post) => {
+    dispatch({ type: 'SET_SELECTED_PRODUCT', payload: post });
+  };
+
+  const handleOnRemoveDot = (dotId: number) => {
+    const newDots = dots.filter(dot => dot.id !== dotId);
+    setAttributeDots(newDots);
+  };
+
+  const handleOnEditDot = (dotId: number) => {
+    const dot = dots.find(d => d.id === dotId);
+    if (dot) {
+      dispatch({ type: 'SET_EDITING_DOT', payload: dot });
+      dispatch({ type: 'SET_IS_HIDE_POPOVERS', payload: true });
+      dispatch({ type: 'SET_SHOW_EDIT_MODAL', payload: true });
+    }
+  };
+
+  const handleCloseEditModal = () => {
+    dispatch({ type: 'SET_EDITING_DOT', payload: null });
+    dispatch({ type: 'SET_IS_HIDE_POPOVERS', payload: false });
+    dispatch({ type: 'SET_SHOW_EDIT_MODAL', payload: false });
+  };
+
+  const handleSaveEditModal = (editedDot: Dot) => {
+    const newDots = dots.map(dot => (dot.id === editedDot.id ? editedDot : dot));
+    setAttributeDots(newDots);
+    handleCloseEditModal();
+  };
+
+  const handleCloseSearchModal = () => {
+    dispatch({ type: 'SET_SHOW_SEARCH_MODAL', payload: false });
+  };
+
+  const handleCloseModal = () => {
+    dispatch({ type: 'SET_SHOW_MODAL', payload: false });
+  };
+
+	const handleAddDot = (isAdding: boolean) => {
+		dispatch({ type: 'SET_IS_ADDING_DOT', payload: isAdding });
 	};
 
-	// Capture click event on image.
-	const handleCaptureClickXY = ( e: MouseEvent< HTMLImageElement > ) => {
-		if ( ! isAddingDot ) {
-			return;
-		}
-		captureClickXY( e );
-	};
-
-	// Set selected product.
-	const handleOnSearchSelect = ( post: Post ) => {
-		setSelectedProduct( post );
-	};
-
-	// Remove dot.
-	const handleOnRemoveDot = ( dotId: number ) => {
-		const newDots = dots.filter( ( dot ) => dot.id !== dotId );
-		setAttributeDots( newDots );
-	};
-
-	// Edit dot.
-	const handleOnEditDot = ( dotId: number ) => {
-		const dot = dots.find( ( d: Dot ) => d.id === dotId );
-		if ( dot ) {
-			setEditingDot( dot );
-			setIsHidePopovers( true );
-			setShowEditModal( true );
-		} else {
-			// TODO: Handle error.
-		}
-	};
-
-	// Close edit modal.
-	const handleCloseEditModal = () => {
-		setEditingDot( null );
-		setIsHidePopovers( false );
-		setShowEditModal( false );
-	};
-
-	// Save edited dot.
-	const handleSaveEditModal = ( editedDot: Dot ) => {
-		const newDots = dots.map( ( dot ) => {
-			if ( dot.id === editedDot.id ) {
-				return editedDot;
-			}
-			return dot;
-		} );
-		setAttributeDots( newDots );
-		handleCloseEditModal();
-	};
-	
-	// Close search modal.
-	const handleCloseSearchModal = () => {
-		setShowSearchModal( false );
-	};
-
-	// Close modal.
-	const handleCloseModal = () => {
-		setShowModal( false );
-	}
-
-	// Show search modal when adding dot, clickXY is set and search modal is not shown.
-	useEffect( () => {
-		const [ x, y ] = clickXY || [ 0, 0 ];
-		const shouldShowSearchModal =
-			isAddingDot && x && y && ! showSearchModal;
-		if ( shouldShowSearchModal ) {
-			setShowSearchModal( true );
-		}
-	}, [ isAddingDot, clickXY, showSearchModal ] );
+  // useEffect logic (unchanged)
+  useEffect(() => {
+    const [x, y] = state.clickXY || [0, 0];
+    const shouldShowSearchModal = state.isAddingDot && x && y && !state.showSearchModal;
+    if (shouldShowSearchModal) {
+      dispatch({ type: 'SET_SHOW_SEARCH_MODAL', payload: true });
+    }
+  }, [state.isAddingDot, state.clickXY, state.showSearchModal]);
 
 	// Create the dot when selected product is set new dot.
 	useEffect( () => {
-		if ( isAddingDot && selectedProduct ) {
-			setShowSearchModal( false );
-			setIsAddingDot( false );
-			setSelectedProduct( null );
-			const dot = createNewDot( clickXY, selectedProduct.id );
+		if ( state.isAddingDot && state.selectedProduct ) {
+      dispatch({ type: 'SET_SHOW_SEARCH_MODAL', payload: false });
+      dispatch({ type: 'SET_IS_ADDING_DOT', payload: false });
+      dispatch({ type: 'SET_SELECTED_PRODUCT', payload: null });
+			const dot = createNewDot( state.clickXY, state.selectedProduct.id );
 			// Can't set setAttributes here because it will cause infinite loop.
-			setNewDot( dot );
+      dispatch({ type: 'SET_NEW_DOT', payload: dot });;
 			resetClickXY();
 		}
 	}, [
-		selectedProduct,
-		isAddingDot,
-		clickXY,
+		state.selectedProduct,
+		state.isAddingDot,
+		state.clickXY,
 		dots,
 		resetClickXY,
 		createNewDot,
@@ -204,73 +163,64 @@ const EditorProvider: React.FC< EditorProviderProps > = ( {
 
 	// When a new dot is set, update the dots attribute.
 	useEffect( () => {
-		if ( newDot ) {
-			setAttributeDots( newDot );
-			setNewDot( null );
+		if ( state.newDot ) {
+			setAttributeDots( state.newDot );
+      dispatch({ type: 'SET_NEW_DOT', payload: null });
 		}
-	}, [ newDot, setNewDot ] );
+	}, [ state.newDot ] );
 
 	// When drop event is captured and editing dot is set, update the dots attribute.
 	useEffect( () => {
-		if ( isDropEvent && editingDot ) {
-			setIsDropEvent( false );
+		if ( state.isDropEvent && state.editingDot ) {
+      dispatch({ type: 'SET_IS_DROP_EVENT', payload: false });
 			const nextDots = dots.map( ( dot ) => {
-				if ( dot.id === editingDot.id ) {
+				if ( dot.id === state?.editingDot?.id ) {
 					const updatedDot = {
-						...editingDot,
-						x: clickXY[ 0 ],
-						y: clickXY[ 1 ],
+						...state.editingDot,
+						x: state.clickXY[ 0 ],
+						y: state.clickXY[ 1 ],
 					};
 					return updatedDot;
 				}
 				return dot;
 			} );
-			setUpdatedDots( nextDots );
+      dispatch({ type: 'SET_UPDATED_DOTS', payload: nextDots });
 		}
 	// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [ isDropEvent, editingDot, clickXY, dots ] );
+	}, [ state.isDropEvent, state.editingDot, state.clickXY, dots ] );
 
 	// When updated dots is set, update the dots attribute.
 	useEffect( () => {
-		if ( updatedDots && updatedDots.length > 0 ) {
-			setAttributeDots( updatedDots );
-			setUpdatedDots( null );
+		if ( state.updatedDots && state.updatedDots.length > 0 ) {
+			setAttributeDots( state.updatedDots );
+      dispatch({ type: 'SET_UPDATED_DOTS', payload: null });
 		}
 	// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [ updatedDots ] );
-
-	const editorContext = {
-		imgRef,
-		editingDot,
-		currentMedia,
-		dots,
-		postId,
-		showMediaUpload: hasResolved && ! currentMedia ? true : false,
-		showSearchModal,
-		showEditModal,
-		showModal,
-		isAddingDot,
-		isLoading: ! hasResolved,
-		isHidePopovers,
-		hasCurrentMedia: hasResolved && currentMedia ? true : false,
-		handleCloseSearchModal,
-		setIsAddingDot,
-		handleOnSelectMedia,
-		handleCaptureClickXY,
-		handleOnRemoveDot,
-		handleOnEditDot,
-		handleOnSearchSelect,
-		handleCloseEditModal,
-		handleSaveEditModal,
-		handleCaptureDropEvent,
-		handleCloseModal
-	};
+	}, [ state.updatedDots ] );
 
 	return (
-		<EditorContext.Provider value={ editorContext }>
-			{ children }
-		</EditorContext.Provider>
-	);
+    <EditorContext.Provider value={{
+      ...state,
+      imgRef,
+      editingDot: state.editingDot,
+      currentMedia,
+      dots,
+      postId,
+      hasResolved,
+      closeSearchModal: handleCloseSearchModal,
+      onSearchSelect: handleOnSearchSelect,
+      onEditDot: handleOnEditDot,
+      closeEditModal: handleCloseEditModal,
+      saveEditModal: handleSaveEditModal,
+      captureDropEvent: handleCaptureDropEvent,
+      closeModal: handleCloseModal,
+      addingDot: handleAddDot,
+			onViewClick: handleOnViewClick,
+      onSelectMedia,
+    } as EditorContextProps}>
+      {children}
+    </EditorContext.Provider>
+  );
 };
 
 export { EditorContext, EditorProvider };

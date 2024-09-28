@@ -9,27 +9,19 @@ import { EditorContext, EditorContextProps } from './EditorContext';
 import { Spinner, Modal } from '@wordpress/components';
 import { EditorCore } from './EditorCore';
 import { EditDot } from './EditDot';
-import { WOO_COMMERCE_POST_TYPE } from 'common/constants';
-import { SearchWithControls } from 'components/SearchModal/SearchWithControls';
+import { EditorSearch } from './EditorSearch';
 
-export type EditorProps = BlockEditProps< object >;
+export type EditorProps = BlockEditProps< object >
 
 export const Editor = () => {
 	const {
+		hasResolved,
 		currentMedia,
-		showMediaUpload,
-		isLoading,
-		hasCurrentMedia,
 		showSearchModal,
 		showEditModal,
-		editingDot,
 		showModal,
-		handleCloseSearchModal,
-		handleOnSearchSelect,
-		handleCloseEditModal,
-		handleSaveEditModal,
-		handleCloseModal
-	} = useContext< EditorContextProps >( EditorContext );
+		closeModal
+	} = useContext( EditorContext as React.Context<EditorContextProps> );
 
 	const blockProps = useBlockProps( {
 		className:
@@ -45,38 +37,23 @@ export const Editor = () => {
 			) }
 			icon={ <ShoppableImage style={ { width: 20, height: 20 } } /> }
 		>
-			{ isLoading && <Spinner /> }
+			{ !hasResolved && <Spinner /> }
 
-			{ showMediaUpload && <EditorMediaUploader /> }
+			{ hasResolved && !Boolean(currentMedia) && <EditorMediaUploader /> }
 
-			{ hasCurrentMedia && <EditorCore /> }
+			{ Boolean(currentMedia) && <EditorCore /> }
 
 			{ showModal && (
 				<Modal
-					title={ __( 'Add Dot', 'wpplugz-shoppable-image-pro' ) }
-					onRequestClose={ handleCloseModal }
+					title={ showSearchModal ? __( 'Search for Product', 'wpplugz-shoppable-image-pro' ) : __( 'Customize Dot', 'wpplugz-shoppable-image-pro' ) }
+					onRequestClose={ closeModal! }
 				>
 					{ showSearchModal && (
-						<SearchWithControls
-							onSelect={ handleOnSearchSelect }
-							onClose={ handleCloseSearchModal }
-							onCancel={ handleCloseSearchModal }
-							postType="product"
-							placeholder={ __(
-								'Start typing to search for WooCommerce Product',
-								'wpplugz-shoppable-image-pro'
-							) }
-						/>
+						<EditorSearch />
 					) }
 
-					{ showEditModal && editingDot && (
-						<EditDot
-							dot={ editingDot }
-							onClose={ handleCloseEditModal }
-							onSave={ handleSaveEditModal }
-							media={ currentMedia }
-							postType={ WOO_COMMERCE_POST_TYPE }
-						/>
+					{ showEditModal && (
+						<EditDot />
 					) }
 				</Modal>
 			) }
