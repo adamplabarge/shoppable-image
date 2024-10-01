@@ -12,7 +12,7 @@ export const EditorView = () => {
 		onViewClick,
 		onRemoveDot,
 		onEditDot,
-	} = useContext< EditorContextProps >( EditorContext );
+	} = useContext( EditorContext as React.Context<EditorContextProps> );
 
 	return (
 		<View

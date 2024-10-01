@@ -1,5 +1,19 @@
 import { Dot, Dots, Post } from 'common/types';
 
+export const ACTIONS = {
+  SET_NEW_DOT: 'SET_NEW_DOT',
+  SET_EDITING_DOT: 'SET_EDITING_DOT',
+  SET_UPDATED_DOTS: 'SET_UPDATED_DOTS',
+  SET_SELECTED_PRODUCT: 'SET_SELECTED_PRODUCT',
+  SET_IS_ADDING_DOT: 'SET_IS_ADDING_DOT',
+  SET_IS_HIDE_POPOVERS: 'SET_IS_HIDE_POPOVERS',
+  SET_IS_DROP_EVENT: 'SET_IS_DROP_EVENT',
+  SET_SHOW_MODAL: 'SET_SHOW_MODAL',
+  SET_SHOW_EDIT_MODAL: 'SET_SHOW_EDIT_MODAL',
+  SET_SHOW_SEARCH_MODAL: 'SET_SHOW_SEARCH_MODAL',
+  SET_CLICK_XY: 'SET_CLICK_XY',
+} as const;
+
 export type State = {
   newDot: Dot | null;
   editingDot: Dot | null;
@@ -28,42 +42,43 @@ export const initialState: State = {
   clickXY: [0, 0],
 };
 
-type Action =
-  | { type: 'SET_NEW_DOT'; payload: Dot | null }
-  | { type: 'SET_EDITING_DOT'; payload: Dot | null }
-  | { type: 'SET_UPDATED_DOTS'; payload: Dots | null }
-  | { type: 'SET_SELECTED_PRODUCT'; payload: Post | null }
-  | { type: 'SET_IS_ADDING_DOT'; payload: boolean }
-  | { type: 'SET_IS_HIDE_POPOVERS'; payload: boolean }
-  | { type: 'SET_IS_DROP_EVENT'; payload: boolean }
-  | { type: 'SET_SHOW_MODAL'; payload: boolean }
-  | { type: 'SET_SHOW_EDIT_MODAL'; payload: boolean }
-  | { type: 'SET_SHOW_SEARCH_MODAL'; payload: boolean }
-  | { type: 'SET_CLICK_XY'; payload: [number, number] };
+export type Action =
+  | { type: typeof ACTIONS.SET_NEW_DOT; payload: Dot | null }
+  | { type: typeof ACTIONS.SET_EDITING_DOT; payload: Dot | null }
+  | { type: typeof ACTIONS.SET_UPDATED_DOTS; payload: Dots | null }
+  | { type: typeof ACTIONS.SET_SELECTED_PRODUCT; payload: Post | null }
+  | { type: typeof ACTIONS.SET_IS_ADDING_DOT; payload: boolean }
+  | { type: typeof ACTIONS.SET_IS_HIDE_POPOVERS; payload: boolean }
+  | { type: typeof ACTIONS.SET_IS_DROP_EVENT; payload: boolean }
+  | { type: typeof ACTIONS.SET_SHOW_MODAL; payload: boolean }
+  | { type: typeof ACTIONS.SET_SHOW_EDIT_MODAL; payload: boolean }
+  | { type: typeof ACTIONS.SET_SHOW_SEARCH_MODAL; payload: boolean }
+  | { type: typeof ACTIONS.SET_CLICK_XY; payload: [number, number] };
 
 export const reducer = (state: State, action: Action): State => {
+  console.log(action);
   switch (action.type) {
-    case 'SET_NEW_DOT':
+    case ACTIONS.SET_NEW_DOT:
       return { ...state, newDot: action.payload };
-    case 'SET_EDITING_DOT':
+    case ACTIONS.SET_EDITING_DOT:
       return { ...state, editingDot: action.payload };
-    case 'SET_UPDATED_DOTS':
+    case ACTIONS.SET_UPDATED_DOTS:
       return { ...state, updatedDots: action.payload };
-    case 'SET_SELECTED_PRODUCT':
+    case ACTIONS.SET_SELECTED_PRODUCT:
       return { ...state, selectedProduct: action.payload };
-    case 'SET_IS_ADDING_DOT':
+    case ACTIONS.SET_IS_ADDING_DOT:
       return { ...state, isAddingDot: action.payload };
-    case 'SET_IS_HIDE_POPOVERS':
+    case ACTIONS.SET_IS_HIDE_POPOVERS:
       return { ...state, isHidePopovers: action.payload };
-    case 'SET_IS_DROP_EVENT':
+    case ACTIONS.SET_IS_DROP_EVENT:
       return { ...state, isDropEvent: action.payload };
-    case 'SET_SHOW_MODAL':
+    case ACTIONS.SET_SHOW_MODAL:
       return { ...state, showModal: action.payload };
-    case 'SET_SHOW_EDIT_MODAL':
+    case ACTIONS.SET_SHOW_EDIT_MODAL:
       return { ...state, showEditModal: action.payload };
-    case 'SET_SHOW_SEARCH_MODAL':
+    case ACTIONS.SET_SHOW_SEARCH_MODAL:
       return { ...state, showSearchModal: action.payload };
-    case 'SET_CLICK_XY':
+    case ACTIONS.SET_CLICK_XY:
       return { ...state, clickXY: action.payload };
     default:
       return state;

@@ -1,11 +1,10 @@
-import { useReducer } from 'react';
 import { ClickXY } from 'common/types';
-import { reducer, initialState } from '../EditorContext/reducer';
+import { ACTIONS, Action } from '../EditorContext/reducer';
 
 export function useImageCoordinates(
-	imgRef: React.RefObject< HTMLImageElement >
+	imgRef: React.RefObject< HTMLImageElement >,
+	dispatch: React.Dispatch<Action>
 ) {
-	const [__, dispatch] = useReducer(reducer, initialState);
 
 	const captureClickXY = (
 		e: React.MouseEvent< HTMLImageElement > | PointerEvent
@@ -17,7 +16,8 @@ export function useImageCoordinates(
 			const offsetX = e.pageX - rect.left;
 			const offsetY = e.pageY - rect.top;
 			const xy = [ offsetX / rect.width, offsetY / rect.height ] as ClickXY;
-			dispatch( { type: 'SET_CLICK_XY', payload: xy } );
+
+			dispatch( { type: ACTIONS.SET_CLICK_XY, payload: xy } );
 		} else {
 			resetClickXY();
 		}
@@ -25,7 +25,7 @@ export function useImageCoordinates(
 
 	const resetClickXY = () => {
 		const xy = [ 0, 0 ] as ClickXY;
-		dispatch( { type: 'SET_CLICK_XY', payload: xy } );
+		dispatch( { type: ACTIONS.SET_CLICK_XY, payload: xy } );
 	};
 
 	return { captureClickXY, resetClickXY };

@@ -15,7 +15,7 @@ import { Dots, Post, Dot, PostTypeMedia } from 'common/types';
 import { useImageCoordinates, useMedia, useDots } from '../hooks';
 import { OnSearchSelectFn } from 'components/SearchModal/Search';
 import { DragEndEvent } from '@dnd-kit/core';
-import { reducer, initialState, State } from './reducer';
+import { reducer, initialState, State, ACTIONS, Action } from './reducer';
 
 export type EditorContextProps = {
   imgRef: LegacyRef<HTMLImageElement>;
@@ -63,11 +63,15 @@ const EditorProvider: React.FC<EditorProviderProps> = ({ children, attributes, s
 
   // UseReducer for local state.
   const [state, dispatch] = useReducer(reducer, initialState);
-
+  
+  useEffect(() => {
+    console.log(state)
+  }, [state]) 
+  
   // Hooks.
   const { createNewDot, setAttributeDots } = useDots(dots, setAttributes);
   const { onSelectMedia } = useMedia(setCurrentMedia);
-  const { captureClickXY, resetClickXY } = useImageCoordinates(imgRef);
+  const { captureClickXY, resetClickXY } = useImageCoordinates(imgRef, dispatch);
 
   // Dispatch actions for state changes.
   const handleCaptureDropEvent = (e: DragEndEvent, id: Dot['id']) => {
@@ -79,8 +83,8 @@ const EditorProvider: React.FC<EditorProviderProps> = ({ children, attributes, s
         pageX: activatorEvent.pageX + e.delta.x,
         pageY: activatorEvent.pageY + e.delta.y,
       };
-      dispatch({ type: 'SET_IS_DROP_EVENT', payload: true });
-      dispatch({ type: 'SET_EDITING_DOT', payload: dot });
+      dispatch({ type: ACTIONS.SET_IS_DROP_EVENT, payload: true });
+      dispatch({ type: ACTIONS.SET_EDITING_DOT, payload: dot });
       captureClickXY(event as React.MouseEvent<HTMLImageElement>);
     }
   };
@@ -91,7 +95,7 @@ const EditorProvider: React.FC<EditorProviderProps> = ({ children, attributes, s
   };
 
   const handleOnSearchSelect: OnSearchSelectFn = (post: Post) => {
-    dispatch({ type: 'SET_SELECTED_PRODUCT', payload: post });
+    dispatch({ type: ACTIONS.SET_SELECTED_PRODUCT, payload: post });
   };
 
   const handleOnRemoveDot = (dotId: number) => {
@@ -102,16 +106,16 @@ const EditorProvider: React.FC<EditorProviderProps> = ({ children, attributes, s
   const handleOnEditDot = (dotId: number) => {
     const dot = dots.find(d => d.id === dotId);
     if (dot) {
-      dispatch({ type: 'SET_EDITING_DOT', payload: dot });
-      dispatch({ type: 'SET_IS_HIDE_POPOVERS', payload: true });
-      dispatch({ type: 'SET_SHOW_EDIT_MODAL', payload: true });
+      dispatch({ type: ACTIONS.SET_EDITING_DOT, payload: dot });
+      dispatch({ type: ACTIONS.SET_IS_HIDE_POPOVERS, payload: true });
+      dispatch({ type: ACTIONS.SET_SHOW_EDIT_MODAL, payload: true });
     }
   };
 
   const handleCloseEditModal = () => {
-    dispatch({ type: 'SET_EDITING_DOT', payload: null });
-    dispatch({ type: 'SET_IS_HIDE_POPOVERS', payload: false });
-    dispatch({ type: 'SET_SHOW_EDIT_MODAL', payload: false });
+    dispatch({ type: ACTIONS.SET_EDITING_DOT, payload: null });
+    dispatch({ type: ACTIONS.SET_IS_HIDE_POPOVERS, payload: false });
+    dispatch({ type: ACTIONS.SET_SHOW_EDIT_MODAL, payload: false });
   };
 
   const handleSaveEditModal = (editedDot: Dot) => {
@@ -121,35 +125,39 @@ const EditorProvider: React.FC<EditorProviderProps> = ({ children, attributes, s
   };
 
   const handleCloseSearchModal = () => {
-    dispatch({ type: 'SET_SHOW_SEARCH_MODAL', payload: false });
+    dispatch({ type: ACTIONS.SET_SHOW_SEARCH_MODAL, payload: false });
   };
 
   const handleCloseModal = () => {
-    dispatch({ type: 'SET_SHOW_MODAL', payload: false });
+    dispatch({ type: ACTIONS.SET_SHOW_MODAL, payload: false });
   };
 
 	const handleAddDot = (isAdding: boolean) => {
-		dispatch({ type: 'SET_IS_ADDING_DOT', payload: isAdding });
+		dispatch({ type: ACTIONS.SET_IS_ADDING_DOT, payload: isAdding });
 	};
 
   // useEffect logic (unchanged)
   useEffect(() => {
-    const [x, y] = state.clickXY || [0, 0];
-    const shouldShowSearchModal = state.isAddingDot && x && y && !state.showSearchModal;
-    if (shouldShowSearchModal) {
-      dispatch({ type: 'SET_SHOW_SEARCH_MODAL', payload: true });
+    if (state.isAddingDot) {
+      const [x, y] = state.clickXY || [0, 0];
+      const shouldShowSearchModal = state.isAddingDot && x && y && !state.showSearchModal;
+      if (shouldShowSearchModal) {
+        dispatch({ type: ACTIONS.SET_SHOW_MODAL, payload: true });
+        dispatch({ type: ACTIONS.SET_SHOW_SEARCH_MODAL, payload: true });
+      }
     }
   }, [state.isAddingDot, state.clickXY, state.showSearchModal]);
 
 	// Create the dot when selected product is set new dot.
 	useEffect( () => {
 		if ( state.isAddingDot && state.selectedProduct ) {
-      dispatch({ type: 'SET_SHOW_SEARCH_MODAL', payload: false });
-      dispatch({ type: 'SET_IS_ADDING_DOT', payload: false });
-      dispatch({ type: 'SET_SELECTED_PRODUCT', payload: null });
+      dispatch({ type: ACTIONS.SET_SHOW_SEARCH_MODAL, payload: false });
+      dispatch({ type: ACTIONS.SET_SHOW_EDIT_MODAL, payload: true });
+      dispatch({ type: ACTIONS.SET_IS_ADDING_DOT, payload: false });
+      dispatch({ type: ACTIONS.SET_SELECTED_PRODUCT, payload: null });
 			const dot = createNewDot( state.clickXY, state.selectedProduct.id );
 			// Can't set setAttributes here because it will cause infinite loop.
-      dispatch({ type: 'SET_NEW_DOT', payload: dot });;
+      dispatch({ type: ACTIONS.SET_NEW_DOT, payload: dot });;
 			resetClickXY();
 		}
 	}, [
@@ -165,14 +173,14 @@ const EditorProvider: React.FC<EditorProviderProps> = ({ children, attributes, s
 	useEffect( () => {
 		if ( state.newDot ) {
 			setAttributeDots( state.newDot );
-      dispatch({ type: 'SET_NEW_DOT', payload: null });
+      dispatch({ type: ACTIONS.SET_NEW_DOT, payload: null });
 		}
 	}, [ state.newDot ] );
 
 	// When drop event is captured and editing dot is set, update the dots attribute.
 	useEffect( () => {
 		if ( state.isDropEvent && state.editingDot ) {
-      dispatch({ type: 'SET_IS_DROP_EVENT', payload: false });
+      dispatch({ type: ACTIONS.SET_IS_DROP_EVENT, payload: false });
 			const nextDots = dots.map( ( dot ) => {
 				if ( dot.id === state?.editingDot?.id ) {
 					const updatedDot = {
@@ -184,7 +192,7 @@ const EditorProvider: React.FC<EditorProviderProps> = ({ children, attributes, s
 				}
 				return dot;
 			} );
-      dispatch({ type: 'SET_UPDATED_DOTS', payload: nextDots });
+      dispatch({ type: ACTIONS.SET_UPDATED_DOTS, payload: nextDots });
 		}
 	// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [ state.isDropEvent, state.editingDot, state.clickXY, dots ] );
@@ -193,7 +201,7 @@ const EditorProvider: React.FC<EditorProviderProps> = ({ children, attributes, s
 	useEffect( () => {
 		if ( state.updatedDots && state.updatedDots.length > 0 ) {
 			setAttributeDots( state.updatedDots );
-      dispatch({ type: 'SET_UPDATED_DOTS', payload: null });
+      dispatch({ type: ACTIONS.SET_UPDATED_DOTS, payload: null });
 		}
 	// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [ state.updatedDots ] );
