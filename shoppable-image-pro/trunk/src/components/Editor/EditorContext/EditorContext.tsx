@@ -136,7 +136,7 @@ const EditorProvider: React.FC<EditorProviderProps> = ({ children, attributes, s
 		dispatch({ type: ACTIONS.SET_IS_ADDING_DOT, payload: isAdding });
 	};
 
-  // useEffect logic (unchanged)
+  // Adding dot and on view click
   useEffect(() => {
     if (state.isAddingDot) {
       const [x, y] = state.clickXY || [0, 0];
@@ -150,15 +150,16 @@ const EditorProvider: React.FC<EditorProviderProps> = ({ children, attributes, s
 
 	// Create the dot when selected product is set new dot.
 	useEffect( () => {
-		if ( state.isAddingDot && state.selectedProduct ) {
+		if ( state.isAddingDot && state.selectedProduct && state.clickXY[0] !== 0 && state.clickXY[1] !== 0 ) {
+			// Can't set setAttributes here because it will cause infinite loop.
+      const dot = createNewDot( state.clickXY, state.selectedProduct.id );
+      dispatch({ type: ACTIONS.SET_NEW_DOT, payload: dot });
+
+      dispatch({ type: ACTIONS.SET_EDITING_DOT, payload: dot });
       dispatch({ type: ACTIONS.SET_SHOW_SEARCH_MODAL, payload: false });
       dispatch({ type: ACTIONS.SET_SHOW_EDIT_MODAL, payload: true });
       dispatch({ type: ACTIONS.SET_IS_ADDING_DOT, payload: false });
-      dispatch({ type: ACTIONS.SET_SELECTED_PRODUCT, payload: null });
-			const dot = createNewDot( state.clickXY, state.selectedProduct.id );
-			// Can't set setAttributes here because it will cause infinite loop.
-      dispatch({ type: ACTIONS.SET_NEW_DOT, payload: dot });;
-			resetClickXY();
+      resetClickXY();
 		}
 	}, [
 		state.selectedProduct,

@@ -14,6 +14,8 @@ export const EditorView = () => {
 		onEditDot,
 	} = useContext( EditorContext as React.Context<EditorContextProps> );
 
+	console.log('EditorView', dots);
+
 	return (
 		<View
 			ref={ imgRef }

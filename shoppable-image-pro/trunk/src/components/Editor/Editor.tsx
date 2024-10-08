@@ -45,6 +45,7 @@ export const Editor = () => {
 
 			{ showModal && (
 				<Modal
+					isFullScreen
 					title={ showSearchModal ? __( 'Search for Product', 'wpplugz-shoppable-image-pro' ) : __( 'Customize Dot', 'wpplugz-shoppable-image-pro' ) }
 					onRequestClose={ closeModal! }
 				>

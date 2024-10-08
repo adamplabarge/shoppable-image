@@ -42,7 +42,6 @@ export const SearchWithControls = memo( function SearchModal( {
 	 * @param post The selected post.
 	 */
 	const handleOnSelect = ( post: Post ) => {
-		handleCloseModal();
 		onSelect( post );
 	};
 
