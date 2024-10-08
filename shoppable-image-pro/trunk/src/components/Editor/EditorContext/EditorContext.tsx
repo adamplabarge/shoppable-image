@@ -116,6 +116,7 @@ const EditorProvider: React.FC<EditorProviderProps> = ({ children, attributes, s
     dispatch({ type: ACTIONS.SET_EDITING_DOT, payload: null });
     dispatch({ type: ACTIONS.SET_IS_HIDE_POPOVERS, payload: false });
     dispatch({ type: ACTIONS.SET_SHOW_EDIT_MODAL, payload: false });
+    dispatch({ type: ACTIONS.SET_SHOW_MODAL, payload: false });
   };
 
   const handleSaveEditModal = (editedDot: Dot) => {
