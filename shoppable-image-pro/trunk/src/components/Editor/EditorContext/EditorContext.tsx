@@ -15,7 +15,8 @@ import { Dots, Post, Dot, PostTypeMedia } from 'common/types';
 import { useImageCoordinates, useMedia, useDots } from '../hooks';
 import { OnSearchSelectFn } from 'components/SearchModal/Search';
 import { DragEndEvent } from '@dnd-kit/core';
-import { reducer, initialState, State, ACTIONS, Action } from './reducer';
+import { reducer, initialState, State, ACTIONS } from './reducer';
+import { log } from 'common/utils';
 
 export type EditorContextProps = {
   imgRef: LegacyRef<HTMLImageElement>;
@@ -65,7 +66,7 @@ const EditorProvider: React.FC<EditorProviderProps> = ({ children, attributes, s
   const [state, dispatch] = useReducer(reducer, initialState);
   
   useEffect(() => {
-    console.log(state)
+    log('state', state);
   }, [state]) 
   
   // Hooks.
@@ -108,6 +109,7 @@ const EditorProvider: React.FC<EditorProviderProps> = ({ children, attributes, s
     if (dot) {
       dispatch({ type: ACTIONS.SET_EDITING_DOT, payload: dot });
       dispatch({ type: ACTIONS.SET_IS_HIDE_POPOVERS, payload: true });
+      dispatch({ type: ACTIONS.SET_SHOW_MODAL, payload: true });
       dispatch({ type: ACTIONS.SET_SHOW_EDIT_MODAL, payload: true });
     }
   };
@@ -227,6 +229,7 @@ const EditorProvider: React.FC<EditorProviderProps> = ({ children, attributes, s
       addingDot: handleAddDot,
 			onViewClick: handleOnViewClick,
       onSelectMedia,
+      onRemoveDot: handleOnRemoveDot
     } as EditorContextProps}>
       {children}
     </EditorContext.Provider>

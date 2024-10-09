@@ -1,4 +1,5 @@
 import { Dot, Dots, Post } from 'common/types';
+import { log } from 'common/utils';
 
 export const ACTIONS = {
   SET_NEW_DOT: 'SET_NEW_DOT',
@@ -56,7 +57,8 @@ export type Action =
   | { type: typeof ACTIONS.SET_CLICK_XY; payload: [number, number] };
 
 export const reducer = (state: State, action: Action): State => {
-  console.log(action);
+  log('action', action);
+
   switch (action.type) {
     case ACTIONS.SET_NEW_DOT:
       return { ...state, newDot: action.payload };
