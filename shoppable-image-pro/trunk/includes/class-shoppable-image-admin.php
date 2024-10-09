@@ -75,10 +75,9 @@ class ShoppableImageAdmin
     public function admin_scripts()
     {
         $plugin_dir = WPPLUGZ_SHOPPABLE_IMAGE_PRO_PLUGIN_DIR;
-
         $script_asset_path = "$plugin_dir/build/admin.asset.php";
 
-        $admin_js     = 'build/admin.js';
+        $admin_js     = '../build/admin.js';
         $script_asset = require $script_asset_path;
 
         wp_enqueue_script(
@@ -89,7 +88,7 @@ class ShoppableImageAdmin
             false
         );
 
-        $admin_css = 'build/admin.css';
+        $admin_css = '../build/admin.css';
 
         wp_enqueue_style(
             'wpplugz-shoppable-image-pro-plugin-admin',

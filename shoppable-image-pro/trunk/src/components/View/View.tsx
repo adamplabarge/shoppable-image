@@ -45,8 +45,8 @@ export const View = React.forwardRef< HTMLImageElement, ViewProps >(
 		},
 		ref
 	) => {
-		const { handleCaptureDropEvent } =
-			useContext< EditorContextProps >( EditorContext );
+		const { captureDropEvent } =
+			useContext< EditorContextProps >( EditorContext as React.Context<EditorContextProps> );
 
 		// If there is no media, return an empty fragment.
 		if ( ! media ) {
@@ -102,7 +102,7 @@ export const View = React.forwardRef< HTMLImageElement, ViewProps >(
 			const id = parseInt(
 				( event.active.id as string ).split( '-' )[ 1 ]
 			);
-			handleCaptureDropEvent( event, id );
+			captureDropEvent( event, id );
 		};
 
 		return (

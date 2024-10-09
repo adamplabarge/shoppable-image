@@ -1,36 +1,23 @@
 import { useContext } from 'react';
 import { __ } from '@wordpress/i18n';
 import { Button, Flex, FlexItem, Notice } from '@wordpress/components';
-import { WOO_COMMERCE_POST_TYPE } from 'common/constants';
-import { View } from '../../View';
 import CopyToClipboard from 'components/CopyToClipboard';
 import { EditorContext, EditorContextProps } from '../EditorContext';
-import { EditDotModal } from '../EditDotModal';
+import { EditorView } from '../EditorView';
 
 export const EditorCore = () => {
 	const {
-		imgRef,
 		isAddingDot,
-		currentMedia,
-		dots,
 		postId,
-		isHidePopovers,
-		showEditModal,
-		editingDot,
-		setIsAddingDot,
-		handleCaptureClickXY,
-		handleOnRemoveDot,
-		handleOnEditDot,
-		handleCloseEditModal,
-		handleSaveEditModal,
-	} = useContext< EditorContextProps >( EditorContext );
+		addingDot,
+	} = useContext( EditorContext as React.Context<EditorContextProps> );
 
 	const handleAddDot = () => {
-		setIsAddingDot( true );
+		addingDot( true );
 	};
 
 	const handleCancelAddDot = () => {
-		setIsAddingDot( false );
+		addingDot( false );
 	};
 
 	return (
@@ -77,18 +64,7 @@ export const EditorCore = () => {
 			</Flex>
 			<Flex>
 				<FlexItem style={ { flex: 1 } }>
-					<View
-						ref={ imgRef }
-						onClick={ handleCaptureClickXY }
-						media={ currentMedia }
-						dots={ dots }
-						onRemove={ handleOnRemoveDot }
-						onEdit={ handleOnEditDot }
-						isHidePopovers={ isHidePopovers }
-						postType={ WOO_COMMERCE_POST_TYPE }
-						editable
-						draggable
-					/>
+					<EditorView />
 				</FlexItem>
 			</Flex>
 			<Flex>
@@ -104,16 +80,6 @@ export const EditorCore = () => {
 					/>
 				</FlexItem>
 			</Flex>
-
-			{ showEditModal && editingDot && (
-				<EditDotModal
-					dot={ editingDot }
-					onClose={ handleCloseEditModal }
-					onSave={ handleSaveEditModal }
-					media={ currentMedia }
-					postType={ WOO_COMMERCE_POST_TYPE }
-				/>
-			) }
 		</>
 	);
 };

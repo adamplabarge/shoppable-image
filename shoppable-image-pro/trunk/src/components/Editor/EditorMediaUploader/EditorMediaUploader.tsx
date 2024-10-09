@@ -6,15 +6,15 @@ import { useContext } from 'react';
 import { EditorContext, EditorContextProps } from '../EditorContext';
 
 export const EditorMediaUploader = () => {
-	const { handleOnSelectMedia } =
-		useContext< EditorContextProps >( EditorContext );
+	const { onSelectMedia } =
+		useContext( EditorContext as React.Context<EditorContextProps> );
 
 	return (
 		<Flex>
 			<FlexItem>
 				<MediaUploadCheck>
 					<MediaUpload
-						onSelect={ handleOnSelectMedia }
+						onSelect={ onSelectMedia }
 						allowedTypes={ ALLOWED_MEDIA_TYPES }
 						render={ ( { open } ) => (
 							<Button variant="primary" onClick={ open }>

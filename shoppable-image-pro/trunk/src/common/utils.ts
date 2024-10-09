@@ -78,3 +78,9 @@ export const parseFor = (
 
 	return null;
 };
+
+export const log = ( message: string, arg: any ): void => {
+	if ( process.env.NODE_ENV === 'development' ) {
+		console.log( message, arg );
+	}
+}

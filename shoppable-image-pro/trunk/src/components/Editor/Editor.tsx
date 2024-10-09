@@ -6,21 +6,22 @@ import { ShoppableImage } from 'components/Icons';
 import Placeholder from 'components/Placeholder';
 import { EditorMediaUploader } from './EditorMediaUploader';
 import { EditorContext, EditorContextProps } from './EditorContext';
-import { Spinner } from '@wordpress/components';
+import { Spinner, Modal } from '@wordpress/components';
 import { EditorCore } from './EditorCore';
-import { SearchModal } from 'components/SearchModal';
+import { EditDot } from './EditDot';
+import { EditorSearch } from './EditorSearch';
 
-export type EditorProps = BlockEditProps< object >;
+export type EditorProps = BlockEditProps< object >
 
 export const Editor = () => {
 	const {
-		showMediaUpload,
-		isLoading,
-		hasCurrentMedia,
+		hasResolved,
+		currentMedia,
 		showSearchModal,
-		handleCloseSearchModal,
-		onSearchSelect,
-	} = useContext< EditorContextProps >( EditorContext );
+		showEditModal,
+		showModal,
+		closeModal
+	} = useContext( EditorContext as React.Context<EditorContextProps> );
 
 	const blockProps = useBlockProps( {
 		className:
@@ -36,27 +37,26 @@ export const Editor = () => {
 			) }
 			icon={ <ShoppableImage style={ { width: 20, height: 20 } } /> }
 		>
-			{ isLoading && <Spinner /> }
+			{ !hasResolved && <Spinner /> }
 
-			{ showMediaUpload && <EditorMediaUploader /> }
+			{ hasResolved && !Boolean(currentMedia) && <EditorMediaUploader /> }
 
-			{ hasCurrentMedia && <EditorCore /> }
+			{ Boolean(currentMedia) && <EditorCore /> }
 
-			{ showSearchModal && (
-				<SearchModal
-					onSelect={ onSearchSelect }
-					onClose={ handleCloseSearchModal }
-					onCancel={ handleCloseSearchModal }
-					postType="product"
-					title={ __(
-						'Select Product',
-						'wpplugz-shoppable-image-pro'
+			{ showModal && (
+				<Modal
+					isFullScreen
+					title={ showSearchModal ? __( 'Search for Product', 'wpplugz-shoppable-image-pro' ) : __( 'Customize Dot', 'wpplugz-shoppable-image-pro' ) }
+					onRequestClose={ closeModal! }
+				>
+					{ showSearchModal && (
+						<EditorSearch />
 					) }
-					placeholder={ __(
-						'Start typing to search for WooCommerce Product',
-						'wpplugz-shoppable-image-pro'
+
+					{ showEditModal && (
+						<EditDot />
 					) }
-				/>
+				</Modal>
 			) }
 		</Placeholder>
 	);

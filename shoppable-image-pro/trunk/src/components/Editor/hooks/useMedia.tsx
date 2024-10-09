@@ -19,5 +19,5 @@ export function useMedia( setCurrentMedia: SetCurrentMediaFn ) {
 		unlockPostSaving();
 	};
 
-	return { handleOnSelectMedia };
+	return { onSelectMedia: handleOnSelectMedia };
 }
