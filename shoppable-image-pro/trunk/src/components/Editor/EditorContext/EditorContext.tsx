@@ -101,7 +101,7 @@ const EditorProvider: React.FC<EditorProviderProps> = ({ children, attributes, s
 
   const handleOnRemoveDot = (dotId: number) => {
     const newDots = dots.filter(dot => dot.id !== dotId);
-    setAttributeDots(newDots);
+    dispatch({ type: ACTIONS.SET_UPDATED_DOTS, payload: newDots });
   };
 
   const handleOnEditDot = (dotId: number) => {
@@ -119,16 +119,26 @@ const EditorProvider: React.FC<EditorProviderProps> = ({ children, attributes, s
     dispatch({ type: ACTIONS.SET_IS_HIDE_POPOVERS, payload: false });
     dispatch({ type: ACTIONS.SET_SHOW_EDIT_MODAL, payload: false });
     dispatch({ type: ACTIONS.SET_SHOW_MODAL, payload: false });
+
+    if (state.isAddingDot) {
+      dispatch({ type: ACTIONS.SET_IS_ADDING_DOT, payload: false });
+      dispatch({ type: ACTIONS.SET_SELECTED_PRODUCT, payload: null });
+      resetClickXY();
+    }
   };
 
   const handleSaveEditModal = (editedDot: Dot) => {
     const newDots = dots.map(dot => (dot.id === editedDot.id ? editedDot : dot));
-    setAttributeDots(newDots);
+    dispatch({ type: ACTIONS.SET_UPDATED_DOTS, payload: newDots });
     handleCloseEditModal();
   };
 
   const handleCloseSearchModal = () => {
     dispatch({ type: ACTIONS.SET_SHOW_SEARCH_MODAL, payload: false });
+    dispatch({ type: ACTIONS.SET_SHOW_MODAL, payload: false });
+    dispatch({ type: ACTIONS.SET_SELECTED_PRODUCT, payload: null });
+    dispatch({ type: ACTIONS.SET_IS_ADDING_DOT, payload: false });
+    resetClickXY();
   };
 
   const handleCloseModal = () => {
