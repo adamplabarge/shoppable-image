@@ -112,6 +112,7 @@ const EditorProvider: React.FC<EditorProviderProps> = ({ children, attributes, s
       dispatch({ type: ACTIONS.SET_IS_HIDE_POPOVERS, payload: true });
       dispatch({ type: ACTIONS.SET_SHOW_MODAL, payload: true });
       dispatch({ type: ACTIONS.SET_SHOW_EDIT_MODAL, payload: true });
+      dispatch({ type: ACTIONS.SET_IS_EDITING_DOT, payload: true });
     }
   };
 
@@ -132,7 +133,7 @@ const EditorProvider: React.FC<EditorProviderProps> = ({ children, attributes, s
     } else {
       dispatch({ type: ACTIONS.SET_UPDATED_DOTS, payload: [...dots, editedDot] });
     }
-    
+
     handleCloseEditModal();
   };
 
