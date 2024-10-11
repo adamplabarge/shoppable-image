@@ -56,6 +56,8 @@ const EditorProvider: React.FC<EditorProviderProps> = ({ children, attributes, s
   const { dots } = attributes;
   const { postId } = context;
 
+  log('attributes', attributes);
+
   // Create ref for image element.
   const imgRef = useRef<HTMLImageElement>(null);
 
@@ -74,7 +76,6 @@ const EditorProvider: React.FC<EditorProviderProps> = ({ children, attributes, s
   const { onSelectMedia } = useMedia(setCurrentMedia);
   const { captureClickXY, resetClickXY } = useImageCoordinates(imgRef, dispatch);
 
-  // Dispatch actions for state changes.
   const handleCaptureDropEvent = (e: DragEndEvent, id: Dot['id']) => {
     const dot = dots.find(d => d.id === id);
     if (dot) {
@@ -119,17 +120,19 @@ const EditorProvider: React.FC<EditorProviderProps> = ({ children, attributes, s
     dispatch({ type: ACTIONS.SET_IS_HIDE_POPOVERS, payload: false });
     dispatch({ type: ACTIONS.SET_SHOW_EDIT_MODAL, payload: false });
     dispatch({ type: ACTIONS.SET_SHOW_MODAL, payload: false });
-
-    if (state.isAddingDot) {
-      dispatch({ type: ACTIONS.SET_IS_ADDING_DOT, payload: false });
-      dispatch({ type: ACTIONS.SET_SELECTED_PRODUCT, payload: null });
-      resetClickXY();
-    }
+    dispatch({ type: ACTIONS.SET_IS_DROP_EVENT, payload: false });
   };
 
   const handleSaveEditModal = (editedDot: Dot) => {
-    const newDots = dots.map(dot => (dot.id === editedDot.id ? editedDot : dot));
-    dispatch({ type: ACTIONS.SET_UPDATED_DOTS, payload: newDots });
+    const existingDot = dots.find(dot => dot.id === editedDot.id);
+
+    if (existingDot) {
+      const editedDots = dots.map(dot => (dot.id === editedDot.id ? editedDot : dot));
+      dispatch({ type: ACTIONS.SET_UPDATED_DOTS, payload: editedDots });
+    } else {
+      dispatch({ type: ACTIONS.SET_UPDATED_DOTS, payload: [...dots, editedDot] });
+    }
+    
     handleCloseEditModal();
   };
 
@@ -166,12 +169,15 @@ const EditorProvider: React.FC<EditorProviderProps> = ({ children, attributes, s
 		if ( state.isAddingDot && state.selectedProduct && state.clickXY[0] !== 0 && state.clickXY[1] !== 0 ) {
 			// Can't set setAttributes here because it will cause infinite loop.
       const dot = createNewDot( state.clickXY, state.selectedProduct.id );
-      dispatch({ type: ACTIONS.SET_NEW_DOT, payload: dot });
 
       dispatch({ type: ACTIONS.SET_EDITING_DOT, payload: dot });
-      dispatch({ type: ACTIONS.SET_SHOW_SEARCH_MODAL, payload: false });
       dispatch({ type: ACTIONS.SET_SHOW_EDIT_MODAL, payload: true });
+      dispatch({ type: ACTIONS.SET_IS_EDITING_DOT, payload: true });
+
+      dispatch({ type: ACTIONS.SET_SHOW_SEARCH_MODAL, payload: false });
       dispatch({ type: ACTIONS.SET_IS_ADDING_DOT, payload: false });
+      
+      dispatch({ type: ACTIONS.SET_SELECTED_PRODUCT, payload: null });
       resetClickXY();
 		}
 	}, [
@@ -182,14 +188,6 @@ const EditorProvider: React.FC<EditorProviderProps> = ({ children, attributes, s
 		resetClickXY,
 		createNewDot,
 	] );
-
-	// When a new dot is set, update the dots attribute.
-	useEffect( () => {
-		if ( state.newDot ) {
-			setAttributeDots( state.newDot );
-      dispatch({ type: ACTIONS.SET_NEW_DOT, payload: null });
-		}
-	}, [ state.newDot ] );
 
 	// When drop event is captured and editing dot is set, update the dots attribute.
 	useEffect( () => {
