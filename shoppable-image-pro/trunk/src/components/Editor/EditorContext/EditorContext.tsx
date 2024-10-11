@@ -67,6 +67,7 @@ const EditorProvider: React.FC<EditorProviderProps> = ({ children, attributes, s
   // UseReducer for local state.
   const [state, dispatch] = useReducer(reducer, initialState);
   
+  // Log state.
   useEffect(() => {
     log('state', state);
   }, [state]) 
@@ -76,6 +77,7 @@ const EditorProvider: React.FC<EditorProviderProps> = ({ children, attributes, s
   const { onSelectMedia } = useMedia(setCurrentMedia);
   const { captureClickXY, resetClickXY } = useImageCoordinates(imgRef, dispatch);
 
+  // Handle the drop event.
   const handleCaptureDropEvent = (e: DragEndEvent, id: Dot['id']) => {
     const dot = dots.find(d => d.id === id);
     if (dot) {
@@ -91,20 +93,24 @@ const EditorProvider: React.FC<EditorProviderProps> = ({ children, attributes, s
     }
   };
 
+  // Handle the View click. This captures the click coordinates.
   const handleOnViewClick = (e: React.MouseEvent<HTMLImageElement>) => {
     if (!state.isAddingDot) return;
     captureClickXY(e);
   };
 
+  // Handle the search select. This sets the selected product.
   const handleOnSearchSelect: OnSearchSelectFn = (post: Post) => {
     dispatch({ type: ACTIONS.SET_SELECTED_PRODUCT, payload: post });
   };
 
+  // Handle the remove dot.
   const handleOnRemoveDot = (dotId: number) => {
     const newDots = dots.filter(dot => dot.id !== dotId);
     dispatch({ type: ACTIONS.SET_UPDATED_DOTS, payload: newDots });
   };
 
+  // Handle the edit dot. This sets the editing dot.
   const handleOnEditDot = (dotId: number) => {
     const dot = dots.find(d => d.id === dotId);
     if (dot) {
@@ -116,6 +122,7 @@ const EditorProvider: React.FC<EditorProviderProps> = ({ children, attributes, s
     }
   };
 
+  // Handle the close edit modal.
   const handleCloseEditModal = () => {
     dispatch({ type: ACTIONS.SET_EDITING_DOT, payload: null });
     dispatch({ type: ACTIONS.SET_IS_HIDE_POPOVERS, payload: false });
@@ -124,6 +131,7 @@ const EditorProvider: React.FC<EditorProviderProps> = ({ children, attributes, s
     dispatch({ type: ACTIONS.SET_IS_DROP_EVENT, payload: false });
   };
 
+  // Handle the save edit modal.
   const handleSaveEditModal = (editedDot: Dot) => {
     const existingDot = dots.find(dot => dot.id === editedDot.id);
 
@@ -137,6 +145,7 @@ const EditorProvider: React.FC<EditorProviderProps> = ({ children, attributes, s
     handleCloseEditModal();
   };
 
+  // Handle the close search modal.
   const handleCloseSearchModal = () => {
     dispatch({ type: ACTIONS.SET_SHOW_SEARCH_MODAL, payload: false });
     dispatch({ type: ACTIONS.SET_SHOW_MODAL, payload: false });
@@ -145,10 +154,12 @@ const EditorProvider: React.FC<EditorProviderProps> = ({ children, attributes, s
     resetClickXY();
   };
 
+  // Handle the close modal.
   const handleCloseModal = () => {
     dispatch({ type: ACTIONS.SET_SHOW_MODAL, payload: false });
   };
 
+  // Handle the adding dot.
 	const handleAddDot = (isAdding: boolean) => {
 		dispatch({ type: ACTIONS.SET_IS_ADDING_DOT, payload: isAdding });
 	};
@@ -168,16 +179,19 @@ const EditorProvider: React.FC<EditorProviderProps> = ({ children, attributes, s
 	// Create the dot when selected product is set new dot.
 	useEffect( () => {
 		if ( state.isAddingDot && state.selectedProduct && state.clickXY[0] !== 0 && state.clickXY[1] !== 0 ) {
-			// Can't set setAttributes here because it will cause infinite loop.
+      // Create new dot.
       const dot = createNewDot( state.clickXY, state.selectedProduct.id );
 
+      // Set editing dot. This will open the edit modal. 
       dispatch({ type: ACTIONS.SET_EDITING_DOT, payload: dot });
       dispatch({ type: ACTIONS.SET_SHOW_EDIT_MODAL, payload: true });
       dispatch({ type: ACTIONS.SET_IS_EDITING_DOT, payload: true });
-
+      
+      // Close search modal and stop addeding dot.
       dispatch({ type: ACTIONS.SET_SHOW_SEARCH_MODAL, payload: false });
       dispatch({ type: ACTIONS.SET_IS_ADDING_DOT, payload: false });
       
+      // Reset selected product and click XY.
       dispatch({ type: ACTIONS.SET_SELECTED_PRODUCT, payload: null });
       resetClickXY();
 		}
@@ -210,7 +224,7 @@ const EditorProvider: React.FC<EditorProviderProps> = ({ children, attributes, s
 	// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [ state.isDropEvent, state.editingDot, state.clickXY, dots ] );
 
-	// When updated dots is set, update the dots attribute.
+	// This is the only trigger for updating the dots attribute.
 	useEffect( () => {
 		if ( state.updatedDots && state.updatedDots.length > 0 ) {
 			setAttributeDots( state.updatedDots );
