@@ -56,8 +56,6 @@ const EditorProvider: React.FC<EditorProviderProps> = ({ children, attributes, s
   const { dots } = attributes;
   const { postId } = context;
 
-  log('attributes', attributes);
-
   // Create ref for image element.
   const imgRef = useRef<HTMLImageElement>(null);
 
@@ -66,11 +64,6 @@ const EditorProvider: React.FC<EditorProviderProps> = ({ children, attributes, s
 
   // UseReducer for local state.
   const [state, dispatch] = useReducer(reducer, initialState);
-  
-  // Log state.
-  useEffect(() => {
-    log('state', state);
-  }, [state]) 
   
   // Hooks.
   const { createNewDot, setAttributeDots } = useDots(dots, setAttributes);
@@ -232,6 +225,12 @@ const EditorProvider: React.FC<EditorProviderProps> = ({ children, attributes, s
 		}
 	// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [ state.updatedDots ] );
+
+  // Log state and dots.
+  useEffect(() => {
+    log('State', state);
+    log('Dots', dots);
+  }, [state, dots]); 
 
 	return (
     <EditorContext.Provider value={{
