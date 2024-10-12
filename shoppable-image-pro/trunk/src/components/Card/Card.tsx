@@ -67,7 +67,7 @@ const Card = ( {
 					alignItems: 'center',
 					justifyContent: 'center',
 					paddingTop: 16,
-					height: '53%',
+					height: '50%',
 					paddingBottom: 11,
 				} }
 			>
@@ -78,7 +78,7 @@ const Card = ( {
 					marginBottom: 16,
 					display: 'flex',
 					flexDirection: 'column',
-					height: '47%',
+					height: '50%',
 					justifyContent: 'space-between',
 					padding: 0,
 				} }
@@ -98,31 +98,7 @@ const Card = ( {
 				</Flex>
 				{ showSelectControls && (
 					<>
-						<Flex justify="center">
-							<FlexItem style={ { flexDirection: 'column' } }>
-								<Text style={ { display: 'inline-block' } }>
-									{ __(
-										'Price',
-										'wpplugz-shoppable-image-pro'
-									) }
-									:{ ' ' }
-									{ (
-										<>
-											<CurrencyDisplay />
-											{ ' ' }
-											{ meta?._price }
-										</>
-									) || 'N/A' }
-								</Text>
-								<Text style={ { display: 'inline-block' } }>
-									{ __(
-										'SKU',
-										'wpplugz-shoppable-image-pro'
-									) }
-									: { meta?._sku || 'N/A' }
-								</Text>
-							</FlexItem>
-						</Flex>
+						<ProductMetaData meta={ meta } />
 						<Flex justify="center">
 							<FlexItem>
 								<Button
@@ -169,3 +145,24 @@ const Card = ( {
 };
 
 export default Card;
+
+const ProductMetaData = ( { meta }: { meta?: WooCommerceProductMeta } ) => {
+	return (
+		<Flex style={{padding: '0 10px 10px'}} justify="center">
+			<FlexItem style={ { flexDirection: 'column' } }>
+				<Text style={ { display: 'inline-block' } }>
+					{ __( 'Price', 'wpplugz-shoppable-image-pro' ) }:{ ' ' }
+					{ (
+						<>
+							<CurrencyDisplay /> { meta?._price }
+						</>
+					) || 'N/A' }
+				</Text>
+				<Text style={ { display: 'inline-block' } }>
+					{ __( 'SKU', 'wpplugz-shoppable-image-pro' ) }:{ ' ' }
+					{ meta?._sku || 'N/A' }
+				</Text>
+			</FlexItem>
+		</Flex>
+	);
+};
