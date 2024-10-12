@@ -6,6 +6,7 @@ import {
 	FlexItem,
 	ColorPicker,
 	RadioControl,
+	TextareaControl
 } from '@wordpress/components';
 import { Dot } from 'common/types';
 
@@ -14,7 +15,10 @@ export type EditDotProps = {
 	onDotChange: ( dot: Dot ) => void;
 };
 
-export const EditDotForm: React.FC< EditDotProps > = ( { dot, onDotChange } ) => {
+export const EditDotForm: React.FC< EditDotProps > = ( {
+	dot,
+	onDotChange,
+} ) => {
 	const updateDotColor = ( color: Dot[ 'dot_color' ] ) => {
 		onDotChange( { ...dot, dot_color: color } );
 	};
@@ -31,56 +35,80 @@ export const EditDotForm: React.FC< EditDotProps > = ( { dot, onDotChange } ) =>
 		onDotChange( { ...dot, icon_type: type } );
 	};
 
+	const updateDotLabel = ( description: Dot[ 'description' ] ) => {
+		onDotChange( { ...dot, description } );
+	};
+
 	return (
-		<Flex direction="row" style={ { gap: '16px' } }>
-			<FlexItem style={ { flex: '1' } }>
-				<Flex direction="column" style={ { gap: '16px' } }>
-					<h2>{ __( 'Dot Type', 'wpplugz-shoppable-image-pro' ) }</h2>
-					<RadioControl
-						selected={ dot.dot_type || 'circle' }
-						options={ [
-							{ label: 'Circle', value: 'circle' },
-							{ label: 'Square', value: 'square' },
-							{ label: 'Diamond', value: 'diamond' },
-						] }
-						onChange={ updateDotType }
-					/>
-					<h2>
-						{ __( 'Dot Color', 'wpplugz-shoppable-image-pro' ) }
-					</h2>
-					<ColorPicker
-						color={ ( dot.dot_color as string ) || '#ffffff' }
-						onChange={ updateDotColor }
-						enableAlpha
-					/>
-				</Flex>
-			</FlexItem>
-			<FlexItem style={ { flex: '1' } }>
-				<Flex direction="column" style={ { gap: '16px' } }>
-					<h2>
-						{ __( 'Icon Type', 'wpplugz-shoppable-image-pro' ) }
-					</h2>
-					<RadioControl
-						selected={ dot.icon_type || 'icon-plus' }
-						options={ [
-							{ label: 'Plus', value: 'icon-plus' },
-							{ label: 'Point', value: 'icon-point' },
-							{ label: 'X', value: 'icon-x' },
-							{ label: 'Star', value: 'icon-star' },
-							{ label: 'Heart', value: 'icon-heart' },
-						] }
-						onChange={ updateIconType }
-					/>
-					<h2>
-						{ __( 'Icon Color', 'wpplugz-shoppable-image-pro' ) }
-					</h2>
-					<ColorPicker
-						color={ ( dot.icon_color as string ) || '#000000' }
-						onChange={ updateIconColor }
-						enableAlpha
-					/>
-				</Flex>
-			</FlexItem>
-		</Flex>
+		<>
+			<Flex direction="row" style={ { gap: '16px' } }>
+				<FlexItem style={ { flex: '1' } }>
+					<Flex direction="column" style={ { gap: '16px' } }>
+						<h2>
+							{ __( 'Dot Type', 'wpplugz-shoppable-image-pro' ) }
+						</h2>
+						<RadioControl
+							selected={ dot.dot_type || 'circle' }
+							options={ [
+								{ label: 'Circle', value: 'circle' },
+								{ label: 'Square', value: 'square' },
+								{ label: 'Diamond', value: 'diamond' },
+							] }
+							onChange={ updateDotType }
+						/>
+						<h2>
+							{ __( 'Dot Color', 'wpplugz-shoppable-image-pro' ) }
+						</h2>
+						<ColorPicker
+							color={ ( dot.dot_color as string ) || '#ffffff' }
+							onChange={ updateDotColor }
+							enableAlpha
+						/>
+					</Flex>
+				</FlexItem>
+				<FlexItem style={ { flex: '1' } }>
+					<Flex direction="column" style={ { gap: '16px' } }>
+						<h2>
+							{ __( 'Icon Type', 'wpplugz-shoppable-image-pro' ) }
+						</h2>
+						<RadioControl
+							selected={ dot.icon_type || 'icon-plus' }
+							options={ [
+								{ label: 'Plus', value: 'icon-plus' },
+								{ label: 'Point', value: 'icon-point' },
+								{ label: 'X', value: 'icon-x' },
+								{ label: 'Star', value: 'icon-star' },
+								{ label: 'Heart', value: 'icon-heart' },
+							] }
+							onChange={ updateIconType }
+						/>
+						<h2>
+							{ __(
+								'Icon Color',
+								'wpplugz-shoppable-image-pro'
+							) }
+						</h2>
+						<ColorPicker
+							color={ ( dot.icon_color as string ) || '#000000' }
+							onChange={ updateIconColor }
+							enableAlpha
+						/>
+					</Flex>
+				</FlexItem>
+			</Flex>
+			<Flex>
+				<FlexItem style={ { flex: '1' } }>
+					<Flex direction="column" style={ { gap: '16px' } }>
+						<h2>
+							{ __( 'Custom Description', 'wpplugz-shoppable-image-pro' ) }
+						</h2>
+						<TextareaControl
+							value={ dot.description || '' }
+							onChange={ updateDotLabel }
+						/>
+					</Flex>
+				</FlexItem>
+			</Flex>
+		</>
 	);
 };

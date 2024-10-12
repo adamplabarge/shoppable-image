@@ -59,6 +59,9 @@ $shoppable_image_media_padding_bottom = ( ( $shoppable_image_media_height - $sho
 						$icon_type        = property_exists( $dot, 'icon_type' ) ? 'shpimg__dot--' . $dot->icon_type : 'shpimg__dot--' . get_option( 'wpplugz_shoppable_image_dot_icon_global' );
 						$icon_color       = property_exists( $dot, 'icon_color' ) ? 'background-color: ' . $dot->icon_color : 'background-color: ' . get_option( 'wpplugz_shoppable_image_dot_icon_color_global' );
 
+						// Custom show description.
+						$description 			= property_exists( $dot, 'description' ) ? $dot->description : '';	
+						
 						// If no product id for dot, skip iteration.
 						if ( ! $product_id ) {
 							continue;
@@ -128,7 +131,7 @@ $shoppable_image_media_padding_bottom = ( ( $shoppable_image_media_height - $sho
 								<div class="shpimg_tooltip--footer">
 
 									<div class="shopimg__tooltip--desc">
-										<?php echo esc_html( $short_desc ); ?>
+										<?php echo $description ? esc_attr($description) : esc_html( $short_desc ); ?>
 									</div>
 
 									<div class="shpimg__tooltip--cart">

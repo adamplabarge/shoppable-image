@@ -64,6 +64,7 @@ export type Dot = {
 	icon_color: Properties[ 'color' ] | LegacyColor;
 	dot_type: string;
 	icon_type: string;
+	description?: string;
 };
 
 export type Dots = Dot[];

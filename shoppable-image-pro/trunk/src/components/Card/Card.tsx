@@ -25,17 +25,6 @@ type CardProps = {
 	showNoProductDataMessage?: boolean;
 };
 
-/**
- * The Card component.
- * @param root0
- * @param root0.mediaId
- * @param root0.title
- * @param root0.onRemove
- * @param root0.onEdit
- * @param root0.onSelect
- * @param root0.editable
- * @param root0.showNoProductDataMessage
- */
 const Card = ( {
 	mediaId = 0,
 	title = '',
