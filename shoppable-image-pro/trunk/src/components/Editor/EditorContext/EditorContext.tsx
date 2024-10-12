@@ -129,9 +129,9 @@ const EditorProvider: React.FC< EditorProviderProps > = ( {
 	const handleCloseEditModal = () => {
 		dispatch( { type: ACTIONS.SET_EDITING_DOT, payload: null } );
 		dispatch( { type: ACTIONS.SET_IS_HIDE_POPOVERS, payload: false } );
-		dispatch( { type: ACTIONS.SET_SHOW_EDIT_MODAL, payload: false } );
 		dispatch( { type: ACTIONS.SET_SHOW_MODAL, payload: false } );
-		dispatch( { type: ACTIONS.SET_IS_DROP_EVENT, payload: false } );
+		dispatch( { type: ACTIONS.SET_SHOW_EDIT_MODAL, payload: false } );
+		dispatch( { type: ACTIONS.SET_IS_EDITING_DOT, payload: false } );
 	};
 
 	// Handle the save edit modal.
@@ -164,7 +164,8 @@ const EditorProvider: React.FC< EditorProviderProps > = ( {
 
 	// Handle the close modal.
 	const handleCloseModal = () => {
-		dispatch( { type: ACTIONS.SET_SHOW_MODAL, payload: false } );
+		handleCloseEditModal();
+		handleCloseSearchModal();
 	};
 
 	// Handle the adding dot.

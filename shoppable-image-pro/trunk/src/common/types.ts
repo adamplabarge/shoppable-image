@@ -35,10 +35,16 @@ export type Post = {
 		raw?: string;
 	};
 	featured_media?: WPPostId;
+	meta?: Record<string, any>;
 } & WP_Post;
 
 export type FeaturedMedia = {
 	id: number;
+};
+
+export type WooCommerceProductMeta = {
+	_price?: string;
+	_sku?: string;
 };
 
 export type PostTypeMedia = {

@@ -11,9 +11,11 @@ import {
 	Button,
 	Flex,
 	FlexItem,
+	__experimentalText as Text,
 } from '@wordpress/components';
 import Media from 'components/Card/Media';
-import { PostTypeMedia } from 'common/types';
+import { PostTypeMedia, WooCommerceProductMeta } from 'common/types';
+import { CurrencyDisplay } from 'components/CurrencyProvider/CurrencyDisplay';
 
 type CardProps = {
 	mediaId: PostTypeMedia[ 'id' ];
@@ -23,6 +25,7 @@ type CardProps = {
 	onSelect?: () => void;
 	editable: boolean;
 	showNoProductDataMessage?: boolean;
+	meta?: WooCommerceProductMeta;
 };
 
 const Card = ( {
@@ -33,6 +36,7 @@ const Card = ( {
 	onSelect,
 	editable = false,
 	showNoProductDataMessage = false,
+	meta,
 }: CardProps ) => {
 	// Show the edit controls if the card is editable and the onRemove and onEdit functions are defined.
 	const showEditControls =
@@ -94,6 +98,31 @@ const Card = ( {
 				</Flex>
 				{ showSelectControls && (
 					<>
+						<Flex justify="center">
+							<FlexItem style={ { flexDirection: 'column' } }>
+								<Text style={ { display: 'inline-block' } }>
+									{ __(
+										'Price',
+										'wpplugz-shoppable-image-pro'
+									) }
+									:{ ' ' }
+									{ (
+										<>
+											<CurrencyDisplay />
+											{ ' ' }
+											{ meta?._price }
+										</>
+									) || 'N/A' }
+								</Text>
+								<Text style={ { display: 'inline-block' } }>
+									{ __(
+										'SKU',
+										'wpplugz-shoppable-image-pro'
+									) }
+									: { meta?._sku || 'N/A' }
+								</Text>
+							</FlexItem>
+						</Flex>
 						<Flex justify="center">
 							<FlexItem>
 								<Button
