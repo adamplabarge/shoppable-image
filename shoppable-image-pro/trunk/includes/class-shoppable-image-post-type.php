@@ -13,6 +13,25 @@ class ShoppableImagePostType
 		add_filter('post_thumbnail_html', array($this, 'remove_shoppable_image_featured_image'), 10, 3);
 		add_filter('rest_product_query', array($this, 'rest_meta_key_query'), 10, 2);
 		add_filter('rest_product_variation_query', array($this, 'rest_meta_key_query'), 10, 2);
+		add_filter('template_include', array($this, 'load_shoppable_image_template'));
+	}
+
+	function load_shoppable_image_template($template)
+	{
+		if (is_singular('shoppable_image')) {
+			// Check if the theme has an override template
+			$theme_template = locate_template('single-shoppable-image.php');
+
+			if ($theme_template) {
+				// Use the theme template if it exists
+				return $theme_template;
+			} else {
+				// Otherwise, use the plugin's default template
+				return WPPLUGZ_SHOPPABLE_IMAGE_PRO_PLUGIN_DIR . 'templates/single-shoppable-image.php';
+			}
+		}
+
+		return $template;
 	}
 
 	private function get_is_shoppable_image_post($id = false)
@@ -31,36 +50,36 @@ class ShoppableImagePostType
 
 	public function rest_meta_key_query($args, $request)
 	{
-    $search = $request->get_param('search');
-    $meta_key = $request->get_param('meta_key');
-    $meta_value = $request->get_param('meta_value');
+		$search = $request->get_param('search');
+		$meta_key = $request->get_param('meta_key');
+		$meta_value = $request->get_param('meta_value');
 
-    // If both search and meta_query are present
-    if ($search && $meta_key && $meta_value) {
-        $args['post_type'] = array('product', 'product_variation');
-        $args['s'] = $search; // Set the search parameter
-        $args['meta_query'] = array(
-            array(
-                'key'     => $meta_key,
-                'value'   => $meta_value,
-                'compare' => 'LIKE'
-            )
-        );
-    } elseif ($meta_key && $meta_value) { // If only meta query
-        $args['post_type'] = array('product', 'product_variation');
-        $args['meta_query'] = array(
-            array(
-                'key'     => $meta_key,
-                'value'   => $meta_value,
-                'compare' => 'LIKE'
-            )
-        );
-    } elseif ($search) { // If only search
-        $args['s'] = $search; // Set the search parameter
-    }
+		// If both search and meta_query are present
+		if ($search && $meta_key && $meta_value) {
+			$args['post_type'] = array('product', 'product_variation');
+			$args['s'] = $search; // Set the search parameter
+			$args['meta_query'] = array(
+				array(
+					'key'     => $meta_key,
+					'value'   => $meta_value,
+					'compare' => 'LIKE'
+				)
+			);
+		} elseif ($meta_key && $meta_value) { // If only meta query
+			$args['post_type'] = array('product', 'product_variation');
+			$args['meta_query'] = array(
+				array(
+					'key'     => $meta_key,
+					'value'   => $meta_value,
+					'compare' => 'LIKE'
+				)
+			);
+		} elseif ($search) { // If only search
+			$args['s'] = $search; // Set the search parameter
+		}
 
-    return $args;
-}
+		return $args;
+	}
 
 	public function add_post_type()
 	{
