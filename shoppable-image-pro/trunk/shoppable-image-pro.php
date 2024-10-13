@@ -89,6 +89,7 @@ if ( ! class_exists( 'ShoppableImagePro', false ) ) {
 function wpplugz_shoppable_image_activate() {
 	// Check if WooCommerce is active.
 	$isProActive = is_plugin_active( 'shoppable-image-pro/shoppable-image.php' );
+	
 	// Check if Shoppable Image Pro is active.
 	$isWooCommerceActive = is_plugin_active( 'woocommerce/woocommerce.php' );
 
