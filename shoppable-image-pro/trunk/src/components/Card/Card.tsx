@@ -16,6 +16,7 @@ import {
 import Media from 'components/Card/Media';
 import { PostTypeMedia, WooCommerceProductMeta } from 'common/types';
 import { CurrencyDisplay } from 'components/CurrencyProvider/CurrencyDisplay';
+import { WOO_COMMERCE_POST_TYPE } from 'common/constants';
 
 type CardProps = {
 	mediaId: PostTypeMedia[ 'id' ];
@@ -24,8 +25,8 @@ type CardProps = {
 	onEdit?: () => void;
 	onSelect?: () => void;
 	editable: boolean;
-	showNoProductDataMessage?: boolean;
 	meta?: WooCommerceProductMeta;
+	postType?: string;
 };
 
 const Card = ( {
@@ -35,8 +36,8 @@ const Card = ( {
 	onEdit,
 	onSelect,
 	editable = false,
-	showNoProductDataMessage = false,
 	meta,
+	postType,
 }: CardProps ) => {
 	// Show the edit controls if the card is editable and the onRemove and onEdit functions are defined.
 	const showEditControls =
@@ -86,19 +87,13 @@ const Card = ( {
 				<Flex>
 					<FlexItem style={ { width: '100%', textAlign: 'center' } }>
 						<p style={ { marginBottom: 8 } }>{ title }</p>
-						{ showNoProductDataMessage && (
-							<p>
-								{ __(
-									'Product data not available in Edit mode.',
-									'wpplugz-shoppable-image-pro'
-								) }
-							</p>
-						) }
+						{
+							postType === WOO_COMMERCE_POST_TYPE && <ProductMetaData meta={ meta } />
+						}
 					</FlexItem>
 				</Flex>
 				{ showSelectControls && (
 					<>
-						<ProductMetaData meta={ meta } />
 						<Flex justify="center">
 							<FlexItem>
 								<Button

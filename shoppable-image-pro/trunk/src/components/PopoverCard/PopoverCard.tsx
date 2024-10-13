@@ -14,9 +14,7 @@ type PopoverCardProps = {
 	onRemove: () => void;
 	onEdit: () => void;
 	editable: boolean;
-	showNoProductDataMessage?: boolean;
 	postType: string;
-	label?: string;
 };
 
 const PopoverCard = ( {
@@ -24,9 +22,7 @@ const PopoverCard = ( {
 	onRemove,
 	onEdit,
 	editable = false,
-	showNoProductDataMessage = false,
 	postType,
-	label
 }: PopoverCardProps ) => {
 	const { record, isResolving } = useEntityRecord( 'postType', postType, id );
 
@@ -41,7 +37,8 @@ const PopoverCard = ( {
 			onRemove={ onRemove }
 			onEdit={ onEdit }
 			editable={ editable }
-			showNoProductDataMessage={ showNoProductDataMessage }
+			meta={ ( record as Post ).meta }
+			postType={ postType }	
 		/>
 	);
 };

@@ -135,14 +135,13 @@ export const View = React.forwardRef< HTMLImageElement, ViewProps >(
 							{ ! isHidePopovers &&
 								dots.map( ( dot ) => (
 									<PopoverDot
-										key={ dot.id }
+										key={ `${dot.id}-${dot.x}-${dot.y}` }
 										{ ...dot }
 										onRemove={ () =>
 											handleOnRemove( dot.id )
 										}
 										onEdit={ () => handleOnEdit( dot.id ) }
 										editable={ editable }
-										showNoProductDataMessage={ ! editable }
 										postType={ postType }
 										draggable={ draggable }
 									/>
