@@ -14,7 +14,6 @@ type PopoverDotProps = {
 	onRemove: () => void;
 	onEdit: () => void;
 	editable: boolean;
-	showNoProductDataMessage?: boolean;
 	postType: string;
 	draggable?: boolean;
 } & Dot;
@@ -27,7 +26,6 @@ const PopoverDot = ( {
 	onRemove,
 	onEdit,
 	editable = false,
-	showNoProductDataMessage = false,
 	postType,
 	dot_color,
 	icon_color,
@@ -111,7 +109,6 @@ const PopoverDot = ( {
 						onRemove={ onRemove }
 						onEdit={ onEdit }
 						editable={ editable }
-						showNoProductDataMessage={ showNoProductDataMessage }
 						postType={ postType }
 					/>
 				</Popover>

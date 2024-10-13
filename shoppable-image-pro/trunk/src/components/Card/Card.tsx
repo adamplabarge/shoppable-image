@@ -11,9 +11,12 @@ import {
 	Button,
 	Flex,
 	FlexItem,
+	__experimentalText as Text,
 } from '@wordpress/components';
 import Media from 'components/Card/Media';
-import { PostTypeMedia } from 'common/types';
+import { PostTypeMedia, WooCommerceProductMeta } from 'common/types';
+import { CurrencyDisplay } from 'components/CurrencyProvider/CurrencyDisplay';
+import { WOO_COMMERCE_POST_TYPE } from 'common/constants';
 
 type CardProps = {
 	mediaId: PostTypeMedia[ 'id' ];
@@ -22,7 +25,8 @@ type CardProps = {
 	onEdit?: () => void;
 	onSelect?: () => void;
 	editable: boolean;
-	showNoProductDataMessage?: boolean;
+	meta?: WooCommerceProductMeta;
+	postType?: string;
 };
 
 const Card = ( {
@@ -32,7 +36,8 @@ const Card = ( {
 	onEdit,
 	onSelect,
 	editable = false,
-	showNoProductDataMessage = false,
+	meta,
+	postType,
 }: CardProps ) => {
 	// Show the edit controls if the card is editable and the onRemove and onEdit functions are defined.
 	const showEditControls =
@@ -63,7 +68,7 @@ const Card = ( {
 					alignItems: 'center',
 					justifyContent: 'center',
 					paddingTop: 16,
-					height: '53%',
+					height: '50%',
 					paddingBottom: 11,
 				} }
 			>
@@ -74,7 +79,7 @@ const Card = ( {
 					marginBottom: 16,
 					display: 'flex',
 					flexDirection: 'column',
-					height: '47%',
+					height: '50%',
 					justifyContent: 'space-between',
 					padding: 0,
 				} }
@@ -82,14 +87,9 @@ const Card = ( {
 				<Flex>
 					<FlexItem style={ { width: '100%', textAlign: 'center' } }>
 						<p style={ { marginBottom: 8 } }>{ title }</p>
-						{ showNoProductDataMessage && (
-							<p>
-								{ __(
-									'Product data not available in Edit mode.',
-									'wpplugz-shoppable-image-pro'
-								) }
-							</p>
-						) }
+						{
+							postType === WOO_COMMERCE_POST_TYPE && <ProductMetaData meta={ meta } />
+						}
 					</FlexItem>
 				</Flex>
 				{ showSelectControls && (
@@ -140,3 +140,24 @@ const Card = ( {
 };
 
 export default Card;
+
+const ProductMetaData = ( { meta }: { meta?: WooCommerceProductMeta } ) => {
+	return (
+		<Flex style={{padding: '0 10px 10px'}} justify="center">
+			<FlexItem style={ { flexDirection: 'column' } }>
+				<Text style={ { display: 'inline-block' } }>
+					{ __( 'Price', 'wpplugz-shoppable-image-pro' ) }:{ ' ' }
+					{ (
+						<>
+							<CurrencyDisplay /> { meta?._price }
+						</>
+					) || 'N/A' }
+				</Text>
+				<Text style={ { display: 'inline-block' } }>
+					{ __( 'SKU', 'wpplugz-shoppable-image-pro' ) }:{ ' ' }
+					{ meta?._sku || 'N/A' }
+				</Text>
+			</FlexItem>
+		</Flex>
+	);
+};

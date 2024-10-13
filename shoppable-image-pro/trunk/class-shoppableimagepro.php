@@ -21,6 +21,7 @@ class ShoppableImagePro
     public $post_type;
     public $admin;
     public $shortcode;
+    public $rest_api;
 
     // Singleton pattern instance method
     public static function instance()
@@ -45,12 +46,14 @@ class ShoppableImagePro
         $this->post_type = new ShoppableImagePostType();
         $this->admin = new ShoppableImageAdmin();
         $this->shortcode = new ShoppableImageShortcode($this->blocks);
+        $this->rest_api = new ShoppableImageRestApi();
 
         // Call their init methods
         $this->blocks->init();
         $this->post_type->init();
         $this->admin->init();
         $this->shortcode->init();
+        $this->rest_api->init();
     }
 
     private function load_dependencies()
@@ -59,5 +62,6 @@ class ShoppableImagePro
         require_once plugin_dir_path(__FILE__) . 'includes/class-shoppable-image-post-type.php';
         require_once plugin_dir_path(__FILE__) . 'includes/class-shoppable-image-admin.php';
         require_once plugin_dir_path(__FILE__) . 'includes/class-shoppable-image-shortcode.php';
+        require_once plugin_dir_path(__FILE__) . 'includes/class-shoppable-image-rest-api.php';
     }
 }

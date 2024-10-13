@@ -9,6 +9,7 @@
 import { Editor as EditorComponent, EditorProps } from './Editor';
 import { EditorMediaProvider } from './EditorMediaProvider';
 import { EditorProvider, EditorProviderProps } from './EditorContext';
+import { CurrencyProvider } from 'components/CurrencyProvider/CurrencyProvider';
 
 /**
  * The Editor component with the editor context provider.
@@ -19,9 +20,13 @@ import { EditorProvider, EditorProviderProps } from './EditorContext';
 const Editor = ( props: EditorProps ) => {
 	return (
 		<EditorMediaProvider>
-			<EditorProvider { ...( props as unknown as EditorProviderProps ) }>
-				<EditorComponent />
-			</EditorProvider>
+			<CurrencyProvider>
+				<EditorProvider
+					{ ...( props as unknown as EditorProviderProps ) }
+				>
+					<EditorComponent />
+				</EditorProvider>
+			</CurrencyProvider>
 		</EditorMediaProvider>
 	);
 };

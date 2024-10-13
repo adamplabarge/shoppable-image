@@ -27,14 +27,6 @@ export type SearchHandlerProps = {
 	autoload?: boolean;
 };
 
-/**
- * The SearchHandler component.
- * @param root0
- * @param root0.postType
- * @param root0.searchValue
- * @param root0.render
- * @param root0.autoload
- */
 export const SearchHandler = ( {
 	postType,
 	searchValue,

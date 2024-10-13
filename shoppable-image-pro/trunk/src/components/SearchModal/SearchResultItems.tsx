@@ -16,12 +16,6 @@ export type SearchResultItemsProps = {
 	handleOnSelect: ( arg0: Post ) => void;
 };
 
-/**
- * The SearchResultItems component.
- * @param root0
- * @param root0.records
- * @param root0.handleOnSelect
- */
 export const SearchResultItems = ( {
 	records,
 	handleOnSelect,
@@ -33,6 +27,7 @@ export const SearchResultItems = ( {
 					mediaId={ getIdFromPostMedia( record ) || 0 }
 					title={ getRawTitle( record ) }
 					onSelect={ () => handleOnSelect( record ) }
+					meta={ record?.meta }
 					editable
 				/>
 			</FlexItem>
