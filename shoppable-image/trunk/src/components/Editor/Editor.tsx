@@ -52,7 +52,6 @@ type EditorProps = Block & {
  * @param props
  */
 const Editor = ( props: EditorProps ) => {
-	console.log( props );
 	// Get the dispatch function from the editor store.
 	const dispatch = useDispatch( 'core/editor' );
 
