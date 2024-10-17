@@ -12,13 +12,7 @@ import {
 	MediaUploadCheck,
 } from '@wordpress/block-editor';
 import { __ } from '@wordpress/i18n';
-import {
-	Button,
-	Spinner,
-	Flex,
-	FlexItem,
-	Notice,
-} from '@wordpress/components';
+import { Button, Spinner, Flex, FlexItem, Notice } from '@wordpress/components';
 import {
 	ALLOWED_MEDIA_TYPES,
 	DOT,
@@ -48,18 +42,17 @@ type EditorProps = Block & {
 	attributes: {
 		dots: Dot[];
 	};
-	setattributes: ( arg0: {
-		dots: Dot[];
-	} ) => void;
+	setattributes: ( arg0: { dots: Dot[] } ) => void;
 	context: {
 		postId: number;
 	};
-}
+};
 /**
  * The Editor component.
  * @param props
  */
 const Editor = ( props: EditorProps ) => {
+	console.log( props );
 	// Get the dispatch function from the editor store.
 	const dispatch = useDispatch( 'core/editor' );
 
@@ -91,7 +84,10 @@ const Editor = ( props: EditorProps ) => {
 	 * Can either be a single dot or all dots.
 	 * @param data
 	 */
-	const setDotAttribute = ( data: Partial< Dot > | Partial< Dot[] >, isRemove?: boolean ) => {
+	const setDotAttribute = (
+		data: Partial< Dot > | Partial< Dot[] >,
+		isRemove?: boolean
+	) => {
 		if ( data instanceof Array ) {
 			setAttributes( {
 				dots: [ ...data ],
@@ -181,15 +177,17 @@ const Editor = ( props: EditorProps ) => {
 				  ];
 
 			if ( persistentStorage.current.updatingDot ) {
-				const nextDots = dots.map(( dot: Dot ) => {
-					if (dot.id === persistentStorage.current?.updatingDot?.id) {
+				const nextDots = dots.map( ( dot: Dot ) => {
+					if (
+						dot.id === persistentStorage.current?.updatingDot?.id
+					) {
 						return {
 							...dot,
-							product_id
-						}
+							product_id,
+						};
 					}
 					return dot;
-				});
+				} );
 
 				persistentStorage.current.updatingDot = null;
 
@@ -326,9 +324,10 @@ const Editor = ( props: EditorProps ) => {
 	};
 
 	// Get the block props from WrordPress.
-	const blockProps = useBlockProps({
-		className: 'components-placeholder block-editor-block-list__block wp-block wp-block-wpplugz-editor-block is-large',
-	});
+	const blockProps = useBlockProps( {
+		className:
+			'components-placeholder block-editor-block-list__block wp-block wp-block-wpplugz-editor-block is-large',
+	} );
 
 	const showLoader = ! hasResolved && ! currentMedia;
 	const showMediaUpload = ! currentMedia && hasResolved;
@@ -337,14 +336,13 @@ const Editor = ( props: EditorProps ) => {
 	return (
 		<Placeholder
 			{ ...blockProps }
-			label={ __( 'Shoppable Image - Editor', 'wpplugz-shoppable-image' ) }
-			icon={<ShoppableImage style={{width: 20, height: 20}} />}
+			label={ __(
+				'Shoppable Image - Editor',
+				'wpplugz-shoppable-image'
+			) }
+			icon={ <ShoppableImage style={ { width: 20, height: 20 } } /> }
 		>
-			<>
-				{ showLoader && (
-					<Spinner />
-				) }
-			</>
+			<>{ showLoader && <Spinner /> }</>
 
 			<>
 				{ showMediaUpload && (
@@ -394,8 +392,14 @@ const Editor = ( props: EditorProps ) => {
 										}
 									>
 										{ isAddingDot
-											? __( 'Cancel Adding Dot', 'wpplugz-shoppable-image' )
-											: __( 'Add Dot', 'wpplugz-shoppable-image' ) }
+											? __(
+													'Cancel Adding Dot',
+													'wpplugz-shoppable-image'
+											  )
+											: __(
+													'Add Dot',
+													'wpplugz-shoppable-image'
+											  ) }
 									</Button>
 								</div>
 							</FlexItem>
@@ -460,8 +464,15 @@ const Editor = ( props: EditorProps ) => {
 								</div>
 							</FlexItem>
 							<FlexItem>
-								<span>{ __('Shortcode: ', 'wpplugz-shoppable-image') }</span>
-								<CopyToClipboard text={`[wpplugz-shoppable-image id="${postId}"]`} />
+								<span>
+									{ __(
+										'Shortcode: ',
+										'wpplugz-shoppable-image'
+									) }
+								</span>
+								<CopyToClipboard
+									text={ `[wpplugz-shoppable-image id="${ postId }"]` }
+								/>
 							</FlexItem>
 						</Flex>
 					</>
