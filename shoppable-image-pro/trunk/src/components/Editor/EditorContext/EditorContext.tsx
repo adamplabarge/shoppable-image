@@ -210,7 +210,7 @@ const EditorProvider: React.FC< EditorProviderProps > = ( {
 			dispatch( { type: ACTIONS.SET_IS_ADDING_DOT, payload: false } );
 
 			// Reset selected product and click XY.
-			dispatch( { type: ACTIONS.SET_SELECTED_PRODUCT, payload: null } );
+			//( { type: ACTIONS.SET_SELECTED_PRODUCT, payload: null } );
 			resetClickXY();
 		}
 	}, [

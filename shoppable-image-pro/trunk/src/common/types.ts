@@ -36,6 +36,12 @@ export type Post = {
 	};
 	featured_media?: WPPostId;
 	meta?: Record<string, any>;
+	content?: {
+		raw?: string;
+	};
+	excerpt?: {
+		raw?: string;
+	};
 } & WP_Post;
 
 export type FeaturedMedia = {
@@ -71,6 +77,7 @@ export type Dot = {
 	dot_type: string;
 	icon_type: string;
 	description?: string;
+	show_description?: boolean;
 };
 
 export type Dots = Dot[];

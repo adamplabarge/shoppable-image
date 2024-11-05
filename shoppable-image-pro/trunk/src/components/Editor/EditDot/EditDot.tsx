@@ -7,11 +7,16 @@ import { WOO_COMMERCE_POST_TYPE } from 'common/constants';
 import { EditDotForm } from './EditDotForm/EditDotForm';
 import { EditorContext, EditorContextProps } from '../EditorContext';
 
+export type EditingDot = Dot & { description: string };
+
 export const EditDot = memo( () => {
-	const { editingDot, closeEditModal, saveEditModal, currentMedia } =
+	const { editingDot, closeEditModal, saveEditModal, currentMedia, selectedProduct } =
 		useContext( EditorContext as React.Context< EditorContextProps > );
 
-	const [ updatedDot, setUpdatedDot ] = useState< Dot | null >( editingDot );
+const [ updatedDot, setUpdatedDot ] = useState< EditingDot | null >( editingDot ? {
+	...editingDot,
+	description: selectedProduct?.excerpt?.raw || ''
+} : null );
 
 	const handleCancel = () => {
 		closeEditModal();
