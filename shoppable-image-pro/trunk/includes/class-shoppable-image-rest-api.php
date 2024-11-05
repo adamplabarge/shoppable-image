@@ -45,18 +45,20 @@ class ShoppableImageRestApi
         // Register a new REST API route for fetching the WooCommerce currency
         register_rest_route('custom/v1', '/currency', array(
             'methods'  => 'GET',
-            'callback' => array($this, 'get_woocommerce_currency'),
+            'callback' => array($this, 'get_woocommerce_currency_symbol_endpoint'),
             'permission_callback' => '__return_true', // Allow all requests to access this endpoint
         ));
     }
 
-    public function get_woocommerce_currency()
+    public function get_woocommerce_currency_symbol_endpoint()
     {
-        // Check if WooCommerce is active and get the currency setting
-        if (class_exists('WooCommerce')) {
-            return ['currency' => get_option('woocommerce_currency')];
-        }
-
-        return ['currency' => ''];
+        // Get the WooCommerce currency symbol
+        $currency = get_woocommerce_currency();
+        $currency_symbol = html_entity_decode(get_woocommerce_currency_symbol($currency));
+    
+        // Return the symbol in the response
+        return rest_ensure_response(array(
+            'currency' => $currency_symbol,
+        ));
     }
 }
