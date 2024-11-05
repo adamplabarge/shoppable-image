@@ -3,6 +3,7 @@ import { useEntityRecords } from '@wordpress/core-data';
 import { WOO_COMMERCE_POST_TYPE } from 'common/constants';
 import { Post, Dot } from 'common/types';
 
+// Fech the product data if it's not already loaded
 export const useFetchProduct = (
 	selectedProduct: Post | null,
 	editingDot: Dot | null,
