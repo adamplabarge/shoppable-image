@@ -87,9 +87,7 @@ const Card = ( {
 				<Flex>
 					<FlexItem style={ { width: '100%', textAlign: 'center' } }>
 						<p style={ { marginBottom: 8 } }>{ title }</p>
-						{
-							postType === WOO_COMMERCE_POST_TYPE && <ProductMetaData meta={ meta } />
-						}
+					<ProductMetaData meta={ meta } />
 					</FlexItem>
 				</Flex>
 				{ showSelectControls && (
