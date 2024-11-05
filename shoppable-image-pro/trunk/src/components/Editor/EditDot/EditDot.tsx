@@ -6,7 +6,7 @@ import { Dots, Dot } from 'common/types';
 import { WOO_COMMERCE_POST_TYPE } from 'common/constants';
 import { EditDotForm } from './EditDotForm/EditDotForm';
 import { EditorContext, EditorContextProps } from '../EditorContext';
-import { useFetchProduct } from './useFetchProduct';
+import { useFetchProduct } from './hooks';
 
 export const EditDot = () => {
     const { editingDot, closeEditModal, saveEditModal, currentMedia, selectedProduct } =
