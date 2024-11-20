@@ -3,9 +3,9 @@ Contributors:      wpplugz
 Donate link:       
 Tags:              Shoppable image, Lookbook, Image hotspots, Woocommerce, Ecommerce
 Requires at least: 6.4.1
-Tested up to:      6.6.2
+Tested up to:      6.7
 Requires PHP:      7.4
-Stable tag:        1.0.2
+Stable tag:        1.0.3
 License:           GPL 3.0 or later
 License URI:       https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -68,6 +68,9 @@ Automatic updates should work smoothly, but we still recommend you back up your 
 == Frequently Asked Questions ==
 
 == Changelog ==
+
+= 1.0.3
+- Shoppable Image - Fixed selected background image aspect ratio so dots and image lock in place for resized Shoppable Images.
 
 = 1.0.2
 - Shoppale Image Editor - Clicking on image would allow add dot, even if Add Dot button not activated.

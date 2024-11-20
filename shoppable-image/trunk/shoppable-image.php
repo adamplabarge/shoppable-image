@@ -4,7 +4,7 @@
  * Description:			  Add Shoppable Images to your WooCommerce store.
  * Requires at least: 6.4.1
  * Requires PHP:      7.4
- * Version:           1.0.2
+ * Version:           1.0.3
  * Author:            WP-Plugz, LLC
  * Author URI:        https://www.shoppableimageswc.com/
  * License:           GPL-3.0-or-later
