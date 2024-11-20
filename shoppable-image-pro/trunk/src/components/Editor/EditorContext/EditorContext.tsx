@@ -132,6 +132,7 @@ const EditorProvider: React.FC< EditorProviderProps > = ( {
 		dispatch( { type: ACTIONS.SET_SHOW_MODAL, payload: false } );
 		dispatch( { type: ACTIONS.SET_SHOW_EDIT_MODAL, payload: false } );
 		dispatch( { type: ACTIONS.SET_IS_EDITING_DOT, payload: false } );
+		dispatch( { type: ACTIONS.SET_SELECTED_PRODUCT, payload: null } );
 	};
 
 	// Handle the save edit modal.
@@ -209,8 +210,7 @@ const EditorProvider: React.FC< EditorProviderProps > = ( {
 			dispatch( { type: ACTIONS.SET_SHOW_SEARCH_MODAL, payload: false } );
 			dispatch( { type: ACTIONS.SET_IS_ADDING_DOT, payload: false } );
 
-			// Reset selected product and click XY.
-			dispatch( { type: ACTIONS.SET_SELECTED_PRODUCT, payload: null } );
+			// Reset click XY.
 			resetClickXY();
 		}
 	}, [

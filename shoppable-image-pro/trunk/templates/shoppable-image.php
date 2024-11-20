@@ -51,7 +51,6 @@ $shoppable_image_media_padding_bottom = ( ( $shoppable_image_media_height - $sho
 						$product_id       = property_exists( $dot, 'product_id' ) ? $dot->product_id : null;
 						$x_pos            = property_exists( $dot, 'x' ) ? floatval( $dot->x ) * 100 : 0;
 						$y_pos            = property_exists( $dot, 'y' ) ? floatval( $dot->y ) * 100 : 0;
-						$show_description = property_exists( $dot, 'show_description' ) ? $dot->show_description : false;
 						
 						// Using $dot properties or falling back to get_option
 						$dot_type         = property_exists( $dot, 'dot_type' ) ? 'shpimg__dot--' . $dot->dot_type : 'shpimg__dot--' . get_option( 'wpplugz_shoppable_image_dot_global' );
@@ -59,8 +58,11 @@ $shoppable_image_media_padding_bottom = ( ( $shoppable_image_media_height - $sho
 						$icon_type        = property_exists( $dot, 'icon_type' ) ? 'shpimg__dot--' . $dot->icon_type : 'shpimg__dot--' . get_option( 'wpplugz_shoppable_image_dot_icon_global' );
 						$icon_color       = property_exists( $dot, 'icon_color' ) ? 'background-color: ' . $dot->icon_color : 'background-color: ' . get_option( 'wpplugz_shoppable_image_dot_icon_color_global' );
 
-						// Custom show description.
-						$description 			= property_exists( $dot, 'description' ) ? $dot->description : '';	
+						// Show description.
+						$show_description = property_exists( $dot, 'show_description' ) ? $dot->show_description : false;
+
+						// Custom description.
+						$description 			= property_exists( $dot, 'description' ) ? $dot->description : '';
 						
 						// If no product id for dot, skip iteration.
 						if ( ! $product_id ) {
@@ -125,14 +127,16 @@ $shoppable_image_media_padding_bottom = ( ( $shoppable_image_media_height - $sho
 									<div class="shpimg__tooltip--price">
 										<?php echo wp_kses_post( $price ); ?>
 									</div>
-									
+
+									<?php if ( $show_description ) : ?>
+											<div class="shopimg__tooltip--desc">
+													<?php echo $description ? esc_attr($description) : esc_html( $short_desc ); ?>
+											</div>
+									<?php endif; ?>
+
 								</div>
 								
 								<div class="shpimg_tooltip--footer">
-
-									<div class="shopimg__tooltip--desc">
-										<?php echo $description ? esc_attr($description) : esc_html( $short_desc ); ?>
-									</div>
 
 									<div class="shpimg__tooltip--cart">
 
