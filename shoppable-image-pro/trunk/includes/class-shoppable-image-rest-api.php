@@ -6,15 +6,34 @@ class ShoppableImageRestApi
 {
     public function init()
     {
-        // Register the post meta fields
-        add_action('rest_api_init', array($this, 'add_price_to_rest_api'));
+        // Register the post meta fields and other fields to be included in the REST API response
+        add_action('rest_api_init', array($this, 'add_meta_to_rest_api'));
 
         // Register the custom REST API endpoint for currency
         add_action('rest_api_init', array($this, 'register_currency_endpoint'));
     }
 
-    public function add_price_to_rest_api()
+    public function add_meta_to_rest_api()
     {
+        register_rest_field(
+            'product',
+            'product_type',  // The key to use in the REST API response
+            array(
+                'get_callback' => function( $object ) {
+                    $product_id = $object['id'];
+                    
+                    $product = wc_get_product( $product_id );
+                    
+                    return $product->get_type();
+                },
+                'schema' => array(
+                    'description' => __('The WooCommerce product type.'),
+                    'type'        => 'string',
+                    'context'     => array('view', 'edit'),
+                ),
+            )
+        );
+        
         register_post_meta('product', '_price', [
             'show_in_rest' => true,
             'single'       => true,

@@ -14,11 +14,13 @@ import { Post } from 'common/types';
 export type SearchResultItemsProps = {
 	records: Post[];
 	handleOnSelect: ( arg0: Post ) => void;
+	postType: string;
 };
 
 export const SearchResultItems = ( {
 	records,
 	handleOnSelect,
+	postType
 }: SearchResultItemsProps ) => (
 	<>
 		{ records.map( ( record: Post ) => (
@@ -28,6 +30,8 @@ export const SearchResultItems = ( {
 					title={ getRawTitle( record ) }
 					onSelect={ () => handleOnSelect( record ) }
 					meta={ record?.meta }
+					productType={ record?.product_type }
+					postType={ postType }
 					editable
 				/>
 			</FlexItem>
