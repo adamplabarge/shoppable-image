@@ -9,14 +9,13 @@ import {
 	CheckboxControl
 } from '@wordpress/components';
 import { Dot } from 'common/types';
-import { EditingDot } from '../EditDot';
 
 export type EditDotProps = {
-	dot: EditingDot;
-	onDotChange: (dot: EditingDot) => void;
+	dot: Dot;
+	onDotChange: (dot: Dot) => void;
 };
 
-export const EditDotForm: React.FC<EditDotProps> = ({ dot, onDotChange }) => {
+export const EditDotForm = ({ dot, onDotChange }: EditDotProps) => {
 	const updateDotColor = (color: Dot['dot_color']) => {
 		onDotChange({ ...dot, dot_color: color });
 	};

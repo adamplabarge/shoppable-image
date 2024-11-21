@@ -28,7 +28,7 @@ export const useFetchProduct = (
 			const product = request.records[ 0 ];
 			setUpdatedDot({
         ...editingDot!,
-        description: product?.excerpt?.raw || ''
+        description: editingDot?.description || product?.excerpt?.raw || ''
       });
 		}
 	}, [ selectedProduct, request.records, setUpdatedDot ] );
