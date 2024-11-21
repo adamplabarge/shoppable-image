@@ -1,4 +1,4 @@
-import { useState, useContext, useEffect } from 'react';
+import { useState, useContext } from 'react';
 import { __ } from '@wordpress/i18n';
 import { Button, Flex, FlexItem } from '@wordpress/components';
 import { View } from 'components/View';
@@ -14,10 +14,10 @@ export const EditDot = () => {
 
     const [updatedDot, setUpdatedDot] = useState<Dot | null>(editingDot ? {
         ...editingDot,
-        description: selectedProduct?.excerpt?.raw || ''
+        description: editingDot?.description || selectedProduct?.excerpt?.raw || ''
     } : null);
 
-		useFetchProduct(selectedProduct, editingDot, setUpdatedDot);
+	useFetchProduct(selectedProduct, editingDot, setUpdatedDot);
 
     const handleCancel = () => {
         closeEditModal();
