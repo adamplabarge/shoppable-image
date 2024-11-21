@@ -10,6 +10,7 @@ import {
 	SelectorProps as SelectorComponentProps,
 } from './Selector';
 import { ShoppableImageProvider } from './ShoppableImageProvider';
+import { CurrencyProvider } from 'components/CurrencyProvider/CurrencyProvider';
 
 export type SelectorProps = SelectorComponentProps;
 
@@ -28,7 +29,9 @@ export const Selector = ( props: SelectorProps ) => {
 		<ShoppableImageProvider
 			shoppable_image_post_id={ shoppable_image_post_id } // eslint-disable-line camelcase
 		>
-			<SelectorComponent { ...props } />
+			<CurrencyProvider>
+				<SelectorComponent { ...props } />
+			</CurrencyProvider>
 		</ShoppableImageProvider>
 	);
 };
