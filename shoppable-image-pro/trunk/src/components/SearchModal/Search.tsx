@@ -29,11 +29,6 @@ const MIN_VERSION_DEBOUNCE = '6.5.5';
 
 /**
  * The Search component.
- * @param root0
- * @param root0.placeholder
- * @param root0.postType
- * @param root0.onSelect
- * @param root0.autoload
  */
 export const Search = ( {
 	placeholder,
@@ -114,6 +109,7 @@ export const Search = ( {
 											<SearchResultItems
 												records={ records as unknown as Post[] }
 												handleOnSelect={ onSelect }
+												postType={ postType }
 											/>
 										) }
 								</Flex>

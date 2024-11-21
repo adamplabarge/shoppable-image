@@ -14,7 +14,7 @@ import {
 	__experimentalText as Text,
 } from '@wordpress/components';
 import Media from 'components/Card/Media';
-import { PostTypeMedia, WooCommerceProductMeta } from 'common/types';
+import { PostTypeMedia, WooCommerceProductMeta, Post } from 'common/types';
 import { CurrencyDisplay } from 'components/CurrencyProvider/CurrencyDisplay';
 import { WOO_COMMERCE_POST_TYPE } from 'common/constants';
 
@@ -27,6 +27,7 @@ type CardProps = {
 	editable: boolean;
 	meta?: WooCommerceProductMeta;
 	postType?: string;
+	productType?: string;
 };
 
 const Card = ( {
@@ -38,6 +39,7 @@ const Card = ( {
 	editable = false,
 	meta,
 	postType,
+	productType,
 }: CardProps ) => {
 	// Show the edit controls if the card is editable and the onRemove and onEdit functions are defined.
 	const showEditControls =
@@ -84,10 +86,12 @@ const Card = ( {
 					padding: 0,
 				} }
 			>
-				<Flex>
+				<Flex direction='column' justify='space-around'>
 					<FlexItem style={ { width: '100%', textAlign: 'center' } }>
-						<p style={ { marginBottom: 8 } }>{ title }</p>
-					<ProductMetaData meta={ meta } />
+						<Text style={ { marginBottom: 8 } }>{ title }</Text>
+					</FlexItem>
+					<FlexItem>
+						<ProductMetaData meta={ meta } productType={productType} />
 					</FlexItem>
 				</Flex>
 				{ showSelectControls && (
@@ -139,11 +143,11 @@ const Card = ( {
 
 export default Card;
 
-const ProductMetaData = ( { meta }: { meta?: WooCommerceProductMeta } ) => {
+const ProductMetaData = ( { meta, productType }: { meta?: WooCommerceProductMeta, productType?: Post['product_type'] } ) => {
 	return (
-		<Flex style={{padding: '0 10px 10px'}} justify="center">
+		<Flex style={ { padding: '0 10px 10px' } } justify="left">
 			<FlexItem style={ { flexDirection: 'column' } }>
-				<Text style={ { display: 'inline-block' } }>
+				<Text style={ { display: 'inline-block', fontWeight: "lighter" } }>
 					{ __( 'Price', 'wpplugz-shoppable-image-pro' ) }:{ ' ' }
 					{ (
 						<>
@@ -151,9 +155,13 @@ const ProductMetaData = ( { meta }: { meta?: WooCommerceProductMeta } ) => {
 						</>
 					) || 'N/A' }
 				</Text>
-				<Text style={ { display: 'inline-block' } }>
+				<Text style={ { display: 'inline-block', fontWeight: "lighter" } }>
 					{ __( 'SKU', 'wpplugz-shoppable-image-pro' ) }:{ ' ' }
 					{ meta?._sku || 'N/A' }
+				</Text>
+				<Text style={ { display: 'inline-block', fontWeight: "lighter" } }>
+					{ __( 'Product Type', 'wpplugz-shoppable-image-pro' ) }:{ ' ' }
+					{ productType || 'N/A' }
 				</Text>
 			</FlexItem>
 		</Flex>

@@ -42,6 +42,7 @@ export type Post = {
 	excerpt?: {
 		raw?: string;
 	};
+	product_type: string;
 } & WP_Post;
 
 export type FeaturedMedia = {
