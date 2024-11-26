@@ -6,7 +6,7 @@ class ShoppableImageBlocks
 {
     private $post_type = 'shoppable_image';
 
-    public function init()
+    public function __construct()
     {
         add_action('init', array($this, 'block_init'));
         add_action('enqueue_block_assets', array($this, 'block_assets'));
