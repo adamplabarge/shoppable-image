@@ -15,7 +15,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 get_header(); ?>
 
 <main id="primary" class="site-main">
-
     <?php
     while ( have_posts() ) :
         the_post();
@@ -33,14 +32,6 @@ get_header(); ?>
                 the_content();
                 ?>
             </div><!-- .entry-content -->
-
-            <footer class="entry-footer">
-                <?php
-                // Display post categories, tags, or other relevant footer info.
-                the_category();
-                the_tags( '<span class="tag-links">', ', ', '</span>' );
-                ?>
-            </footer><!-- .entry-footer -->
         </article><!-- #post-<?php the_ID(); ?> -->
 
     <?php endwhile; // End of the loop. ?>

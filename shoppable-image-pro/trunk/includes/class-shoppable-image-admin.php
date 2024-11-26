@@ -4,7 +4,7 @@ if (! defined('ABSPATH')) exit; // Exit if accessed directly
 
 class ShoppableImageAdmin
 {
-    public function init()
+    public function __construct()
     {
         add_action('init', array($this, 'admin_register_settings'), 10);
         add_action('rest_api_init', array($this, 'admin_register_settings'), 10);

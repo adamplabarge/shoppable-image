@@ -4,7 +4,7 @@ if (!defined('ABSPATH')) exit; // Exit if accessed directly
 
 class ShoppableImageRestApi
 {
-    public function init()
+    public function __construct()
     {
         // Register the post meta fields and other fields to be included in the REST API response
         add_action('rest_api_init', array($this, 'add_meta_to_rest_api'));

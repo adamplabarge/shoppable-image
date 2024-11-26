@@ -10,10 +10,7 @@ class ShoppableImageShortcode
 	public function __construct($blocks_instance)
 	{
 		$this->blocks = $blocks_instance;
-	}
 
-	public function init()
-	{
 		add_shortcode('wpplugz-shoppable-image-pro', array($this, 'shoppable_image_shortcode'));
 	}
 
