@@ -40,6 +40,10 @@ export const EditDotForm = ({ dot, onDotChange }: EditDotProps) => {
 		onDotChange({ ...dot, show_description: showDescription });
 	};
 
+	const togglePreHovered = (preHovered: boolean) => {
+		onDotChange({ ...dot, pre_hovered: preHovered });
+	}
+
 	return (
 		<>
 			<Flex direction="row" style={{ gap: '16px' }}>
@@ -101,6 +105,16 @@ export const EditDotForm = ({ dot, onDotChange }: EditDotProps) => {
 							onChange={updateDotDescription}
 						/>
 					</Flex>
+				</FlexItem>
+			</Flex>
+			<Flex direction="column" style={{ gap: '16px' }}>
+				<FlexItem>
+					<h2>{__('Set the tooltip to active on load', 'wpplugz-shoppable-image-pro')}</h2>
+					<CheckboxControl
+						label={__('Set as pre-hovered', 'wpplugz-shoppable-image-pro')}
+						checked={dot.pre_hovered || false}
+						onChange={togglePreHovered}
+					/>
 				</FlexItem>
 			</Flex>
 		</>
