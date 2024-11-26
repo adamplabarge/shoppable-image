@@ -6,7 +6,7 @@ class ShoppableImagePostType
 {
 	private $post_type = 'shoppable_image';
 
-	public function init()
+	public function __construct()
 	{
 		add_action('init', array($this, 'add_post_type'));
 		add_action('save_post', array($this, 'force_featured_image'));
