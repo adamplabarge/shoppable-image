@@ -79,6 +79,7 @@ export type Dot = {
 	icon_type: string;
 	description?: string;
 	show_description?: boolean;
+	pre_hovered?: boolean;
 };
 
 export type Dots = Dot[];

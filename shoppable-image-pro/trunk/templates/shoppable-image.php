@@ -63,6 +63,9 @@ $shoppable_image_media_padding_bottom = ( ( $shoppable_image_media_height - $sho
 
 						// Custom description.
 						$description 			= property_exists( $dot, 'description' ) ? $dot->description : '';
+
+						// Pre-hovered dot.
+						$pre_hovered = property_exists( $dot, 'pre_hovered' ) ? $dot->pre_hovered : false;
 						
 						// If no product id for dot, skip iteration.
 						if ( ! $product_id ) {
@@ -98,7 +101,10 @@ $shoppable_image_media_padding_bottom = ( ( $shoppable_image_media_height - $sho
 						$x_pos_calc = 'calc(' . $x_pos . '% - 1rem)';
 
 						?>
-							<li class="shpimg__dot-wrap shpble-img__dot--<?php echo esc_attr( $dot_id ); ?>" style="top: <?php echo esc_attr( $y_pos_calc ); ?>; left: <?php echo esc_attr( $x_pos_calc ); ?>">
+							<li 
+								class="shpimg__dot-wrap shpimg-img__dot--<?php echo esc_attr( $dot_id ); ?> <?php echo $pre_hovered ? "shpimg__dot-wrap--active" : "" ?>" 
+								style="top: <?php echo esc_attr( $y_pos_calc ); ?>; left: <?php echo esc_attr( $x_pos_calc ); ?>"
+							>
 								<a href="" class="shpimg__dot <?php echo esc_attr( $dot_type ); ?>" style="<?php echo esc_attr( $dot_color ); ?>">
 									<div class="<?php echo esc_attr( $icon_type ); ?>" style="<?php echo esc_attr( $icon_color ); ?>"></div>
 								</a>
