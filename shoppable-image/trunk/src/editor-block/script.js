@@ -194,8 +194,7 @@ window.WPPlugzShoppableImage = ( function () {
 				context
 					.parent( '.shpimg__dot-wrap' )
 					.classList.remove( 'shpimg__dot-wrap--active' );
-				context.siblings( '.shpimg__tooltip' ).style.cssText =
-					'opacity: 0; visibility: hidden;';
+
 			}
 
 			function handleAddActiveClass( context ) {
@@ -204,20 +203,19 @@ window.WPPlugzShoppableImage = ( function () {
 					.forEach( function ( wrap ) {
 						wrap.classList.remove( 'shpimg__dot-wrap--active' );
 					} );
-
 				context
 					.parent( '.shpimg__dot-wrap' )
-					.classList.add( 'shpimg__dot-wrap--active' );
-				context.siblings( '.shpimg__tooltip' ).style.cssText =
-					'opacity: 1; visibility: visible;';
+					.addClass( 'shpimg__dot-wrap--active' );
 
 				const tooltip = context
 					.parent()
-					.querySelector( '.shpimg__tooltip' );
-				tooltip.scrollIntoView( {
+					.find( '.shpimg__tooltip' );
+				tooltip[0].scrollIntoView( {
 					behavior: 'smooth',
-					block: 'center',
+					alignToTop: true,
 				} );
+				// Update tooltip width on click
+				common.updateTooltipWidth();
 			}
 
 			this.dots.forEach( function ( dot ) {
@@ -226,7 +224,7 @@ window.WPPlugzShoppableImage = ( function () {
 
 					const hasActiveClass = jQuery( this )
 						.parent( '.shpimg__dot-wrap' )
-						.classList.contains( 'shpimg__dot-wrap--active' );
+						.hasClass( 'shpimg__dot-wrap--active' );
 					const tooltips =
 						document.querySelectorAll( '.shpimg__tooltip' );
 					tooltips.forEach( function ( tooltip ) {
