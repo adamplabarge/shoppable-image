@@ -10,7 +10,7 @@ class ShoppableImageBlocks
     {
         add_action('init', array($this, 'block_init'));
         add_action('enqueue_block_assets', array($this, 'block_assets'));
-        add_filter('allowed_block_types_all', array($this, 'remove_blocks_type'), 25, 2);
+        add_filter('init', array($this, 'conditionally_deregister_block'), 25, 2);
         add_action('wp_print_scripts', array($this, 'reposition_scripts'), 1);
     }
 
@@ -62,13 +62,24 @@ class ShoppableImageBlocks
         }
     }
 
-    public function remove_blocks_type()
+    public function conditionally_deregister_block()
     {
-        $blocks = WP_Block_Type_Registry::get_instance()->get_all_registered();
+        // Ensure we are in the admin area
+        if (is_admin() && isset($_GET['post'])) {
+            // Sanitize and validate the post ID
+            $post_id = absint($_GET['post']);
 
-        unset($blocks['wpplugz/editor-block']);
+            // Ensure the post exists and is valid
+            if ($post_id && get_post_status($post_id)) {
+                $post_type = get_post_type($post_id);
 
-        return array_keys($blocks);
+                // Only deregister the block if it's not a 'shoppable_image' post
+                if ($post_type !== 'shoppable_image') {
+                    // Deregister the block from the block editor
+                    unregister_block_type('wpplugz/editor-block');
+                }
+            }
+        }
     }
 
     private function get_is_shoppable_image_post($id = false)
