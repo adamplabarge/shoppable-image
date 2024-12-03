@@ -9,13 +9,15 @@
  * @version 1.0.0
  */
 
-if (! defined('ABSPATH')) exit; // Exit if accessed directly
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly
+}
 
 /**
  * Shoppable Image Class
  */
-class ShoppableImage
-{
+class ShoppableImage {
+
 
 	/**
 	 * Shoppable Image version.
@@ -35,7 +37,7 @@ class ShoppableImage
 
 	/**
 	 * The Shoppable Image Post Type Name
-	 * 
+	 *
 	 * @var string
 	 * @since 1.0.0
 	 */
@@ -50,9 +52,8 @@ class ShoppableImage
 	 * @static
 	 * @return ShoppableImage - Main instance.
 	 */
-	public static function instance()
-	{
-		if (is_null(self::$instance)) {
+	public static function instance() {
+		if ( is_null( self::$instance ) ) {
 			self::$instance = new self();
 		}
 		return self::$instance;
@@ -63,51 +64,49 @@ class ShoppableImage
 	 *
 	 * @since 1.0.0
 	 */
-	public function init()
-	{
-
+	public function init() {
 		// Initialize the Gutenberg blocks.
-		add_action('init', array($this, 'block_init'));
+		add_action( 'init', array( $this, 'block_init' ) );
 
 		// Enqueue the block assets to the front end.
-		add_action('enqueue_block_assets', array($this, 'block_assets'));
+		add_action( 'enqueue_block_assets', array( $this, 'block_assets' ) );
 
 		// Create the shoppable-image custom post type and handle a Feature Media save.
-		add_action('init', array($this, 'add_post_type'));
-		add_action('save_post', array($this, 'force_featured_image'));
+		add_action( 'init', array( $this, 'add_post_type' ) );
+		add_action( 'save_post', array( $this, 'force_featured_image' ) );
 
 		// Util to add meta key and value to REST request.
-		add_filter('rest_product_query', array($this, 'rest_meta_key_query'), 10, 2);
+		add_filter( 'rest_product_query', array( $this, 'rest_meta_key_query' ), 10, 2 );
 
 		// Admin page actions and scripts.
-		add_action('init', array($this, 'admin_register_settings'), 10);
-		add_action('rest_api_init', array($this, 'admin_register_settings'), 10);
-		add_action('admin_menu', array($this, 'admin_settings_page'), 10);
-		add_action('admin_enqueue_scripts', array($this, 'admin_scripts'), 10);
-		add_action('plugin_action_links_' . plugin_basename(__FILE__), array($this, 'settings_link'), 10);
+		add_action( 'init', array( $this, 'admin_register_settings' ), 10 );
+		add_action( 'rest_api_init', array( $this, 'admin_register_settings' ), 10 );
+		add_action( 'admin_menu', array( $this, 'admin_settings_page' ), 10 );
+		add_action( 'admin_enqueue_scripts', array( $this, 'admin_scripts' ), 10 );
+		add_action( 'plugin_action_links_' . plugin_basename( __FILE__ ), array( $this, 'settings_link' ), 10 );
 
 		// Remove blocks from admin.
-		add_filter('init', array($this, 'conditionally_deregister_block'), 25, 2);
+		add_filter( 'init', array( $this, 'conditionally_deregister_block' ), 25, 2 );
 
 		// Remove featured image from shoppable-image post.
-		add_filter('post_thumbnail_html', array($this, 'remove_shoppable_image_featured_image'), 10, 3);
+		add_filter( 'post_thumbnail_html', array( $this, 'remove_shoppable_image_featured_image' ), 10, 3 );
 
-		// Reposition the block script from header to footer. 
-		add_action('wp_print_scripts', array($this, 'reposition_scripts'), 1);
+		// Reposition the block script from header to footer.
+		add_action( 'wp_print_scripts', array( $this, 'reposition_scripts' ), 1 );
 
 		// Add shortcode for shoppable image.
-		add_shortcode('wpplugz-shoppable-image', array($this, 'shoppable_image_shortcode'), 10, 1);
+		add_shortcode( 'wpplugz-shoppable-image', array( $this, 'shoppable_image_shortcode' ), 10, 1 );
 	}
 
 	/**
 	 * Add shortcode for shoppable image.
 	 * [shoppable_image post_id="123"]
+	 *
 	 * @since 1.0.0
-	 * 
+	 *
 	 * @param array $atts The shortcode attributes.
 	 */
-	public function shoppable_image_shortcode($atts)
-	{
+	public function shoppable_image_shortcode( $atts ) {
 		// Extract shortcode attributes
 		$atts = shortcode_atts(
 			array(
@@ -121,17 +120,17 @@ class ShoppableImage
 		$shoppable_image_post_id = $atts['id'];
 
 		// If post ID is not provided, return empty string
-		if (! empty($shoppable_image_post_id)) {
+		if ( ! empty( $shoppable_image_post_id ) ) {
 
 			// Gutenberg block data from the shoppable image post.
-			$blocks = $this->get_shoppable_image_post_blocks($shoppable_image_post_id);
+			$blocks = $this->get_shoppable_image_post_blocks( $shoppable_image_post_id );
 
 			// If Shoppable Image blocks are found.
-			if (count($blocks) !== 0) {
+			if ( count( $blocks ) !== 0 ) {
 				// This is used in the 'templates/shoppable-image.php' file
-				$editor_block_attributes = $this->get_the_block_attributes($blocks);
+				$editor_block_attributes = $this->get_the_block_attributes( $blocks );
 
-				if (is_array($editor_block_attributes)) {
+				if ( is_array( $editor_block_attributes ) ) {
 
 					// Load the template file
 					ob_start(); // Start output buffering
@@ -151,12 +150,11 @@ class ShoppableImage
 	/**
 	 * Remove the featured image for the shoppable image post, as the featured image
 	 * is used in the content area.
-	 * 
+	 *
 	 * @since 1.0.0
 	 */
-	public function remove_shoppable_image_featured_image($html, $post_id)
-	{
-		$is_shoppable_image_post = $this->get_is_shoppable_image_post($post_id);
+	public function remove_shoppable_image_featured_image( $html, $post_id ) {
+		$is_shoppable_image_post = $this->get_is_shoppable_image_post( $post_id );
 
 		return is_single() && $is_shoppable_image_post ? '' : $html;
 	}
@@ -166,19 +164,18 @@ class ShoppableImage
 	 *
 	 * @since 1.0.0
 	 */
-	public function block_init()
-	{
+	public function block_init() {
 		register_block_type(
 			__DIR__ . '/build/selector-block',
 			array(
-				'render_callback' => array($this, 'render_callback_dynamic'),
+				'render_callback' => array( $this, 'render_callback_dynamic' ),
 			)
 		);
 
 		register_block_type(
 			__DIR__ . '/build/editor-block',
 			array(
-				'render_callback' => array($this, 'render_callback_dynamic'),
+				'render_callback' => array( $this, 'render_callback_dynamic' ),
 			)
 		);
 	}
@@ -188,21 +185,18 @@ class ShoppableImage
 	 *
 	 * @since 1.0.6
 	 */
-	public function block_assets()
-	{
-		$plugin_dir = plugin_dir_path(__FILE__);
-		$plugin_url = plugin_dir_url(__FILE__);
-		$file_path = $plugin_dir . 'build/selector-block/style-index.css';
+	public function block_assets() {
+		$plugin_dir = plugin_dir_path( __FILE__ );
+		$plugin_url = plugin_dir_url( __FILE__ );
+		$file_path  = $plugin_dir . 'build/selector-block/style-index.css';
 
-		if (file_exists($file_path)) {
+		if ( file_exists( $file_path ) ) {
 			wp_enqueue_style(
 				'wpplugz-selector-block-style',
 				$plugin_url . 'build/selector-block/style-index.css',
 				array(),
-				filemtime($file_path)
+				filemtime( $file_path )
 			);
-		} else {
-			error_log('File does not exist: ' . $file_path);
 		}
 	}
 
@@ -211,10 +205,9 @@ class ShoppableImage
 	 *
 	 * @since 1.0.0
 	 */
-	public function conditionally_deregister_block()
-	{
+	public function conditionally_deregister_block() {
 		// Ensure we are in the admin area
-    if ( is_admin() && isset( $_GET['post'] ) ) {
+		if ( is_admin() && isset( $_GET['post'] ) ) {
 			// Sanitize and validate the post ID
 			$post_id = absint( $_GET['post'] );
 
@@ -223,10 +216,10 @@ class ShoppableImage
 					$post_type = get_post_type( $post_id );
 
 					// Only deregister the block if it's not a 'shoppable_image' post
-					if ( $post_type !== 'shoppable_image' ) {
-							// Deregister the block from the block editor
-							unregister_block_type( 'wpplugz/editor-block' );
-					}
+				if ( $post_type !== 'shoppable_image' ) {
+						// Deregister the block from the block editor
+						unregister_block_type( 'wpplugz/editor-block' );
+				}
 			}
 		}
 	}
@@ -239,13 +232,12 @@ class ShoppableImage
 	 *
 	 * @param number $post_id   The Shoppable Image post id.
 	 */
-	public function force_featured_image($post_id)
-	{
-		$body = wp_kses_post(file_get_contents('php://input'));
-		$json = json_decode(sanitize_text_field($body));
+	public function force_featured_image( $post_id ) {
+		$body = wp_kses_post( file_get_contents( 'php://input' ) );
+		$json = json_decode( sanitize_text_field( $body ) );
 
-		if (null !== $json && property_exists($json, 'featured_media')) {
-			set_post_thumbnail($post_id, $json->featured_media);
+		if ( null !== $json && property_exists( $json, 'featured_media' ) ) {
+			set_post_thumbnail( $post_id, $json->featured_media );
 		}
 	}
 
@@ -258,12 +250,11 @@ class ShoppableImage
 	 * @param array  $args      Meta query args for WP_Query.
 	 * @param object $request POST request object.
 	 */
-	public function rest_meta_key_query($args, $request)
-	{
-		if (null !== $request->get_param('metaKey')) {
-			$meta_key           = $request->get_param('metaKey');
+	public function rest_meta_key_query( $args, $request ) {
+		if ( null !== $request->get_param( 'metaKey' ) ) {
+			$meta_key           = $request->get_param( 'metaKey' );
 			$args['meta_key']   = $meta_key;
-			$args['meta_value'] = $request->get_param('metaValue');
+			$args['meta_value'] = $request->get_param( 'metaValue' );
 		}
 		return $args;
 	}
@@ -277,19 +268,18 @@ class ShoppableImage
 	 * @param string $target    The target block to find. Default to editor-block.
 	 * @return array
 	 */
-	public function find_blocks($blocks, $target = 'wpplugz/editor-block')
-	{
+	public function find_blocks( $blocks, $target = 'wpplugz/editor-block' ) {
 		$matches = array();
 
-		foreach ($blocks as $block) {
-			if ($block['blockName'] === $target) {
+		foreach ( $blocks as $block ) {
+			if ( $block['blockName'] === $target ) {
 				$matches[] = $block;
 			}
 
-			if (count($block['innerBlocks'])) {
+			if ( count( $block['innerBlocks'] ) ) {
 				$matches = array_merge(
 					$matches,
-					$this->find_blocks($block['innerBlocks'], $target)
+					$this->find_blocks( $block['innerBlocks'], $target )
 				);
 			}
 		}
@@ -299,34 +289,32 @@ class ShoppableImage
 
 	/**
 	 * Check is current post, or post by id, is a shoppable-image post type.
-	 * 
+	 *
 	 * @since 1.0.0
-	 * 
+	 *
 	 * @param int $id A WordPress post Id.
 	 * @return bool
 	 */
-	private function get_is_shoppable_image_post($id = false)
-	{
-		$postType = $id ? get_post_type($id) : get_post_type(get_the_ID());
+	private function get_is_shoppable_image_post( $id = false ) {
+		$postType = $id ? get_post_type( $id ) : get_post_type( get_the_ID() );
 
 		return $postType == $this->SHOPPABLE_IMAGE_POST_TYPE;
 	}
 
 	/**
 	 * Get the shoppable image post id.
-	 * 
+	 *
 	 * @since 1.0.0
-	 * 
-	 * @param $block_attributes	The post blost attributes.
+	 *
+	 * @param $block_attributes The post blost attributes.
 	 * @return int
 	 */
-	private function get_shoppable_image_post_id($block_attributes)
-	{
-		$attributes = (object) $block_attributes;
+	private function get_shoppable_image_post_id( $block_attributes ) {
+		 $attributes = (object) $block_attributes;
 
 		$alternative_id = $this->get_is_shoppable_image_post() ? get_the_ID() : 0;
 
-		$id = (int) property_exists($attributes, 'shoppable_image_post_id')
+		$id = (int) property_exists( $attributes, 'shoppable_image_post_id' )
 			? $attributes->shoppable_image_post_id
 			: $alternative_id;
 
@@ -335,25 +323,23 @@ class ShoppableImage
 
 	/**
 	 * Gets the post block template data.
-	 * 
+	 *
 	 * @since 1.0.0
-	 * 
+	 *
 	 * @param object $shoppable_image_post_id The block attributes object.
-	 * @return array Block data. 
+	 * @return array Block data.
 	 */
-	private function get_shoppable_image_post_blocks($shoppable_image_post_id)
-	{
-
+	private function get_shoppable_image_post_blocks( $shoppable_image_post_id ) {
 		// Make sure the Shoppable Image post actually exists.
-		$shoppable_image_post = get_post($shoppable_image_post_id);
+		$shoppable_image_post = get_post( $shoppable_image_post_id );
 
 		// If the post doesn't actually exist, bail.
-		if ($shoppable_image_post) {
+		if ( $shoppable_image_post ) {
 
 			// If there are Shoppable Image blocks in post_content, array $blocks will have length.
-			$blocks = (array) $this->find_blocks(parse_blocks($shoppable_image_post->post_content));
+			$blocks = (array) $this->find_blocks( parse_blocks( $shoppable_image_post->post_content ) );
 
-			if (is_array($blocks)) {
+			if ( is_array( $blocks ) ) {
 				return $blocks;
 			}
 		}
@@ -363,19 +349,18 @@ class ShoppableImage
 
 	/**
 	 * Get the block attributes.
-	 * 
+	 *
 	 * @since 1.0.0
-	 * 
-	 * @param $blocks 	The blocks from the post content.
-	 * @return array 		The block attributes array.
+	 *
+	 * @param $blocks   The blocks from the post content.
+	 * @return array        The block attributes array.
 	 */
-	private function get_the_block_attributes($blocks)
-	{
+	private function get_the_block_attributes( $blocks ) {
 		// There has to be a better way to do all this type safety checking!
-		$block = (array) array_key_exists(0, $blocks) ? (null === $blocks[0] ? array() : $blocks[0]) : array();
+		$block = (array) array_key_exists( 0, $blocks ) ? ( null === $blocks[0] ? array() : $blocks[0] ) : array();
 
 		// Get the attributes from the block.
-		$block_attributes = (array) array_key_exists('attrs', $block) ? $block['attrs'] : array();
+		$block_attributes = (array) array_key_exists( 'attrs', $block ) ? $block['attrs'] : array();
 
 		return $block_attributes;
 	}
@@ -386,24 +371,23 @@ class ShoppableImage
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param array  $block_attributes 	From the Selector block.
+	 * @param array  $block_attributes  From the Selector block.
 	 * @param string $content           Output of render content.
-	 * @return string 									The $content or template $output+$content.
+	 * @return string                                   The $content or template $output+$content.
 	 */
-	public function render_callback_dynamic($selector_block_attributes, $content)
-	{
+	public function render_callback_dynamic( $selector_block_attributes, $content ) {
 		// The $shoppable_image_post_id is used in the 'templates/shoppable-image.php'.
-		$shoppable_image_post_id = $this->get_shoppable_image_post_id($selector_block_attributes);
+		$shoppable_image_post_id = $this->get_shoppable_image_post_id( $selector_block_attributes );
 
 		// Gutenberg block data from the shoppable image post.
-		$blocks = $this->get_shoppable_image_post_blocks($shoppable_image_post_id);
+		$blocks = $this->get_shoppable_image_post_blocks( $shoppable_image_post_id );
 
 		// If Shoppable Image blocks are found.
-		if (count($blocks) !== 0) {
+		if ( count( $blocks ) !== 0 ) {
 			// This is used in the 'templates/shoppable-image.php' file
-			$editor_block_attributes = $this->get_the_block_attributes($blocks);
+			$editor_block_attributes = $this->get_the_block_attributes( $blocks );
 
-			if (is_array($editor_block_attributes)) {
+			if ( is_array( $editor_block_attributes ) ) {
 				// Capture the template output.
 				ob_start();
 
@@ -411,7 +395,7 @@ class ShoppableImage
 
 				$output = ob_get_clean();
 
-				if ('' === $output) {
+				if ( '' === $output ) {
 					$output = $content;
 				}
 
@@ -428,40 +412,39 @@ class ShoppableImage
 	 *
 	 * @since 1.0.0
 	 */
-	public function add_post_type()
-	{
+	public function add_post_type() {
 		$labels = array(
-			'name'                  => _x('Shoppable Image', 'Post Type General Name', 'wpplugz-shoppable-image'),
-			'singular_name'         => _x('Shoppable Image', 'Post Type Singular Name', 'wpplugz-shoppable-image'),
-			'menu_name'             => __('Shoppable Image', 'wpplugz-shoppable-image'),
-			'name_admin_bar'        => __('Shoppable Image', 'wpplugz-shoppable-image'),
-			'archives'              => __('Shoppable Image Archives', 'wpplugz-shoppable-image'),
-			'attributes'            => __('Shoppable Image Attributes', 'wpplugz-shoppable-image'),
-			'parent_item_colon'     => __('Parent Shoppable Image:', 'wpplugz-shoppable-image'),
-			'all_items'             => __('All Shoppable Images', 'wpplugz-shoppable-image'),
-			'add_new_item'          => __('Add New Shoppable Image', 'wpplugz-shoppable-image'),
-			'add_new'               => __('Add New Shoppable Image', 'wpplugz-shoppable-image'),
-			'new_item'              => __('New Shoppable Image', 'wpplugz-shoppable-image'),
-			'edit_item'             => __('Edit Shoppable Image', 'wpplugz-shoppable-image'),
-			'update_item'           => __('Update Shoppable Image', 'wpplugz-shoppable-image'),
-			'view_item'             => __('View Shoppable Image', 'wpplugz-shoppable-image'),
-			'view_items'            => __('View Shoppable Images', 'wpplugz-shoppable-image'),
-			'search_items'          => __('Search Shoppable Image', 'wpplugz-shoppable-image'),
-			'not_found'             => __('Not found', 'wpplugz-shoppable-image'),
-			'not_found_in_trash'    => __('Not found in Trash', 'wpplugz-shoppable-image'),
-			'featured_image'        => __('Featured Image', 'wpplugz-shoppable-image'),
-			'set_featured_image'    => __('Set featured image', 'wpplugz-shoppable-image'),
-			'remove_featured_image' => __('Remove featured image', 'wpplugz-shoppable-image'),
-			'use_featured_image'    => __('Use as featured image', 'wpplugz-shoppable-image'),
-			'insert_into_item'      => __('Insert into item', 'wpplugz-shoppable-image'),
-			'uploaded_to_this_item' => __('Uploaded to this item', 'wpplugz-shoppable-image'),
-			'items_list'            => __('Shoppable Images list', 'wpplugz-shoppable-image'),
-			'items_list_navigation' => __('Shoppable Images list navigation', 'wpplugz-shoppable-image'),
-			'filter_items_list'     => __('Filter items list', 'wpplugz-shoppable-image'),
+			'name'                  => _x( 'Shoppable Image', 'Post Type General Name', 'wpplugz-shoppable-image' ),
+			'singular_name'         => _x( 'Shoppable Image', 'Post Type Singular Name', 'wpplugz-shoppable-image' ),
+			'menu_name'             => __( 'Shoppable Image', 'wpplugz-shoppable-image' ),
+			'name_admin_bar'        => __( 'Shoppable Image', 'wpplugz-shoppable-image' ),
+			'archives'              => __( 'Shoppable Image Archives', 'wpplugz-shoppable-image' ),
+			'attributes'            => __( 'Shoppable Image Attributes', 'wpplugz-shoppable-image' ),
+			'parent_item_colon'     => __( 'Parent Shoppable Image:', 'wpplugz-shoppable-image' ),
+			'all_items'             => __( 'All Shoppable Images', 'wpplugz-shoppable-image' ),
+			'add_new_item'          => __( 'Add New Shoppable Image', 'wpplugz-shoppable-image' ),
+			'add_new'               => __( 'Add New Shoppable Image', 'wpplugz-shoppable-image' ),
+			'new_item'              => __( 'New Shoppable Image', 'wpplugz-shoppable-image' ),
+			'edit_item'             => __( 'Edit Shoppable Image', 'wpplugz-shoppable-image' ),
+			'update_item'           => __( 'Update Shoppable Image', 'wpplugz-shoppable-image' ),
+			'view_item'             => __( 'View Shoppable Image', 'wpplugz-shoppable-image' ),
+			'view_items'            => __( 'View Shoppable Images', 'wpplugz-shoppable-image' ),
+			'search_items'          => __( 'Search Shoppable Image', 'wpplugz-shoppable-image' ),
+			'not_found'             => __( 'Not found', 'wpplugz-shoppable-image' ),
+			'not_found_in_trash'    => __( 'Not found in Trash', 'wpplugz-shoppable-image' ),
+			'featured_image'        => __( 'Featured Image', 'wpplugz-shoppable-image' ),
+			'set_featured_image'    => __( 'Set featured image', 'wpplugz-shoppable-image' ),
+			'remove_featured_image' => __( 'Remove featured image', 'wpplugz-shoppable-image' ),
+			'use_featured_image'    => __( 'Use as featured image', 'wpplugz-shoppable-image' ),
+			'insert_into_item'      => __( 'Insert into item', 'wpplugz-shoppable-image' ),
+			'uploaded_to_this_item' => __( 'Uploaded to this item', 'wpplugz-shoppable-image' ),
+			'items_list'            => __( 'Shoppable Images list', 'wpplugz-shoppable-image' ),
+			'items_list_navigation' => __( 'Shoppable Images list navigation', 'wpplugz-shoppable-image' ),
+			'filter_items_list'     => __( 'Filter items list', 'wpplugz-shoppable-image' ),
 		);
 		$args   = array(
-			'label'               => __('Shoppable Image', 'wpplugz-shoppable-image'),
-			'description'         => __('Shoppable Image Description', 'wpplugz-shoppable-image'),
+			'label'               => __( 'Shoppable Image', 'wpplugz-shoppable-image' ),
+			'description'         => __( 'Shoppable Image Description', 'wpplugz-shoppable-image' ),
 			'labels'              => $labels,
 			// 'taxonomies'          => array( 'category' ),
 			'hierarchical'        => false,
@@ -469,7 +452,7 @@ class ShoppableImage
 			'show_ui'             => true,
 			'show_in_menu'        => true,
 			'menu_position'       => 30,
-			'menu_icon'           => 'data:image/svg+xml;base64,' . base64_encode('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><path fill="#a7aaad" d="M71.11,0h881.78c39.25,0,71.11,31.86,71.11,71.11v881.78c0,39.25-31.86,71.11-71.11,71.11H71.11c-39.25,0-71.11-31.86-71.11-71.11V71.11C0,31.86,31.86,0,71.11,0ZM910.22,910.22V113.78H113.78v796.44h796.44ZM426.67,284.44c0-46.93-38.4-85.33-85.33-85.33s-85.33,38.4-85.33,85.33,38.4,85.33,85.33,85.33,85.33-38.4,85.33-85.33ZM853.33,227.56v568.89c0,31.29-25.6,56.89-56.89,56.89H227.56c-31.29,0-56.89-25.6-56.89-56.89v-398.22c113.78,0,95.81,108.79,209.59,108.79s170.67-284.44,473.08-279.45ZM803.24,519.86c0-46.93-38.4-85.33-85.33-85.33s-85.33,38.4-85.33,85.33,38.4,85.33,85.33,85.33,85.33-38.4,85.33-85.33ZM632.57,690.53c0-46.93-38.4-85.33-85.33-85.33s-85.33,38.4-85.33,85.33,38.4,85.33,85.33,85.33,85.33-38.4,85.33-85.33Z"/></svg>'),
+			'menu_icon'           => 'data:image/svg+xml;base64,' . base64_encode( '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><path fill="#a7aaad" d="M71.11,0h881.78c39.25,0,71.11,31.86,71.11,71.11v881.78c0,39.25-31.86,71.11-71.11,71.11H71.11c-39.25,0-71.11-31.86-71.11-71.11V71.11C0,31.86,31.86,0,71.11,0ZM910.22,910.22V113.78H113.78v796.44h796.44ZM426.67,284.44c0-46.93-38.4-85.33-85.33-85.33s-85.33,38.4-85.33,85.33,38.4,85.33,85.33,85.33,85.33-38.4,85.33-85.33ZM853.33,227.56v568.89c0,31.29-25.6,56.89-56.89,56.89H227.56c-31.29,0-56.89-25.6-56.89-56.89v-398.22c113.78,0,95.81,108.79,209.59,108.79s170.67-284.44,473.08-279.45ZM803.24,519.86c0-46.93-38.4-85.33-85.33-85.33s-85.33,38.4-85.33,85.33,38.4,85.33,85.33,85.33,85.33-38.4,85.33-85.33ZM632.57,690.53c0-46.93-38.4-85.33-85.33-85.33s-85.33,38.4-85.33,85.33,38.4,85.33,85.33,85.33,85.33-38.4,85.33-85.33Z"/></svg>' ),
 			'show_in_admin_bar'   => true,
 			'show_in_nav_menus'   => true,
 			'can_export'          => true,
@@ -489,7 +472,7 @@ class ShoppableImage
 			),
 		);
 
-		register_post_type($this->SHOPPABLE_IMAGE_POST_TYPE, $args);
+		register_post_type( $this->SHOPPABLE_IMAGE_POST_TYPE, $args );
 	}
 
 	/**
@@ -500,8 +483,7 @@ class ShoppableImage
 	 *
 	 * @since 1.0.0
 	 */
-	public function admin_register_settings()
-	{
+	public function admin_register_settings() {
 		register_setting(
 			'wpplugz_shoppable_image_plugin_settings',
 			'wpplugz_shoppable_image_dot_global',
@@ -550,18 +532,17 @@ class ShoppableImage
 	 *
 	 * @since 1.0.0
 	 */
-	public function admin_settings_page()
-	{
+	public function admin_settings_page() {
 		add_submenu_page(
 			'edit.php?post_type=shoppable_image',
-			__('Settings', 'wpplugz-shoppable-image'),
-			__('Settings', 'wpplugz-shoppable-image'),
+			__( 'Settings', 'wpplugz-shoppable-image' ),
+			__( 'Settings', 'wpplugz-shoppable-image' ),
 			'manage_options',
 			'shoppable_image_plugin',
 			function () {
-?>
+				?>
 			<div id="wpplugz-shoppable-image-admin"></div>
-<?php
+					<?php
 			},
 		);
 	}
@@ -573,8 +554,7 @@ class ShoppableImage
 	 *
 	 * @since 1.0.0
 	 */
-	public function admin_scripts()
-	{
+	public function admin_scripts() {
 		$dir = __DIR__;
 
 		$script_asset_path = "$dir/build/admin.asset.php";
@@ -584,7 +564,7 @@ class ShoppableImage
 
 		wp_enqueue_script(
 			'wpplugz-shoppable-image-plugin-admin-editor',
-			plugins_url($admin_js, __FILE__),
+			plugins_url( $admin_js, __FILE__ ),
 			$script_asset['dependencies'],
 			$script_asset['version'],
 			false
@@ -594,32 +574,31 @@ class ShoppableImage
 
 		wp_enqueue_style(
 			'wpplugz-shoppable-image-plugin-admin',
-			plugins_url($admin_css, __FILE__),
-			array('wp-components'),
-			filemtime("$dir/$admin_css")
+			plugins_url( $admin_css, __FILE__ ),
+			array( 'wp-components' ),
+			filemtime( "$dir/$admin_css" )
 		);
 
-		wp_dequeue_script('wpplugz-editor-block-script');
+		wp_dequeue_script( 'wpplugz-editor-block-script' );
 	}
 
 	/**
-	 * Remove the block registered script from the header and move to footer. 
+	 * Remove the block registered script from the header and move to footer.
 	 * Can be removed and configure in block.json if this issue is addressed.
 	 * Issue: https://github.com/WordPress/gutenberg/issues/46954
-	 * 
+	 *
 	 * @since 1.0.0
 	 */
-	public function reposition_scripts()
-	{
-		wp_dequeue_script('wpplugz-editor-block-script');
+	public function reposition_scripts() {
+		wp_dequeue_script( 'wpplugz-editor-block-script' );
 
-		$js     = 'build/editor-block/script.js';
+		$js = 'build/editor-block/script.js';
 
 		wp_enqueue_script(
 			'wpplugz-editor-block-script',
-			plugins_url($js, __FILE__),
-			array('jQuery'),
-			filemtime(plugin_dir_path(__FILE__) . $js),
+			plugins_url( $js, __FILE__ ),
+			array( 'jQuery' ),
+			filemtime( plugin_dir_path( __FILE__ ) . $js ),
 			true
 		);
 	}
@@ -632,15 +611,14 @@ class ShoppableImage
 	 * @param array $actions    Actions from plugins activation card.
 	 * @return array            Merged all actions.
 	 */
-	public function settings_link($actions): array
-	{
-		$label = esc_html__('Settings', 'wpplugz-shoppable-image');
+	public function settings_link( $actions ): array {
+		$label = esc_html__( 'Settings', 'wpplugz-shoppable-image' );
 
 		$mylinks = array(
-			'<a href="' . admin_url('edit.php?post_type=shoppable_image&page=shoppable_image_plugin') . '">' . $label . '</a>',
+			'<a href="' . admin_url( 'edit.php?post_type=shoppable_image&page=shoppable_image_plugin' ) . '">' . $label . '</a>',
 		);
 
-		$actions = array_merge($actions, $mylinks);
+		$actions = array_merge( $actions, $mylinks );
 
 		return $actions;
 	}
