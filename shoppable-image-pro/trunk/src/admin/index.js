@@ -110,12 +110,25 @@ const ShoppableImageAdminPage = () => {
 				</div>
 			</div>
 			{ isLoading ? (
-				<Spinner />
+				<div className="shoppable-image-plugin__main">
+					<div className="shoppable-image-plugin__container">
+						<Spinner />
+					</div>
+				</div>
 			) : (
 				<div className="shoppable-image-plugin__main">
 					<div>
 						<div className="shoppable-image-plugin__container">
-							<div className="shoppable-image-plugin_controls">
+							<div
+								className="shoppable-image-plugin_controls"
+								style={ {
+									display: 'flex',
+									flexDirection: 'column',
+									justifyContent: 'space-between',
+									border: '1px solid #ccc',
+									borderRadius: '5px',
+								} }
+							>
 								<div className="shoppable-image-plugin_control">
 									<h2>
 										{ __(
@@ -157,7 +170,16 @@ const ShoppableImageAdminPage = () => {
 									/>
 								</div>
 							</div>
-							<div className="shoppable-image-plugin_controls">
+							<div
+								className="shoppable-image-plugin_controls"
+								style={ {
+									display: 'flex',
+									flexDirection: 'column',
+									justifyContent: 'space-between',
+									border: '1px solid #ccc',
+									borderRadius: '5px',
+								} }
+							>
 								<div className="shoppable-image-plugin_control">
 									<h2>
 										{ __(
