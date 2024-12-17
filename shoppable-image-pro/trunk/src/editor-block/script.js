@@ -159,11 +159,40 @@ window.WPPlugzShoppableImage = ( function () {
 		addEventListeners() {
 			window.addEventListener( 'resize', this.updateTooltipWidth );
 		},
+		handleModalActions() {
+			this.contexts.forEach( function ( context ) {
+				
+					var shpimgId = context.getAttribute( 'data-shpimg-id' );
+					var modal = document.getElementById('shpimg__productModal-' + shpimgId);
+					var btn = document.getElementById('shpimg__productModalBtn-' + shpimgId);
+					var closeBtn = document.getElementById('shpimg__closeProductModal-' + shpimgId);
+
+					console.log(modal)
+
+					// Open the modal
+					btn.onclick = function() {
+							modal.style.display = "block";
+					}
+
+					// Close the modal when the close button is clicked
+					closeBtn.onclick = function() {
+							modal.style.display = "none";
+					}
+
+					// Close the modal when user clicks outside of it
+					window.onclick = function(event) {
+							if (event.target == modal) {
+									modal.style.display = "none";
+							}
+					}
+			});
+		},
 		init( contexts ) {
 			this.contexts = contexts;
 			utils.debounce( this.updateTooltipWidth(), 250 );
 			this.addEventListeners();
 			this.handleWooCommerceResetVariations();
+			this.handleModalActions();
 		},
 	};
 
