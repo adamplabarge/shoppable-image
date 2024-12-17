@@ -6,7 +6,8 @@ import Editor from '../components/Editor';
 import metadata from './block.json';
 import { Dots } from '../common/types';
 
-type EditorBlockAttributes = {
+export type EditorBlockAttributes = {
+	showProductsInModal: boolean;
 	dots: Dots;
 };
 
@@ -18,6 +19,10 @@ const editorBlockConfigs: BlockConfiguration< EditorBlockAttributes > =
 		category: metadata.category,
 		usesContext: [ 'postId' ],
 		attributes: {
+			showProductsInModal: {
+				type: 'boolean',
+				default: false,
+			},
 			dots: {
 				type: 'array',
 				default: [],

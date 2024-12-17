@@ -24,7 +24,7 @@ const Editor = ( props: EditorProps ) => {
 				<EditorProvider
 					{ ...( props as unknown as EditorProviderProps ) }
 				>
-					<EditorComponent />
+					<EditorComponent {...props} />
 				</EditorProvider>
 			</CurrencyProvider>
 		</EditorMediaProvider>

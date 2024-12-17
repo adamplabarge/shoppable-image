@@ -10,10 +10,14 @@ import { Spinner, Modal } from '@wordpress/components';
 import { EditorCore } from './EditorCore';
 import { EditDot } from './EditDot';
 import { EditorSearch } from './EditorSearch';
+import { InspectorControlsSettings } from './InspectorControlsSettings/InspectorControlsSettings';
 
 export type EditorProps = BlockEditProps< object >
 
-export const Editor = () => {
+export const Editor = ({
+	attributes,
+	setAttributes
+}) => {
 	const {
 		hasResolved,
 		currentMedia,
@@ -58,6 +62,9 @@ export const Editor = () => {
 					) }
 				</Modal>
 			) }
+
+			<InspectorControlsSettings attributes={attributes} setAttributes={setAttributes} />
+
 		</Placeholder>
 	);
 };
