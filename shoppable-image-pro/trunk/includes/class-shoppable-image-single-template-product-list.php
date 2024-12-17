@@ -59,11 +59,19 @@ class ShoppableImageSingleTemplateProductList
                 // Hook before the sidebar, for wrapping or customization
                 do_action('before_shoppable_image_sidebar', $product_ids, $post_id);
 
-                echo '<div class="shoppable-image-sidebar">';
-                echo '<h3>Shoppable Products</h3>';
+                echo '<div class="shpimg__product-sidebar">';
+                
+                // Make the default heading text translatable
+                $default_heading = __('Shoppable Products', 'your-text-domain');
+                // Allow the h3 text to be customized via a filter
+                $heading_text = apply_filters('shoppable_image_sidebar_heading', $default_heading);
+                echo '<h3>' . esc_html($heading_text) . '</h3>';
 
+                echo '<div class="shpimg__product-list">';
                 // Render the product list using a custom hook
                 do_action('render_shoppable_image_product_list', $product_ids, $post_id);
+
+                echo '</div>'; // End of the product list div
 
                 echo '</div>'; // End of the sidebar div
 
@@ -84,18 +92,23 @@ class ShoppableImageSingleTemplateProductList
         foreach ($product_ids as $product_id) {
             // Retrieve the WooCommerce product object
             $product = wc_get_product($product_id);
-
+    
             if ($product) {
                 // Set the global $product object to ensure WooCommerce templates work
                 global $product;
                 $product = wc_get_product($product_id);
-
-                echo '<div class="shoppable-product">';
+    
+                echo '<div class="shpimg__product">';
                 echo '<h4>' . esc_html($product->get_name()) . '</h4>'; // Product name
-
+    
+                // Display the product image
+                echo '<div class="shpimg__product-image">';
+                echo $product->get_image(); // Product image
+                echo '</div>';
+    
                 // Display the WooCommerce add-to-cart form for this product
                 woocommerce_template_single_add_to_cart();
-
+    
                 echo '</div>'; // End shoppable-product div
             }
         }
@@ -104,7 +117,7 @@ class ShoppableImageSingleTemplateProductList
     // Optional custom wrapper before the sidebar
     public function custom_wrapper_before_sidebar($product_ids, $post_id)
     {
-        echo '<div class="custom-sidebar-wrapper">';
+        echo '<div class="shpimg__sidebar-wrapper">';
     }
 
     // Optional custom wrapper after the sidebar
