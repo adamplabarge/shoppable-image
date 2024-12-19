@@ -167,8 +167,6 @@ window.WPPlugzShoppableImage = ( function () {
 					var btn = document.getElementById('shpimg__productModalBtn-' + shpimgId);
 					var closeBtn = document.getElementById('shpimg__closeProductModal-' + shpimgId);
 
-					console.log(modal)
-
 					// Open the modal
 					btn.onclick = function() {
 							modal.style.display = "block";

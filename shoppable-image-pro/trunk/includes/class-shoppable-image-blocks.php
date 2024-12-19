@@ -205,6 +205,8 @@ class ShoppableImageBlocks
         // Extract data to variables
         extract($data);
 
+        //echo '<pre>' . print_r($data, true) . '</pre>';
+
         // Start output buffering
         ob_start();
 

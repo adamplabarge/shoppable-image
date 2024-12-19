@@ -174,7 +174,8 @@ $shoppable_image_media_padding_bottom = ( ( $shoppable_image_media_height - $sho
 </div>
 
 <?php
-// Get all product ids from the dots array.
+	// Get all product ids from the dots array.
+
 	$dots = $editor_block_attributes['dots'] ?? [];
 
 	$product_ids = [];
