@@ -60,7 +60,7 @@ class ShoppableImageSingleTemplateProductList
                 do_action('before_shoppable_image_sidebar', $product_ids, $post_id);
 
                 echo '<div class="shpimg__product-sidebar">';
-                
+
                 // Make the default heading text translatable
                 $default_heading = __('Shoppable Products', 'your-text-domain');
                 // Allow the h3 text to be customized via a filter
@@ -92,27 +92,40 @@ class ShoppableImageSingleTemplateProductList
         foreach ($product_ids as $product_id) {
             // Retrieve the WooCommerce product object
             $product = wc_get_product($product_id);
-    
+
             if ($product) {
                 // Set the global $product object to ensure WooCommerce templates work
                 global $product;
                 $product = wc_get_product($product_id);
-    
-                echo '<div class="shpimg__product">';
-                echo '<h4>' . esc_html($product->get_name()) . '</h4>'; // Product name
-    
-                // Display the product image
-                echo '<div class="shpimg__product-image">';
-                echo $product->get_image(); // Product image
+
+                echo '<li style="display: flex; flex-direction: row; align-items: center;">';
+
+                // Product image
+                echo '<div style="margin-right: 15px;">';
+                echo $product->get_image(); // Display product image
                 echo '</div>';
-    
-                // Display the WooCommerce add-to-cart form for this product
-                woocommerce_template_single_add_to_cart();
-    
-                echo '</div>'; // End shoppable-product div
+
+                // Product details (name, short description, price)
+                echo '<div style="display: flex; flex-direction: column;">';
+                echo '<h4>' . esc_html($product->get_name()) . '</h4>'; // Product name
+
+                if ($product->get_short_description()) {
+                    echo '<p>' . esc_html($product->get_short_description()) . '</p>'; // Short description
+                }
+
+                echo '<p>' . wc_price($product->get_price()) . '</p>'; // Product price
+                echo '</div>'; // End product details div
+
+                // Link to the product page
+                echo '<a href="' . esc_url($product->get_permalink()) . '" style="margin-left: auto;">';
+                echo __('View Product', 'text-domain'); // You can customize the text
+                echo '</a>';
+
+                echo '</li>'; // End flex container for the product
             }
         }
     }
+
 
     // Optional custom wrapper before the sidebar
     public function custom_wrapper_before_sidebar($product_ids, $post_id)

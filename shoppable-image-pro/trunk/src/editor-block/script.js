@@ -162,10 +162,15 @@ window.WPPlugzShoppableImage = ( function () {
 		handleModalActions() {
 			this.contexts.forEach( function ( context ) {
 				
-					var shpimgId = context.getAttribute( 'data-shpimg-id' );
-					var modal = document.getElementById('shpimg__productModal-' + shpimgId);
-					var btn = document.getElementById('shpimg__productModalBtn-' + shpimgId);
-					var closeBtn = document.getElementById('shpimg__closeProductModal-' + shpimgId);
+					const shpimgId = context.getAttribute( 'data-shpimg-id' );
+					const modal = document.getElementById('shpimg__productModal-' + shpimgId);
+					
+					// Return if no modal
+					if ( ! modal )
+						return;
+
+					const btn = document.getElementById('shpimg__productModalBtn-' + shpimgId);
+					const closeBtn = document.getElementById('shpimg__closeProductModal-' + shpimgId);
 
 					// Open the modal
 					btn.onclick = function() {

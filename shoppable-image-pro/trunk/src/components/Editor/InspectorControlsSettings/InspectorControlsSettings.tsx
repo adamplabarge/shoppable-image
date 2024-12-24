@@ -12,7 +12,7 @@ export const InspectorControlsSettings: React.FC<EditorProps> = ({ attributes, s
 
 	const handleShowProductsInModal = (value: boolean) => {
 		setAttributes({
-			showProductsInModal: value,
+			use_modal: value,
 		});
 	};
 
@@ -21,7 +21,7 @@ export const InspectorControlsSettings: React.FC<EditorProps> = ({ attributes, s
 			<PanelBody title="Shoppable Image Settings" initialOpen={true}>
 				<CheckboxControl
 					label="Open Product List in Modal"
-					checked={attributes.showProductsInModal}
+					checked={attributes.use_modal}
 					onChange={handleShowProductsInModal}
 				/>
 			</PanelBody>

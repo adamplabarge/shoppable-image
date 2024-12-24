@@ -7,7 +7,7 @@ import metadata from './block.json';
 import { Dots } from '../common/types';
 
 export type EditorBlockAttributes = {
-	showProductsInModal: boolean;
+	use_modal: boolean;
 	dots: Dots;
 };
 
@@ -19,7 +19,7 @@ const editorBlockConfigs: BlockConfiguration< EditorBlockAttributes > =
 		category: metadata.category,
 		usesContext: [ 'postId' ],
 		attributes: {
-			showProductsInModal: {
+			use_modal: {
 				type: 'boolean',
 				default: false,
 			},
