@@ -28,14 +28,13 @@ $shoppable_image_media_height = array_key_exists(2, $shoppable_image_media) ? $s
 $shoppable_image_media_padding_bottom = (($shoppable_image_media_height - $shoppable_image_media_width) / $shoppable_image_media_width + 1) * 100;
 ?>
 
-
 <div class="shpimg shpimg_id--<?php echo esc_attr($shoppable_image_post_id); ?>" data-shpimg-id="<?php echo esc_attr($shoppable_image_post_id); ?>">
 	<div class="shpimg__image">
 		<span class="shpimg__aspect" style="padding-bottom: <?php echo esc_attr($shoppable_image_media_padding_bottom); ?>%">
 			<?php
 			$shpble_img_id = get_post_thumbnail_id($shoppable_image_post_id);
 			$image_attributes = array(
-				'id' => 'shpimg__productModalBtn-' . $shoppable_image_post_id, // Generate a dynamic ID
+				'id' => 'shpimg__productModalBtn--' . $shoppable_image_post_id,
 			);
 			echo wp_get_attachment_image($shpble_img_id, 'full', false, $image_attributes);
 			?>
