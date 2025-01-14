@@ -1,6 +1,9 @@
 # WP base files
 wp-app/*
 
+# Freemius SDK
+freemius/
+
 # Logs
 logs
 *.log

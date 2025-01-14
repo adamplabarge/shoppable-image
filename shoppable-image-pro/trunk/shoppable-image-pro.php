@@ -17,6 +17,41 @@
 
  if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
+ if ( ! function_exists( 'wsip_fs' ) ) {
+	// Create a helper function for easy SDK access.
+	function wsip_fs() {
+			global $wsip_fs;
+
+			if ( ! isset( $wsip_fs ) ) {
+					// Include Freemius SDK.
+					require_once dirname(__FILE__) . '/freemius/start.php';
+
+					$wsip_fs = fs_dynamic_init( array(
+							'id'                  => '17529',
+							'slug'                => 'wpplugz-shoppable-image-pro',
+							'premium_slug'        => 'wpplugz-shoppable-image-pro',
+							'type'                => 'plugin',
+							'public_key'          => 'pk_24d82fdcf4a7541bfd9392662d18f',
+							'is_premium'          => true,
+							'is_premium_only'     => true,
+							'has_addons'          => false,
+							'has_paid_plans'      => true,
+							'menu'                => array(
+									'first-path'     => 'plugins.php',
+									'support'        => false,
+							),
+					) );
+			}
+
+			return $wsip_fs;
+	}
+
+	// Init Freemius.
+	wsip_fs();
+	// Signal that SDK was initiated.
+	do_action( 'wsip_fs_loaded' );
+}
+
 /**
  * Deactivate self with a message.
  * 
