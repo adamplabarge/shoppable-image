@@ -37,7 +37,7 @@
 							'has_addons'          => false,
 							'has_paid_plans'      => true,
 							'menu'                => array(
-									'first-path'     => 'plugins.php',
+									'first-path'     => 'edit.php?post_type=shoppable_image&page=shoppable_image_plugin',
 									'support'        => false,
 							),
 					) );
