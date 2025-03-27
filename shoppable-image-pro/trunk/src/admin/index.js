@@ -132,7 +132,7 @@ const ShoppableImageAdminPage = () => {
 								<div className="shoppable-image-plugin_control">
 									<h2>
 										{ __(
-											'Dot type',
+											'Dot shape',
 											'wpplugz-shoppable-image-pro'
 										) }
 									</h2>
@@ -183,7 +183,7 @@ const ShoppableImageAdminPage = () => {
 								<div className="shoppable-image-plugin_control">
 									<h2>
 										{ __(
-											'Icon type',
+											'Icon',
 											'wpplugz-shoppable-image-pro'
 										) }
 									</h2>

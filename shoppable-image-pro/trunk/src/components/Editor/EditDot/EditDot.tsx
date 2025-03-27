@@ -57,8 +57,9 @@ export const EditDot = () => {
 				minHeight: '100%',
 			} }
 		>
-			<Flex style={ { gap: '16px' } } direction="row" align="flex-start">
+			<Flex direction="row" align="flex-start" gap="16px">
 				<FlexItem
+					className="myclass"
 					style={ {
 						flex: '1',
 						border: '1px solid #ccc',
