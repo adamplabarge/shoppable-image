@@ -2,7 +2,7 @@
 
 if (! defined('ABSPATH')) exit; // Exit if accessed directly
 
-class ShoppableImageBlocks
+class ShoppableImageBlock
 {
     private $post_type = 'shoppable_image';
 

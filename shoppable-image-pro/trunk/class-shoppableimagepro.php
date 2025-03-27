@@ -17,7 +17,7 @@ class ShoppableImagePro
     protected static $instance = null;
 
     // Instances of other classes
-    public $blocks;
+    public $block;
     public $post_type;
     public $admin;
     public $shortcode;
@@ -43,17 +43,17 @@ class ShoppableImagePro
     private function init()
     {
         // Initialize all the components and store the instances
-        $this->blocks = new ShoppableImageBlocks();
+        $this->block = new ShoppableImageBlock();
         $this->post_type = new ShoppableImagePostType();
         $this->admin = new ShoppableImageAdmin();
-        $this->shortcode = new ShoppableImageShortcode($this->blocks);
+        $this->shortcode = new ShoppableImageShortcode($this->block);
         $this->rest_api = new ShoppableImageRestApi();
         $this->single_template_product_list = new ShoppableImageSingleTemplateProductList();
     }
 
     private function load_dependencies()
     {
-        require_once plugin_dir_path(__FILE__) . 'includes/class-shoppable-image-blocks.php';
+        require_once plugin_dir_path(__FILE__) . 'includes/class-shoppable-image-block.php';
         require_once plugin_dir_path(__FILE__) . 'includes/class-shoppable-image-post-type.php';
         require_once plugin_dir_path(__FILE__) . 'includes/class-shoppable-image-admin.php';
         require_once plugin_dir_path(__FILE__) . 'includes/class-shoppable-image-shortcode.php';
