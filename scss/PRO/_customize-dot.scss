@@ -1,0 +1,21 @@
+.shpimg-edit-modal {
+    .edit-dot-tabs {
+        .components-tab-panel__tabs {
+            button {
+                background: lightgray;
+                background: #fff;
+                border-left: 1px solid lightgray;
+                border-top: 1px solid lightgray;
+                border-right: 1px solid lightgray;
+                border-top-left-radius: 4px;
+                border-top-right-radius: 4px;
+                &:not(:last-child) {
+                    margin-right: 0.5rem;
+                }
+                &.active-tab {
+                    background: lightgray;
+                }
+            }
+        }
+    }
+}
