@@ -91,7 +91,7 @@ export const EditDotForm = ( { dot, onDotChange }: EditDotProps ) => {
 									<div>
 										<h2>
 											{ __(
-												'Dot Type',
+												'Dot Shape',
 												'wpplugz-shoppable-image-pro'
 											) }
 										</h2>
@@ -147,7 +147,7 @@ export const EditDotForm = ( { dot, onDotChange }: EditDotProps ) => {
 									<div>
 										<h2>
 											{ __(
-												'Icon Type',
+												'Icon',
 												'wpplugz-shoppable-image-pro'
 											) }
 										</h2>
@@ -209,15 +209,16 @@ export const EditDotForm = ( { dot, onDotChange }: EditDotProps ) => {
 											borderRadius: '4px',
 										} }
 									>
-										<h2>
+										<h2 style={ { marginBottom: '2rem' } }>
 											{ __(
-												'Custom Description',
+												'Short Description',
 												'wpplugz-shoppable-image-pro'
 											) }
 										</h2>
 										<CheckboxControl
+											style={ { marginBottom: '1rem' } }
 											label={ __(
-												'Show Description',
+												'Enable Short Description',
 												'wpplugz-shoppable-image-pro'
 											) }
 											checked={
@@ -225,13 +226,13 @@ export const EditDotForm = ( { dot, onDotChange }: EditDotProps ) => {
 											}
 											onChange={ toggleShowDescription }
 										/>
-										<hr style={ { margin: '2rem 0' } } />
-										<h2>
+										{ /* <hr style={ { margin: '2rem 0' } } /> */ }
+										<p>
 											{ __(
-												'Customize Product Short Description',
+												'Edit Short Description',
 												'wpplugz-shoppable-image-pro'
 											) }
-										</h2>
+										</p>
 										<TextControl
 											value={ dot.description || '' }
 											onChange={ updateDotDescription }
@@ -252,20 +253,21 @@ export const EditDotForm = ( { dot, onDotChange }: EditDotProps ) => {
 										borderRadius: '4px',
 									} }
 								>
-									<h2>
+									<h2 style={ { marginBottom: '2rem' } }>
 										{ __(
-											'Set the tooltip to active on load',
+											'Product Card',
 											'wpplugz-shoppable-image-pro'
 										) }
 									</h2>
 									<CheckboxControl
 										label={ __(
-											'Set as pre-hovered',
+											'Opened on load',
 											'wpplugz-shoppable-image-pro'
 										) }
 										checked={ dot.pre_hovered || false }
 										onChange={ togglePreHovered }
 									/>
+									<p></p>
 								</div>
 							</div>
 						</>

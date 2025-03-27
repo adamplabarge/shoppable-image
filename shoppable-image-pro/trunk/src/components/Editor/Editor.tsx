@@ -12,20 +12,17 @@ import { EditDot } from './EditDot';
 import { EditorSearch } from './EditorSearch';
 import { InspectorControlsSettings } from './InspectorControlsSettings/InspectorControlsSettings';
 
-export type EditorProps = BlockEditProps< object >
+export type EditorProps = BlockEditProps< object >;
 
-export const Editor = ({
-	attributes,
-	setAttributes
-}) => {
+export const Editor = ( { attributes, setAttributes } ) => {
 	const {
 		hasResolved,
 		currentMedia,
 		showSearchModal,
 		showEditModal,
 		showModal,
-		closeModal
-	} = useContext( EditorContext as React.Context<EditorContextProps> );
+		closeModal,
+	} = useContext( EditorContext as React.Context< EditorContextProps > );
 
 	const blockProps = useBlockProps( {
 		className:
@@ -41,30 +38,45 @@ export const Editor = ({
 			) }
 			icon={ <ShoppableImage style={ { width: 20, height: 20 } } /> }
 		>
-			{ !hasResolved && <Spinner /> }
+			{ ! hasResolved && <Spinner /> }
 
-			{ hasResolved && !Boolean(currentMedia) && <EditorMediaUploader /> }
+			{ hasResolved && ! Boolean( currentMedia ) && (
+				<EditorMediaUploader />
+			) }
 
-			{ Boolean(currentMedia) && <EditorCore /> }
+			{ Boolean( currentMedia ) && <EditorCore /> }
 
 			{ showModal && (
 				<Modal
 					isFullScreen
-					title={ showSearchModal ? __( 'Search for Product', 'wpplugz-shoppable-image-pro' ) : __( 'Customize Dot', 'wpplugz-shoppable-image-pro' ) }
+					title={
+						showSearchModal
+							? __(
+									'Search for Product',
+									'wpplugz-shoppable-image-pro'
+							  )
+							: __(
+									'Customize Dot',
+									'wpplugz-shoppable-image-pro'
+							  )
+					}
 					onRequestClose={ closeModal! }
+					className={
+						showSearchModal
+							? 'shpimg-search-modal'
+							: 'shpimg-edit-modal'
+					}
 				>
-					{ showSearchModal && (
-						<EditorSearch />
-					) }
+					{ showSearchModal && <EditorSearch /> }
 
-					{ showEditModal && (
-						<EditDot />
-					) }
+					{ showEditModal && <EditDot /> }
 				</Modal>
 			) }
 
-			<InspectorControlsSettings attributes={attributes} setAttributes={setAttributes} />
-
+			<InspectorControlsSettings
+				attributes={ attributes }
+				setAttributes={ setAttributes }
+			/>
 		</Placeholder>
 	);
 };
