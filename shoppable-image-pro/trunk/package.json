@@ -42,8 +42,11 @@
 		"src",
 		"build",
 		"shoppable-image.php",
-		"class-shoppableimage.php",
-		"templates/shoppable-image.php"
+		"class-shoppableimagepro.php",
+		"shoppable-image-pro.php",
+		"templates/",
+		"includes/",
+		"freemius/"
 	],
 	"prettier": "@wordpress/prettier-config"
 }
