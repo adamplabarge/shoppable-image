@@ -216,7 +216,6 @@ export const EditDotForm = ( { dot, onDotChange }: EditDotProps ) => {
 											) }
 										</h2>
 										<CheckboxControl
-											style={ { marginBottom: '1rem' } }
 											label={ __(
 												'Enable Short Description',
 												'wpplugz-shoppable-image-pro'
@@ -226,7 +225,7 @@ export const EditDotForm = ( { dot, onDotChange }: EditDotProps ) => {
 											}
 											onChange={ toggleShowDescription }
 										/>
-										{ /* <hr style={ { margin: '2rem 0' } } /> */ }
+										<div style={ { height: '16px' } }></div>
 										<p>
 											{ __(
 												'Edit Short Description',
