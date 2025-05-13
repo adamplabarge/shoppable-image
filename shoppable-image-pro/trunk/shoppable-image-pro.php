@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       WPPlugz Shoppable Image Pro
- * Description:			  Add Shoppable Images to your WooCommerce store.
+ * Description:			  Add Shoppable Images Pro to your WooCommerce store.
  * Requires at least: 6.4.1
  * Requires PHP:      7.4
  * Version:           1.0.0
