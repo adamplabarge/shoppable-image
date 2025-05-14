@@ -378,7 +378,7 @@ const Editor = ( props: EditorProps ) => {
 							align="center"
 							style={ { height: 50, marginBottom: 10 } }
 						>
-							<FlexItem>
+							<FlexItem style={{ width: '160px' }}>
 								<div style={ { paddingTop: 5 } }>
 									<Button
 										onClick={
@@ -404,7 +404,7 @@ const Editor = ( props: EditorProps ) => {
 									</Button>
 								</div>
 							</FlexItem>
-							<FlexItem style={ { width: '80%' } }>
+							<FlexItem style={ { width: '370px' } }>
 								<div>
 									{ isAddingDot && (
 										<>
@@ -419,6 +419,19 @@ const Editor = ( props: EditorProps ) => {
 											</Notice>
 										</>
 									) }
+								</div>
+							</FlexItem>
+							<FlexItem style={ { width: '220px' } }>
+								<div>
+									<p style={ { marginBottom: '4px'} }>{__( 'Want to be able to customize dots?', 'wpplugz-shoppable-image' )}</p>
+									<a
+										href="https://www.shoppableimageswc.com/"
+										target="_blank"
+										rel="noopener noreferrer"
+										className="shoppable-image-plugin__support-link"
+									>
+										{ __( 'Check out Shoppable Images Pro.', 'wpplugz-shoppable-image' ) }
+									</a>
 								</div>
 							</FlexItem>
 						</Flex>

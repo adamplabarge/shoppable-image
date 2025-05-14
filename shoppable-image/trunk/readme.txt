@@ -39,6 +39,16 @@ Introducing the Shoppable Images plugin for WooCommerce! Turn stunning product v
 - Or embed the shoppable image **shortcode** anywhere on your WooCommerce website.
 - Watch your sales soar!
 
+**Looking for more features:**
+[Check out Shoppable Images Pro](https://www.shoppableimageswc.com/)
+- Customize color and design of each dot.
+- Drag to move existing dots into new locations.
+- Customized product descriptions in tooltip.
+- Customize Shoppable Image single-page template.
+- Choose between click to single-page template or display all dot product in modal.
+- Custom hooks and filters.
+- Custom support.
+
 **Documentation**
 Visit the [plugin documentation](https://www.shoppableimageswc.com/documentation/) for more information.
 Visit the [homepage](https://www.shoppableimageswc.com).
