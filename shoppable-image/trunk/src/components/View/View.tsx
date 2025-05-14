@@ -82,14 +82,19 @@ const View = React.forwardRef< HTMLImageElement, ViewProps >(
 		};
 
 		return (
-			<div className="shpimg shpimg-editor shpimg-editor-view">
-				<span className="shpimg__image">
+			<div
+				className="shpimg shpimg-editor shpimg-editor-view"
+			>
+				<span
+					className="shpimg__image"
+				>
 					<span
 						className="shpimg__aspect"
 						style={ {
 							paddingBottom: `${ mediaPaddingBottom }%`,
 							overflow: 'hidden',
 						} }
+						// { ...( editable && editableProps ) }
 					>
 						<img
 							className={ `wp-image` }
@@ -98,6 +103,11 @@ const View = React.forwardRef< HTMLImageElement, ViewProps >(
 							height={ height }
 							{ ...( editable && editableProps ) }
 							alt={ alt_text } // eslint-disable-line camelcase
+							style={ {
+								objectFit: 'cover',
+								objectPosition: 'center center',
+								pointerEvents: 'initial',
+							} }
 						/>
 					</span>
 				</span>

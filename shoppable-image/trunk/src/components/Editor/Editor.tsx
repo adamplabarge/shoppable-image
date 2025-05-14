@@ -206,6 +206,7 @@ const Editor = ( props: EditorProps ) => {
 	 * @param e
 	 */
 	const handleAddNewDot = ( e: MouseEvent< HTMLImageElement > ) => {
+		console.log( 'Adding new dot' );
 		e.preventDefault();
 		e.stopPropagation();
 
@@ -284,6 +285,7 @@ const Editor = ( props: EditorProps ) => {
 	 * Event handler which sets the Editor component into adding dot mode.
 	 */
 	const handleAddDot = () => {
+		console.log( 'Adding dot' );
 		const nextState = ! isAddingDot;
 		setAddingDot( nextState );
 

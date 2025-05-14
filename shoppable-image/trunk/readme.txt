@@ -5,7 +5,7 @@ Tags:              Shoppable image, Lookbook, Image hotspots, Woocommerce, Ecomm
 Requires at least: 6.4.1
 Tested up to:      6.7
 Requires PHP:      7.4
-Stable tag:        1.0.6
+Stable tag:        1.0.7
 License:           GPL 3.0 or later
 License URI:       https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -68,6 +68,9 @@ Automatic updates should work smoothly, but we still recommend you back up your 
 == Frequently Asked Questions ==
 
 == Changelog ==
+
+= 1.0.7
+- Shoppable Image Editor - Unable to click on image to add dot fixed.
 
 = 1.0.6
 - Shoppable Image - Prevent page reload on dot click.

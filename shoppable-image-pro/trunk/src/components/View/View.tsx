@@ -124,6 +124,7 @@ export const View = React.forwardRef< HTMLImageElement, ViewProps >(
 								{ ...( editable && editableProps ) }
 								alt={ alt_text } // eslint-disable-line camelcase
 								ref={ ref as LegacyRef< HTMLImageElement > } // Add the ref prop with the correct type
+								style={ { pointerEvents: 'initial' } }
 							/>
 						</span>
 					</span>

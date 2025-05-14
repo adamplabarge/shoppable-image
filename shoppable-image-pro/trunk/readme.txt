@@ -1,11 +1,10 @@
 === WooCommerce Shoppable Images Pro by WP-Plugz -  Increase Engagement and Conversions ===
 Contributors:      wpplugz
-Donate link:       
 Tags:              Shoppable image, Lookbook, Image hotspots, Woocommerce, Ecommerce
 Requires at least: 6.4.1
 Tested up to: 6.6
 Requires PHP:      7.4
-Stable tag:        1.0.0
+Stable tag:        1.0.1
 License:           GPL 3.0 or later
 License URI:       https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -69,12 +68,15 @@ Automatic updates should work smoothly, but we still recommend you back up your 
 
 == Changelog ==
 
+= 1.0.1
+- Shoppable Image Editor - Unable to click on image to add dot fixed.
+
 = 1.0.0 =
 * Initial release.
 
 == Upgrade Notice ==
 
 = 1.0.0 =
-Initial release of WooCommerce Shoppable Images by WP-Plugz.
+Initial release of WooCommerce Shoppable Images Pro by WP-Plugz.
 
 == Screenshots ==
