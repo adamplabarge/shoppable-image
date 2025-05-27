@@ -1,7 +1,7 @@
 /**
  * The PopoverDot component.
- * 
- * 
+ *
+ *
  */
 import { useState } from '@wordpress/element';
 import { Popover } from '@wordpress/components';
@@ -19,7 +19,7 @@ type PopoverDotProps = {
 	editable: boolean;
 	showNoProductDataMessage?: boolean;
 	postType: string;
-}
+};
 
 /**
  * The PopoverDot component.
@@ -35,7 +35,6 @@ const PopoverDot = ( {
 	showNoProductDataMessage = false,
 	postType,
 }: PopoverDotProps ) => {
-
 	// Get the global dot settings.
 	const [ dotType ] = useEntityProp(
 		'root',
@@ -101,7 +100,7 @@ const PopoverDot = ( {
 						onChange={ onChange }
 						editable={ editable }
 						showNoProductDataMessage={ showNoProductDataMessage }
-						postType={postType}
+						postType={ postType }
 					/>
 				</Popover>
 			) }
@@ -111,7 +110,7 @@ const PopoverDot = ( {
 			>
 				<div
 					style={ { backgroundColor: dotStyle.iconColor } }
-					className={ `shpimg__dot--${ dotStyle.icon }` }
+					className={ `shpimg__dot--icon hello shpimg__dot--${ dotStyle.icon }` }
 				/>
 			</span>
 		</li>

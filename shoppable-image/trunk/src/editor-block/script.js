@@ -111,12 +111,12 @@ window.WPPlugzShoppableImage = ( function () {
 					tooltipWidth = 0.8 * imgWidth;
 
 					// Set width to clamp for min, preferred, and max tooltipWidth
-					tooltip.style.width =
+					/* tooltip.style.width =
 						'clamp(calc(' +
 						halfWidth +
 						'px - 1.5rem), calc(' +
 						tooltipWidth +
-						'px - 1.5rem), 350px)';
+						'px - 1.5rem), 350px)'; */
 
 					// Set transform translate based on dot position
 					let translateX = '-' + xPos + '%';
@@ -205,7 +205,6 @@ window.WPPlugzShoppableImage = ( function () {
 				context
 					.parent( '.shpimg__dot-wrap' )
 					.classList.remove( 'shpimg__dot-wrap--active' );
-
 			}
 			function handleAddActiveClass( context ) {
 				document
@@ -217,10 +216,8 @@ window.WPPlugzShoppableImage = ( function () {
 					.parent( '.shpimg__dot-wrap' )
 					.addClass( 'shpimg__dot-wrap--active' );
 
-				const tooltip = context
-					.parent()
-					.find( '.shpimg__tooltip' );
-				tooltip[0].scrollIntoView( {
+				const tooltip = context.parent().find( '.shpimg__tooltip' );
+				tooltip[ 0 ].scrollIntoView( {
 					behavior: 'smooth',
 					alignToTop: true,
 				} );
@@ -304,7 +301,7 @@ window.WPPlugzShoppableImage = ( function () {
 					wrap.classList.add( 'shpimg__dot-wrap--active' );
 				} );
 				wrap.addEventListener( 'mouseleave', function () {
-						wrap.classList.remove( 'shpimg__dot-wrap--active' );
+					wrap.classList.remove( 'shpimg__dot-wrap--active' );
 				} );
 			} );
 		},
@@ -333,60 +330,68 @@ window.WPPlugzShoppableImage = ( function () {
 		},
 		handleModalActions() {
 			this.contexts.forEach( function ( context ) {
-				
-					const shpimgId = context.getAttribute( 'data-shpimg-id' );
-					const modal = document.getElementById('shpimg__productModal--' + shpimgId);
-					
-					// Return if no modal
-					if ( ! modal )
-						return;
+				const shpimgId = context.getAttribute( 'data-shpimg-id' );
+				const modal = document.getElementById(
+					'shpimg__productModal--' + shpimgId
+				);
 
-					const btn = document.getElementById('shpimg__productModalBtn--' + shpimgId);
-					const closeBtn = document.getElementById('shpimg__closeProductModal--' + shpimgId);
+				// Return if no modal
+				if ( ! modal ) return;
 
-					// Open the modal
-					btn.onclick = function() {
-							modal.style.display = "block";
+				const btn = document.getElementById(
+					'shpimg__productModalBtn--' + shpimgId
+				);
+				const closeBtn = document.getElementById(
+					'shpimg__closeProductModal--' + shpimgId
+				);
+
+				// Open the modal
+				btn.onclick = function () {
+					modal.style.display = 'block';
+				};
+
+				// Close the modal when the close button is clicked
+				closeBtn.onclick = function () {
+					modal.style.display = 'none';
+				};
+
+				// Close the modal when user clicks outside of it
+				window.onclick = function ( event ) {
+					if ( event.target == modal ) {
+						modal.style.display = 'none';
 					}
-
-					// Close the modal when the close button is clicked
-					closeBtn.onclick = function() {
-							modal.style.display = "none";
-					}
-
-					// Close the modal when user clicks outside of it
-					window.onclick = function(event) {
-							if (event.target == modal) {
-									modal.style.display = "none";
-							}
-					}
-			});
+				};
+			} );
 		},
 		handleModalSetup() {
 			this.contexts.forEach( function ( context ) {
-				
 				const shpimgId = context.getAttribute( 'data-shpimg-id' );
-				const modal = document.getElementById('shpimg__productModal--' + shpimgId);
-				
+				const modal = document.getElementById(
+					'shpimg__productModal--' + shpimgId
+				);
+
 				// Return if no modal
-				if ( ! modal )
-					return;
+				if ( ! modal ) return;
 
-				const source = document.querySelector('.shpimg_id--' + shpimgId);
-				const target = document.querySelector('.shpimg_img-clone--' + shpimgId);
+				const source = document.querySelector(
+					'.shpimg_id--' + shpimgId
+				);
+				const target = document.querySelector(
+					'.shpimg_img-clone--' + shpimgId
+				);
 
-				const clonedContent = source.cloneNode(true);
+				const clonedContent = source.cloneNode( true );
 
 				// Remove all elements with the class 'shpimg__tooltip' from the cloned content
-				const tooltips = clonedContent.querySelectorAll('.shpimg__tooltip');
-				tooltips.forEach(tooltip => tooltip.remove());
+				const tooltips =
+					clonedContent.querySelectorAll( '.shpimg__tooltip' );
+				tooltips.forEach( ( tooltip ) => tooltip.remove() );
 
-				target.appendChild(clonedContent);
-
+				target.appendChild( clonedContent );
 
 				const contexts = utils.getContexts();
 				common.init( contexts );
-			});
+			} );
 		},
 		init( contexts ) {
 			this.contexts = contexts;

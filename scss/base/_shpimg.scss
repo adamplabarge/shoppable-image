@@ -1,278 +1,190 @@
 //* Main wrapping element
 .shpimg {
-    //*
-    container: cont__shpble-img / inline-size;
+    //* No styles applied so that custom styles can be applied based on usage context (i.e. grid).
 
-    position: relative;
-
-    box-sizing: border-box;
-    height: 100%;
-
-    font-size: 1rem;
-
-    z-index: 10;
-
-    img {
-        max-width: 100%;
-        height: auto;
-    }
-
-    //* <a> tag wrapping .shpimg__aspect wrapping img
-    //* Links to image attachment page on pro version.
-    .shpimg__image {
+    .shpimg__wrapper {
         position: relative;
-
-        display: block;
-        //height: 100%;
-
-        background: transparent;
-
-        &:focus {
-            outline: none;
-        }
+        height: 100%;
+        width: 100%;
 
         //* Sets aspect ratio with padding-bottom dynamically added via JS.
         .shpimg__aspect {
-            position: relative;
-
-            display: block;
-            //height: 100%;
+            height: 100%;
             width: 100%;
+            position: relative;
+            display: block;
+        }
 
+        .shpimg__image {
             img {
-                position: absolute !important;
-                top: 0 !important;
-                left: 0 !important;
-
-                height: 100% !important;
-                width: 100% !important;
-                object-fit: cover !important;
+                object-fit: cover;
+                width: 100%;
+                height: 100%;
+                position: absolute;
+                top: 0;
+                left: 0;
+                color: transparent;
+                padding: 0;
             }
         }
-    }
-    //* <div> wrapping <ul>
-    .shpimg__dots-list {
-        position: absolute;
-        top: 0;
 
-        width: 100%;
-        // Padding dynamically added by JS.
+        .shpimg__dots-list {
+            position: absolute;
+            top: 0;
+            height: 100%;
+            width: 100%;
+            background: none;
+            pointer-events: none;
 
-        background: none;
-
-        pointer-events: none;
-
-        ul {
-            list-style-type: none !important;
-            margin: 0 !important;
-            padding: 0 !important;
-
-            pointer-events: initial !important;
-
-            li.shpimg__dot-wrap {
-                position: absolute;
-                // Top and left dynamically added by JS.
-
+            ul {
                 list-style-type: none !important;
+                margin: 0 !important;
+                padding: 0 !important;
 
-                .shpimg__dot {
-                    position: relative;
-                    cursor: pointer !important;
+                pointer-events: initial !important;
 
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    height: 2em;
-                    width: 2em;
-
-                    box-shadow: 1px 1px 5px rgba(0, 0, 0, 0.4);
-
-                    // Dot shape
-                    &--circle {
-                        border-radius: 50%;
-                    }
-                    &--square {
-                        border-radius: 2px;
-                    }
-                    &--diamond {
-                        border-radius: 2px;
-                        transform: rotate(45deg);
-                    }
-
-                    // Dot Icon
-                    &--icon-point {
-                        mask: var(--svg-point);
-                        mask-repeat: no-repeat round;
-                        -webkit-mask-repeat: no-repeat round;
-                        height: 1rem;
-                        width: 1rem;
-                    }
-                    &--icon-plus {
-                        mask: var(--svg-plus);
-                        mask-repeat: no-repeat round;
-                        -webkit-mask-repeat: no-repeat round;
-                        height: 1.2rem;
-                        width: 1rem;
-                    }
-                    &--icon-x {
-                        mask: var(--svg-x);
-                        mask-repeat: no-repeat round;
-                        -webkit-mask-repeat: no-repeat round;
-                        height: 1.3rem;
-                        width: 1rem;
-                    }
-                    &--icon-star {
-                        mask: var(--svg-star);
-                        mask-repeat: no-repeat round;
-                        -webkit-mask-repeat: no-repeat round;
-                        height: 1rem;
-                        width: 1.2rem;
-                    }
-                    &--icon-heart {
-                        mask: var(--svg-heart);
-                        mask-repeat: no-repeat round;
-                        -webkit-mask-repeat: no-repeat round;
-                        height: 1rem;
-                        width: 1rem;
-                    }
-                }
-                .shpimg__tooltip {
-                    container: cont__shpimg-tooltip / inline-size;
-
+                li.shpimg__dot-wrap {
                     position: absolute;
-                    top: 2em; // to 1 em on hover
-                    left: 1em;
-                    z-index: 1;
+                    // Top and left dynamically added by JS.
 
-                    opacity: 0;
-                    visibility: hidden;
-                    padding: 16px;
-                    border-radius: 3px;
-                    box-shadow: 1px 1px 5px rgba(0, 0, 0, 0.6);
+                    list-style-type: none !important;
 
-                    color: var(--clr-tooltip-text);
-                    background-color: var(--clr-tooltip-bg);
+                    .shpimg__dot {
+                        cursor: pointer !important;
 
-                    font-size: 1rem;
-                    line-height: 1.2;
-
-                    transition: opacity 300ms, top 300ms;
-                    &--link {
-                        text-decoration: none;
+                        display: block;
+                        position: relative;
+                        padding: 20%;
+                        box-sizing: border-box;
+                        width: 2em;
+                        height: 2em;
+                        transition: transform 150ms;
                         &:hover {
-                            text-decoration: none;
+                            transform: scale(1.2);
+                        }
+
+                        // Dot shape
+                        &--circle {
+                            border-radius: 50%;
+                        }
+                        &--square {
+                            border-radius: 2px;
+                        }
+                        &--diamond {
+                            border-radius: 2px;
+                            transform: rotate(45deg);
+                        }
+
+                        // Dot Icon
+                        .shpimg__dot--icon {
+                            position: absolute;
+                            left: 50%;
+                            top: 50%;
+                            transform: translate(-50%, -50%);
+                            width: calc(100% - 40%);
+                            height: calc(100% - 40%);
+                            mask-position: center;
+                            -webkit-mask-position: center;
+                            mask-repeat: no-repeat;
+                            -webkit-mask-repeat: no-repeat;
+                            mask-size: contain;
+                            -webkit-mask-size: contain;
+                        }
+                        &--icon-point {
+                            mask-image: var(--svg-point);
+                            -webkit-mask-image: var(--svg-point);
+                        }
+                        &--icon-plus {
+                            mask-image: var(--svg-plus);
+                            -webkit-mask-image: var(--svg-plus);
+                        }
+                        &--icon-x {
+                            mask-image: var(--svg-x);
+                            -webkit-mask-image: var(--svg-x);
+                        }
+                        &--icon-star {
+                            mask-image: var(--svg-star);
+                            -webkit-mask-image: var(--svg-star);
+                        }
+                        &--icon-heart {
+                            mask-image: var(--svg-heart);
+                            -webkit-mask-image: var(--svg-heart);
                         }
                     }
-                    &--content {
+                    .shpimg__tooltip {
+                        width: min(80vw, 400px);
+                        position: absolute;
+                        top: 2em;
+                        left: 1em;
+                        z-index: 1;
+                        opacity: 0;
+                        visibility: hidden;
+                        padding: 16px;
+                        border-radius: 3px;
+                        box-shadow: 1px 1px 5px rgba(0, 0, 0, 0.6);
+                        color: var(--clr-tooltip-text);
+                        background-color: var(--clr-tooltip-bg);
+                        transition: opacity 300ms, top 300ms;
                         display: grid;
-                        column-gap: 1em;
-                    }
-                    &--show-image {
-                        grid-template-columns: 1fr 1fr;
-                        .shpimg__tooltip--image {
-                            grid-column: 1;
-                            grid-row: 1 / 5;
-                        }
-                        .shpimg__tooltip--name {
-                            grid-column: 2;
-                            grid-row: 1;
-                        }
-                        .shpimg__tooltip--sku {
-                            grid-column: 2;
-                            grid-row: 2;
-                        }
-                        .shpimg__tooltip--price {
-                            grid-column: 2;
-                            grid-row: 3;
-                        }
-                        @container cont__shpimg-tooltip (max-width: 250px) {
-                            grid-template-columns: 1fr 1fr 1fr 1fr;
-                            .shpimg__tooltip--image {
-                                grid-column: 1;
-                                grid-row: 1;
-                            }
-                            .shpimg__tooltip--name {
-                                grid-column: 2 / 5;
-                                grid-row: 1;
-                            }
-                            .shpimg__tooltip--sku {
-                                grid-column: 1 / 5;
-                                grid-row: 2;
-                            }
-                            .shpimg__tooltip--price {
-                                grid-column: 1 / 5;
-                                grid-row: 3;
+                        grid-template-rows: auto 1fr;
+                        row-gap: 1rem;
+
+                        &--link {
+                            text-decoration: none;
+                            &:hover {
+                                text-decoration: none;
                             }
                         }
-                    }
-                    &--name {
-                        font-size: 1.2rem;
-                        font-weight: 700;
-                        margin-bottom: var(--tooltip-content-bottom-margin);
-                    }
-                    &--sku {
-                        font-size: 0.875rem;
-                        margin-bottom: var(--tooltip-content-bottom-margin);
-                    }
-                    &--price,
-                    .woocommerce-variation-price {
-                        font-weight: 700;
-                        font-size: 1.125em;
-                        line-height: 1.1;
-                        color: var(--clr-tooltip-price);
-                        del {
-                            font-weight: 400;
-                            font-size: 0.875em;
-                            opacity: 0.5;
-                        }
-                        ins {
-                            font-weight: 700;
-                        }
-                    }
-                    &--description {
-                        font-size: 0.875em;
-                        margin-bottom: var(--tooltip-content-bottom-margin);
-                    }
-                    &--cart {
-                        form.cart {
-                            margin-bottom: 0;
-                        }
-                        form.cart:not(.variations_form) {
+                        &--content-grid {
                             display: grid;
-                            grid-template-columns: 1fr 1fr;
-                            align-items: center;
-                            gap: 2px;
-                            @container cont__shpimg-tooltip (max-width: 250px) {
-                                display: block;
-                                input.qty,
-                                button {
-                                    width: 100%;
-                                }
+                            grid-template-rows: repeat(auto-fit, minmax(100px, auto));
+                            row-gap: 1rem;
+                        }
+                        &--content-header-grid {
+                            display: grid;
+                            grid-template-columns: repeat(12, 1fr);
+                            column-gap: 1rem;
+                            align-items: start;
+                        }
+                        &--show-image {
+                            .shpimg__tooltip--image {
+                                grid-column: span 4;
                             }
                         }
-                        .variations_form {
-                            table.variations {
-                                margin-bottom: 0;
-                                th,
-                                td {
-                                    display: block;
-                                    padding: 0;
-                                    background-color: transparent;
-                                }
-                                td {
-                                    margin-bottom: var(--tooltip-content-bottom-margin);
-                                }
-                            }
-                            .reset_variations {
+                        &--content-data-grid {
+                            grid-column: span 8;
+                            display: grid;
+                            grid-auto-rows: auto;
+                            align-self: start;
+                        }
+                        &--name {
+                        }
+                        &--sku {
+                        }
+                        &--price,
+                        .woocommerce-variation-price {
+                            /* font-weight: 700;
+                            font-size: 1.125em;
+                            line-height: 1.1; */
+                            /* color: var(--clr-tooltip-price); */
+                            del {
+                                /* font-weight: 400;
                                 font-size: 0.875em;
+                                opacity: 0.5; */
                             }
-                            .woocommerce-variation-description {
-                                visibility: hidden;
-                                overflow: hidden;
-                                height: 0px;
-                                width: 0px;
+                            ins {
+                                /* font-weight: 700; */
                             }
-                            .woocommerce-variation-add-to-cart {
+                        }
+                        &--description {
+                            /* font-size: 0.875em;
+                            margin-bottom: var(--tooltip-content-bottom-margin); */
+                        }
+                        &--cart {
+                            form.cart {
+                                margin-bottom: 0;
+                            }
+                            form.cart:not(.variations_form) {
                                 display: grid;
                                 grid-template-columns: 1fr 1fr;
                                 align-items: center;
@@ -284,22 +196,58 @@
                                         width: 100%;
                                     }
                                 }
-                                // Woocommerce sets this to hidden until a variation item is selected, when it is
-                                // set to visiible. This visibility becomes a target area that triggers the hover
-                                // even though the mouse is not on the dot, it is on the place where the clear
-                                // function will appear.
+                            }
+                            .variations_form {
+                                table.variations {
+                                    margin-bottom: 0;
+                                    th,
+                                    td {
+                                        display: block;
+                                        padding: 0;
+                                        background-color: transparent;
+                                    }
+                                    td {
+                                        margin-bottom: var(--tooltip-content-bottom-margin);
+                                    }
+                                }
                                 .reset_variations {
-                                    visibility: inherit !important;
+                                    font-size: 0.875em;
+                                }
+                                .woocommerce-variation-description {
+                                    visibility: hidden;
+                                    overflow: hidden;
+                                    height: 0px;
+                                    width: 0px;
+                                }
+                                .woocommerce-variation-add-to-cart {
+                                    display: grid;
+                                    grid-template-columns: 1fr 1fr;
+                                    align-items: center;
+                                    gap: 2px;
+                                    @container cont__shpimg-tooltip (max-width: 250px) {
+                                        display: block;
+                                        input.qty,
+                                        button {
+                                            width: 100%;
+                                        }
+                                    }
+                                    // Woocommerce sets this to hidden until a variation item is selected, when it is
+                                    // set to visiible. This visibility becomes a target area that triggers the hover
+                                    // even though the mouse is not on the dot, it is on the place where the clear
+                                    // function will appear.
+                                    .reset_variations {
+                                        visibility: inherit !important;
+                                    }
                                 }
                             }
                         }
                     }
-                }
-                &--active {
-                    .shpimg__tooltip {
-                        opacity: 1;
-                        visibility: visible;
-                        top: .5em;
+                    &--active {
+                        .shpimg__tooltip {
+                            opacity: 1;
+                            visibility: visible;
+                            top: 0.5em;
+                        }
                     }
                 }
             }
