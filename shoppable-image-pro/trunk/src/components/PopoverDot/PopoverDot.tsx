@@ -125,7 +125,7 @@ const PopoverDot = ( {
 			>
 				<div
 					style={ { backgroundColor: dotStyle.iconColor } }
-					className={ `shpimg__dot--${ dotStyle.icon }` }
+					className={ `shpimg__dot--icon hello shpimg__dot--${ dotStyle.icon }` }
 				/>
 			</span>
 		</li>

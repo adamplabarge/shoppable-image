@@ -108,12 +108,13 @@ export const View = React.forwardRef< HTMLImageElement, ViewProps >(
 		return (
 			<DndContext onDragEnd={ handleDragEnd }>
 				<div className="shpimg shpimg-editor shpimg-editor-view">
-					<span className="shpimg__image">
-						<span
-							className="shpimg__aspect"
+					<div className="shpimg__wrapper">
+						<div
+							className="shpimg__aspect shpimg__image"
 							style={ {
 								paddingBottom: `${ mediaPaddingBottom }%`,
 								overflow: 'hidden',
+								pointerEvents: 'initial'
 							} }
 						>
 							<img
@@ -126,28 +127,28 @@ export const View = React.forwardRef< HTMLImageElement, ViewProps >(
 								ref={ ref as LegacyRef< HTMLImageElement > } // Add the ref prop with the correct type
 								style={ { pointerEvents: 'initial' } }
 							/>
-						</span>
-					</span>
-					<div
-						className="shpimg__dots-list"
-						style={ { paddingBottom: `${ mediaPaddingBottom }%` } }
-					>
-						<ul>
-							{ ! isHidePopovers &&
-								dots.map( ( dot ) => (
-									<PopoverDot
-										key={ `${dot.id}-${dot.x}-${dot.y}` }
-										{ ...dot }
-										onRemove={ () =>
-											handleOnRemove( dot.id )
-										}
-										onEdit={ () => handleOnEdit( dot.id ) }
-										editable={ editable }
-										postType={ postType }
-										draggable={ draggable }
-									/>
-								) ) }
-						</ul>
+						</div>
+						<div
+							className="shpimg_aspect shpimg__dots-list"
+							style={ { paddingBottom: `${ mediaPaddingBottom }%` } }
+						>
+							<ul>
+								{ ! isHidePopovers &&
+									dots.map( ( dot ) => (
+										<PopoverDot
+											key={ `${dot.id}-${dot.x}-${dot.y}` }
+											{ ...dot }
+											onRemove={ () =>
+												handleOnRemove( dot.id )
+											}
+											onEdit={ () => handleOnEdit( dot.id ) }
+											editable={ editable }
+											postType={ postType }
+											draggable={ draggable }
+										/>
+									) ) }
+							</ul>
+						</div>
 					</div>
 				</div>
 			</DndContext>

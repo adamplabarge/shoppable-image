@@ -111,12 +111,12 @@ window.WPPlugzShoppableImage = ( function () {
 					tooltipWidth = 0.8 * imgWidth;
 
 					// Set width to clamp for min, preferred, and max tooltipWidth
-					tooltip.style.width =
-						'clamp(calc(' +
-						halfWidth +
-						'px - 1.5rem), calc(' +
-						tooltipWidth +
-						'px - 1.5rem), 350px)';
+					// tooltip.style.width =
+					// 	'clamp(calc(' +
+					// 	halfWidth +
+					// 	'px - 1.5rem), calc(' +
+					// 	tooltipWidth +
+					// 	'px - 1.5rem), 350px)';
 
 					// Set transform translate based on dot position
 					let translateX = '-' + xPos + '%';

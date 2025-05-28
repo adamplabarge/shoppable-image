@@ -29,8 +29,8 @@ $shoppable_image_media_padding_bottom = (($shoppable_image_media_height - $shopp
 ?>
 
 <div class="shpimg shpimg_id--<?php echo esc_attr($shoppable_image_post_id); ?>" data-shpimg-id="<?php echo esc_attr($shoppable_image_post_id); ?>">
-	<div class="shpimg__image">
-		<span class="shpimg__aspect" style="padding-bottom: <?php echo esc_attr($shoppable_image_media_padding_bottom); ?>%">
+	<div class="shpimg__wrapper">
+		<span class="shpimg__aspect shpimg__image" style="padding-bottom: <?php echo esc_attr($shoppable_image_media_padding_bottom); ?>%">
 			<?php
 			$shpble_img_id = get_post_thumbnail_id($shoppable_image_post_id);
 			$image_attributes = array(
