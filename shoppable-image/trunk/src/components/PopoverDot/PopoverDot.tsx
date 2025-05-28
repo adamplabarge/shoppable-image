@@ -6,14 +6,15 @@
 import { useState } from '@wordpress/element';
 import { Popover } from '@wordpress/components';
 import PopoverCard from 'components/PopoverCard';
-import { Dot, DotStyle } from 'common/types';
+import type { Dot as DotType, DotStyle } from 'common/types';
 import { useEntityProp } from '@wordpress/core-data';
+import { Dot } from './Dot';
 
 type PopoverDotProps = {
-	id: Dot[ 'id' ];
-	x: Dot[ 'x' ];
-	y: Dot[ 'y' ];
-	product_id: Dot[ 'product_id' ]; // eslint-disable-line camelcase
+	id: DotType[ 'id' ];
+	x: DotType[ 'x' ];
+	y: DotType[ 'y' ];
+	product_id: DotType[ 'product_id' ]; // eslint-disable-line camelcase
 	onRemove: () => void;
 	onChange: () => void;
 	editable: boolean;
@@ -104,15 +105,7 @@ const PopoverDot = ( {
 					/>
 				</Popover>
 			) }
-			<span
-				style={ { backgroundColor: dotStyle.color } }
-				className={ `shpimg__dot shpimg__editor-dot shpimg__dot--${ dotStyle.type }` }
-			>
-				<div
-					style={ { backgroundColor: dotStyle.iconColor } }
-					className={ `shpimg__dot--icon hello shpimg__dot--${ dotStyle.icon }` }
-				/>
-			</span>
+			<Dot dotStyle={ dotStyle } />
 		</li>
 	);
 };

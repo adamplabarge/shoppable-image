@@ -226,6 +226,27 @@ const ShoppableImageAdminPage = () => {
 									/>
 								</div>
 							</div>
+							<div className="shoppable-image-plugin__example-dot">
+								<h2>
+									{ __(
+										'Example of the selected dot and icon',
+										'wpplugz-shoppable-image'
+									) }
+								</h2>
+								<div className="shpimg">
+									<div className="shpimg__wrapper">
+										<div className="shpimg__dots-list">
+											<ul>
+												<li className="shpimg__dot-wrap">
+													<Dot
+														dotStyle={ dotStyle }
+													/>
+												</li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
 						</div>
 						<div className="shoppable-image-plugin__footer">
 							<Button

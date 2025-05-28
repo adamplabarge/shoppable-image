@@ -6,9 +6,10 @@
 import { useState } from '@wordpress/element';
 import { Popover } from '@wordpress/components';
 import PopoverCard from 'components/PopoverCard';
-import { Dot, DotStyle } from 'common/types';
+import type { Dot as DotType, DotStyle } from 'common/types';
 import { useEntityProp } from '@wordpress/core-data';
 import { useDraggable } from '@dnd-kit/core';
+import { Dot } from './Dot'
 
 type PopoverDotProps = {
 	onRemove: () => void;
@@ -16,7 +17,7 @@ type PopoverDotProps = {
 	editable: boolean;
 	postType: string;
 	draggable?: boolean;
-} & Dot;
+} & DotType;
 
 const PopoverDot = ( {
 	id = 0,
@@ -86,11 +87,11 @@ const PopoverDot = ( {
 			id: `draggable-${ id }`,
 		} );
 
-	const style = transform
+	const transformStyle: React.CSSProperties = transform
 		? {
 				transform: `translate3d(${ transform.x }px, ${ transform.y }px, 0)`,
 		  }
-		: undefined;
+		: {};
 
 	return (
 		<li
@@ -117,17 +118,8 @@ const PopoverDot = ( {
 				ref={ setNodeRef }
 				{ ...listeners }
 				{ ...attributes }
-				style={ {
-					...style,
-					backgroundColor: dotStyle.color,
-				} }
-				className={ `shpimg__dot shpimg__editor-dot shpimg__dot--${ dotStyle.type }` }
-			>
-				<div
-					style={ { backgroundColor: dotStyle.iconColor } }
-					className={ `shpimg__dot--icon hello shpimg__dot--${ dotStyle.icon }` }
-				/>
-			</span>
+			/>
+				<Dot dotStyle={ dotStyle } transform={transformStyle} />
 		</li>
 	);
 };
