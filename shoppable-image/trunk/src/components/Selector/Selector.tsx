@@ -11,16 +11,14 @@ import {
 	WOO_COMMERCE_POST_TYPE,
 } from 'common/constants';
 import { __ } from '@wordpress/i18n';
-import { Button, Spinner, Flex, FlexItem } from '@wordpress/components';
+import { Spinner, Flex, FlexItem } from '@wordpress/components';
 import SearchModal from '../SearchModal';
 import { ShoppableImageContext } from './ShoppableImageProvider';
 import { iShoppableImageProvider } from './ShoppableImageProvider/ShoppableImageProvider';
 import View from '../View';
 import { ShoppableImage } from '../Icons';
 import Placeholder from 'components/Placeholder';
-import { AlignmentToolbar, BlockControls } from '@wordpress/block-editor';
-import { ToolbarGroup, ToolbarButton } from '@wordpress/components';
-import { image, external } from '@wordpress/icons';
+import { SelectorBlockControls } from 'components/BlockControls/SelectorBlockControls';
 
 export type SelectorProps = {
 	attributes: { shoppable_image_post_id: number; alignment: string };
@@ -83,9 +81,6 @@ const Selector = ( { setAttributes, attributes }: SelectorProps ) => {
 		window.open(url, '_blank');	
 	}
 
-	// Check if the current media is set.
-	const hasCurrentMedia = Boolean( media );
-
 	// Get the block props from WrordPress.
 	const blockProps = useBlockProps( {
 		className:
@@ -94,27 +89,13 @@ const Selector = ( { setAttributes, attributes }: SelectorProps ) => {
 
 	return (
 		<>
-			<BlockControls>
-				<AlignmentToolbar
-					value={ attributes.alignment }
-					onChange={ onChangeAlignment }
-				/>
-				<ToolbarGroup>
-					{ hasCurrentMedia && (
-						<ToolbarButton
-							icon={ image }
-							label="Change Shoppable Image"
-							onClick={ handleSelectShoppableImage }
-						/>
-					) }
-
-					<ToolbarButton
-						icon={ external }
-						label="Go to Shoppable Image"
-						onClick={ onGoToShoppableImage }
-					/>
-				</ToolbarGroup>
-			</BlockControls>
+			<SelectorBlockControls
+				media={ media }
+				onChangeAlignment={ onChangeAlignment }
+				onSelectShoppableImage={ handleSelectShoppableImage }
+				onGoToShoppableImage={ onGoToShoppableImage }
+				attributes={ attributes }
+			/>
 
 			<Placeholder
 				{ ...blockProps }

@@ -26,10 +26,7 @@ import { useDispatch } from '@wordpress/data';
 import { iEditorContentProvider } from './EditorProvider/EditorProvider';
 import { ShoppableImage } from 'components/Icons';
 import Placeholder from 'components/Placeholder';
-import { BlockControls } from '@wordpress/block-editor';
-import { ToolbarGroup, ToolbarButton } from '@wordpress/components';
-import { image } from '@wordpress/icons';
-import { CopyShortcodeToolbarButton } from 'components/CopyToClipboard/CopyShortcodeToolbarOption';
+import { EditorBlockControls } from 'components/BlockControls/EditorBlockControls';
 
 type TAddDotFnStep2 = ( arg0: Dot[ 'product_id' ] | null ) => void;
 type TAddDotFnStep1 = (
@@ -339,29 +336,11 @@ const Editor = ( props: EditorProps ) => {
 
 	return (
 		<>
-			<BlockControls>
-				<ToolbarGroup>
-					{ currentMedia && (
-						<MediaUploadCheck>
-							<MediaUpload
-								title={ __('Replace image', 'wpplugz-shoppable-image') }
-								value={ currentMedia?.id }
-								onSelect={ handleOnSelectMedia }
-								allowedTypes={ ['image'] }
-								render={ ({ open }) => (
-									<ToolbarButton
-										icon={ image }
-										label={ __('Replace image', 'wpplugz-shoppable-image') }
-										onClick={ open }
-									/>
-								)}
-							/>
-						</MediaUploadCheck>
-					) }
-
-					<CopyShortcodeToolbarButton postId={ postId } />
-				</ToolbarGroup>
-			</BlockControls>
+			<EditorBlockControls
+				postId={ postId }
+				currentMedia={ currentMedia }
+				handleOnSelectMedia={ handleOnSelectMedia }
+			/>
 		
 			<Placeholder
 				{ ...blockProps }
