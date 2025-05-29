@@ -23,6 +23,7 @@ class ShoppableImagePro
     public $shortcode;
     public $rest_api;
     public $single_template_product_list;
+    public $posts_columns;
 
     // Singleton pattern instance method
     public static function instance()
@@ -49,6 +50,7 @@ class ShoppableImagePro
         $this->shortcode = new ShoppableImageShortcode($this->block);
         $this->rest_api = new ShoppableImageRestApi();
         $this->single_template_product_list = new ShoppableImageSingleTemplateProductList();
+        $this->posts_columns = new ShoppableImagePostsColumns();
     }
 
     private function load_dependencies()
@@ -59,5 +61,6 @@ class ShoppableImagePro
         require_once plugin_dir_path(__FILE__) . 'includes/class-shoppable-image-shortcode.php';
         require_once plugin_dir_path(__FILE__) . 'includes/class-shoppable-image-rest-api.php';
         require_once plugin_dir_path(__FILE__) . 'includes/class-shoppable-image-single-template-product-list.php';
+        require_once plugin_dir_path(__FILE__) . 'includes/class-shoppable-image-posts-columns.php';
     }
 }
