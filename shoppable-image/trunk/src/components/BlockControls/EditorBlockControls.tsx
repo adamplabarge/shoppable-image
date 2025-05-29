@@ -1,7 +1,7 @@
 import { BlockControls } from '@wordpress/block-editor';
 import { ToolbarGroup, ToolbarButton } from '@wordpress/components';
 import { image } from '@wordpress/icons';
-import { CopyShortcodeToolbarButton } from 'components/BlockControls/CopyToClipboard/CopyShortcodeToolbarOption';
+import { CopyShortCodeBlockControl } from 'components/BlockControls/CopyToClipboard/CopyShortcodeBlockControl';
 import { MediaUpload, MediaUploadCheck } from '@wordpress/block-editor';
 import { __ } from '@wordpress/i18n';
 import type { PostTypeMedia } from 'common/types';
@@ -43,7 +43,7 @@ export const EditorBlockControls = ( {
 				</MediaUploadCheck>
 			) }
 
-			<CopyShortcodeToolbarButton postId={ postId } />
+			<CopyShortCodeBlockControl postId={ postId } />
 		</ToolbarGroup>
 	</BlockControls>
 );
