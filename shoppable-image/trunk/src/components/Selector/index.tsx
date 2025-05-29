@@ -11,6 +11,7 @@ import { Block } from 'common/types';
 interface iSelector extends Block {
 	attributes: {
 		shoppable_image_post_id: number;
+		alignment: string;
 	};
 }
 

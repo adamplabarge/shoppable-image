@@ -1,12 +1,10 @@
 import { registerBlockType } from '@wordpress/blocks';
 import {
 	useBlockProps,
-	AlignmentToolbar,
-	BlockControls,
 } from '@wordpress/block-editor';
 import './style.scss';
 import './index.scss';
-import { iSelectorProps } from 'components/Selector/Selector';
+import { SelectorProps } from 'components/Selector/Selector';
 import Selector from '../components/Selector';
 import metadata from './block.json';
 import { ShoppableImage } from 'components/Icons';
@@ -30,24 +28,9 @@ registerBlockType( metadata.name, {
 	icon: {
 		src: <ShoppableImage />,
 	},
-	edit: ( props: iSelectorProps ) => {
-		const { attributes, setAttributes } = props;
-
-		const onChangeAlignment = ( newAlignment: string ) => {
-			setAttributes( {
-				alignment: newAlignment === undefined ? 'none' : newAlignment,
-			} );
-		};
-
+	edit: ( props: SelectorProps ) => {
 		return (
-			// eslint-disable-next-line react-hooks/rules-of-hooks
 			<div { ...useBlockProps() }>
-				<BlockControls>
-					<AlignmentToolbar
-						value={ attributes.alignment }
-						onChange={ onChangeAlignment }
-					/>
-				</BlockControls>
 				<Selector { ...props } />
 			</div>
 		);
