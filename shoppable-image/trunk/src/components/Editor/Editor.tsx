@@ -334,6 +334,8 @@ const Editor = ( props: EditorProps ) => {
 	const showMediaUpload = ! currentMedia && hasResolved;
 	const showCurrentMedia = currentMedia && hasResolved;
 
+	console.log(dots)
+
 	return (
 		<>
 			<EditorBlockControls

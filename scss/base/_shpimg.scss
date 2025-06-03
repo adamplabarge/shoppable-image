@@ -2,6 +2,10 @@
 .shpimg {
     //* No styles applied so that custom styles can be applied based on usage context (i.e. grid).
 
+    * {
+        box-sizing: border-box;
+    }
+    
     .shpimg__wrapper {
         position: relative;
         height: 100%;
