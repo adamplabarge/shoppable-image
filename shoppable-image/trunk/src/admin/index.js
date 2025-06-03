@@ -16,7 +16,7 @@ import { __ } from '@wordpress/i18n';
 import './admin.scss';
 // TODO: Convert to @wordpress/api-fetch
 import api from '@wordpress/api';
-import { Dot } from 'components/PopoverDot';
+import { Dot } from 'components/PopoverDot/Dot';
 
 /**
  * The Shoppable Image admin page.
@@ -40,6 +40,8 @@ const ShoppableImageAdminPage = () => {
 	// State for the loading status.
 	const [ isLoading, setIsLoading ] = useState( false );
 
+	const [ hideProductImage, setHideProductImage ] = useState( true );
+
 	//	Function to get the options from the database.
 	const getOptions = useCallback( () => {
 		setIsLoading( true );
@@ -57,11 +59,14 @@ const ShoppableImageAdminPage = () => {
 					res.wpplugz_shoppable_image_dot_color_global;
 				const selectedIconColor =
 					res.wpplugz_shoppable_image_dot_icon_color_global;
+				const hideProductImage =
+					res.wpplugz_shoppable_image_show_product_image_global;
 
 				setDotOption( selectedDot );
 				setIconOption( selectedIcon );
 				setDotColor( selectedDotColor );
 				setIconColor( selectedIconColor );
+				setHideProductImage( hideProductImage );
 
 				setIsLoading( false );
 			} )
@@ -74,6 +79,7 @@ const ShoppableImageAdminPage = () => {
 		setIconOption,
 		setDotColor,
 		setIconColor,
+		setHideProductImage,
 	] );
 
 	//	Function to save the options to the database.
@@ -84,6 +90,7 @@ const ShoppableImageAdminPage = () => {
 			wpplugz_shoppable_image_dot_icon_global: icon,
 			wpplugz_shoppable_image_dot_color_global: dotColor,
 			wpplugz_shoppable_image_dot_icon_color_global: iconColor,
+			wpplugz_shoppable_image_show_product_image_global: hideProductImage,
 		} );
 		settings.save().then( () => {
 			setIsSaving( false );
@@ -122,7 +129,7 @@ const ShoppableImageAdminPage = () => {
 			) : (
 				<div className="shoppable-image-plugin__main">
 					<div>
-						<div className="shoppable-image-plugin__container">
+						<div className="shoppable-image-plugin__settings">
 							<div className="shoppable-image-plugin_controls">
 								<div className="shoppable-image-plugin_control">
 									<h2>
@@ -212,24 +219,62 @@ const ShoppableImageAdminPage = () => {
 									/>
 								</div>
 							</div>
-							<div className="shoppable-image-plugin__example-dot">
-								<h2>
-									{ __(
-										'Example of the selected dot and icon',
-										'wpplugz-shoppable-image'
-									) }
-								</h2>
-								<div className="shpimg">
-									<div className="shpimg__wrapper">
-										<div className="shpimg__dots-list">
-											<ul>
-												<li className="shpimg__dot-wrap">
-													<Dot dotStyle={dotStyle} />
-												</li>
-											</ul>
+							<div className="shoppable-image-plugin_controls">
+								<div className="shoppable-image-plugin_control">
+									<h2>
+										{ __(
+											'Preview of the dot',
+											'wpplugz-shoppable-image'
+										) }
+									</h2>
+									<div className="shpimg">
+										<div className="shpimg__wrapper">
+											<div className="shpimg__dots-list">
+												<ul>
+													<li className="shpimg__dot-wrap">
+														<Dot
+															dotStyle={
+																dotStyle
+															}
+														/>
+													</li>
+												</ul>
+											</div>
 										</div>
 									</div>
 								</div>
+							</div>
+						</div>
+						<div className="shoppable-image-plugin__settings">
+							<div className="shoppable-image-plugin_control">
+								<h2>
+									{ __(
+										'Show product image in tooltips.',
+										'wpplugz-shoppable-image'
+									) }
+								</h2>
+								<RadioControl
+									selected={ hideProductImage || true }
+									options={ [
+										{
+											label: __(
+												'Yes',
+												'wpplugz-shoppable-image'
+											),
+											value: true,
+										},
+										{
+											label: __(
+												'No',
+												'wpplugz-shoppable-image'
+											),
+											value: false,
+										},
+									] }
+									onChange={ ( value ) =>
+										setHideProductImage( value === 'true' )
+									}
+								/>
 							</div>
 						</div>
 						<div className="shoppable-image-plugin__footer">
@@ -240,8 +285,8 @@ const ShoppableImageAdminPage = () => {
 							>
 								{ __( 'Save', 'wpplugz-shoppable-image' ) }
 							</Button>
-							<div>
-								<div>
+							<div className="shoppable-image-plugin__footer-links">
+								<div className="shoppable-image-plugin__footer-link">
 									{ __(
 										'Looking for more features, like customize dots, custom descriptions and more?',
 										'wpplugz-shoppable-image'
@@ -259,7 +304,7 @@ const ShoppableImageAdminPage = () => {
 										) }
 									</a>
 								</div>
-								<div style={ { marginBottom: '8px' } }>
+								<div className="shoppable-image-plugin__footer-link" style={ { marginBottom: '8px' } }>
 									{ __(
 										'Looking for support?',
 										'wpplugz-shoppable-image'

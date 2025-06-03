@@ -529,6 +529,30 @@ class ShoppableImage {
 				'type'         => 'string',
 			)
 		);
+
+		// @since 1.0.7
+		register_setting(
+			'wpplugz_shoppable_image_plugin_settings',
+			'wpplugz_shoppable_image_show_product_image_global',
+			array(
+				'default'      => true,
+				'show_in_rest' => true,
+				'type'         => 'boolean',
+				'sanitize_callback' => array( $this, 'sanitize_boolean' )
+			)
+		);
+	}
+
+	/**
+	 * Sanitize boolean values for settings.
+	 *
+	 * @since 1.0.7
+	 *
+	 * @param mixed $value The value to sanitize.
+	 * @return bool        Sanitized boolean value.
+	 */
+	public function sanitize_boolean( $value ) {
+		return (bool) $value;
 	}
 
 	/**

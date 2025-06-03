@@ -4,9 +4,20 @@ if (! defined('ABSPATH')) exit; // Exit if accessed directly
 
 class ShoppableImageShortcode
 {
+	/**
+	 * The instance of the ShoppableImageBlocks class.
+	 *
+	 * @var ShoppableImageBlocks
+	 */
 	protected $block;
 
-	// Accepting ShoppableImageBlocks instance in the constructor
+	/**
+	 * Constructor for the ShoppableImageShortcode class.
+	 *
+	 * Initializes the shortcode and sets up the necessary hooks.
+	 *
+	 * @param ShoppableImageBlocks $block_instance The instance of the ShoppableImageBlocks class.
+	 */
 	public function __construct($block_instance)
 	{
 		$this->block = $block_instance;
@@ -14,6 +25,15 @@ class ShoppableImageShortcode
 		add_shortcode('wpplugz-shoppable-image-pro', array($this, 'shoppable_image_shortcode'));
 	}
 
+	/**
+	 * Renders the shoppable image shortcode.
+	 *
+	 * This function retrieves the shoppable image post ID from the shortcode attributes,
+	 * fetches the associated blocks, and renders the shoppable image.
+	 *
+	 * @param array $atts The shortcode attributes.
+	 * @return string The rendered shoppable image HTML.
+	 */
 	public function shoppable_image_shortcode($atts)
 	{
 		$atts = shortcode_atts(

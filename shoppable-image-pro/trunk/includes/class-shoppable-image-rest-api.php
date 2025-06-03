@@ -4,6 +4,13 @@ if (!defined('ABSPATH')) exit; // Exit if accessed directly
 
 class ShoppableImageRestApi
 {
+    /**
+     * Constructor for the Shoppable Image REST API class.
+     *
+     * Initializes the REST API fields and endpoints for shoppable images.
+     *
+     * @since 1.0.0
+     */
     public function __construct()
     {
         // Register the post meta fields and other fields to be included in the REST API response
@@ -13,6 +20,14 @@ class ShoppableImageRestApi
         add_action('rest_api_init', array($this, 'register_currency_endpoint'));
     }
 
+    /**
+     * Adds custom fields to the REST API response for WooCommerce products.
+     *
+     * This function registers additional fields such as product type, price, and SKU
+     * to be included in the REST API response for WooCommerce products.
+     *
+     * @since 1.0.0
+     */
     public function add_meta_to_rest_api()
     {
         register_rest_field(
@@ -59,6 +74,13 @@ class ShoppableImageRestApi
         ]);
     }
 
+    /**
+     * Registers a custom REST API endpoint to fetch the WooCommerce currency symbol.
+     *
+     * This function sets up a new REST API route that returns the current WooCommerce currency symbol.
+     *
+     * @since 1.0.0
+     */
     public function register_currency_endpoint()
     {
         // Register a new REST API route for fetching the WooCommerce currency
@@ -69,6 +91,15 @@ class ShoppableImageRestApi
         ));
     }
 
+    /**
+     * Callback function for the custom REST API endpoint to get the WooCommerce currency symbol.
+     *
+     * This function retrieves the current WooCommerce currency symbol and returns it in the response.
+     *
+     * @since 1.0.0
+     *
+     * @return WP_REST_Response The response containing the currency symbol.
+     */
     public function get_woocommerce_currency_symbol_endpoint()
     {
         // Get the WooCommerce currency symbol

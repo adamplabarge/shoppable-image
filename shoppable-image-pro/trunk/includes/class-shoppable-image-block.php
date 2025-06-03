@@ -4,8 +4,21 @@ if (! defined('ABSPATH')) exit; // Exit if accessed directly
 
 class ShoppableImageBlock
 {
+    /**
+     * The post type for shoppable images.
+     *
+     * @since 1.0.0
+     * @var string
+     */
     private $post_type = 'shoppable_image';
 
+    /**
+     * Constructor for the Shoppable Image Block class.
+     *
+     * Initializes the block types, enqueues styles and scripts, and conditionally deregisters the block.
+     *
+     * @since 1.0.0
+     */
     public function __construct()
     {
         add_action('init', array($this, 'block_init'));
@@ -14,6 +27,12 @@ class ShoppableImageBlock
         add_action('wp_print_scripts', array($this, 'reposition_scripts'), 1);
     }
 
+    /**
+     * Reposition the scripts for the shoppable image editor block.
+     * This is used to ensure the script is loaded correctly in the editor.
+     *
+     * @since 1.0.0
+     */
     public function reposition_scripts()
     {
         wp_dequeue_script('wpplugz-editor-block-script');
@@ -29,6 +48,12 @@ class ShoppableImageBlock
         );
     }
 
+    /**
+     * Initialize the block types for the shoppable image selector and editor blocks.
+     * This is used to register the blocks with WordPress.
+     *
+     * @since 1.0.0
+     */
     public function block_init()
     {
         register_block_type(
@@ -46,6 +71,12 @@ class ShoppableImageBlock
         );
     }
 
+    /**
+     * Enqueue the block styles for the shoppable image selector block.
+     * This is used to load the styles for the block in both the editor and frontend.
+     *
+     * @since 1.0.0
+     */
     public function block_assets()
     {
         $file_path = WPPLUGZ_SHOPPABLE_IMAGE_PRO_PLUGIN_DIR . 'build/selector-block/style-index.css';
@@ -62,6 +93,12 @@ class ShoppableImageBlock
         }
     }
 
+    /**
+     * Conditionally deregister the block based on the post type.
+     * This is used to prevent the block from being registered in the editor for non-shoppable image posts.
+     *
+     * @since 1.0.0
+     */
     public function conditionally_deregister_block()
     {
         // Ensure we are in the admin area
@@ -82,6 +119,13 @@ class ShoppableImageBlock
         }
     }
 
+    /**
+     * Check if the current post is a shoppable image post.
+     * If an ID is provided, check that post type; otherwise, check the current post.
+     *
+     * @param int|bool $id The post ID to check, or false to check the current post.
+     * @return bool True if it is a shoppable image post, false otherwise.
+     */
     private function get_is_shoppable_image_post($id = false)
     {
         $postType = $id ? get_post_type($id) : get_post_type(get_the_ID());
@@ -89,6 +133,13 @@ class ShoppableImageBlock
         return $postType == $this->post_type;
     }
 
+    /**
+     * Get the shoppable image post ID from the block attributes.
+     * If the block does not have a shoppable image post ID, use the current post ID if it is a shoppable image post.
+     *
+     * @param array $block_attributes The attributes of the block.
+     * @return int The shoppable image post ID.
+     */
     private function get_shoppable_image_post_id($block_attributes)
     {
         $attributes = (object) $block_attributes;
@@ -102,6 +153,12 @@ class ShoppableImageBlock
         return $id;
     }
 
+    /**
+     * Get the attributes from the first block in the array.
+     *
+     * @param array $blocks The blocks to get attributes from.
+     * @return array The attributes of the first block, or an empty array if no blocks are found.
+     */
     private function get_the_block_attributes($blocks)
     {
         // There has to be a better way to do all this type safety checking!
@@ -113,6 +170,13 @@ class ShoppableImageBlock
         return $block_attributes;
     }
 
+    /**
+     * Recursively find blocks of a specific type in the block tree.
+     *
+     * @param array $blocks The blocks to search through.
+     * @param string $target The block type to find (default: 'wpplugz/editor-block').
+     * @return array An array of matching blocks.
+     */
     private function find_blocks($blocks, $target = 'wpplugz/editor-block')
     {
         $matches = array();
@@ -133,6 +197,12 @@ class ShoppableImageBlock
         return $matches;
     }
 
+    /**
+     * Get the blocks from the shoppable image post content.
+     *
+     * @param int $shoppable_image_post_id The ID of the shoppable image post.
+     * @return array The blocks found in the post content.
+     */
     private function get_shoppable_image_post_blocks($shoppable_image_post_id)
     {
         // Make sure the Shoppable Image post actually exists.
@@ -152,6 +222,13 @@ class ShoppableImageBlock
         return array();
     }
 
+    /**
+     * Render callback for the dynamic shoppable image block.
+     *
+     * @param array $selector_block_attributes The attributes of the block.
+     * @param string $content The content of the block.
+     * @return string The rendered output.
+     */
     public function render_callback_dynamic($selector_block_attributes, $content)
     {
         // The $shoppable_image_post_id is used in the 'templates/shoppable-image.php'.
@@ -164,7 +241,14 @@ class ShoppableImageBlock
         return $this->render_shoppable_image($blocks, $shoppable_image_post_id, $content);
     }
 
-
+    /**
+     * Render the shoppable image with the provided blocks and post ID.
+     *
+     * @param array $blocks The blocks to render.
+     * @param int $shoppable_image_post_id The ID of the shoppable image post.
+     * @param string $content The content to fallback to if the template output is empty.
+     * @return string The rendered output.
+     */
     private function render_shoppable_image($blocks, $shoppable_image_post_id, $content = '')
     {
         if (count($blocks) !== 0) {

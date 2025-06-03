@@ -3,7 +3,13 @@ if (! defined('ABSPATH')) exit; // Exit if accessed directly
 
 class ShoppableImageSingleTemplateProductList
 {
-
+    /**
+     * Constructor for the Shoppable Image Single Template Product List class.
+     *
+     * Initializes the hooks to render the sidebar and product list.
+     *
+     * @since 1.0.0
+     */
     public function __construct()
     {
         // Hook into WordPress 'the_content' to append the sidebar
@@ -17,7 +23,15 @@ class ShoppableImageSingleTemplateProductList
         add_action('after_shoppable_image_sidebar', [$this, 'custom_wrapper_after_sidebar'], 10, 2);
     }
 
-    // Function to get product IDs from the content
+    /**
+     * Retrieves product IDs from the shoppable image post content.
+     *
+     * This function parses the post content to find blocks of type 'wpplugz/editor-block'
+     * and extracts product IDs from the 'dots' attribute.
+     *
+     * @param int $post_id The ID of the shoppable image post.
+     * @return array An array of product IDs found in the post content.
+     */
     public function get_product_ids($post_id)
     {
         $post_content = get_post_field('post_content', $post_id);
@@ -43,7 +57,15 @@ class ShoppableImageSingleTemplateProductList
         return apply_filters('get_shoppable_image_product_ids', $product_ids, $post_id);
     }
 
-    // Main function to render the sidebar and append it to the content
+    /**
+     * Renders the sidebar with product information for shoppable images.
+     *
+     * This function checks if the current post is a shoppable image and retrieves
+     * the associated product IDs. It then renders a sidebar with product details.
+     *
+     * @param string $content The original post content.
+     * @return string The modified content with the sidebar appended.
+     */
     public function render_sidebar($content)
     {
         if (is_singular('shoppable_image')) { // Only display on 'shoppable_image' post type
@@ -86,7 +108,15 @@ class ShoppableImageSingleTemplateProductList
         return $content; // If no product IDs, return the original content
     }
 
-    // Function to render the product list
+    /**
+     * Renders the product list in the sidebar.
+     *
+     * This function iterates through the provided product IDs and displays each product's
+     * image, name, short description, price, and a link to the product page.
+     *
+     * @param array $product_ids An array of WooCommerce product IDs.
+     * @param int $post_id The ID of the shoppable image post.
+     */
     public function render_product_list($product_ids, $post_id)
     {
         foreach ($product_ids as $product_id) {
@@ -126,14 +156,35 @@ class ShoppableImageSingleTemplateProductList
         }
     }
 
-
-    // Optional custom wrapper before the sidebar
+    /**
+     * Optional custom wrapper before the sidebar.
+     * 
+     * This function allows you to add a custom wrapper around the sidebar content.
+     * You can use this to add additional styling or structure to the sidebar.
+     * 
+     * @since 1.0.0
+     * 
+     * @param array $product_ids An array of product IDs associated with the shoppable image.
+     * @param int $post_id The ID of the shoppable image post.
+     * @return void
+     */
     public function custom_wrapper_before_sidebar($product_ids, $post_id)
     {
         echo '<div class="shpimg__sidebar-wrapper">';
     }
 
-    // Optional custom wrapper after the sidebar
+    /**
+     * Optional custom wrapper after the sidebar.
+     * 
+     * This function allows you to close the custom wrapper around the sidebar content.
+     * You can use this to maintain consistent structure in your theme.
+     * 
+     * @since 1.0.0
+     * 
+     * @param array $product_ids An array of product IDs associated with the shoppable image.
+     * @param int $post_id The ID of the shoppable image post.
+     * @return void
+     */
     public function custom_wrapper_after_sidebar($product_ids, $post_id)
     {
         echo '</div>'; // Close the custom wrapper

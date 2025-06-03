@@ -61,6 +61,9 @@ $shoppable_image_media_padding_bottom = (($shoppable_image_media_height - $shopp
 					$icon_type        = property_exists($dot, 'icon_type') ? 'shpimg__dot--' . $dot->icon_type : 'shpimg__dot--' . get_option('wpplugz_shoppable_image_dot_icon_global');
 					$icon_color       = property_exists($dot, 'icon_color') ? 'background-color: ' . $dot->icon_color : 'background-color: ' . get_option('wpplugz_shoppable_image_dot_icon_color_global');
 
+					// Show product image.
+					$show_image 			= property_exists($dot, 'show_image') ? $dot->show_image : get_option('wpplugz_shoppable_image_show_product_image_global');
+
 					// Show description.
 					$show_description = property_exists($dot, 'show_description') ? $dot->show_description : false;
 
@@ -115,11 +118,13 @@ $shoppable_image_media_padding_bottom = (($shoppable_image_media_height - $shopp
 
 							<div class="shpimg__tooltip--content<?php echo esc_attr($show_image_class); ?>">
 
-								<div class="shpimg__tooltip--image">
-									<a class="shpimg__tooltip--link" href="<?php echo esc_url($product_link); ?>">
-										<?php echo wp_kses_post($image); ?>
-									</a>
-								</div>
+								<?php if ($show_image) : ?>
+									<div class="shpimg__tooltip--image">
+										<a class="shpimg__tooltip--link" href="<?php echo esc_url($product_link); ?>">
+											<?php echo wp_kses_post($image); ?>
+										</a>
+									</div>
+								<?php endif; ?>
 
 								<div class="shpimg__tooltip--name">
 									<a class="shpimg__tooltip--link" href="<?php echo esc_attr($product_link); ?>">

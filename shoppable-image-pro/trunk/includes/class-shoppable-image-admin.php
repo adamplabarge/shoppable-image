@@ -4,6 +4,13 @@ if (! defined('ABSPATH')) exit; // Exit if accessed directly
 
 class ShoppableImageAdmin
 {
+    /**
+     * Constructor for the Shoppable Image Admin class.
+     *
+     * Initializes the plugin settings, admin menu, scripts, and action links.
+     *
+     * @since 1.0.0
+     */
     public function __construct()
     {
         add_action('init', array($this, 'admin_register_settings'), 10);
@@ -13,6 +20,11 @@ class ShoppableImageAdmin
         add_filter('plugin_action_links_' . plugin_basename(__FILE__), array($this, 'settings_link'), 10);
     }
 
+    /**
+     * Registers settings for the Shoppable Image plugin.
+     *
+     * @since 1.0.0
+     */
     public function admin_register_settings()
     {
         register_setting(
@@ -54,8 +66,37 @@ class ShoppableImageAdmin
                 'type'         => 'string',
             )
         );
+
+        // @since 1.0.1
+		register_setting(
+			'wpplugz_shoppable_image_plugin_settings',
+			'wpplugz_shoppable_image_show_product_image_global',
+			array(
+				'default'      => true,
+				'show_in_rest' => true,
+				'type'         => 'boolean',
+				'sanitize_callback' => array( $this, 'sanitize_boolean' )
+			)
+		);
     }
 
+    /**
+	 * Sanitize boolean values for settings.
+	 *
+	 * @since 1.0.1
+	 *
+	 * @param mixed $value The value to sanitize.
+	 * @return bool        Sanitized boolean value.
+	 */
+	public function sanitize_boolean( $value ) {
+		return (bool) $value;
+	}
+
+    /**
+     * Adds a submenu page under the Shoppable Image post type menu.
+     *
+     * @since 1.0.0
+     */
     public function admin_settings_page()
     {
         add_submenu_page(
@@ -72,6 +113,11 @@ class ShoppableImageAdmin
         );
     }
 
+    /**
+     * Enqueues admin scripts and styles.
+     *
+     * @since 1.0.0
+     */
     public function admin_scripts()
     {
         $plugin_dir = WPPLUGZ_SHOPPABLE_IMAGE_PRO_PLUGIN_DIR;
@@ -100,6 +146,14 @@ class ShoppableImageAdmin
         wp_dequeue_script('wpplugz-editor-block-script');
     }
 
+    /**
+     * Adds a settings link to the plugin action links.
+     *
+     * @since 1.0.0
+     *
+     * @param array $actions Existing action links.
+     * @return array Modified action links with settings link added.
+     */
     public function settings_link($actions): array
     {
         $label = esc_html__('Settings', 'wpplugz-shoppable-image-pro');

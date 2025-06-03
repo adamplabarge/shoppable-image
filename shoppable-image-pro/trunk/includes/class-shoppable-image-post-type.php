@@ -4,8 +4,20 @@ if (! defined('ABSPATH')) exit; // Exit if accessed directly
 
 class ShoppableImagePostType
 {
+	/**
+	 * The post type for shoppable images.
+	 *
+	 * @var string
+	 */
 	private $post_type = 'shoppable_image';
 
+	/**
+	 * Constructor for the Shoppable Image Post Type class.
+	 *
+	 * Initializes the post type, forces featured image on save, and sets up filters for REST API queries.
+	 *
+	 * @since 1.0.0
+	 */
 	public function __construct()
 	{
 		add_action('init', array($this, 'add_post_type'));
@@ -16,6 +28,14 @@ class ShoppableImagePostType
 		add_filter('template_include', array($this, 'load_shoppable_image_template'));
 	}
 
+	/**
+	 * Loads the shoppable image template for single shoppable image posts.
+	 *
+	 * Checks if the current post is a shoppable image and returns the appropriate template.
+	 *
+	 * @param string $template The current template.
+	 * @return string The template to use for shoppable images.
+	 */
 	function load_shoppable_image_template($template)
 	{
 		if (is_singular('shoppable_image')) {
@@ -34,6 +54,12 @@ class ShoppableImagePostType
 		return $template;
 	}
 
+	/**
+	 * Checks if the current post is a shoppable image post.
+	 *
+	 * @param int|bool $id The post ID to check. If false, checks the current post.
+	 * @return bool True if the post is a shoppable image, false otherwise.
+	 */
 	private function get_is_shoppable_image_post($id = false)
 	{
 		$postType = $id ? get_post_type($id) : get_post_type(get_the_ID());
@@ -41,6 +67,15 @@ class ShoppableImagePostType
 		return $postType == $this->post_type;
 	}
 
+	/**
+	 * Removes the featured image HTML for shoppable image posts on single view.
+	 *
+	 * This prevents the featured image from being displayed in single shoppable image posts.
+	 *
+	 * @param string $html The HTML for the featured image.
+	 * @param int $post_id The ID of the post.
+	 * @return string The modified HTML or empty string if it's a shoppable image post.
+	 */
 	public function remove_shoppable_image_featured_image($html, $post_id)
 	{
 		$is_shoppable_image_post = $this->get_is_shoppable_image_post($post_id);
@@ -48,6 +83,15 @@ class ShoppableImagePostType
 		return is_single() && $is_shoppable_image_post ? '' : $html;
 	}
 
+	/**
+	 * Modifies the REST API query arguments for products and product variations to include meta key queries.
+	 *
+	 * This allows searching products by a specific meta key and value, along with a search term.
+	 *
+	 * @param array $args The query arguments.
+	 * @param WP_REST_Request $request The REST request object.
+	 * @return array Modified query arguments.
+	 */
 	public function rest_meta_key_query($args, $request)
 	{
 		$search = $request->get_param('search');
@@ -81,6 +125,13 @@ class ShoppableImagePostType
 		return $args;
 	}
 
+	/**
+	 * Registers the shoppable image post type.
+	 *
+	 * This function sets up the labels and arguments for the shoppable image post type.
+	 *
+	 * @since 1.0.0
+	 */
 	public function add_post_type()
 	{
 		$labels = array(
@@ -145,6 +196,13 @@ class ShoppableImagePostType
 		register_post_type($this->post_type, $args);
 	}
 
+	/**
+	 * Forces the featured image to be set when saving a shoppable image post.
+	 *
+	 * This function reads the JSON body from the request and sets the featured media if it exists.
+	 *
+	 * @param int $post_id The ID of the post being saved.
+	 */
 	public function force_featured_image($post_id)
 	{
 		$body = wp_kses_post(file_get_contents('php://input'));
