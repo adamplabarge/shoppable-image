@@ -1,15 +1,14 @@
-import React from 'react';
 import { __ } from '@wordpress/i18n';
 import {
-	Flex,
-	FlexItem,
-	ColorPicker,
 	RadioControl,
 	TextControl,
 	CheckboxControl,
 	TabPanel,
 } from '@wordpress/components';
+import { ColorPalette } from '@wordpress/block-editor';
 import { Dot } from 'common/types';
+import { useThemeColors } from 'common/useThemeColors';
+import { useShoppableSettings } from 'common/useGlobalSettings';
 
 export type EditDotProps = {
 	dot: Dot;
@@ -17,6 +16,11 @@ export type EditDotProps = {
 };
 
 export const EditDotForm = ( { dot, onDotChange }: EditDotProps ) => {
+
+	const { settings } = useShoppableSettings();
+
+	const themeColors = useThemeColors();
+
 	const updateDotColor = ( color: Dot[ 'dot_color' ] ) => {
 		onDotChange( { ...dot, dot_color: color } );
 	};
@@ -97,7 +101,7 @@ export const EditDotForm = ( { dot, onDotChange }: EditDotProps ) => {
 										</h2>
 										<RadioControl
 											selected={
-												dot.dot_type || 'circle'
+												dot.dot_type || settings?.dot || 'circle'
 											}
 											options={ [
 												{
@@ -123,10 +127,12 @@ export const EditDotForm = ( { dot, onDotChange }: EditDotProps ) => {
 												'wpplugz-shoppable-image-pro'
 											) }
 										</h2>
-										<ColorPicker
-											color={ dot.dot_color as string }
+										<ColorPalette
+											colors={ themeColors }
+											value={ dot.dot_color as string || settings?.dotColor || '#ff6b00' }
 											onChange={ updateDotColor }
-											enableAlpha
+											disableCustomColors={ false }
+											style={ { maxWidth: '200px' } }
 										/>
 									</div>
 								</div>
@@ -153,7 +159,7 @@ export const EditDotForm = ( { dot, onDotChange }: EditDotProps ) => {
 										</h2>
 										<RadioControl
 											selected={
-												dot.icon_type || 'icon-plus'
+												dot.icon_type || settings?.icon || 'icon-plus'
 											}
 											options={ [
 												{
@@ -184,10 +190,12 @@ export const EditDotForm = ( { dot, onDotChange }: EditDotProps ) => {
 												'wpplugz-shoppable-image-pro'
 											) }
 										</h2>
-										<ColorPicker
-											color={ dot.icon_color as string }
+										<ColorPalette
+											colors={ themeColors }
+											value={ dot.icon_color as string || settings?.iconColor || '#ffffff' }
 											onChange={ updateIconColor }
-											enableAlpha
+											disableCustomColors={ false }
+											style={ { maxWidth: '200px' } }
 										/>
 									</div>
 								</div>
