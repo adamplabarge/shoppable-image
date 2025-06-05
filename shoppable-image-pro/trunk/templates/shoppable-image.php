@@ -127,7 +127,7 @@ $shoppable_image_media_padding_bottom = (($shoppable_image_media_height - $shopp
 									</a>
 								</div>
 
-								<div class="shopimg__tooltip--sku">
+								<div class="shpimg__tooltip--sku">
 									<span><?php echo esc_attr(__('SKU:&nbsp;', 'wpplugz-shoppable-image-pro')); ?></span>
 									<span><?php echo esc_attr($sku); ?></span>
 								</div>
@@ -137,7 +137,7 @@ $shoppable_image_media_padding_bottom = (($shoppable_image_media_height - $shopp
 								</div>
 
 								<?php if ($show_description) : ?>
-									<div class="shopimg__tooltip--desc">
+									<div class="shpimg__tooltip--desc">
 										<?php echo $description ? wp_kses_post($description) : wp_kses_post($short_desc); ?>
 									</div>
 								<?php endif; ?>
