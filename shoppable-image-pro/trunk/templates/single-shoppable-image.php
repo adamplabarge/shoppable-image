@@ -27,7 +27,6 @@ get_header(); ?>
                 </header><!-- .entry-header -->
 
                 <div class="entry-content">
-                    TEST CUSTOM TEMPLATE
                     <?php
                     // Display the content of the post.
                     the_content();

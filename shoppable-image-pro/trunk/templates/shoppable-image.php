@@ -39,142 +39,167 @@ $shoppable_image_media_padding_bottom = (($shoppable_image_media_height - $shopp
 			echo wp_get_attachment_image($shpimg_img_id, 'full', false, $image_attributes);
 			?>
 		</span>
-	</div>
-	<div class="shpimg__dots-list" style="padding-bottom: <?php echo esc_attr($shoppable_image_media_padding_bottom); ?>%">
-		<ul>
-			<?php
-			// Get dots array to process in loop.
-			$dots = array_key_exists('dots', $editor_block_attributes) ? $editor_block_attributes['dots'] : null;
+		<div class="shpimg__aspect shpimg__dots-list" style="padding-bottom: <?php echo esc_attr($shoppable_image_media_padding_bottom); ?>%">
+			<ul>
+				<?php
+				// Get dots array to process in loop.
+				$dots = array_key_exists('dots', $editor_block_attributes) ? $editor_block_attributes['dots'] : null;
 
-			if ($dots) {
+				if ($dots) {
 
-				foreach ($dots as $key => $d) {
-					$dot              = (object) $d;
-					$dot_id           = property_exists($dot, 'id') ? $dot->id : null;
-					$product_id       = property_exists($dot, 'product_id') ? $dot->product_id : null;
-					$x_pos            = property_exists($dot, 'x') ? floatval($dot->x) * 100 : 0;
-					$y_pos            = property_exists($dot, 'y') ? floatval($dot->y) * 100 : 0;
+					foreach ($dots as $key => $d) {
+						$dot              = (object) $d;
+						$dot_id           = property_exists($dot, 'id') ? $dot->id : null;
+						$product_id       = property_exists($dot, 'product_id') ? $dot->product_id : null;
+						$x_pos            = property_exists($dot, 'x') ? floatval($dot->x) * 100 : 0;
+						$y_pos            = property_exists($dot, 'y') ? floatval($dot->y) * 100 : 0;
 
-					// Using $dot properties or falling back to get_option
-					$dot_type         = property_exists($dot, 'dot_type') ? 'shpimg__dot--' . $dot->dot_type : 'shpimg__dot--' . get_option('wpplugz_shoppable_image_dot_global');
-					$dot_color        = property_exists($dot, 'dot_color') ? 'background-color: ' . $dot->dot_color : 'background-color: ' . get_option('wpplugz_shoppable_image_dot_color_global');
-					$icon_type        = property_exists($dot, 'icon_type') ? 'shpimg__dot--' . $dot->icon_type : 'shpimg__dot--' . get_option('wpplugz_shoppable_image_dot_icon_global');
-					$icon_color       = property_exists($dot, 'icon_color') ? 'background-color: ' . $dot->icon_color : 'background-color: ' . get_option('wpplugz_shoppable_image_dot_icon_color_global');
+						// Using $dot properties or falling back to get_option
+						$dot_type = 'shpimg__dot--' . (
+								property_exists($dot, 'dot_type') 
+										? $dot->dot_type 
+										: get_option('wpplugz_shoppable_image_dot_global')
+						);
 
-					// Show product image.
-					$show_image 			= property_exists($dot, 'show_image') ? $dot->show_image : get_option('wpplugz_shoppable_image_show_product_image_global');
+						$dot_color_css = 'background-color: ' . (
+								property_exists($dot, 'dot_color') 
+										? $dot->dot_color 
+										: get_option('wpplugz_shoppable_image_dot_color_global')
+						) . ';';
 
-					// Show description.
-					$show_description = property_exists($dot, 'show_description') ? $dot->show_description : false;
+						$icon_type = 'shpimg__dot--' . (
+								property_exists($dot, 'icon_type') 
+										? $dot->icon_type 
+										: get_option('wpplugz_shoppable_image_dot_icon_global')
+						);
 
-					// Custom description.
-					$description 			= property_exists($dot, 'description') ? $dot->description : '';
+						$icon_color_css = 'background-color: ' . (
+								property_exists($dot, 'icon_color') 
+										? $dot->icon_color 
+										: get_option('wpplugz_shoppable_image_dot_icon_color_global')
+						) . ';';
 
-					// Pre-hovered dot.
-					$pre_hovered = property_exists($dot, 'pre_hovered') ? $dot->pre_hovered : false;
 
-					// If no product id for dot, skip iteration.
-					if (! $product_id) {
-						continue;
-					}
+						// Dot styles.
+						$dot_border_css   = 'border: 2px solid #ffffff73';
+						$dot_style_css 		= $dot_color_css . ' ' . $dot_border_css;
 
-					// WooCommerce product.
-					$product = wc_get_product($product_id);
+						// Show product image.
+						$show_image = property_exists($dot, 'show_image') ? $dot->show_image : get_option('wpplugz_shoppable_image_show_product_image_global');
 
-					// Use product name.
-					$product_name = $product->get_name();
+						// Show description.
+						$show_description = property_exists($dot, 'show_description') ? $dot->show_description : false;
 
-					// Get product image.
-					$image = $product->get_image('woocommerce_single');
+						// Custom description.
+						$description = property_exists($dot, 'description') ? $dot->description : '';
 
-					// Set class name for product image.
-					$show_image_class = $image ? ' shpimg__tooltip--show-image' : ' shpimg__tooltip--no-image';
+						// Pre-hovered dot.
+						$pre_hovered = property_exists($dot, 'pre_hovered') ? $dot->pre_hovered : false;
 
-					// Get product link.
-					$product_link = get_permalink($product_id);
+						// If no product id for dot, skip iteration.
+						if (! $product_id) {
+							continue;
+						}
 
-					// Get product price.
-					$price = $product->get_price_html();
+						// WooCommerce product.
+						$product = wc_get_product($product_id);
 
-					// Get product description.
-					$short_desc = $product->get_short_description();
+						// Use product name.
+						$product_name = $product->get_name();
 
-					// Get product sku.
-					$sku = $product->get_sku();
+						// Get product image.
+						$image = $product->get_image('woocommerce_single');
 
-					// Reposition dot by -1rem to center 2rem diamter dot on x and y.
-					$y_pos_calc = 'calc(' . $y_pos . '% - 1rem)';
-					$x_pos_calc = 'calc(' . $x_pos . '% - 1rem)';
+						// Set class name for product image.
+						$show_image_class = $image ? ' shpimg__tooltip--show-image' : ' shpimg__tooltip--no-image';
 
-			?>
-					<li
-						class="shpimg__dot-wrap shpimg-img__dot--<?php echo esc_attr($dot_id); ?> <?php echo $pre_hovered ? "shpimg__dot-wrap--active" : "" ?>"
-						style="top: <?php echo esc_attr($y_pos_calc); ?>; left: <?php echo esc_attr($x_pos_calc); ?>">
-						<a href="" class="shpimg__dot <?php echo esc_attr($dot_type); ?>" style="<?php echo esc_attr($dot_color); ?>">
-							<div class="<?php echo esc_attr($icon_type); ?>" style="<?php echo esc_attr($icon_color); ?>"></div>
-						</a>
+						// Get product link.
+						$product_link = get_permalink($product_id);
 
-						<div data-xpos="<?php echo esc_attr($x_pos); ?>" data-ypos="<?php echo esc_attr($y_pos); ?>" class="shpimg__tooltip">
+						// Get product price.
+						$price = $product->get_price_html();
 
-							<div class="shpimg__tooltip--content<?php echo esc_attr($show_image_class); ?>">
+						// Get product description.
+						$short_desc = $product->get_short_description();
 
-								<?php if ($show_image) : ?>
-									<div class="shpimg__tooltip--image">
-										<a class="shpimg__tooltip--link" href="<?php echo esc_url($product_link); ?>">
-											<?php echo wp_kses_post($image); ?>
+						// Get product sku.
+						$sku = $product->get_sku();
+
+						// Reposition dot by -1rem to center 2rem diamter dot on x and y.
+						$y_pos_calc = 'calc(' . $y_pos . '% - 1rem)';
+						$x_pos_calc = 'calc(' . $x_pos . '% - 1rem)';
+
+				?>
+						<li
+							class="shpimg__dot-wrap shpimg-img__dot--<?php echo esc_attr($dot_id); ?> <?php echo $pre_hovered ? "shpimg__dot-wrap--active" : "" ?>"
+							style="top: <?php echo esc_attr($y_pos_calc); ?>; left: <?php echo esc_attr($x_pos_calc); ?>"
+						>
+							<a href="" class="shpimg__dot <?php echo esc_attr($dot_type); ?>" style="<?php echo esc_attr($dot_style_css); ?>">
+								<div class="shpimg__dot--icon <?php echo esc_attr($icon_type); ?>" style="<?php echo esc_attr($icon_color_css); ?>"></div>
+							</a>
+
+							<div data-xpos="<?php echo esc_attr($x_pos); ?>" data-ypos="<?php echo esc_attr($y_pos); ?>" class="shpimg__tooltip">
+
+								<div class="shpimg__tooltip--content<?php echo esc_attr($show_image_class); ?>">
+
+									<?php if ($show_image) : ?>
+										<div class="shpimg__tooltip--image">
+											<a class="shpimg__tooltip--link" href="<?php echo esc_url($product_link); ?>">
+												<?php echo wp_kses_post($image); ?>
+											</a>
+										</div>
+									<?php endif; ?>
+
+									<div class="shpimg__tooltip--name">
+										<a class="shpimg__tooltip--link" href="<?php echo esc_attr($product_link); ?>">
+											<?php echo esc_attr($product_name); ?>
 										</a>
 									</div>
-								<?php endif; ?>
 
-								<div class="shpimg__tooltip--name">
-									<a class="shpimg__tooltip--link" href="<?php echo esc_attr($product_link); ?>">
-										<?php echo esc_attr($product_name); ?>
-									</a>
-								</div>
-
-								<div class="shpimg__tooltip--sku">
-									<span><?php echo esc_attr(__('SKU:&nbsp;', 'wpplugz-shoppable-image-pro')); ?></span>
-									<span><?php echo esc_attr($sku); ?></span>
-								</div>
-
-								<div class="shpimg__tooltip--price">
-									<?php echo wp_kses_post($price); ?>
-								</div>
-
-								<?php if ($show_description) : ?>
-									<div class="shpimg__tooltip--desc">
-										<?php echo $description ? wp_kses_post($description) : wp_kses_post($short_desc); ?>
+									<div class="shpimg__tooltip--sku">
+										<span><?php echo esc_attr(__('SKU:&nbsp;', 'wpplugz-shoppable-image-pro')); ?></span>
+										<span><?php echo esc_attr($sku); ?></span>
 									</div>
-								<?php endif; ?>
 
-							</div>
+									<div class="shpimg__tooltip--price">
+										<?php echo wp_kses_post($price); ?>
+									</div>
 
-							<div class="shpimg_tooltip--footer">
+									<?php if ($show_description) : ?>
+										<div class="shpimg__tooltip--desc">
+											<?php echo $description ? wp_kses_post($description) : wp_kses_post($short_desc); ?>
+										</div>
+									<?php endif; ?>
 
-								<div class="shpimg__tooltip--cart">
-
-									<?php /* Remove the add to cart form action to prevent redirect to cart page. */ ?>
-									<?php add_filter('woocommerce_add_to_cart_form_action', function () {
-										return '';
-									}); ?>
-
-									<?php /* The woocommerce single add to cart template call. */ ?>
-									<?php woocommerce_template_single_add_to_cart(); ?>
-
-									<?php /* Add back the add to cart form action to prevent redirect to cart page. */ ?>
-									<?php add_filter('woocommerce_add_to_cart_form_action', function ($url) {
-										return $url;
-									}); ?>
 								</div>
 
-							</div>
+								<div class="shpimg_tooltip--footer">
 
-					</li>
-			<?php
-				}
-			} // End if $dots. 
-			?>
-		</ul>
+									<div class="shpimg__tooltip--cart">
+
+										<?php /* Remove the add to cart form action to prevent redirect to cart page. */ ?>
+										<?php add_filter('woocommerce_add_to_cart_form_action', function () {
+											return '';
+										}); ?>
+
+										<?php /* The woocommerce single add to cart template call. */ ?>
+										<?php woocommerce_template_single_add_to_cart(); ?>
+
+										<?php /* Add back the add to cart form action to prevent redirect to cart page. */ ?>
+										<?php add_filter('woocommerce_add_to_cart_form_action', function ($url) {
+											return $url;
+										}); ?>
+									</div>
+
+								</div>
+
+						</li>
+				<?php
+					}
+				} // End if $dots. 
+				?>
+			</ul>
+		</div>
 	</div>
 </div>
 
