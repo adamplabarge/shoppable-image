@@ -79,7 +79,7 @@ const PopoverDot = ( {
 	};
 
 	// Set the dot wrap class name with the id.
-	const className = `shpimg__dot-wrap shpble-img__dot--${ id }`;
+	const className = `shpimg__dot-wrap shpimg-img__dot--${ id }`;
 
 	const { attributes, listeners, setNodeRef, transform, isDragging } =
 		useDraggable( {

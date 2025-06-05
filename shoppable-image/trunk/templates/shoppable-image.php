@@ -35,8 +35,8 @@ $shoppable_image_media_padding_bottom = ( ( $shoppable_image_media_height - $sho
 		<div class="shpimg__wrapper">
 			<span class="shpimg__aspect shpimg__image" style="padding-bottom: <?php echo esc_attr( $shoppable_image_media_padding_bottom ); ?>%">
 				<?php
-					$shpble_img_id = get_post_thumbnail_id( $shoppable_image_post_id );
-					echo wp_get_attachment_image( $shpble_img_id, 'full' );
+					$shpimg_img_id = get_post_thumbnail_id( $shoppable_image_post_id );
+					echo wp_get_attachment_image( $shpimg_img_id, 'full' );
 				?>
 			</span>
 	    
@@ -97,7 +97,7 @@ $shoppable_image_media_padding_bottom = ( ( $shoppable_image_media_height - $sho
 							$x_pos_calc = 'calc(' . $x_pos . '% - 1rem)';
 
 							?>
-								<li class="shpimg__dot-wrap shpble-img__dot--<?php echo esc_attr( $dot_id ); ?>" style="top: <?php echo esc_attr( $y_pos_calc ); ?>; left: <?php echo esc_attr( $x_pos_calc ); ?>">
+								<li class="shpimg__dot-wrap shpimg-img__dot--<?php echo esc_attr( $dot_id ); ?>" style="top: <?php echo esc_attr( $y_pos_calc ); ?>; left: <?php echo esc_attr( $x_pos_calc ); ?>">
 									<a href="" class="shpimg__dot <?php echo esc_attr( $dot_type ); ?>" style="<?php echo esc_attr( $dot_style ); ?>">
 										<div class="shpimg__dot--icon <?php echo esc_attr( $icon_type ); ?>" style="<?php echo esc_attr( $icon_color ); ?>"></div>
 									</a>
