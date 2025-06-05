@@ -600,6 +600,19 @@ class ShoppableImage {
 			false
 		);
 
+		$editor_settings = wp_get_global_settings([], 'core/block-editor');
+    $theme_colors = isset($editor_settings['color']['palette']['theme'])
+        ? $editor_settings['color']['palette']['theme']
+        : [];
+
+		wp_localize_script(
+      'wpplugz-shoppable-image-plugin-admin-editor',
+      'WpplugzAdminData',
+      [
+        'themeColors' => $theme_colors ?? [],
+      ]
+    );
+
 		$admin_css = 'build/admin.css';
 
 		wp_enqueue_style(

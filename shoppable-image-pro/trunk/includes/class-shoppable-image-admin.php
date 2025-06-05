@@ -68,29 +68,30 @@ class ShoppableImageAdmin
         );
 
         // @since 1.0.1
-		register_setting(
-			'wpplugz_shoppable_image_plugin_settings',
-			'wpplugz_shoppable_image_show_product_image_global',
-			array(
-				'default'      => true,
-				'show_in_rest' => true,
-				'type'         => 'boolean',
-				'sanitize_callback' => array( $this, 'sanitize_boolean' )
-			)
-		);
+        register_setting(
+            'wpplugz_shoppable_image_plugin_settings',
+            'wpplugz_shoppable_image_show_product_image_global',
+            array(
+                'default'      => true,
+                'show_in_rest' => true,
+                'type'         => 'boolean',
+                'sanitize_callback' => array($this, 'sanitize_boolean')
+            )
+        );
     }
 
     /**
-	 * Sanitize boolean values for settings.
-	 *
-	 * @since 1.0.1
-	 *
-	 * @param mixed $value The value to sanitize.
-	 * @return bool        Sanitized boolean value.
-	 */
-	public function sanitize_boolean( $value ) {
-		return (bool) $value;
-	}
+     * Sanitize boolean values for settings.
+     *
+     * @since 1.0.1
+     *
+     * @param mixed $value The value to sanitize.
+     * @return bool        Sanitized boolean value.
+     */
+    public function sanitize_boolean($value)
+    {
+        return (bool) $value;
+    }
 
     /**
      * Adds a submenu page under the Shoppable Image post type menu.
@@ -126,12 +127,25 @@ class ShoppableImageAdmin
         $admin_js     = '../build/admin.js';
         $script_asset = require $script_asset_path;
 
+        $editor_settings = wp_get_global_settings([], 'core/block-editor');
+        $theme_colors = isset($editor_settings['color']['palette']['theme'])
+            ? $editor_settings['color']['palette']['theme']
+            : [];
+
         wp_enqueue_script(
             'wpplugz-shoppable-image-pro-plugin-admin-editor',
             plugins_url($admin_js, __FILE__),
             $script_asset['dependencies'],
             $script_asset['version'],
             false
+        );
+
+        wp_localize_script(
+            'wpplugz-shoppable-image-pro-plugin-admin-editor',
+            'WpplugzAdminData',
+            [
+                'themeColors' => $theme_colors ?? [],
+            ]
         );
 
         $admin_css = '../build/admin.css';
@@ -145,6 +159,7 @@ class ShoppableImageAdmin
 
         wp_dequeue_script('wpplugz-editor-block-script');
     }
+
 
     /**
      * Adds a settings link to the plugin action links.

@@ -17,11 +17,16 @@ import './admin.scss';
 // TODO: Convert to @wordpress/api-fetch
 import api from '@wordpress/api';
 import { Dot } from 'components/PopoverDot/Dot';
+import { ColorPalette } from '@wordpress/block-editor';
 
 /**
  * The Shoppable Image admin page.
  */
 const ShoppableImageAdminPage = () => {
+
+	// Get the theme colors from the global data.
+	const themeColors = window.WpplugzAdminData?.themeColors ?? [];
+
 	// State for the saving status.
 	const [ isSaving, setIsSaving ] = useState( false );
 
@@ -164,11 +169,12 @@ const ShoppableImageAdminPage = () => {
 											'wpplugz-shoppable-image'
 										) }
 									</h2>
-									<ColorPicker
-										color={ dotColor }
+									<ColorPalette
+										colors={ themeColors }
+										value={ dotColor }
 										onChange={ setDotColor }
-										enableAlpha
-										defaultValue={ dotColor }
+										disableCustomColors={ false }
+										style={ { maxWidth: '200px' } }
 									/>
 								</div>
 							</div>
@@ -211,11 +217,12 @@ const ShoppableImageAdminPage = () => {
 											'wpplugz-shoppable-image'
 										) }
 									</h2>
-									<ColorPicker
-										color={ iconColor }
+									<ColorPalette
+										colors={ themeColors }
+										value={ iconColor }
 										onChange={ setIconColor }
-										enableAlpha
-										defaultValue={ iconColor }
+										disableCustomColors={ false }
+										style={ { maxWidth: '200px' } }
 									/>
 								</div>
 							</div>
