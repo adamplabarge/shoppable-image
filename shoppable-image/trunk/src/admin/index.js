@@ -256,31 +256,17 @@ const ShoppableImageAdminPage = () => {
 							<div className="shoppable-image-plugin_control">
 								<h2>
 									{ __(
-										'Show product image in tooltips.',
+										'Tooltip Options.',
 										'wpplugz-shoppable-image'
 									) }
 								</h2>
-								<RadioControl
-									selected={ showProductImage }
-									options={ [
-										{
-											label: __(
-												'Yes',
-												'wpplugz-shoppable-image'
-											),
-											value: 'yes',
-										},
-										{
-											label: __(
-												'No',
-												'wpplugz-shoppable-image'
-											),
-											value: 'no',
-										},
-									] }
-									onChange={ ( value ) =>
-										setShowProductImage( value )
-									}
+								<CheckboxControl
+									label={ __(
+										'Show Product Image',
+										'wpplugz-shoppable-image-pro'
+									) }
+									checked={ showProductImage }
+									onChange={ setShowProductImage }
 								/>
 							</div>
 						</div>

@@ -73,11 +73,27 @@ class ShoppableImageAdmin
             'wpplugz_shoppable_image_plugin_settings',
             'wpplugz_shoppable_image_show_product_image_global',
             array(
-                'default'      => 'yes',
+                'default'      => true,
                 'show_in_rest' => true,
-                'type'         => 'string',
+                'type'         => 'boolean',
+                'sanitize_callback' => array($this, 'sanitize_boolean')
             )
         );
+    }
+
+    /**
+     * Sanitizes boolean values for settings.
+     *
+     * This function is used to ensure that boolean settings are stored correctly.
+     *
+     * @since 1.0.1
+     *
+     * @param mixed $value The value to sanitize.
+     * @return bool The sanitized boolean value.
+     */
+    public function sanitize_boolean($value)
+    {
+        return (bool) $value;
     }
 
     /**
@@ -95,10 +111,10 @@ class ShoppableImageAdmin
             update_option('wpplugz_shoppable_image_dot_icon_global', 'icon-point');
             update_option('wpplugz_shoppable_image_dot_color_global', '#ea5127');
             update_option('wpplugz_shoppable_image_dot_icon_color_global', '#ffffff');
-            update_option('wpplugz_shoppable_image_show_product_image_global', 'yes');
+            update_option('wpplugz_shoppable_image_show_product_image_global', true);
 
             // Mark as initialized
-            update_option('wpplugz_shoppable_image_defaults_set', 'yes');
+            update_option('wpplugz_shoppable_image_defaults_set', true);
         }
     }
 

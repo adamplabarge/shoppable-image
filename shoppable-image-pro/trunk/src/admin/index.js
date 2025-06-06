@@ -5,8 +5,8 @@
  */
 import React, { useCallback } from 'react';
 import {
-	ColorPicker,
 	RadioControl,
+	CheckboxControl,
 	Icon,
 	Button,
 	Spinner,
@@ -45,7 +45,7 @@ const ShoppableImageAdminPage = () => {
 	// State for the loading status.
 	const [ isLoading, setIsLoading ] = useState( false );
 
-	const [ showProductImage, setShowProductImage ] = useState( 'yes' );
+	const [ showProductImage, setShowProductImage ] = useState( true );
 
 	//	Function to get the options from the database.
 	const getOptions = useCallback( () => {
@@ -257,31 +257,17 @@ const ShoppableImageAdminPage = () => {
 							<div className="shoppable-image-plugin_control">
 								<h2>
 									{ __(
-										'Show product image in tooltips.',
+										'Tooltip Options', 
 										'wpplugz-shoppable-image'
 									) }
 								</h2>
-								<RadioControl
-									selected={ showProductImage }
-									options={ [
-										{
-											label: __(
-												'Yes',
-												'wpplugz-shoppable-image'
-											),
-											value: 'yes',
-										},
-										{
-											label: __(
-												'No',
-												'wpplugz-shoppable-image'
-											),
-											value: 'no',
-										},
-									] }
-									onChange={ ( value ) =>
-										setShowProductImage( value )
-									}
+								<CheckboxControl
+									label={ __(
+										'Show Product Image',
+										'wpplugz-shoppable-image-pro'
+									) }
+									checked={ showProductImage }
+									onChange={ setShowProductImage }
 								/>
 							</div>
 						</div>

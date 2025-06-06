@@ -51,6 +51,11 @@ export const EditDotForm = ( { dot, onDotChange }: EditDotProps ) => {
 		onDotChange( { ...dot, pre_hovered: preHovered } );
 	};
 
+	const toggleShowProductImage = ( showProductImage: boolean ) => {
+		console.log('Toggling showProductImage:', showProductImage);
+		onDotChange( { ...dot, show_product_image: showProductImage } );
+	};
+
 	return (
 		<TabPanel
 			className="edit-dot-tabs"
@@ -276,9 +281,18 @@ export const EditDotForm = ( { dot, onDotChange }: EditDotProps ) => {
 										checked={ dot.pre_hovered || false }
 										onChange={ togglePreHovered }
 									/>
-									<p></p>
+									<CheckboxControl
+										label={ __(
+											'Show Product Image',
+											'wpplugz-shoppable-image-pro'
+										) }
+										checked={ dot.show_product_image || settings?.showProductImage }
+										onChange={ toggleShowProductImage }
+									/>
 								</div>
 							</div>
+
+							
 						</>
 					);
 				}
