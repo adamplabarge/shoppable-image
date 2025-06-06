@@ -6,7 +6,7 @@ interface NeededSettings {
 	icon: string;
 	dotColor: string;
 	iconColor: string;
-	hideProductImage: boolean;
+	showProductImage: boolean;
 }
 
 const useShoppableSettings = (): {
@@ -26,7 +26,7 @@ const useShoppableSettings = (): {
 					icon: full.wpplugz_shoppable_image_dot_icon_global as string,
 					dotColor: full.wpplugz_shoppable_image_dot_color_global as string,
 					iconColor: full.wpplugz_shoppable_image_dot_icon_color_global as string,
-					hideProductImage: full.wpplugz_shoppable_image_show_product_image_global as boolean,
+					showProductImage: full.wpplugz_shoppable_image_show_product_image_global as boolean || true,
 				});
 			})
 			.catch((err) => {

@@ -8,7 +8,7 @@ import {
 import { ColorPalette } from '@wordpress/block-editor';
 import { Dot } from 'common/types';
 import { useThemeColors } from 'common/useThemeColors';
-import { useShoppableSettings } from 'common/useGlobalSettings';
+import { useShoppableSettings } from 'common/useShoppableSettings';
 
 export type EditDotProps = {
 	dot: Dot;
@@ -18,6 +18,8 @@ export type EditDotProps = {
 export const EditDotForm = ( { dot, onDotChange }: EditDotProps ) => {
 
 	const { settings } = useShoppableSettings();
+
+	console.log('EditDotForm settings:', settings);
 
 	const themeColors = useThemeColors();
 

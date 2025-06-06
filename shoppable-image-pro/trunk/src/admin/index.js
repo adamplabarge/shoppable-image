@@ -37,15 +37,15 @@ const ShoppableImageAdminPage = () => {
 	const [ icon, setIconOption ] = useState( 'one' );
 
 	// State for the dot color.
-	const [ dotColor, setDotColor ] = useState( '##fff' );
+	const [ dotColor, setDotColor ] = useState( '#ea5127' );
 
 	// State for the icon color.
-	const [ iconColor, setIconColor ] = useState( '#000' );
+	const [ iconColor, setIconColor ] = useState( '#ffffff' );
 
 	// State for the loading status.
 	const [ isLoading, setIsLoading ] = useState( false );
 
-	const [ hideProductImage, setHideProductImage ] = useState( true );
+	const [ showProductImage, setShowProductImage ] = useState( 'yes' );
 
 	//	Function to get the options from the database.
 	const getOptions = useCallback( () => {
@@ -57,6 +57,7 @@ const ShoppableImageAdminPage = () => {
 		settings
 			.fetch()
 			.then( ( res ) => {
+				console.log( res );
 				const selectedDot = res.wpplugz_shoppable_image_dot_global;
 				const selectedIcon =
 					res.wpplugz_shoppable_image_dot_icon_global;
@@ -64,14 +65,14 @@ const ShoppableImageAdminPage = () => {
 					res.wpplugz_shoppable_image_dot_color_global;
 				const selectedIconColor =
 					res.wpplugz_shoppable_image_dot_icon_color_global;
-				const hideProductImage =
+				const showProductImage =
 					res.wpplugz_shoppable_image_show_product_image_global;
 
 				setDotOption( selectedDot );
 				setIconOption( selectedIcon );
 				setDotColor( selectedDotColor );
 				setIconColor( selectedIconColor );
-				setHideProductImage( hideProductImage );
+				setShowProductImage( showProductImage );
 
 				setIsLoading( false );
 			} )
@@ -84,7 +85,7 @@ const ShoppableImageAdminPage = () => {
 		setIconOption,
 		setDotColor,
 		setIconColor,
-		setHideProductImage,
+		setShowProductImage,
 	] );
 
 	//	Function to save the options to the database.
@@ -95,7 +96,7 @@ const ShoppableImageAdminPage = () => {
 			wpplugz_shoppable_image_dot_icon_global: icon,
 			wpplugz_shoppable_image_dot_color_global: dotColor,
 			wpplugz_shoppable_image_dot_icon_color_global: iconColor,
-			wpplugz_shoppable_image_show_product_image_global: hideProductImage,
+			wpplugz_shoppable_image_show_product_image_global: showProductImage,
 		} );
 		settings.save().then( () => {
 			setIsSaving( false );
@@ -261,25 +262,25 @@ const ShoppableImageAdminPage = () => {
 									) }
 								</h2>
 								<RadioControl
-									selected={ hideProductImage || true }
+									selected={ showProductImage }
 									options={ [
 										{
 											label: __(
 												'Yes',
 												'wpplugz-shoppable-image'
 											),
-											value: true,
+											value: 'yes',
 										},
 										{
 											label: __(
 												'No',
 												'wpplugz-shoppable-image'
 											),
-											value: false,
+											value: 'no',
 										},
 									] }
 									onChange={ ( value ) =>
-										setHideProductImage( value === 'true' )
+										setShowProductImage( value )
 									}
 								/>
 							</div>
