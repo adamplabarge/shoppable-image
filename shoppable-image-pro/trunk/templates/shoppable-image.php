@@ -88,6 +88,7 @@ $shoppable_image_media_padding_bottom = (($shoppable_image_media_height - $shopp
 						$show_image = property_exists($dot, 'show_product_image') ? $dot->show_product_image : get_option('wpplugz_shoppable_image_show_product_image_global');
 
 						// Show description.
+						// @since 1.0.2
 						$show_description = property_exists($dot, 'show_description') ? $dot->show_description : false;
 
 						// Custom description.

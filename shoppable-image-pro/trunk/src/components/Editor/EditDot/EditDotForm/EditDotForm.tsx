@@ -52,7 +52,6 @@ export const EditDotForm = ( { dot, onDotChange }: EditDotProps ) => {
 	};
 
 	const toggleShowProductImage = ( showProductImage: boolean ) => {
-		console.log('Toggling showProductImage:', showProductImage);
 		onDotChange( { ...dot, show_product_image: showProductImage } );
 	};
 
