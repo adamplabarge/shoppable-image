@@ -68,7 +68,7 @@ class ShoppableImageAdmin
             )
         );
 
-        // @since 1.0.1
+        // @since 1.0.2
         register_setting(
             'wpplugz_shoppable_image_plugin_settings',
             'wpplugz_shoppable_image_show_product_image_global',
@@ -86,7 +86,7 @@ class ShoppableImageAdmin
      *
      * This function is used to ensure that boolean settings are stored correctly.
      *
-     * @since 1.0.1
+     * @since 1.0.2
      *
      * @param mixed $value The value to sanitize.
      * @return bool The sanitized boolean value.
@@ -101,7 +101,7 @@ class ShoppableImageAdmin
      *
      * This function is called when the plugin is activated.
      *
-     * @since 1.0.1
+     * @since 1.0.2
      */
     public function maybe_initialize_defaults() {
 
