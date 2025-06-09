@@ -56,27 +56,27 @@ $shoppable_image_media_padding_bottom = (($shoppable_image_media_height - $shopp
 
 						// Using $dot properties or falling back to get_option
 						$dot_type = 'shpimg__dot--' . (
-								property_exists($dot, 'dot_type') 
-										? $dot->dot_type 
-										: get_option('wpplugz_shoppable_image_dot_global')
+							property_exists($dot, 'dot_type')
+							? $dot->dot_type
+							: get_option('wpplugz_shoppable_image_dot_global')
 						);
 
 						$dot_color_css = 'background-color: ' . (
-								property_exists($dot, 'dot_color') 
-										? $dot->dot_color 
-										: get_option('wpplugz_shoppable_image_dot_color_global')
+							property_exists($dot, 'dot_color')
+							? $dot->dot_color
+							: get_option('wpplugz_shoppable_image_dot_color_global')
 						) . ';';
 
 						$icon_type = 'shpimg__dot--' . (
-								property_exists($dot, 'icon_type') 
-										? $dot->icon_type 
-										: get_option('wpplugz_shoppable_image_dot_icon_global')
+							property_exists($dot, 'icon_type')
+							? $dot->icon_type
+							: get_option('wpplugz_shoppable_image_dot_icon_global')
 						);
 
 						$icon_color_css = 'background-color: ' . (
-								property_exists($dot, 'icon_color') 
-										? $dot->icon_color 
-										: get_option('wpplugz_shoppable_image_dot_icon_color_global')
+							property_exists($dot, 'icon_color')
+							? $dot->icon_color
+							: get_option('wpplugz_shoppable_image_dot_icon_color_global')
 						) . ';';
 
 
@@ -133,45 +133,45 @@ $shoppable_image_media_padding_bottom = (($shoppable_image_media_height - $shopp
 				?>
 						<li
 							class="shpimg__dot-wrap shpimg-img__dot--<?php echo esc_attr($dot_id); ?> <?php echo $pre_hovered ? "shpimg__dot-wrap--active" : "" ?>"
-							style="top: <?php echo esc_attr($y_pos_calc); ?>; left: <?php echo esc_attr($x_pos_calc); ?>"
-						>
+							style="top: <?php echo esc_attr($y_pos_calc); ?>; left: <?php echo esc_attr($x_pos_calc); ?>">
 							<a href="" class="shpimg__dot <?php echo esc_attr($dot_type); ?>" style="<?php echo esc_attr($dot_style_css); ?>">
 								<div class="shpimg__dot--icon <?php echo esc_attr($icon_type); ?>" style="<?php echo esc_attr($icon_color_css); ?>"></div>
 							</a>
 
-							<div data-xpos="<?php echo esc_attr($x_pos); ?>" data-ypos="<?php echo esc_attr($y_pos); ?>" class="shpimg__tooltip">
+							<div data-xpos="<?php echo esc_attr($x_pos); ?>" data-ypos="<?php echo esc_attr($y_pos); ?>" class="shpimg__tooltip woocoommerce">
 
 								<div class="shpimg__tooltip--content<?php echo esc_attr($show_image_class); ?>">
+									<div class="shpimg__tooltip--content-header-grid">
+										<?php if ($show_image) : ?>
+											<div class="shpimg__tooltip--image">
+												<a class="shpimg__tooltip--link" href="<?php echo esc_url($product_link); ?>">
+													<?php echo wp_kses_post($image); ?>
+												</a>
+											</div>
+										<?php endif; ?>
 
-									<?php if ($show_image) : ?>
-										<div class="shpimg__tooltip--image">
-											<a class="shpimg__tooltip--link" href="<?php echo esc_url($product_link); ?>">
-												<?php echo wp_kses_post($image); ?>
-											</a>
+										<div class="shpimg__tooltip--content-data-grid">
+											<div class="shpimg__tooltip--name">
+												<a class="shpimg__tooltip--link" href="<?php echo esc_attr($product_link); ?>">
+													<?php echo esc_attr($product_name); ?>
+												</a>
+											</div>
+
+											<div class="shpimg__tooltip--sku">
+												<span><?php echo esc_attr(__('SKU:&nbsp;', 'wpplugz-shoppable-image-pro')); ?></span>
+												<span><?php echo esc_attr($sku); ?></span>
+											</div>
+
+											<div class="shpimg__tooltip--price">
+												<?php echo wp_kses_post($price); ?>
+											</div>
 										</div>
-									<?php endif; ?>
-
-									<div class="shpimg__tooltip--name">
-										<a class="shpimg__tooltip--link" href="<?php echo esc_attr($product_link); ?>">
-											<?php echo esc_attr($product_name); ?>
-										</a>
+										<?php if ($show_description) : ?>
+											<div class="shpimg__tooltip--desc">
+												<?php echo $description ? wp_kses_post($description) : wp_kses_post($short_desc); ?>
+											</div>
+										<?php endif; ?>
 									</div>
-
-									<div class="shpimg__tooltip--sku">
-										<span><?php echo esc_attr(__('SKU:&nbsp;', 'wpplugz-shoppable-image-pro')); ?></span>
-										<span><?php echo esc_attr($sku); ?></span>
-									</div>
-
-									<div class="shpimg__tooltip--price">
-										<?php echo wp_kses_post($price); ?>
-									</div>
-
-									<?php if ($show_description) : ?>
-										<div class="shpimg__tooltip--desc">
-											<?php echo $description ? wp_kses_post($description) : wp_kses_post($short_desc); ?>
-										</div>
-									<?php endif; ?>
-
 								</div>
 
 								<div class="shpimg_tooltip--footer">
