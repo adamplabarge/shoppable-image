@@ -174,7 +174,7 @@ $shoppable_image_media_padding_bottom = (($shoppable_image_media_height - $shopp
 									</div>
 								</div>
 
-								<div class="shpimg_tooltip--footer">
+								<div class="shpimg_tooltip--footer do-quantity-buttons">
 
 									<div class="shpimg__tooltip--cart">
 
