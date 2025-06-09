@@ -5,11 +5,11 @@
  */
 import React, { useCallback } from 'react';
 import {
-	ColorPicker,
 	RadioControl,
 	Icon,
 	Button,
 	Spinner,
+	CheckboxControl
 } from '@wordpress/components';
 import { render, useState, useEffect } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
