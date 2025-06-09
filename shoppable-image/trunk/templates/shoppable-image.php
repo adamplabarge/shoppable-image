@@ -50,19 +50,27 @@ $shoppable_image_media_padding_bottom = (($shoppable_image_media_height - $shopp
 				if ($dots) {
 
 					foreach ($dots as $key => $d) {
-						$dot              	= (object) $d;
-						$dot_id           	= property_exists($dot, 'id') ? $dot->id : null;
-						$product_id       	= property_exists($dot, 'product_id') ? $dot->product_id : null;
-						$x_pos           		= property_exists($dot, 'x') ? floatval($dot->x) * 100 : 0;
-						$y_pos           		= property_exists($dot, 'y') ? floatval($dot->y) * 100 : 0;
-						$show_description 	= property_exists($dot, 'show_description') ? $dot->show_description : false;
-						$dot_type        		= 'shpimg__dot--' . get_option('wpplugz_shoppable_image_dot_global');
-						$dot_color_css      = 'background-color: ' . get_option('wpplugz_shoppable_image_dot_color_global') . ';';
-						$icon_type        	= 'shpimg__dot--' . get_option('wpplugz_shoppable_image_dot_icon_global');
-						$icon_color_css     = 'background-color: ' . get_option('wpplugz_shoppable_image_dot_icon_color_global') . ';';
-						$dot_border_css   	= 'border: 2px solid #ffffff73';
-						$dot_style_css 			= $dot_color_css . ' ' . $dot_border_css;
-						//$dot_border   = 'border-color: ' . hex_to_rgba( get_option( 'wpplugz_shoppable_image_dot_color_global' ), 0.75 ) . ';';
+						$dot							= (object) $d;
+						$dot_id							= property_exists($dot, 'id') ? $dot->id : null;
+						$product_id						= property_exists($dot, 'product_id') ? $dot->product_id : null;
+						$x_pos							= property_exists($dot, 'x') ? floatval($dot->x) * 100 : 0;
+						$y_pos							= property_exists($dot, 'y') ? floatval($dot->y) * 100 : 0;
+						$show_description				= property_exists($dot, 'show_description') ? $dot->show_description : false;
+
+						$dot_type						= 'shpimg__dot--' . get_option('wpplugz_shoppable_image_dot_global');
+						$dot_color_raw					= get_option('wpplugz_shoppable_image_dot_color_global');
+						$dot_color						= '#' . substr(ltrim($dot_color_raw, '#'), 0, 6);
+						//$dot_color_css					= 'background-color: ' . $dot_color . ';';
+						$dot_border_color_raw			= get_option('wpplugz_shoppable_image_dot_icon_color_global');
+						$dot_border_color				= '#' . substr(ltrim($dot_border_color_raw, '#'), 0, 6);
+						$dot_color_css					= 'background-color: ' . $dot_color_raw . '; --dot-color: ' . $dot_color . '; --dot-border-color: ' . $dot_border_color . ';';
+						$dot_border_css					= 'border: 2px solid color-mix(in srgb, var(--dot-border-color) 50%, transparent);';
+						
+						//$dot_border_css					= 'border: 2px solid color-mix(in srgb, var(--dot-color) 50%, transparent);';
+						$dot_style_css					= $dot_color_css . ' ' . $dot_border_css;
+
+						$icon_type						= 'shpimg__dot--' . get_option('wpplugz_shoppable_image_dot_icon_global');
+						$icon_color_css					= 'background-color: ' . get_option('wpplugz_shoppable_image_dot_icon_color_global') . ';';
 
 						// If no product id for dot, skip iteration.
 						if (! $product_id) {

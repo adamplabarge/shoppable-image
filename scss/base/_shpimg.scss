@@ -160,9 +160,21 @@
                         float: none !important;
                         clear: none !important;
                         text-decoration: none !important;
-
                         &:hover {
-                            transform: scale(1.2) !important;
+                            background-color: color-mix(in srgb, var(--dot-color) 75%, transparent) !important;
+                            border: 2px solid color-mix(in srgb, var(--dot-border-color) 75%, transparent) !important;
+                        }
+
+                        // Expand hit area on dot for hover to allow for space between dot and tooltip
+                        &::before {
+                            content: '' !important;
+                            position: absolute !important;
+                            top: -0.5rem !important;
+                            left: -0.5rem !important;
+                            bottom: -0.5rem !important;
+                            right: -0.5rem !important;
+                            background: transparent !important;
+                            pointer-events: auto !important;
                         }
 
                         // Dot shape
@@ -175,10 +187,6 @@
                         &--diamond {
                             border-radius: 2px !important;
                             transform: rotate(45deg) !important;
-
-                            &:hover {
-                                transform: rotate(45deg) scale(1.2) !important;
-                            }
                         }
 
                         // Dot Icon
@@ -187,8 +195,8 @@
                             left: 50% !important;
                             top: 50% !important;
                             transform: translate(-50%, -50%) !important;
-                            width: calc(100% - 40%) !important;
-                            height: calc(100% - 40%) !important;
+                            width: calc(100% - 50%) !important;
+                            height: calc(100% - 50%) !important;
                             // CRITICAL: Allow JS-set background-color
                             mask-position: center !important;
                             -webkit-mask-position: center !important;
@@ -207,6 +215,16 @@
                             float: none !important;
                             clear: none !important;
                             display: block !important;
+
+                            transition: transform 150ms ease !important;
+                        }
+
+                        &:hover .shpimg__dot--icon {
+                            // Scale to 0.8rem while maintaining centering
+                            transform: translate(-50%, -50%) scale(0.85) !important;
+                            // Alternatively, if you want to set a specific size of 0.8rem:
+                            // width: 0.8rem !important;
+                            // height: 0.8rem !important;
                         }
 
                         // Apply mask images when element has both .shpimg__dot--icon AND the modifier class
@@ -233,7 +251,8 @@
                     }
 
                     .shpimg__tooltip {
-                        width: min(80vw, 400px) !important;
+                        width: auto !important;
+                        max-width: 90vw !important;
                         position: absolute !important;
                         top: 2em !important;
                         left: 1em !important;
@@ -249,6 +268,7 @@
                         display: grid !important;
                         grid-template-rows: auto 1fr !important;
                         row-gap: 1rem !important;
+                        text-align: left !important;
 
                         // CRITICAL: Allow JS-set transform styles
                         // Theme protection (but don't override JS-set transform)
@@ -277,7 +297,7 @@
 
                         &--content-grid {
                             display: grid !important;
-                            grid-template-rows: repeat(auto-fit, minmax(100px, auto)) !important;
+                            grid-template-rows: repeat(auto-fit, minmax(0px, auto)) !important;
                             row-gap: 1rem !important;
                         }
 
@@ -356,11 +376,11 @@
                         }
 
                         &--name {
-                            // Inherits parent styling
+                            font-weight: 700 !important;
                         }
 
                         &--sku {
-                            // Inherits parent styling
+                            font-size: 0.875rem !important;
                         }
 
                         &--price,
@@ -380,7 +400,7 @@
                         }
 
                         &--description {
-                            // Inherits parent styling
+                            font-size: 0.875rem !important;
                         }
 
                         &--cart {
@@ -418,6 +438,7 @@
                                 button {
                                     // Don't override button colors - let theme handle it
                                     width: auto !important;
+                                    white-space: nowrap;
                                 }
                             }
 
@@ -587,6 +608,9 @@
                                             max-width: 100% !important;
                                             display: inline-block !important;
                                             box-sizing: border-box !important;
+                                            text-overflow: ellipsis !important;
+                                            overflow: hidden !important;
+                                            white-space: nowrap !important;
 
                                             /* Visual styling */
                                             border: 1px solid #ddd !important;
