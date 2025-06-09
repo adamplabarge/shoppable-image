@@ -40,7 +40,6 @@ $shoppable_image_media_padding_bottom = (($shoppable_image_media_height - $shopp
 			echo wp_get_attachment_image($shpimg_img_id, 'full');
 			?>
 		</span>
-
 		<div class="shpimg__aspect shpimg__dots-list" style="padding-bottom: <?php echo esc_attr($shoppable_image_media_padding_bottom); ?>%">
 			<ul>
 				<?php
@@ -122,7 +121,6 @@ $shoppable_image_media_padding_bottom = (($shoppable_image_media_height - $shopp
 												</a>
 											</div>
 											<div class="shpimg__tooltip--content-data-grid">
-
 												<div class="shpimg__tooltip--name">
 													<a class="shpimg__tooltip--link" href="<?php echo esc_attr($product_link); ?>">
 														<?php echo esc_attr($product_name); ?>

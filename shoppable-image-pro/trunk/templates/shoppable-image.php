@@ -141,11 +141,13 @@ $shoppable_image_media_padding_bottom = (($shoppable_image_media_height - $shopp
 								<div class="shpimg__tooltip--content<?php echo esc_attr($show_image_class); ?>">
 									<div class="shpimg__tooltip--content-grid">
 										<div class="shpimg__tooltip--content-header-grid">
-											<div class="shpimg__tooltip--image">
-												<a class="shpimg__tooltip--link" href="<?php echo esc_url($product_link); ?>">
-													<?php echo wp_kses_post($image); ?>
-												</a>
-											</div>
+											<?php if ($show_image) : ?>
+												<div class="shpimg__tooltip--image">
+													<a class="shpimg__tooltip--link" href="<?php echo esc_url($product_link); ?>">
+														<?php echo wp_kses_post($image); ?>
+													</a>
+												</div>
+											<?php endif; ?>
 											<div class="shpimg__tooltip--content-data-grid">
 												<div class="shpimg__tooltip--name">
 													<a class="shpimg__tooltip--link" href="<?php echo esc_attr($product_link); ?>">
@@ -161,12 +163,14 @@ $shoppable_image_media_padding_bottom = (($shoppable_image_media_height - $shopp
 												<div class="shpimg__tooltip--price">
 													<?php echo wp_kses_post($price); ?>
 												</div>
-												
+
 											</div>
 										</div>
-										<div class="shpimg__tooltip--desc">
+										<?php if ($show_description) : ?>
+											<div class="shpimg__tooltip--description">
 												<?php echo $description ? wp_kses_post($description) : wp_kses_post($short_desc); ?>
-										</div>
+											</div>
+										<?php endif; ?>
 									</div>
 								</div>
 								<div class="shpimg_tooltip--footer do-quantity-buttons">
