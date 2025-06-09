@@ -48,11 +48,11 @@ $shoppable_image_media_padding_bottom = (($shoppable_image_media_height - $shopp
 				if ($dots) {
 
 					foreach ($dots as $key => $d) {
-						$dot              = (object) $d;
-						$dot_id           = property_exists($dot, 'id') ? $dot->id : null;
-						$product_id       = property_exists($dot, 'product_id') ? $dot->product_id : null;
-						$x_pos            = property_exists($dot, 'x') ? floatval($dot->x) * 100 : 0;
-						$y_pos            = property_exists($dot, 'y') ? floatval($dot->y) * 100 : 0;
+						$dot              	= (object) $d;
+						$dot_id           	= property_exists($dot, 'id') ? $dot->id : null;
+						$product_id       	= property_exists($dot, 'product_id') ? $dot->product_id : null;
+						$x_pos            	= property_exists($dot, 'x') ? floatval($dot->x) * 100 : 0;
+						$y_pos            	= property_exists($dot, 'y') ? floatval($dot->y) * 100 : 0;
 
 						// Using $dot properties or falling back to get_option
 						$dot_type = 'shpimg__dot--' . (
@@ -85,9 +85,10 @@ $shoppable_image_media_padding_bottom = (($shoppable_image_media_height - $shopp
 						$dot_style_css 		= $dot_color_css . ' ' . $dot_border_css;
 
 						// Show product image.
-						$show_image = property_exists($dot, 'show_image') ? $dot->show_image : get_option('wpplugz_shoppable_image_show_product_image_global');
+						$show_image = property_exists($dot, 'show_product_image') ? $dot->show_product_image : get_option('wpplugz_shoppable_image_show_product_image_global');
 
 						// Show description.
+						// @since 1.0.2
 						$show_description = property_exists($dot, 'show_description') ? $dot->show_description : false;
 
 						// Custom description.

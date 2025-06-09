@@ -17,11 +17,16 @@ import './admin.scss';
 // TODO: Convert to @wordpress/api-fetch
 import api from '@wordpress/api';
 import { Dot } from 'components/PopoverDot/Dot';
+import { ColorPalette } from '@wordpress/block-editor';
 
 /**
  * The Shoppable Image admin page.
  */
 const ShoppableImageAdminPage = () => {
+
+	// Get the theme colors from the global data.
+	const themeColors = window.WpplugzAdminData?.themeColors ?? [];
+
 	// State for the saving status.
 	const [ isSaving, setIsSaving ] = useState( false );
 
@@ -40,7 +45,7 @@ const ShoppableImageAdminPage = () => {
 	// State for the loading status.
 	const [ isLoading, setIsLoading ] = useState( false );
 
-	const [ hideProductImage, setHideProductImage ] = useState( true );
+	const [ showProductImage, setShowProductImage ] = useState( true );
 
 	//	Function to get the options from the database.
 	const getOptions = useCallback( () => {
@@ -59,14 +64,14 @@ const ShoppableImageAdminPage = () => {
 					res.wpplugz_shoppable_image_dot_color_global;
 				const selectedIconColor =
 					res.wpplugz_shoppable_image_dot_icon_color_global;
-				const hideProductImage =
+				const showProductImage =
 					res.wpplugz_shoppable_image_show_product_image_global;
 
 				setDotOption( selectedDot );
 				setIconOption( selectedIcon );
 				setDotColor( selectedDotColor );
 				setIconColor( selectedIconColor );
-				setHideProductImage( hideProductImage );
+				setShowProductImage( showProductImage );
 
 				setIsLoading( false );
 			} )
@@ -79,7 +84,7 @@ const ShoppableImageAdminPage = () => {
 		setIconOption,
 		setDotColor,
 		setIconColor,
-		setHideProductImage,
+		setShowProductImage,
 	] );
 
 	//	Function to save the options to the database.
@@ -90,7 +95,7 @@ const ShoppableImageAdminPage = () => {
 			wpplugz_shoppable_image_dot_icon_global: icon,
 			wpplugz_shoppable_image_dot_color_global: dotColor,
 			wpplugz_shoppable_image_dot_icon_color_global: iconColor,
-			wpplugz_shoppable_image_show_product_image_global: hideProductImage,
+			wpplugz_shoppable_image_show_product_image_global: showProductImage,
 		} );
 		settings.save().then( () => {
 			setIsSaving( false );
@@ -164,11 +169,12 @@ const ShoppableImageAdminPage = () => {
 											'wpplugz-shoppable-image'
 										) }
 									</h2>
-									<ColorPicker
-										color={ dotColor }
+									<ColorPalette
+										colors={ themeColors }
+										value={ dotColor }
 										onChange={ setDotColor }
-										enableAlpha
-										defaultValue={ dotColor }
+										disableCustomColors={ false }
+										style={ { maxWidth: '200px' } }
 									/>
 								</div>
 							</div>
@@ -211,11 +217,12 @@ const ShoppableImageAdminPage = () => {
 											'wpplugz-shoppable-image'
 										) }
 									</h2>
-									<ColorPicker
-										color={ iconColor }
+									<ColorPalette
+										colors={ themeColors }
+										value={ iconColor }
 										onChange={ setIconColor }
-										enableAlpha
-										defaultValue={ iconColor }
+										disableCustomColors={ false }
+										style={ { maxWidth: '200px' } }
 									/>
 								</div>
 							</div>
@@ -249,31 +256,17 @@ const ShoppableImageAdminPage = () => {
 							<div className="shoppable-image-plugin_control">
 								<h2>
 									{ __(
-										'Show product image in tooltips.',
+										'Tooltip Options.',
 										'wpplugz-shoppable-image'
 									) }
 								</h2>
-								<RadioControl
-									selected={ hideProductImage || true }
-									options={ [
-										{
-											label: __(
-												'Yes',
-												'wpplugz-shoppable-image'
-											),
-											value: true,
-										},
-										{
-											label: __(
-												'No',
-												'wpplugz-shoppable-image'
-											),
-											value: false,
-										},
-									] }
-									onChange={ ( value ) =>
-										setHideProductImage( value === 'true' )
-									}
+								<CheckboxControl
+									label={ __(
+										'Show Product Image',
+										'wpplugz-shoppable-image-pro'
+									) }
+									checked={ showProductImage }
+									onChange={ setShowProductImage }
 								/>
 							</div>
 						</div>

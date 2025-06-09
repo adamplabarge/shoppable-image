@@ -18,6 +18,7 @@ class ShoppableImageAdmin
         add_action('admin_menu', array($this, 'admin_settings_page'), 10);
         add_action('admin_enqueue_scripts', array($this, 'admin_scripts'), 10);
         add_filter('plugin_action_links_' . plugin_basename(__FILE__), array($this, 'settings_link'), 10);
+        add_action('admin_init', array($this, 'maybe_initialize_defaults'));
     }
 
     /**
@@ -51,7 +52,7 @@ class ShoppableImageAdmin
             'wpplugz_shoppable_image_plugin_settings',
             'wpplugz_shoppable_image_dot_color_global',
             array(
-                'default'      => '#fff',
+                'default'      => '#ea5127',
                 'show_in_rest' => true,
                 'type'         => 'string',
             )
@@ -61,36 +62,61 @@ class ShoppableImageAdmin
             'wpplugz_shoppable_image_plugin_settings',
             'wpplugz_shoppable_image_dot_icon_color_global',
             array(
-                'default'      => '#000',
+                'default'      => '#ffffff',
                 'show_in_rest' => true,
                 'type'         => 'string',
             )
         );
 
-        // @since 1.0.1
-		register_setting(
-			'wpplugz_shoppable_image_plugin_settings',
-			'wpplugz_shoppable_image_show_product_image_global',
-			array(
-				'default'      => true,
-				'show_in_rest' => true,
-				'type'         => 'boolean',
-				'sanitize_callback' => array( $this, 'sanitize_boolean' )
-			)
-		);
+        // @since 1.0.2
+        register_setting(
+            'wpplugz_shoppable_image_plugin_settings',
+            'wpplugz_shoppable_image_show_product_image_global',
+            array(
+                'default'      => true,
+                'show_in_rest' => true,
+                'type'         => 'boolean',
+                'sanitize_callback' => array($this, 'sanitize_boolean')
+            )
+        );
     }
 
     /**
-	 * Sanitize boolean values for settings.
-	 *
-	 * @since 1.0.1
-	 *
-	 * @param mixed $value The value to sanitize.
-	 * @return bool        Sanitized boolean value.
-	 */
-	public function sanitize_boolean( $value ) {
-		return (bool) $value;
-	}
+     * Sanitizes boolean values for settings.
+     *
+     * This function is used to ensure that boolean settings are stored correctly.
+     *
+     * @since 1.0.2
+     *
+     * @param mixed $value The value to sanitize.
+     * @return bool The sanitized boolean value.
+     */
+    public function sanitize_boolean($value)
+    {
+        return (bool) $value;
+    }
+
+    /**
+     * Activates the Shoppable Image plugin by adding default options.
+     *
+     * This function is called when the plugin is activated.
+     *
+     * @since 1.0.2
+     */
+    public function maybe_initialize_defaults() {
+
+        if (!get_option('wpplugz_shoppable_image_defaults_set')) {
+            // Only run this once
+            update_option('wpplugz_shoppable_image_dot_global', 'circle');
+            update_option('wpplugz_shoppable_image_dot_icon_global', 'icon-point');
+            update_option('wpplugz_shoppable_image_dot_color_global', '#ea5127');
+            update_option('wpplugz_shoppable_image_dot_icon_color_global', '#ffffff');
+            update_option('wpplugz_shoppable_image_show_product_image_global', true);
+
+            // Mark as initialized
+            update_option('wpplugz_shoppable_image_defaults_set', true);
+        }
+    }
 
     /**
      * Adds a submenu page under the Shoppable Image post type menu.
@@ -121,10 +147,16 @@ class ShoppableImageAdmin
     public function admin_scripts()
     {
         $plugin_dir = WPPLUGZ_SHOPPABLE_IMAGE_PRO_PLUGIN_DIR;
+        
         $script_asset_path = "$plugin_dir/build/admin.asset.php";
 
         $admin_js     = '../build/admin.js';
         $script_asset = require $script_asset_path;
+
+        $editor_settings = wp_get_global_settings([], 'core/block-editor');
+        $theme_colors = isset($editor_settings['color']['palette']['theme'])
+            ? $editor_settings['color']['palette']['theme']
+            : [];
 
         wp_enqueue_script(
             'wpplugz-shoppable-image-pro-plugin-admin-editor',
@@ -134,17 +166,26 @@ class ShoppableImageAdmin
             false
         );
 
+        wp_localize_script(
+            'wpplugz-shoppable-image-pro-plugin-admin-editor',
+            'WpplugzAdminData',
+            [
+                'themeColors' => $theme_colors ?? [],
+            ]
+        );
+
         $admin_css = '../build/admin.css';
 
         wp_enqueue_style(
             'wpplugz-shoppable-image-pro-plugin-admin',
             plugins_url($admin_css, __FILE__),
             array('wp-components'),
-            filemtime("$plugin_dir/$admin_css")
+            filemtime($plugin_dir . 'build/admin.css')
         );
 
         wp_dequeue_script('wpplugz-editor-block-script');
     }
+
 
     /**
      * Adds a settings link to the plugin action links.

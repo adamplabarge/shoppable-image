@@ -36,7 +36,7 @@ export const EditDot = () => {
 		setUpdatedDot( null );
 	};
 
-	const handleOnSave = () => {
+	const handleOnDone = () => {
 		if ( updatedDot ) {
 			saveEditModal( updatedDot );
 		} else {
@@ -97,8 +97,8 @@ export const EditDot = () => {
 				} }
 			>
 				<FlexItem>
-					<Button variant="primary" onClick={ handleOnSave }>
-						{ __( 'Save', 'wpplugz-shoppable-image-pro' ) }
+					<Button variant="primary" onClick={ handleOnDone }>
+						{ __( 'Done', 'wpplugz-shoppable-image-pro' ) }
 					</Button>
 				</FlexItem>
 				<FlexItem>
