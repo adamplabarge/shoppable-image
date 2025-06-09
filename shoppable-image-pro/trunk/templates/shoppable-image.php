@@ -137,45 +137,39 @@ $shoppable_image_media_padding_bottom = (($shoppable_image_media_height - $shopp
 							<a href="" class="shpimg__dot <?php echo esc_attr($dot_type); ?>" style="<?php echo esc_attr($dot_style_css); ?>">
 								<div class="shpimg__dot--icon <?php echo esc_attr($icon_type); ?>" style="<?php echo esc_attr($icon_color_css); ?>"></div>
 							</a>
-
 							<div data-xpos="<?php echo esc_attr($x_pos); ?>" data-ypos="<?php echo esc_attr($y_pos); ?>" class="shpimg__tooltip woocoommerce">
-
 								<div class="shpimg__tooltip--content<?php echo esc_attr($show_image_class); ?>">
-									<div class="shpimg__tooltip--content-header-grid">
-										<?php if ($show_image) : ?>
+									<div class="shpimg__tooltip--content-grid">
+										<div class="shpimg__tooltip--content-header-grid">
 											<div class="shpimg__tooltip--image">
 												<a class="shpimg__tooltip--link" href="<?php echo esc_url($product_link); ?>">
 													<?php echo wp_kses_post($image); ?>
 												</a>
 											</div>
-										<?php endif; ?>
+											<div class="shpimg__tooltip--content-data-grid">
+												<div class="shpimg__tooltip--name">
+													<a class="shpimg__tooltip--link" href="<?php echo esc_attr($product_link); ?>">
+														<?php echo esc_attr($product_name); ?>
+													</a>
+												</div>
 
-										<div class="shpimg__tooltip--content-data-grid">
-											<div class="shpimg__tooltip--name">
-												<a class="shpimg__tooltip--link" href="<?php echo esc_attr($product_link); ?>">
-													<?php echo esc_attr($product_name); ?>
-												</a>
-											</div>
+												<div class="shpimg__tooltip--sku">
+													<span><?php echo esc_attr(__('SKU:&nbsp;', 'wpplugz-shoppable-image-pro')); ?></span>
+													<span><?php echo esc_attr($sku); ?></span>
+												</div>
 
-											<div class="shpimg__tooltip--sku">
-												<span><?php echo esc_attr(__('SKU:&nbsp;', 'wpplugz-shoppable-image-pro')); ?></span>
-												<span><?php echo esc_attr($sku); ?></span>
-											</div>
-
-											<div class="shpimg__tooltip--price">
-												<?php echo wp_kses_post($price); ?>
+												<div class="shpimg__tooltip--price">
+													<?php echo wp_kses_post($price); ?>
+												</div>
+												
 											</div>
 										</div>
-										<?php if ($show_description) : ?>
-											<div class="shpimg__tooltip--desc">
+										<div class="shpimg__tooltip--desc">
 												<?php echo $description ? wp_kses_post($description) : wp_kses_post($short_desc); ?>
-											</div>
-										<?php endif; ?>
+										</div>
 									</div>
 								</div>
-
 								<div class="shpimg_tooltip--footer do-quantity-buttons">
-
 									<div class="shpimg__tooltip--cart">
 
 										<?php /* Remove the add to cart form action to prevent redirect to cart page. */ ?>
@@ -193,7 +187,7 @@ $shoppable_image_media_padding_bottom = (($shoppable_image_media_height - $shopp
 									</div>
 
 								</div>
-
+							</div>
 						</li>
 				<?php
 					}

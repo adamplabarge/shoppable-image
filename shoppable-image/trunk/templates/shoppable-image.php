@@ -65,7 +65,7 @@ $shoppable_image_media_padding_bottom = (($shoppable_image_media_height - $shopp
 						$dot_border_color				= '#' . substr(ltrim($dot_border_color_raw, '#'), 0, 6);
 						$dot_color_css					= 'background-color: ' . $dot_color_raw . '; --dot-color: ' . $dot_color . '; --dot-border-color: ' . $dot_border_color . ';';
 						$dot_border_css					= 'border: 2px solid color-mix(in srgb, var(--dot-border-color) 50%, transparent);';
-						
+
 						//$dot_border_css					= 'border: 2px solid color-mix(in srgb, var(--dot-color) 50%, transparent);';
 						$dot_style_css					= $dot_color_css . ' ' . $dot_border_css;
 
@@ -108,26 +108,19 @@ $shoppable_image_media_padding_bottom = (($shoppable_image_media_height - $shopp
 				?>
 						<li
 							class="shpimg__dot-wrap shpimg-img__dot--<?php echo esc_attr($dot_id); ?>"
-							style="top: <?php echo esc_attr($y_pos_calc); ?>; left: <?php echo esc_attr($x_pos_calc); ?>"
-						>
+							style="top: <?php echo esc_attr($y_pos_calc); ?>; left: <?php echo esc_attr($x_pos_calc); ?>">
 							<a href="" class="shpimg__dot <?php echo esc_attr($dot_type); ?>" style="<?php echo esc_attr($dot_style_css); ?>">
 								<div class="shpimg__dot--icon <?php echo esc_attr($icon_type); ?>" style="<?php echo esc_attr($icon_color_css); ?>"></div>
 							</a>
-
 							<div data-xpos="<?php echo esc_attr($x_pos); ?>" data-ypos="<?php echo esc_attr($y_pos); ?>" class="shpimg__tooltip woocommerce">
-
 								<div class="shpimg__tooltip--content<?php echo esc_attr($show_image_class); ?>">
-
 									<div class="shpimg__tooltip--content-grid">
-
 										<div class="shpimg__tooltip--content-header-grid">
-
 											<div class="shpimg__tooltip--image">
 												<a class="shpimg__tooltip--link" href="<?php echo esc_url($product_link); ?>">
 													<?php echo wp_kses_post($image); ?>
 												</a>
 											</div>
-
 											<div class="shpimg__tooltip--content-data-grid">
 
 												<div class="shpimg__tooltip--name">
@@ -146,19 +139,13 @@ $shoppable_image_media_padding_bottom = (($shoppable_image_media_height - $shopp
 												</div>
 
 											</div>
-
 										</div>
-
 										<div class="shpimg__tooltip--desc">
 											<?php echo wp_kses_post($short_desc); ?>
 										</div>
-
 									</div>
-
 								</div>
-
 								<div class="shpimg_tooltip--footer do-quantity-buttons">
-
 									<div class="shpimg__tooltip--cart">
 
 										<?php /* Remove the add to cart form action to prevent redirect to cart page. */ ?>
@@ -174,11 +161,8 @@ $shoppable_image_media_padding_bottom = (($shoppable_image_media_height - $shopp
 											return $url;
 										}); ?>
 									</div>
-
 								</div>
-
 							</div>
-
 						</li>
 				<?php
 					}
