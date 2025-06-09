@@ -138,7 +138,7 @@ $shoppable_image_media_padding_bottom = (($shoppable_image_media_height - $shopp
 
 											</div>
 										</div>
-										<div class="shpimg__tooltip--desc">
+										<div class="shpimg__tooltip--description">
 											<?php echo wp_kses_post($short_desc); ?>
 										</div>
 									</div>
