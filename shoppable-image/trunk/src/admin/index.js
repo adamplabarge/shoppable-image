@@ -9,7 +9,7 @@ import {
 	Icon,
 	Button,
 	Spinner,
-	CheckboxControl
+	CheckboxControl,
 } from '@wordpress/components';
 import { render, useState, useEffect } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
@@ -23,7 +23,6 @@ import { ColorPalette } from '@wordpress/block-editor';
  * The Shoppable Image admin page.
  */
 const ShoppableImageAdminPage = () => {
-
 	// Get the theme colors from the global data.
 	const themeColors = window.WpplugzAdminData?.themeColors ?? [];
 
@@ -175,6 +174,7 @@ const ShoppableImageAdminPage = () => {
 										onChange={ setDotColor }
 										disableCustomColors={ false }
 										style={ { maxWidth: '200px' } }
+										enableAlpha
 									/>
 								</div>
 							</div>
@@ -223,6 +223,7 @@ const ShoppableImageAdminPage = () => {
 										onChange={ setIconColor }
 										disableCustomColors={ false }
 										style={ { maxWidth: '200px' } }
+										enableAlpha
 									/>
 								</div>
 							</div>
@@ -297,7 +298,10 @@ const ShoppableImageAdminPage = () => {
 										) }
 									</a>
 								</div>
-								<div className="shoppable-image-plugin__footer-link" style={ { marginBottom: '8px' } }>
+								<div
+									className="shoppable-image-plugin__footer-link"
+									style={ { marginBottom: '8px' } }
+								>
 									{ __(
 										'Looking for support?',
 										'wpplugz-shoppable-image'

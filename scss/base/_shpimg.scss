@@ -156,14 +156,11 @@
                         // Theme protection (but don't override JS-set background/border)
                         margin: 0 !important;
                         outline: none !important;
-                        box-shadow: none !important;
+                        //box-shadow: none !important;
                         float: none !important;
                         clear: none !important;
                         text-decoration: none !important;
-                        &:hover {
-                            background-color: color-mix(in srgb, var(--dot-color) 75%, transparent) !important;
-                            border: 2px solid color-mix(in srgb, var(--dot-border-color) 75%, transparent) !important;
-                        }
+                        box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.2) !important;
 
                         // Expand hit area on dot for hover to allow for space between dot and tooltip
                         &::before {
@@ -215,16 +212,7 @@
                             float: none !important;
                             clear: none !important;
                             display: block !important;
-
                             transition: transform 150ms ease !important;
-                        }
-
-                        &:hover .shpimg__dot--icon {
-                            // Scale to 0.8rem while maintaining centering
-                            transform: translate(-50%, -50%) scale(0.85) !important;
-                            // Alternatively, if you want to set a specific size of 0.8rem:
-                            // width: 0.8rem !important;
-                            // height: 0.8rem !important;
                         }
 
                         // Apply mask images when element has both .shpimg__dot--icon AND the modifier class
@@ -417,6 +405,13 @@
                                 box-shadow: none !important;
                                 float: none !important;
                                 clear: none !important;
+
+                                // Allow theme button styling
+                                button {
+                                    // Don't override button colors - let theme handle it
+                                    width: auto !important;
+                                    white-space: nowrap;
+                                }
                             }
 
                             form.cart:not(.variations_form) {
@@ -432,13 +427,6 @@
                                     button {
                                         width: 100% !important;
                                     }
-                                }
-
-                                // Allow theme button styling
-                                button {
-                                    // Don't override button colors - let theme handle it
-                                    width: auto !important;
-                                    white-space: nowrap;
                                 }
                             }
 
@@ -855,6 +843,13 @@
                             opacity: 1 !important;
                             visibility: visible !important;
                             top: 0.5em !important;
+                        }
+                        .shpimg__dot {
+                            background-color: color-mix(in srgb, var(--dot-color) 70%, black 30%) !important;
+                            border: 2px solid color-mix(in srgb, var(--icon_color_no_alpha) 75%, transparent) !important;
+                            .shpimg__dot--icon {
+                                transform: translate(-50%, -50%) scale(0.85) !important;
+                            }
                         }
 
                         // Ensure active dots have highest priority
