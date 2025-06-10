@@ -141,7 +141,7 @@ $shoppable_image_media_padding_bottom = (($shoppable_image_media_height - $shopp
 							<a href="" class="shpimg__dot <?php echo esc_attr($dot_type); ?>" style="<?php echo esc_attr($dot_style_css); ?>">
 								<div class="shpimg__dot--icon <?php echo esc_attr($icon_type); ?>" style="<?php echo esc_attr($dot_style_css); ?>"></div>
 							</a>
-							<div data-xpos="<?php echo esc_attr($x_pos); ?>" data-ypos="<?php echo esc_attr($y_pos); ?>" class="shpimg__tooltip woocoommerce">
+							<div data-xpos="<?php echo esc_attr($x_pos); ?>" data-ypos="<?php echo esc_attr($y_pos); ?>" class="shpimg__tooltip woocommerce">
 								<div class="shpimg__tooltip--content<?php echo esc_attr($show_image_class); ?>">
 									<div class="shpimg__tooltip--content-grid">
 										<div class="shpimg__tooltip--content-header-grid">
