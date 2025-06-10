@@ -140,12 +140,29 @@ class ShoppableImageAdmin
     }
 
     /**
+	 * Check if the current admin page is the Shoppable Image settings page.
+	 *
+	 * @since 1.1.0
+	 *
+	 * @return bool
+	 */
+	private function is_shoppable_image_settings_page()
+	{
+		return isset( $_GET['page'] ) && $_GET['page'] === 'shoppable_image_plugin';
+	}
+
+    /**
      * Enqueues admin scripts and styles.
      *
      * @since 1.0.0
      */
     public function admin_scripts()
     {
+
+        if (!$this->is_shoppable_image_settings_page()) {
+			return;
+		}
+
         $plugin_dir = WPPLUGZ_SHOPPABLE_IMAGE_PRO_PLUGIN_DIR;
         
         $script_asset_path = "$plugin_dir/build/admin.asset.php";
