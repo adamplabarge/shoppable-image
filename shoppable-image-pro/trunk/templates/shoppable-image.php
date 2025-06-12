@@ -177,7 +177,7 @@ $shoppable_image_media_padding_bottom = (($shoppable_image_media_height - $shopp
 										<?php endif; ?>
 									</div>
 								</div>
-								<div class="shpimg_tooltip--footer do-quantity-buttons">
+								<div class="shpimg__tooltip--footer do-quantity-buttons">
 									<div class="shpimg__tooltip--cart">
 
 										<?php /* Remove the add to cart form action to prevent redirect to cart page. */ ?>
