@@ -4,6 +4,31 @@
     position: relative !important;
     z-index: 1 !important; // Base z-index for all shoppable images
 
+    // Targeted theme interference prevention
+    &,
+    * {
+        // Ensure proper inheritance for desired properties, but be selective
+        font-family: inherit !important;
+
+        // Block common theme interference patterns
+        text-indent: 0 !important;
+        word-wrap: normal !important;
+        overflow-wrap: normal !important;
+        hyphens: none !important;
+        -webkit-hyphens: none !important;
+        -ms-hyphens: none !important;
+    }
+
+    // For regular text content, allow color inheritance
+    p,
+    span,
+    div:not(.shpimg__dot):not(.shpimg__dot--icon),
+    .shpimg__tooltip--name,
+    .shpimg__tooltip--sku,
+    .shpimg__tooltip--description {
+        color: inherit !important;
+    }
+
     // When any tooltip is active, elevate the entire wrapper above other shoppable images
     &:has(.shpimg__dot-wrap--active),
     &.shpimg--tooltip-active {
@@ -156,14 +181,11 @@
                         // Theme protection (but don't override JS-set background/border)
                         margin: 0 !important;
                         outline: none !important;
-                        box-shadow: none !important;
+                        //box-shadow: none !important;
                         float: none !important;
                         clear: none !important;
                         text-decoration: none !important;
-                        &:hover {
-                            background-color: color-mix(in srgb, var(--dot-color) 75%, transparent) !important;
-                            border: 2px solid color-mix(in srgb, var(--dot-border-color) 75%, transparent) !important;
-                        }
+                        box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.2) !important;
 
                         // Expand hit area on dot for hover to allow for space between dot and tooltip
                         &::before {
@@ -215,16 +237,7 @@
                             float: none !important;
                             clear: none !important;
                             display: block !important;
-
                             transition: transform 150ms ease !important;
-                        }
-
-                        &:hover .shpimg__dot--icon {
-                            // Scale to 0.8rem while maintaining centering
-                            transform: translate(-50%, -50%) scale(0.85) !important;
-                            // Alternatively, if you want to set a specific size of 0.8rem:
-                            // width: 0.8rem !important;
-                            // height: 0.8rem !important;
                         }
 
                         // Apply mask images when element has both .shpimg__dot--icon AND the modifier class
@@ -251,8 +264,7 @@
                     }
 
                     .shpimg__tooltip {
-                        width: auto !important;
-                        max-width: 90vw !important;
+                        width: 288px !important;
                         position: absolute !important;
                         top: 2em !important;
                         left: 1em !important;
@@ -281,7 +293,7 @@
 
                         // Typography inheritance
                         font-family: inherit !important;
-                        font-size: inherit !important;
+                        font-size: 0.875rem;
                         line-height: inherit !important;
 
                         &--link {
@@ -380,7 +392,7 @@
                         }
 
                         &--sku {
-                            font-size: 0.875rem !important;
+                            // Intentionally blank for future use
                         }
 
                         &--price,
@@ -400,11 +412,14 @@
                         }
 
                         &--description {
-                            font-size: 0.875rem !important;
+                            // Intentionally blank for future use
                         }
 
                         &--cart {
                             display: block !important;
+
+                            /* container-name: cont__cart !important;
+                            container-type: inline-size !important; */
 
                             form.cart {
                                 margin-bottom: 0 !important;
@@ -417,30 +432,49 @@
                                 box-shadow: none !important;
                                 float: none !important;
                                 clear: none !important;
-                            }
-
-                            form.cart:not(.variations_form) {
-                                display: grid !important;
-                                grid-template-columns: 1fr 1fr !important;
-                                align-items: center !important;
-                                gap: 2px !important;
-
-                                @container cont__shpimg-tooltip (max-width: 250px) {
-                                    display: block !important;
-
-                                    input.qty,
-                                    button {
-                                        width: 100% !important;
-                                    }
-                                }
 
                                 // Allow theme button styling
-                                button {
+                                /* button {
                                     // Don't override button colors - let theme handle it
                                     width: auto !important;
                                     white-space: nowrap;
+                                } */
+                            }
+
+                            form.cart:not(.variations_form),
+                            .woocommerce-variation-add-to-cart {
+                                display: flex !important;
+                                flex-wrap: wrap !important;
+                                button.button {
+                                    padding: 0.625rem 1rem;
                                 }
                             }
+
+                            /* form.cart:not(.variations_form),
+                            .woocommerce-variation-add-to-cart {
+                                display: flex !important;
+                                align-items: center !important;
+                                gap: 0.5rem !important;
+                                flex-wrap: wrap !important;
+                            }
+
+                            form.cart:not(.variations_form) > *,
+                            .woocommerce-variation-add-to-cart > * {
+                                flex: 1 1 auto !important;
+                                min-width: 0 !important;
+                                margin: 0 !important;
+                            }
+                            form.cart:not(.variations_form) > .single_add_to_cart_button,
+                            .woocommerce-variation-add-to-cart > .single_add_to_cart_button {
+                                display: inline-flex !important;
+                                white-space: nowrap !important;
+                            }
+ */
+                            /* When wrapped, make items full width */
+                            /* form.cart:not(.variations_form) > *:only-child,
+                            .woocommerce-variation-add-to-cart > *:only-child {
+                                flex-basis: 100% !important;
+                            } */
 
                             .variations_form {
                                 display: block !important;
@@ -469,7 +503,6 @@
 
                                     // Typography inheritance
                                     font-family: inherit !important;
-                                    font-size: inherit !important;
                                     line-height: inherit !important;
                                     color: inherit !important;
 
@@ -489,15 +522,17 @@
                                     tr {
                                         border: none !important;
                                         background: transparent !important;
-                                        margin: 0 !important;
+                                        margin: 0 0 0.5rem 0 !important;
                                         padding: 0 !important;
                                         display: block !important;
-                                        margin-bottom: 15px !important;
                                         vertical-align: baseline !important;
                                         float: none !important;
                                         clear: none !important;
                                         transform: none !important;
                                         filter: none !important;
+                                    }
+                                    tr:last-child {
+                                        margin-bottom: 0 !important; /* Remove bottom margin for last row */
                                     }
 
                                     /* Label (th) styling - force to top */
@@ -516,7 +551,6 @@
 
                                         /* Typography with inheritance */
                                         font-weight: 600 !important;
-                                        font-size: 14px !important;
                                         line-height: 1.4 !important;
                                         color: inherit !important;
                                         font-family: inherit !important;
@@ -551,7 +585,6 @@
 
                                             /* Typography inheritance */
                                             font-weight: 600 !important;
-                                            font-size: 14px !important;
                                             line-height: 1.4 !important;
                                             color: inherit !important;
                                             text-align: left !important;
@@ -604,7 +637,8 @@
                                         /* Select dropdown styling */
                                         select {
                                             /* Core functionality */
-                                            width: 100% !important;
+                                            font-size: inherit !important;
+                                            width: calc(288px - 32px) !important;
                                             max-width: 100% !important;
                                             display: inline-block !important;
                                             box-sizing: border-box !important;
@@ -621,7 +655,6 @@
                                             background-image: none !important;
 
                                             /* Typography with inheritance */
-                                            font-size: 14px !important;
                                             line-height: 1.4 !important;
                                             font-family: inherit !important;
                                             color: inherit !important;
@@ -687,7 +720,7 @@
                                         padding: 4px 8px !important;
 
                                         /* Typography with inheritance */
-                                        font-size: 12px !important;
+                                        font-size: 0.75rem;
                                         line-height: 1.4 !important;
                                         text-decoration: underline !important;
                                         color: #007cba !important;
@@ -758,24 +791,22 @@
                                     /* Responsive considerations */
                                     @media screen and (max-width: 480px) {
                                         th.label {
-                                            font-size: 13px !important;
+                                            font-size: 0.75rem;
                                             margin-bottom: 4px !important;
 
                                             label {
-                                                font-size: 13px !important;
+                                                font-size: 0.75rem;
                                             }
                                         }
 
                                         td.value {
                                             select {
-                                                font-size: 13px !important;
                                                 padding: 6px 10px !important;
                                                 min-height: 40px !important;
                                             }
                                         }
 
                                         a.reset_variations {
-                                            font-size: 11px !important;
                                             padding: 6px 10px !important;
                                             margin-top: 10px !important;
                                         }
@@ -817,19 +848,10 @@
                                 }
 
                                 .woocommerce-variation-add-to-cart {
-                                    display: grid !important;
+                                    /* display: grid !important;
                                     grid-template-columns: 1fr 1fr !important;
                                     align-items: center !important;
-                                    gap: 2px !important;
-
-                                    @container cont__shpimg-tooltip (max-width: 250px) {
-                                        display: block !important;
-
-                                        input.qty,
-                                        button {
-                                            width: 100% !important;
-                                        }
-                                    }
+                                    gap: 2px !important; */
 
                                     // Woocommerce sets this to hidden until a variation item is selected, when it is
                                     // set to visible. This visibility becomes a target area that triggers the hover
@@ -840,53 +862,35 @@
                                     }
 
                                     // Allow theme button styling - don't override colors
-                                    button {
+                                    /* button {
                                         // Only control layout, let theme handle colors
                                         display: inline-block !important;
                                         box-sizing: border-box !important;
-                                    }
+                                    } */
                                 }
                             }
                         }
                     }
 
                     &--active {
+                        // Ensure active dots have highest priority
+                        z-index: 1003 !important;
+
                         .shpimg__tooltip {
                             opacity: 1 !important;
                             visibility: visible !important;
                             top: 0.5em !important;
                         }
-
-                        // Ensure active dots have highest priority
-                        z-index: 1003 !important;
+                        .shpimg__dot {
+                            background-color: color-mix(in srgb, var(--dot-color) 70%, black 30%) !important;
+                            border: 2px solid color-mix(in srgb, var(--icon_color_no_alpha) 75%, transparent) !important;
+                            .shpimg__dot--icon {
+                                transform: translate(-50%, -50%) scale(0.85) !important;
+                            }
+                        }
                     }
                 }
             }
         }
-    }
-
-    // Targeted theme interference prevention
-    &,
-    * {
-        // Ensure proper inheritance for desired properties, but be selective
-        font-family: inherit !important;
-
-        // Block common theme interference patterns
-        text-indent: 0 !important;
-        word-wrap: normal !important;
-        overflow-wrap: normal !important;
-        hyphens: none !important;
-        -webkit-hyphens: none !important;
-        -ms-hyphens: none !important;
-    }
-
-    // For regular text content, allow color inheritance
-    p,
-    span,
-    div:not(.shpimg__dot):not(.shpimg__dot--icon),
-    .shpimg__tooltip--name,
-    .shpimg__tooltip--sku,
-    .shpimg__tooltip--description {
-        color: inherit !important;
     }
 }

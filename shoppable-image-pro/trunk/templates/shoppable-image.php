@@ -61,11 +61,11 @@ $shoppable_image_media_padding_bottom = (($shoppable_image_media_height - $shopp
 							: get_option('wpplugz_shoppable_image_dot_global')
 						);
 
-						$dot_color_css = 'background-color: ' . (
-							property_exists($dot, 'dot_color')
-							? $dot->dot_color
-							: get_option('wpplugz_shoppable_image_dot_color_global')
-						) . ';';
+						$dot_color = property_exists($dot, 'color')
+							? $dot->color
+							: get_option('wpplugz_shoppable_image_dot_color_global');
+
+						$dot_bg_color_css = 'background-color: ' . $dot_color . '; --dot-color: ' . $dot_color . ';';
 
 						$icon_type = 'shpimg__dot--' . (
 							property_exists($dot, 'icon_type')
@@ -73,16 +73,20 @@ $shoppable_image_media_padding_bottom = (($shoppable_image_media_height - $shopp
 							: get_option('wpplugz_shoppable_image_dot_icon_global')
 						);
 
-						$icon_color_css = 'background-color: ' . (
-							property_exists($dot, 'icon_color')
+						$icon_color = property_exists($dot, 'icon_color')
 							? $dot->icon_color
-							: get_option('wpplugz_shoppable_image_dot_icon_color_global')
-						) . ';';
+							: get_option('wpplugz_shoppable_image_dot_icon_color_global');
+
+						// Used to add a border to the dot that matches the icon color, but apply custom alpha channel.
+						$icon_color_no_alpha = '#' . substr(ltrim($icon_color, '#'), 0, 6);
+
+						// Icon color inline CSS.
+						$icon_style_css	= 'background-color: ' . $icon_color . ';';
 
 
 						// Dot styles.
-						$dot_border_css   = 'border: 2px solid #ffffff73';
-						$dot_style_css 		= $dot_color_css . ' ' . $dot_border_css;
+						$dot_border_css   = 'border: 2px solid color-mix(in srgb, ' . $icon_color_no_alpha . ' 50%, transparent); --icon_color_no_alpha: ' . $icon_color_no_alpha . ';';
+						$dot_style_css 		= $dot_bg_color_css . ' ' . $dot_border_css;
 
 						// Show product image.
 						$show_image = property_exists($dot, 'show_product_image') ? $dot->show_product_image : get_option('wpplugz_shoppable_image_show_product_image_global');
@@ -135,9 +139,9 @@ $shoppable_image_media_padding_bottom = (($shoppable_image_media_height - $shopp
 							class="shpimg__dot-wrap shpimg-img__dot--<?php echo esc_attr($dot_id); ?> <?php echo $pre_hovered ? "shpimg__dot-wrap--active" : "" ?>"
 							style="top: <?php echo esc_attr($y_pos_calc); ?>; left: <?php echo esc_attr($x_pos_calc); ?>">
 							<a href="" class="shpimg__dot <?php echo esc_attr($dot_type); ?>" style="<?php echo esc_attr($dot_style_css); ?>">
-								<div class="shpimg__dot--icon <?php echo esc_attr($icon_type); ?>" style="<?php echo esc_attr($icon_color_css); ?>"></div>
+								<div class="shpimg__dot--icon <?php echo esc_attr($icon_type); ?>" style="<?php echo esc_attr($icon_style_css); ?>"></div>
 							</a>
-							<div data-xpos="<?php echo esc_attr($x_pos); ?>" data-ypos="<?php echo esc_attr($y_pos); ?>" class="shpimg__tooltip woocoommerce">
+							<div data-xpos="<?php echo esc_attr($x_pos); ?>" data-ypos="<?php echo esc_attr($y_pos); ?>" class="shpimg__tooltip woocommerce">
 								<div class="shpimg__tooltip--content<?php echo esc_attr($show_image_class); ?>">
 									<div class="shpimg__tooltip--content-grid">
 										<div class="shpimg__tooltip--content-header-grid">
@@ -173,7 +177,7 @@ $shoppable_image_media_padding_bottom = (($shoppable_image_media_height - $shopp
 										<?php endif; ?>
 									</div>
 								</div>
-								<div class="shpimg_tooltip--footer do-quantity-buttons">
+								<div class="shpimg__tooltip--footer do-quantity-buttons">
 									<div class="shpimg__tooltip--cart">
 
 										<?php /* Remove the add to cart form action to prevent redirect to cart page. */ ?>
