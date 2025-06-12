@@ -127,10 +127,10 @@ window.WPPlugzShoppableImage = ( function () {
 						translateX = '-100%';
 					}
 
-					let translateY = '1.2rem';
+					let translateY = '2rem';
 
 					if ( yPos > 50 ) {
-						translateY = 'calc(-100% - 1.2rem)';
+						translateY = 'calc(-100% - 1rem)';
 					}
 
 					tooltip.style.transform =

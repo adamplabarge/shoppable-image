@@ -47,7 +47,6 @@ function getThemeColors() {
  * The Shoppable Image admin page.
  */
 const ShoppableImageAdminPage = () => {
-
 	// Get the theme colors from the global data.
 	const themeColors = getThemeColors();
 
@@ -200,6 +199,7 @@ const ShoppableImageAdminPage = () => {
 										onChange={ setDotColor }
 										disableCustomColors={ false }
 										style={ { maxWidth: '200px' } }
+										enableAlpha
 									/>
 								</div>
 							</div>
@@ -248,6 +248,7 @@ const ShoppableImageAdminPage = () => {
 										onChange={ setIconColor }
 										disableCustomColors={ false }
 										style={ { maxWidth: '200px' } }
+										enableAlpha
 									/>
 								</div>
 							</div>
@@ -281,7 +282,7 @@ const ShoppableImageAdminPage = () => {
 							<div className="shoppable-image-plugin_control">
 								<h2>
 									{ __(
-										'Tooltip Options', 
+										'Tooltip Options',
 										'wpplugz-shoppable-image'
 									) }
 								</h2>
@@ -304,7 +305,10 @@ const ShoppableImageAdminPage = () => {
 								{ __( 'Save', 'wpplugz-shoppable-image' ) }
 							</Button>
 							<div className="shoppable-image-plugin__footer-links">
-								<div className="shoppable-image-plugin__footer-link" style={ { marginBottom: '8px' } }>
+								<div
+									className="shoppable-image-plugin__footer-link"
+									style={ { marginBottom: '8px' } }
+								>
 									{ __(
 										'Looking for support?',
 										'wpplugz-shoppable-image'
