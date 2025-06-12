@@ -20,11 +20,34 @@ import { Dot } from 'components/PopoverDot/Dot';
 import { ColorPalette } from '@wordpress/block-editor';
 
 /**
+ * Get the theme colors from the global data.
+ * 
+ * @returns {Array} An array of theme colors.
+ */
+function getThemeColors() {
+	// Get the theme colors from the global data.
+	const themeColors = window.WpplugzAdminData?.themeColors ?? [];
+
+	if (themeColors.length) {
+		const validatedColors = themeColors.filter( ( color ) => {
+			if (color.color.startsWith( 'var' )) {
+				const value = getComputedStyle(document.documentElement).getPropertyValue(color.color).trim();
+				const hasValue = Boolean(value);
+				return hasValue;
+			} 
+			return true;
+		})
+		return validatedColors;
+	}
+	return themeColors;
+}
+
+/**
  * The Shoppable Image admin page.
  */
 const ShoppableImageAdminPage = () => {
 	// Get the theme colors from the global data.
-	const themeColors = window.WpplugzAdminData?.themeColors ?? [];
+	const themeColors = getThemeColors();
 
 	// State for the saving status.
 	const [ isSaving, setIsSaving ] = useState( false );

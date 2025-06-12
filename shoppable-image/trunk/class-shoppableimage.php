@@ -107,7 +107,7 @@ class ShoppableImage
 		add_filter('manage_edit-shoppable_image_sortable_columns', array($this, 'sortable_featured_image_column'));
 		add_action('admin_head', array($this, 'shoppable_image_admin_column_style'));
 	}
-
+	
 	/**
 	 * Add shortcode for shoppable image.
 	 * [shoppable_image post_id="123"]
@@ -624,6 +624,18 @@ class ShoppableImage
 	}
 
 	/**
+	 * Check if the current admin page is the Shoppable Image settings page.
+	 *
+	 * @since 1.1.0
+	 *
+	 * @return bool
+	 */
+	private function is_shoppable_image_settings_page()
+	{
+		return isset( $_GET['page'] ) && $_GET['page'] === 'shoppable_image_plugin';
+	}
+
+	/**
 	 * Handle loading the built React app and CSS for Shoppable Image admin page.
 	 *
 	 * Admin Settings Page
@@ -632,6 +644,11 @@ class ShoppableImage
 	 */
 	public function admin_scripts()
 	{
+
+		if (!$this->is_shoppable_image_settings_page()) {
+			return;
+		}
+
 		$dir = __DIR__;
 
 		$script_asset_path = "$dir/build/admin.asset.php";
@@ -648,6 +665,8 @@ class ShoppableImage
 		);
 
 		$editor_settings = wp_get_global_settings([], 'core/block-editor');
+		error_log( print_r( $editor_settings['color'], true ) );
+
 		$theme_colors = isset($editor_settings['color']['palette']['theme'])
 			? $editor_settings['color']['palette']['theme']
 			: [];
@@ -670,6 +689,8 @@ class ShoppableImage
 		);
 
 		wp_dequeue_script('wpplugz-editor-block-script');
+
+		wp_enqueue_style( 'generate-block-editor' );
 	}
 
 	/**
@@ -716,7 +737,7 @@ class ShoppableImage
 	}
 
 	// Add a new column for the featured image
-	function add_featured_image_column($columns)
+	public function add_featured_image_column($columns)
 	{
 		// Place the image column before the title
 		$new_columns = [];
@@ -734,7 +755,7 @@ class ShoppableImage
 	}
 
 	// Display the featured image in the new column
-	function show_featured_image_column($column, $post_id)
+	public function show_featured_image_column($column, $post_id)
 	{
 		if ($column === 'featured_image') {
 			$thumbnail = get_the_post_thumbnail($post_id, array(60, 60));
@@ -743,21 +764,22 @@ class ShoppableImage
 	}
 
 	// Make the column sortable (not by image, but consistent with UI)
-	function sortable_featured_image_column($columns)
+	public function sortable_featured_image_column($columns)
 	{
 		// Not really sortable, but keeps consistent
 		return $columns;
 	}
 
 	// Add CSS to make image column cleaner in admin
-	function shoppable_image_admin_column_style()
+	public function shoppable_image_admin_column_style()
 	{
 		$screen = get_current_screen();
 		if ($screen && $screen->post_type === 'shoppable_image') {
+
 			echo '<style>
-                .column-featured_image { width: 70px; text-align: center; }
-                .column-featured_image img { border-radius: 4px; }
-            </style>';
+  .column-featured_image { width: 70px; text-align: center; }
+  .column-featured_image img { border-radius: 4px; }
+</style>';
 		}
 	}
 }
