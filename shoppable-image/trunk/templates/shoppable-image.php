@@ -75,6 +75,8 @@ $shoppable_image_media_padding_bottom = (($shoppable_image_media_height - $shopp
 						// Icon color inline CSS.
 						$icon_style_css					= 'background-color: ' . $icon_color . ';';
 
+						$show_image = get_option('wpplugz_shoppable_image_show_product_image_global');
+
 						// If no product id for dot, skip iteration.
 						if (! $product_id) {
 							continue;
@@ -111,7 +113,8 @@ $shoppable_image_media_padding_bottom = (($shoppable_image_media_height - $shopp
 				?>
 						<li
 							class="shpimg__dot-wrap shpimg-img__dot--<?php echo esc_attr($dot_id); ?>"
-							style="top: <?php echo esc_attr($y_pos_calc); ?>; left: <?php echo esc_attr($x_pos_calc); ?>">
+							style="top: <?php echo esc_attr($y_pos_calc); ?>; left: <?php echo esc_attr($x_pos_calc); ?>"
+						>
 							<a href="" class="shpimg__dot <?php echo esc_attr($dot_type); ?>" style="<?php echo esc_attr($dot_style_css); ?>">
 								<div class="shpimg__dot--icon <?php echo esc_attr($icon_type); ?>" style="<?php echo esc_attr($icon_style_css); ?>"></div>
 							</a>
@@ -119,11 +122,13 @@ $shoppable_image_media_padding_bottom = (($shoppable_image_media_height - $shopp
 								<div class="shpimg__tooltip--content<?php echo esc_attr($show_image_class); ?>">
 									<div class="shpimg__tooltip--content-grid">
 										<div class="shpimg__tooltip--content-header-grid">
-											<div class="shpimg__tooltip--image">
-												<a class="shpimg__tooltip--link" href="<?php echo esc_url($product_link); ?>">
-													<?php echo wp_kses_post($image); ?>
-												</a>
-											</div>
+											<?php if ($show_image) : ?>
+												<div class="shpimg__tooltip--image">
+													<a class="shpimg__tooltip--link" href="<?php echo esc_url($product_link); ?>">
+														<?php echo wp_kses_post($image); ?>
+													</a>
+												</div>
+											<?php endif; ?>
 											<div class="shpimg__tooltip--content-data-grid">
 												<div class="shpimg__tooltip--name">
 													<a class="shpimg__tooltip--link" href="<?php echo esc_attr($product_link); ?>">
