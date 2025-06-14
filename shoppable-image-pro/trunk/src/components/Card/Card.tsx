@@ -159,10 +159,14 @@ const ProductMetaData = ( { meta, productType }: { meta?: WooCommerceProductMeta
 						</>
 					) || 'N/A' }
 				</Text>
-				<Text style={ { display: 'inline-block', fontWeight: "lighter" } }>
-					{ __( 'SKU', 'wpplugz-shoppable-image-pro' ) }:{ ' ' }
-					{ meta?._sku || 'N/A' }
-				</Text>
+				{ 
+					meta?._sku && (
+					<Text style={ { display: 'inline-block', fontWeight: "lighter" } }>
+						{ __( 'SKU', 'wpplugz-shoppable-image-pro' ) }:{ ' ' }
+						{ meta?._sku || 'N/A' }
+					</Text>)
+				}
+
 				<Text style={ { display: 'inline-block', fontWeight: "lighter" } }>
 					{ __( 'Product Type', 'wpplugz-shoppable-image-pro' ) }:{ ' ' }
 					{ productType || 'N/A' }
