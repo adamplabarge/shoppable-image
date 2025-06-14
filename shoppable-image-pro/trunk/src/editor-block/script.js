@@ -232,16 +232,16 @@ window.WPPlugzShoppableImage = ( function () {
 					const hasActiveClass = jQuery( this )
 						.parent( '.shpimg__dot-wrap' )
 						.hasClass( 'shpimg__dot-wrap--active' );
+
 					const tooltips =
 						document.querySelectorAll( '.shpimg__tooltip' );
+
 					tooltips.forEach( function ( tooltip ) {
-						tooltip.style.cssText = '';
+						handleAddActiveClass( jQuery( tooltip ) );
 					} );
 
 					if ( hasActiveClass ) {
 						handleRemoveActiveClass( jQuery( this ) );
-					} else {
-						handleAddActiveClass( jQuery( this ) );
 					}
 				} );
 			} );
