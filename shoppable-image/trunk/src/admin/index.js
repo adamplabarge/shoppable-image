@@ -172,17 +172,6 @@ const ShoppableImageAdminPage = () => {
 								{ __( 'Save', 'wpplugz-shoppable-image' ) }
 							</Button>
 							<div>
-								<div>
-									{__( 'Looking for more features, like customize dots, custom descriptions and more?', 'wpplugz-shoppable-image' )} &nbsp;
-									<a
-										href="https://www.shoppableimageswc.com/"
-										target="_blank"
-										rel="noopener noreferrer"
-										className="shoppable-image-plugin__support-link"
-									>
-										{ __( 'Check out Shoppable Images Pro.', 'wpplugz-shoppable-image' ) }
-									</a>
-								</div>
 								<div style={ { marginBottom: '8px' } }>
 									{__( 'Looking for support?', 'wpplugz-shoppable-image' )} &nbsp;
 									<a

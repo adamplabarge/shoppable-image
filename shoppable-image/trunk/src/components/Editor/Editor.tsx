@@ -421,19 +421,6 @@ const Editor = ( props: EditorProps ) => {
 									) }
 								</div>
 							</FlexItem>
-							<FlexItem style={ { width: '220px' } }>
-								<div>
-									<p style={ { marginBottom: '4px'} }>{__( 'Want to be able to customize dots?', 'wpplugz-shoppable-image' )}</p>
-									<a
-										href="https://www.shoppableimageswc.com/"
-										target="_blank"
-										rel="noopener noreferrer"
-										className="shoppable-image-plugin__support-link"
-									>
-										{ __( 'Check out Shoppable Images Pro.', 'wpplugz-shoppable-image' ) }
-									</a>
-								</div>
-							</FlexItem>
 						</Flex>
 						<Flex>
 							<FlexItem style={ { flex: 1 } }>

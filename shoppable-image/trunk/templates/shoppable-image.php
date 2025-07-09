@@ -5,13 +5,14 @@
  * @since 1.0.0
  *
  * @package shoppable-image
- * 
+ *
  * @param num $shoppable_image_post_id  Selected Shoppable Image Post Id.
  * @param object $shoppable_image_post  Selected Shoppable Image post.
- * 
  */
 
-if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
 
 // The WooCommerce product has to be present, otherwise WooCommerce functions fail.
 global $product;
@@ -19,9 +20,9 @@ global $product;
 // Setup Shoppable Image Featured Media.
 $shoppable_image_media_id     = get_post_thumbnail_id( $shoppable_image_post_id );
 $shoppable_image_media        = wp_get_attachment_image_src( $shoppable_image_media_id, 'full' ) ? wp_get_attachment_image_src( $shoppable_image_media_id, 'full' ) : array();
-$shoppable_image_media_url    = array_key_exists(0, $shoppable_image_media) ? $shoppable_image_media[0] : '';
-$shoppable_image_media_width  = array_key_exists(1, $shoppable_image_media) ? $shoppable_image_media[1] : 1;
-$shoppable_image_media_height = array_key_exists(2, $shoppable_image_media) ? $shoppable_image_media[2] : 1;
+$shoppable_image_media_url    = array_key_exists( 0, $shoppable_image_media ) ? $shoppable_image_media[0] : '';
+$shoppable_image_media_width  = array_key_exists( 1, $shoppable_image_media ) ? $shoppable_image_media[1] : 1;
+$shoppable_image_media_height = array_key_exists( 2, $shoppable_image_media ) ? $shoppable_image_media[2] : 1;
 
 // Used to force the image into landscape layout.
 $shoppable_image_media_padding_bottom = ( ( $shoppable_image_media_height - $shoppable_image_media_width ) / $shoppable_image_media_width + 1 ) * 100;
@@ -92,7 +93,7 @@ $shoppable_image_media_padding_bottom = ( ( $shoppable_image_media_height - $sho
 						$x_pos_calc = 'calc(' . $x_pos . '% - 1rem)';
 
 						?>
-							<li class="shpimg__dot-wrap shpble-img__dot--<?php echo esc_attr( $dot_id ); ?>" style="top: <?php echo esc_attr( $y_pos_calc ); ?>; left: <?php echo esc_attr( $x_pos_calc ); ?>">
+							<li class="shpimg__dot-wrap shpimg__dot--<?php echo esc_attr( $dot_id ); ?>" style="top: <?php echo esc_attr( $y_pos_calc ); ?>; left: <?php echo esc_attr( $x_pos_calc ); ?>">
 								<a href="" class="shpimg__dot <?php echo esc_attr( $dot_type ); ?>" style="<?php echo esc_attr( $dot_color ); ?>">
 									<div class="<?php echo esc_attr( $icon_type ); ?>" style="<?php echo esc_attr( $icon_color ); ?>"></div>
 								</a>
@@ -114,7 +115,7 @@ $shoppable_image_media_padding_bottom = ( ( $shoppable_image_media_height - $sho
 									</div>
 
 									<div class="shopimg__tooltip--sku">
-										<span><?php echo esc_attr( __('SKU:&nbsp;', 'wpplugz-shoppable-image') ); ?></span>
+										<span><?php echo esc_attr( __( 'SKU:&nbsp;', 'wpplugz-shoppable-image' ) ); ?></span>
 										<span><?php echo esc_attr( $sku ); ?></span>
 									</div>
 
@@ -127,23 +128,33 @@ $shoppable_image_media_padding_bottom = ( ( $shoppable_image_media_height - $sho
 								<div class="shpimg_tooltip--footer">
 
 									<div class="shopimg__tooltip--desc">
-										<?php echo esc_html( $short_desc ); ?>
+										<?php echo wp_kses_post( $short_desc ); ?>
 									</div>
 
 									<div class="shpimg__tooltip--cart">
 
 										<?php /* Remove the add to cart form action to prevent redirect to cart page. */ ?>
-										<?php add_filter( 'woocommerce_add_to_cart_form_action', function (  ) {	
+										<?php
+										add_filter(
+											'woocommerce_add_to_cart_form_action',
+											function () {
 													return '';
-										} ); ?>
+											}
+										);
+										?>
 	
 										<?php /* The woocommerce single add to cart template call. */ ?>
 										<?php woocommerce_template_single_add_to_cart(); ?>
 
 										<?php /* Add back the add to cart form action to prevent redirect to cart page. */ ?>
-										<?php add_filter( 'woocommerce_add_to_cart_form_action', function ( $url ) {	
+										<?php
+										add_filter(
+											'woocommerce_add_to_cart_form_action',
+											function ( $url ) {
 													return $url;
-										} ); ?>
+											}
+										);
+										?>
 									</div>
 
 								</div>
@@ -151,7 +162,8 @@ $shoppable_image_media_padding_bottom = ( ( $shoppable_image_media_height - $sho
 							</li>
 						<?php
 					}
-				} // End if $dots. ?>
+				} // End if $dots.
+				?>
 			</ul>
 		</div>
 </div>
