@@ -1,11 +1,10 @@
 === Shoppable Images by WP-Plugz -  Increase Engagement and Conversions ===
 Contributors:      wpplugz
-Donate link:       
 Tags:              Shoppable image, Lookbook, Image hotspots, Woocommerce, Ecommerce
 Requires at least: 6.4.1
-Tested up to:      6.7
+Tested up to:      6.8
 Requires PHP:      7.4
-Stable tag:        1.0.8
+Stable tag:        1.0.9
 License:           GPL 3.0 or later
 License URI:       https://www.gnu.org/licenses/gpl-3.0.html
 
