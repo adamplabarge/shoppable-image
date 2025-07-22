@@ -516,6 +516,7 @@ class ShoppableImage
 				'default'      => 'circle',
 				'show_in_rest' => true,
 				'type'         => 'string',
+				'sanitize_callback' => 'sanitize_text_field'
 			)
 		);
 
@@ -526,6 +527,7 @@ class ShoppableImage
 				'default'      => 'icon-point',
 				'show_in_rest' => true,
 				'type'         => 'string',
+				'sanitize_callback' => 'sanitize_text_field'
 			)
 		);
 
@@ -536,6 +538,7 @@ class ShoppableImage
 				'default'      => '#fff',
 				'show_in_rest' => true,
 				'type'         => 'string',
+				'sanitize_callback' => 'sanitize_text_field'
 			)
 		);
 
@@ -543,9 +546,10 @@ class ShoppableImage
 			'wpplugz_shoppable_image_plugin_settings',
 			'wpplugz_shoppable_image_dot_icon_color_global',
 			array(
-				'default'      => '#000',
+				'default'      => '#eb5128',
 				'show_in_rest' => true,
 				'type'         => 'string',
+				'sanitize_callback' => 'sanitize_text_field'
 			)
 		);
 

@@ -112,7 +112,7 @@ $shoppable_image_media_padding_bottom = (($shoppable_image_media_height - $shopp
 
 				?>
 						<li
-							class="shpimg__dot-wrap shpimg-img__dot--<?php echo esc_attr($dot_id); ?>"
+							class="shpimg__dot-wrap shpimg__dot--<?php echo esc_attr($dot_id); ?>"
 							style="top: <?php echo esc_attr($y_pos_calc); ?>; left: <?php echo esc_attr($x_pos_calc); ?>"
 						>
 							<a href="" class="shpimg__dot <?php echo esc_attr($dot_type); ?>" style="<?php echo esc_attr($dot_style_css); ?>">

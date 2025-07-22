@@ -1,9 +1,9 @@
-=== WooCommerce Shoppable Images by WP-Plugz -  Increase Engagement and Conversions ===
+=== Shoppable Images by WP-Plugz -  Increase Engagement and Conversions ===
 Contributors:      wpplugz
 Donate link:       
 Tags:              Shoppable image, Lookbook, Image hotspots, Woocommerce, Ecommerce
 Requires at least: 6.4.1
-Tested up to:      6.7
+Tested up to:      6.8.2
 Requires PHP:      7.4
 Stable tag:        1.0.7
 License:           GPL 3.0 or later
@@ -11,11 +11,11 @@ License URI:       https://www.gnu.org/licenses/gpl-3.0.html
 
 == Description ==
 
-Introducing the Shoppable Images plugin for WooCommerce! Turn stunning product visuals into interactive experiences that drive sales.
+Introducing the Shoppable Images plugin for WordPress sites built with WooCommerce! Turn stunning product visuals into interactive experiences that drive sales.
 
 **What it does:**
 
-- Create beautiful shoppable images showcasing multiple products in a single look.
+- Create beautiful shoppable images showcasing multiple WooCommerce products in a single look.
 - Effortlessly tag products directly on your image.
 - Link each product tag to its individual product page for seamless purchasing.
 - Design engaging shoppable images for targeted product collections or promotions.
@@ -78,6 +78,13 @@ Automatic updates should work smoothly, but we still recommend you back up your 
 == Frequently Asked Questions ==
 
 == Changelog ==
+
+= 1.0.9
+– Shoppable Image Admin – Add sanitization callback for text option inputs.
+
+= 1.0.8
+- Shoppable Image - Description in tooltip now properly renders HTML.
+- Shoppable Image - Changed classname 'shpble-img__dot-' to 'shpimg__dot' for naming consistency.
 
 = 1.0.7
 - Shoppable Image Editor - Unable to click on image to add dot fixed.

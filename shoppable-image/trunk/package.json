@@ -1,7 +1,7 @@
 {
   "name": "wpplugz-shoppable-image",
-  "version": "1.0.7",
-  "description": "Add Shoppable Images to your WooCommerce store.",
+  "version": "1.0.9",
+  "description": "Shoppable Images for WordPress sites built with WooCommerce.",
   "author": "WP Plugz, LLC",
   "license": "GPL-3.0-or-later",
   "scripts": {
