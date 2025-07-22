@@ -23,7 +23,7 @@ Introducing the Shoppable Images Pro plugin for WordPress sites built with WooCo
 
 **Benefits:**
 
-- Pro: Individualize each Shoppable Image dot.
+- Pro: Individualize color and shape each Shoppable Image dot.
 - Pro: Drag and drop dots for perfect placement.
 - Pro: Custom product descriptions in tooltips.
 - Pro: Tag dots to automatically open tooltip on page load.
