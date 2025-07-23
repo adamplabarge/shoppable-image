@@ -3,7 +3,9 @@
 		"baseUrl": "src",
 		"paths": {
 			"@component/*": [ "src/components/*" ]
-		}
+		},
+		"typeRoots": ["./node_modules/@types"],
+		"types": []
 	},
 	"include": [ "src" ],
 	"exclude": [ "build", "build-module", "node_modules" ]
