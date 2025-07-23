@@ -11,21 +11,19 @@
     "lint:js": "wp-scripts lint-js",
     "packages-update": "wp-scripts packages-update",
     "plugin-zip": "wp-scripts plugin-zip",
-    "start": "wp-scripts start --webpack-src-dir=src",
-    "version": "node update-version.mjs"
+    "start": "wp-scripts start --webpack-src-dir=src"
   },
   "devDependencies": {
-    "@types/react": "^18.3.3",
-    "@types/react-dom": "^18.3.0",
-    "@types/wordpress__block-editor": "^11.5.15",
-    "@types/wordpress__blocks": "^12.5.14",
-    "@wordpress/eslint-plugin": "^17.9.0",
-    "@wordpress/prettier-config": "^3.9.0",
-    "@wordpress/scripts": "^25.3.0",
-    "eslint-plugin-prettier": "3.0.0",
-    "replace-in-file": "^8.1.0",
-    "ts-loader": "^9.5.1",
-    "typescript": "^5.3.3"
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.6",
+    "@types/wordpress__block-editor": "^11.5.17",
+    "@types/wordpress__blocks": "^12.5.18",
+    "@wordpress/eslint-plugin": "^22.13.0",
+    "@wordpress/prettier-config": "^4.27.0",
+    "@wordpress/scripts": "^30.20.0",
+    "eslint-plugin-prettier": "5.5.3",
+    "ts-loader": "^9.5.2",
+    "typescript": "^5.8.3"
   },
   "dependencies": {
     "@wordpress/components": "^27.5.0",

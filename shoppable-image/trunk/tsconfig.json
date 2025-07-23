@@ -9,13 +9,15 @@
 		"moduleResolution": "node",
 		"noImplicitAny": false,
 		"strictNullChecks": true,
-		"lib": [ "dom", "dom.iterable", "ES2015" ],
+		"lib": [ "dom", "dom.iterable", "ES2016" ],
 		"esModuleInterop": true,
 		"baseUrl": "src/",
 		"declaration": true,
 		"declarationMap": true,
 		"sourceMap": true,
 		"resolveJsonModule": true,
+		"typeRoots": ["./node_modules/@types"],
+		"types": []
 	},
 	"include": [ "src/**/*" ],
 	"exclude": [ "node_modules", "build" ]
