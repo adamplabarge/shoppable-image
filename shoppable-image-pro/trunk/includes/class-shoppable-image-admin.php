@@ -35,6 +35,7 @@ class ShoppableImageAdmin
                 'default'      => 'circle',
                 'show_in_rest' => true,
                 'type'         => 'string',
+                'sanitize_callback' => 'sanitize_text_field'
             )
         );
 
@@ -45,6 +46,7 @@ class ShoppableImageAdmin
                 'default'      => 'icon-point',
                 'show_in_rest' => true,
                 'type'         => 'string',
+                'sanitize_callback' => 'sanitize_text_field'
             )
         );
 
@@ -55,6 +57,7 @@ class ShoppableImageAdmin
                 'default'      => '#ea5127',
                 'show_in_rest' => true,
                 'type'         => 'string',
+                'sanitize_callback' => 'sanitize_text_field'
             )
         );
 
@@ -65,6 +68,7 @@ class ShoppableImageAdmin
                 'default'      => '#ffffff',
                 'show_in_rest' => true,
                 'type'         => 'string',
+                'sanitize_callback' => 'sanitize_text_field'
             )
         );
 
