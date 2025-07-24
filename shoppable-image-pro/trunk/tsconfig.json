@@ -14,8 +14,22 @@
 		"baseUrl": "src/",
 		"sourceMap": true,
 		"resolveJsonModule": true,
-		"typeRoots": ["./node_modules/@types"],
-		"types": []
+		"typeRoots": [ "./node_modules/@types" ],
+		"types": [
+			"node",
+			"@wordpress/shortcode",
+			"@wordpress/blocks",
+			"@wordpress/editor",
+			"@wordpress/components",
+			"@wordpress/data",
+			"@wordpress/i18n",
+			"@wordpress/element",
+			"@wordpress/api-fetch",
+			"@wordpress/hooks",
+			"@wordpress/block-editor",
+			"@wordpress/edit-post",
+			"@wordpress/core-data"
+		]
 	},
 	"include": [
 		"src",

@@ -1,1 +1,1 @@
-export * from './EditorSearch'
+export * from './EditorSearch';

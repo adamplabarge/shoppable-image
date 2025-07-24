@@ -6,6 +6,6 @@ export const DOT = {
 	product_id: '',
 	x: 0,
 	y: 0,
-	show_description: true
+	show_description: true,
 };
 export const POSTS_PER_PAGE = 10;

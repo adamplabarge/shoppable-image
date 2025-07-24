@@ -20,17 +20,17 @@ export function useDots(
 	};
 
 	const setAttributeDots = useCallback(
-		(data: Dots | Dot, isRemove?: boolean) => {
-			if (Array.isArray(data)) {
-				setAttributes({ dots: [...data] });
-			} else if (isRemove) {
-				const nextDots = dots.filter((dot) => dot.id !== data.id);
-				setAttributes({ dots: nextDots });
+		( data: Dots | Dot, isRemove?: boolean ) => {
+			if ( Array.isArray( data ) ) {
+				setAttributes( { dots: [ ...data ] } );
+			} else if ( isRemove ) {
+				const nextDots = dots.filter( ( dot ) => dot.id !== data.id );
+				setAttributes( { dots: nextDots } );
 			} else {
-				setAttributes({ dots: [...dots, data] });
+				setAttributes( { dots: [ ...dots, data ] } );
 			}
 		},
-		[dots]
+		[ dots ]
 	);
 
 	return { createNewDot, setAttributeDots };

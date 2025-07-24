@@ -20,7 +20,7 @@ export type SearchResultItemsProps = {
 export const SearchResultItems = ( {
 	records,
 	handleOnSelect,
-	postType
+	postType,
 }: SearchResultItemsProps ) => (
 	<>
 		{ records.map( ( record: Post ) => (

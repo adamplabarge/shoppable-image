@@ -6,8 +6,9 @@ import { useContext } from 'react';
 import { EditorContext, EditorContextProps } from '../EditorContext';
 
 export const EditorMediaUploader = () => {
-	const { onSelectMedia } =
-		useContext( EditorContext as React.Context<EditorContextProps> );
+	const { onSelectMedia } = useContext(
+		EditorContext as React.Context< EditorContextProps >
+	);
 
 	return (
 		<Flex>

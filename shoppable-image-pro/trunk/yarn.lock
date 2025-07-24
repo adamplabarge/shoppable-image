@@ -3878,6 +3878,13 @@
     anymatch "^3.0.0"
     source-map "^0.6.0"
 
+"@types/wordpress__api-fetch@^3.23.1":
+  version "3.23.1"
+  resolved "https://registry.yarnpkg.com/@types/wordpress__api-fetch/-/wordpress__api-fetch-3.23.1.tgz#20b78fa657a72fd774a1825ab363818699ebb4fe"
+  integrity sha512-uyv+1AVutyIjRE308HAjwFnpLf0D3pRhN928i4HmKZ3Uu8C0RkJJYye3md4jg/YsgZBMbAed2baCsEKg7gdmoQ==
+  dependencies:
+    "@wordpress/api-fetch" "*"
+
 "@types/wordpress__block-editor@^11.5.17":
   version "11.5.17"
   resolved "https://registry.yarnpkg.com/@types/wordpress__block-editor/-/wordpress__block-editor-11.5.17.tgz#9c38de3b82ae5f134d3d0c61f7b5f18b42bb94a2"
@@ -3913,6 +3920,27 @@
     "@wordpress/element" "^5.0.0"
     "@wordpress/shortcode" "^4.14.0"
 
+"@types/wordpress__components@^23.8.0":
+  version "23.8.0"
+  resolved "https://registry.yarnpkg.com/@types/wordpress__components/-/wordpress__components-23.8.0.tgz#4956bcbdbe9c0e8f5d330b0d6fe9d0071a3138e6"
+  integrity sha512-xCkQMCwy4zLcvqQFC3BZG/X4q1TF+ShPDljT84YgBOjbXhTcOfeVd4BPftfxnZIyjymE3dqLGluEuJObrrALSg==
+  dependencies:
+    "@wordpress/components" "*"
+
+"@types/wordpress__core-data@^5.0.0":
+  version "5.0.0"
+  resolved "https://registry.yarnpkg.com/@types/wordpress__core-data/-/wordpress__core-data-5.0.0.tgz#dab8dc7ce696687011c54bd6b9cd6c3bca2ae93a"
+  integrity sha512-kS+9Nqzzm+122ik/ouCkvEFjOKoPiG18HrGfAYrdCZajs42y5PAnz6CNMszWFY0vjm04PmZd47ztvM3WBDFlTQ==
+  dependencies:
+    "@wordpress/core-data" "*"
+
+"@types/wordpress__data@^7.0.0":
+  version "7.0.0"
+  resolved "https://registry.yarnpkg.com/@types/wordpress__data/-/wordpress__data-7.0.0.tgz#3eafcd075eadbc7027fa2ae7527fd95ce92d3fe7"
+  integrity sha512-d3IBynESbBBEFNl9xwlbZvNB1uy1+yw17YpFGAnfp6vk78e28fD6wnlIVyfWN8xsDcAVPakTmcRvJ57ycoubAQ==
+  dependencies:
+    "@wordpress/data" "*"
+
 "@types/wordpress__edit-post@^8.4.2":
   version "8.4.2"
   resolved "https://registry.yarnpkg.com/@types/wordpress__edit-post/-/wordpress__edit-post-8.4.2.tgz#30fc30d091feb57496c9e76c59653d2ec4b66df8"
@@ -3924,10 +3952,45 @@
     "@wordpress/editor" "^14.13.0"
     "@wordpress/element" "^6.4.0"
 
+"@types/wordpress__editor@^14.12.0":
+  version "14.12.0"
+  resolved "https://registry.yarnpkg.com/@types/wordpress__editor/-/wordpress__editor-14.12.0.tgz#a7908e4ef68427b2f9dc5f11f27e10bf2b6be2d9"
+  integrity sha512-aGEaDpFz+FsiIIyM7P+X2F/cWSQK+kpnCsjQ0rw41Kbf7jSQp9BJzKinXQHU4gD0w7oMZCYgk0rGYhXR3sSCwA==
+  dependencies:
+    "@wordpress/editor" "*"
+
+"@types/wordpress__element@^2.14.1":
+  version "2.14.1"
+  resolved "https://registry.yarnpkg.com/@types/wordpress__element/-/wordpress__element-2.14.1.tgz#4e8bc30b06e132283b33403ddca58f3be0521df1"
+  integrity sha512-qMp7A1r4Fdnm36FgSIQpwZ39CY6DDEfb2P4TfaLHoaSeZcPBdzs4hdhmIRrThX/W9AqOQYmGHyZ8RMzjg88KEg==
+  dependencies:
+    "@wordpress/element" "*"
+
+"@types/wordpress__hooks@^2.11.0":
+  version "2.11.0"
+  resolved "https://registry.yarnpkg.com/@types/wordpress__hooks/-/wordpress__hooks-2.11.0.tgz#167d1316a9ebc2b8894e69b4347a93b3a5200cfa"
+  integrity sha512-1moZYhQaR9a4r5V8xHmYTHAlhPEryHaPPEcO/a358mXmMJw+RlJFU/7Sf9VkPwCjQLb5FhdgzfLT9Oc8XeAM7Q==
+  dependencies:
+    "@wordpress/hooks" "*"
+
+"@types/wordpress__i18n@^3.11.0":
+  version "3.11.0"
+  resolved "https://registry.yarnpkg.com/@types/wordpress__i18n/-/wordpress__i18n-3.11.0.tgz#c79691535766b99966ea6bdc6f370ef1f1ed58f5"
+  integrity sha512-l4OXE1LQH7IBqRXY//NGBCsM0jPv8sdUEubPaAzPxKUxYGe+I2UTREjwB0ejuh2+J0p90EhW3mX5FYM8a8lf2w==
+  dependencies:
+    "@wordpress/i18n" "*"
+
 "@types/wordpress__shortcode@*":
   version "2.3.6"
   resolved "https://registry.yarnpkg.com/@types/wordpress__shortcode/-/wordpress__shortcode-2.3.6.tgz#6032d1415355a6a4c0a962f4f53934f8cc5a05d8"
   integrity sha512-H8BVov7QWyLLoxCaI9QyZVC4zTi1mFkZ+eEKiXBCFlaJ0XV8UVfQk+cAetqD5mWOeWv2d4b8uzzyn0TTQ/ep2g==
+
+"@types/wordpress__shortcode@^4.14.0":
+  version "4.14.0"
+  resolved "https://registry.yarnpkg.com/@types/wordpress__shortcode/-/wordpress__shortcode-4.14.0.tgz#1b0b07790d0abe79146575ba5c0a82ffe61f0d1f"
+  integrity sha512-fY0mFCC+od9+8Z5z4hzF8SKhVJw2z/jKdDHQKMQO7zI68Ie9KzFHCfHE2jiwcNqDiekR5ypWTXn9bJQbu+jscQ==
+  dependencies:
+    "@wordpress/shortcode" "*"
 
 "@types/ws@^8.5.5":
   version "8.5.12"
@@ -4260,7 +4323,7 @@
     "@wordpress/dom-ready" "^3.58.0"
     "@wordpress/i18n" "^4.58.0"
 
-"@wordpress/api-fetch@^7.27.0":
+"@wordpress/api-fetch@*", "@wordpress/api-fetch@^7.27.0":
   version "7.27.0"
   resolved "https://registry.yarnpkg.com/@wordpress/api-fetch/-/api-fetch-7.27.0.tgz#af9b6c1f8c7f3e49e00ed4fcc4243c7ea104e0a8"
   integrity sha512-YoYWIJg087pXSWaiiNAKixUB70l1gbvZi0VEj6SrqdAItuTfYelG6hJtYxF2xPhBWVGbTXaq8nJMVRB8EcutAg==
@@ -4422,6 +4485,58 @@
     clsx "^2.1.1"
     cmdk "^1.0.0"
 
+"@wordpress/components@*", "@wordpress/components@^30.0.0":
+  version "30.0.0"
+  resolved "https://registry.yarnpkg.com/@wordpress/components/-/components-30.0.0.tgz#c05a291ced18c981820a2e459ef23e398cecc5ee"
+  integrity sha512-+9A36VLY6jz6TYmfDHzOWCYVz/wJQFBWZwfZmET8ce9yUKjeIQ+Zhhihj/EbTmmqSvZIgEgqinXTnnqCJr1OTA==
+  dependencies:
+    "@ariakit/react" "^0.4.15"
+    "@babel/runtime" "7.25.7"
+    "@emotion/cache" "^11.7.1"
+    "@emotion/css" "^11.7.1"
+    "@emotion/react" "^11.7.1"
+    "@emotion/serialize" "^1.0.2"
+    "@emotion/styled" "^11.6.0"
+    "@emotion/utils" "^1.0.0"
+    "@floating-ui/react-dom" "2.0.8"
+    "@types/gradient-parser" "0.1.3"
+    "@types/highlight-words-core" "1.2.1"
+    "@use-gesture/react" "^10.3.1"
+    "@wordpress/a11y" "^4.27.0"
+    "@wordpress/compose" "^7.27.0"
+    "@wordpress/date" "^5.27.0"
+    "@wordpress/deprecated" "^4.27.0"
+    "@wordpress/dom" "^4.27.0"
+    "@wordpress/element" "^6.27.0"
+    "@wordpress/escape-html" "^3.27.0"
+    "@wordpress/hooks" "^4.27.0"
+    "@wordpress/html-entities" "^4.27.0"
+    "@wordpress/i18n" "^6.0.0"
+    "@wordpress/icons" "^10.27.0"
+    "@wordpress/is-shallow-equal" "^5.27.0"
+    "@wordpress/keycodes" "^4.27.0"
+    "@wordpress/primitives" "^4.27.0"
+    "@wordpress/private-apis" "^1.27.0"
+    "@wordpress/rich-text" "^7.27.0"
+    "@wordpress/warning" "^3.27.0"
+    change-case "^4.1.2"
+    clsx "^2.1.1"
+    colord "^2.7.0"
+    date-fns "^3.6.0"
+    deepmerge "^4.3.0"
+    fast-deep-equal "^3.1.3"
+    framer-motion "^11.1.9"
+    gradient-parser "1.0.2"
+    highlight-words-core "^1.2.2"
+    is-plain-object "^5.0.0"
+    memize "^2.1.0"
+    path-to-regexp "^6.2.1"
+    re-resizable "^6.4.0"
+    react-colorful "^5.3.1"
+    react-day-picker "^9.7.0"
+    remove-accents "^0.5.0"
+    uuid "^9.0.1"
+
 "@wordpress/components@^27.2.0":
   version "27.6.0"
   resolved "https://registry.yarnpkg.com/@wordpress/components/-/components-27.6.0.tgz#e151c860d2966ad8140fbd4bc25d7dd16ab16b6c"
@@ -4526,58 +4641,6 @@
     remove-accents "^0.5.0"
     uuid "^9.0.1"
 
-"@wordpress/components@^30.0.0":
-  version "30.0.0"
-  resolved "https://registry.yarnpkg.com/@wordpress/components/-/components-30.0.0.tgz#c05a291ced18c981820a2e459ef23e398cecc5ee"
-  integrity sha512-+9A36VLY6jz6TYmfDHzOWCYVz/wJQFBWZwfZmET8ce9yUKjeIQ+Zhhihj/EbTmmqSvZIgEgqinXTnnqCJr1OTA==
-  dependencies:
-    "@ariakit/react" "^0.4.15"
-    "@babel/runtime" "7.25.7"
-    "@emotion/cache" "^11.7.1"
-    "@emotion/css" "^11.7.1"
-    "@emotion/react" "^11.7.1"
-    "@emotion/serialize" "^1.0.2"
-    "@emotion/styled" "^11.6.0"
-    "@emotion/utils" "^1.0.0"
-    "@floating-ui/react-dom" "2.0.8"
-    "@types/gradient-parser" "0.1.3"
-    "@types/highlight-words-core" "1.2.1"
-    "@use-gesture/react" "^10.3.1"
-    "@wordpress/a11y" "^4.27.0"
-    "@wordpress/compose" "^7.27.0"
-    "@wordpress/date" "^5.27.0"
-    "@wordpress/deprecated" "^4.27.0"
-    "@wordpress/dom" "^4.27.0"
-    "@wordpress/element" "^6.27.0"
-    "@wordpress/escape-html" "^3.27.0"
-    "@wordpress/hooks" "^4.27.0"
-    "@wordpress/html-entities" "^4.27.0"
-    "@wordpress/i18n" "^6.0.0"
-    "@wordpress/icons" "^10.27.0"
-    "@wordpress/is-shallow-equal" "^5.27.0"
-    "@wordpress/keycodes" "^4.27.0"
-    "@wordpress/primitives" "^4.27.0"
-    "@wordpress/private-apis" "^1.27.0"
-    "@wordpress/rich-text" "^7.27.0"
-    "@wordpress/warning" "^3.27.0"
-    change-case "^4.1.2"
-    clsx "^2.1.1"
-    colord "^2.7.0"
-    date-fns "^3.6.0"
-    deepmerge "^4.3.0"
-    fast-deep-equal "^3.1.3"
-    framer-motion "^11.1.9"
-    gradient-parser "1.0.2"
-    highlight-words-core "^1.2.2"
-    is-plain-object "^5.0.0"
-    memize "^2.1.0"
-    path-to-regexp "^6.2.1"
-    re-resizable "^6.4.0"
-    react-colorful "^5.3.1"
-    react-day-picker "^9.7.0"
-    remove-accents "^0.5.0"
-    uuid "^9.0.1"
-
 "@wordpress/compose@*", "@wordpress/compose@^7.27.0":
   version "7.27.0"
   resolved "https://registry.yarnpkg.com/@wordpress/compose/-/compose-7.27.0.tgz#159db863abffe6f8b7c4736687220064ac5c018f"
@@ -4616,7 +4679,7 @@
     mousetrap "^1.6.5"
     use-memo-one "^1.1.1"
 
-"@wordpress/core-data@^7.27.0":
+"@wordpress/core-data@*", "@wordpress/core-data@^7.27.0":
   version "7.27.0"
   resolved "https://registry.yarnpkg.com/@wordpress/core-data/-/core-data-7.27.0.tgz#b2f42202ceb587ec2d56b38e56fd6c80285bb857"
   integrity sha512-NK8Bqpa0xDMQKnLHXsjKvo1ij3HUbxDvhVRBuu+1fE8VtNU0yLEWgOziur6l6P9BI1oFA16s8JEGN/XULIAPiA==
@@ -4644,7 +4707,7 @@
     memize "^2.1.0"
     uuid "^9.0.1"
 
-"@wordpress/data@^10.27.0", "@wordpress/data@^10.4.0":
+"@wordpress/data@*", "@wordpress/data@^10.27.0", "@wordpress/data@^10.4.0":
   version "10.27.0"
   resolved "https://registry.yarnpkg.com/@wordpress/data/-/data-10.27.0.tgz#2a5015d03f9a1996142d31fe7612b066bfd9a8fb"
   integrity sha512-+7S4GgAEBi87qNPN/Jl3sr3xuBnjHIaA7Vzfn3UqoCQ469JkyB65kbgfJOOGDz94sMhYZ4OoeQT3lpGsPBxnVA==
@@ -4795,7 +4858,7 @@
     mime "^3.0.0"
     web-vitals "^4.2.1"
 
-"@wordpress/editor@^14.13.0":
+"@wordpress/editor@*", "@wordpress/editor@^14.13.0":
   version "14.27.0"
   resolved "https://registry.yarnpkg.com/@wordpress/editor/-/editor-14.27.0.tgz#a6c054021e00caa2fa4906ae0497802096b0f2dd"
   integrity sha512-KQ0uch7RKwC1qvXBMrjPJwtD5pqm6CZ7ue0ZjDWqycI9wGsvyQTVxSHVUYc5N4yXe5NodcDQt9mbV34fHk1Buw==
@@ -5398,7 +5461,7 @@
     "@wordpress/url" "^4.27.0"
     fast-deep-equal "^3.1.3"
 
-"@wordpress/shortcode@^4.14.0", "@wordpress/shortcode@^4.27.0":
+"@wordpress/shortcode@*", "@wordpress/shortcode@^4.14.0", "@wordpress/shortcode@^4.27.0":
   version "4.27.0"
   resolved "https://registry.yarnpkg.com/@wordpress/shortcode/-/shortcode-4.27.0.tgz#0bef42cf7e547a17dcf0398f0c1e0db7a4ba73ab"
   integrity sha512-7UyI2Exqt789MrWO4LQWtvfdBisAVDUfHgTj8Rqq3QJ6dE5zlxM1UJwaxIQArFv39gS1hOibfNUxigKFQ+IW9A==

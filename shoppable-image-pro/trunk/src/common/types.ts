@@ -35,7 +35,7 @@ export type Post = {
 		raw?: string;
 	};
 	featured_media?: WPPostId;
-	meta?: Record<string, any>;
+	meta?: Record< string, any >;
 	content?: {
 		raw?: string;
 	};

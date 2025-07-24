@@ -3,9 +3,8 @@ import { ACTIONS, Action } from '../EditorContext/reducer';
 
 export function useImageCoordinates(
 	imgRef: React.RefObject< HTMLImageElement >,
-	dispatch: React.Dispatch<Action>
+	dispatch: React.Dispatch< Action >
 ) {
-
 	const captureClickXY = (
 		e: React.MouseEvent< HTMLImageElement > | PointerEvent
 	) => {
@@ -15,7 +14,10 @@ export function useImageCoordinates(
 			const rect = current.getBoundingClientRect();
 			const offsetX = e.pageX - rect.left;
 			const offsetY = e.pageY - rect.top;
-			const xy = [ offsetX / rect.width, offsetY / rect.height ] as ClickXY;
+			const xy = [
+				offsetX / rect.width,
+				offsetY / rect.height,
+			] as ClickXY;
 
 			dispatch( { type: ACTIONS.SET_CLICK_XY, payload: xy } );
 		} else {
