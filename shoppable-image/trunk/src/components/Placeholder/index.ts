@@ -1,3 +1,3 @@
-import CustomPlaceholder from "./Placeholder";
+import CustomPlaceholder from './Placeholder';
 
 export default CustomPlaceholder;

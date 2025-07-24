@@ -14,7 +14,7 @@ import { Post } from 'common/types';
 type SearchResultItemsProps = {
 	records: Post[];
 	handleOnSelect: ( arg0: Post ) => void;
-}
+};
 
 /**
  * The SearchResultItems component.

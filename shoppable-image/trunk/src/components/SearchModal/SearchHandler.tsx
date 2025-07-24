@@ -1,6 +1,6 @@
 /**
  * SearchHandler component.
- * 
+ *
  * The SearchHandler component is used to fetch the records from the API.
  */
 import { useRef, useEffect, useState, useMemo } from 'react';
@@ -14,16 +14,16 @@ type SearchHandlerProps = {
 	searchValue: string;
 	render: ( arg0: any ) => any;
 	autoload?: boolean;
-}
+};
 
 /**
  * The SearchHandler component.
  */
-const SearchHandler = ( { 
-	postType, 
-	searchValue, 
-	render, 
-	autoload = false 
+const SearchHandler = ( {
+	postType,
+	searchValue,
+	render,
+	autoload = false,
 }: SearchHandlerProps ) => {
 	// The observer target is used to trigger the search when the observer target is in view.
 	const observerTarget = useRef( null );

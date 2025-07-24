@@ -28,14 +28,20 @@ export const SelectorBlockControls = ( {
 			{ Boolean( media ) && (
 				<ToolbarButton
 					icon={ image }
-					label={__( 'Change Shoppable Image', 'wpplugz-shoppable-image' )}
+					label={ __(
+						'Change Shoppable Image',
+						'wpplugz-shoppable-image'
+					) }
 					onClick={ onSelectShoppableImage }
 				/>
 			) }
 
 			<ToolbarButton
 				icon={ external }
-				label={__( 'Go to Shoppable Image', 'wpplugz-shoppable-image' )}
+				label={ __(
+					'Go to Shoppable Image',
+					'wpplugz-shoppable-image'
+				) }
 				onClick={ onGoToShoppableImage }
 			/>
 		</ToolbarGroup>

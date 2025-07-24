@@ -34,7 +34,6 @@ export type SelectorProps = {
  * The Selector component.
  */
 const Selector = ( { setAttributes, attributes }: SelectorProps ) => {
-
 	// Get the Shoppable Image context.
 	const { hasResolved, media, dots, postNotFound } =
 		useContext< iShoppableImageProvider >( ShoppableImageContext );
@@ -77,9 +76,9 @@ const Selector = ( { setAttributes, attributes }: SelectorProps ) => {
 			return;
 		}
 
-		const url = `/wp-admin/post.php?post=${attributes.shoppable_image_post_id}&action=edit`;
-		window.open(url, '_blank');	
-	}
+		const url = `/wp-admin/post.php?post=${ attributes.shoppable_image_post_id }&action=edit`;
+		window.open( url, '_blank' );
+	};
 
 	// Get the block props from WrordPress.
 	const blockProps = useBlockProps( {
@@ -120,7 +119,7 @@ const Selector = ( { setAttributes, attributes }: SelectorProps ) => {
 						/>
 					</FlexItem>
 				</Flex>
-				
+
 				{ ! hasResolved && <Spinner /> }
 
 				{ showSearch && (

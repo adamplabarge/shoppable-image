@@ -1,6 +1,6 @@
 /**
  * The Media component.
- * 
+ *
  * This component is used to display a media element.
  */
 import { useState, useEffect } from '@wordpress/element';
@@ -13,19 +13,19 @@ type TGetMediaFn = ( id: number | null ) => PostTypeMedia;
 
 type MediaProps = {
 	id: PostTypeMedia[ 'id' ] | null;
-}
+};
 
 /**
  * Get the thumbnail from the media.
- * 
+ *
  * @param media The media.
  * @return The thumbnail.
  */
 const getThumbnail = ( media: PostTypeMedia | null ) => {
 	if ( ! media ) return '';
-	if ( media.media_details?.sizes?.thumbnail?.source_url)
+	if ( media.media_details?.sizes?.thumbnail?.source_url )
 		return media.media_details.sizes.thumbnail.source_url;
-	if ( media.media_details?.sizes?.woocommerce_thumbnail?.source_url)
+	if ( media.media_details?.sizes?.woocommerce_thumbnail?.source_url )
 		return media.media_details.sizes.woocommerce_thumbnail.source_url;
 	return '';
 };
@@ -58,8 +58,8 @@ const Media = ( { id = 0 }: MediaProps ) => {
 		if ( media ) setIsLoading( false );
 	}, [ media ] );
 
-	const source_url = getThumbnail(media)
-	const alt_text = media?.alt_text
+	const source_url = getThumbnail( media );
+	const alt_text = media?.alt_text;
 
 	return (
 		<div

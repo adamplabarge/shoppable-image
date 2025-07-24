@@ -40,12 +40,12 @@ export type Post = {
 		raw?: string;
 	};
 	featured_media?: WPPostId;
-}
+};
 
 /** */
 export type FeaturedMedia = {
 	id: number;
-}
+};
 
 /** */
 export type PostTypeMedia = {
@@ -60,7 +60,7 @@ export type PostTypeMedia = {
 	media_details?: MediaDetails;
 	id: WPPostId;
 	alt_text?: string;
-}
+};
 
 /** */
 export type Dot = {
@@ -68,7 +68,7 @@ export type Dot = {
 	product_id: WooCommerceproduct_id;
 	x: xCoordinate;
 	y: yCoordinate;
-}
+};
 
 /** */
 export type DotStyle = {
@@ -76,10 +76,10 @@ export type DotStyle = {
 	icon: string;
 	color: string;
 	iconColor: string;
-}
+};
 
 /** */
 export type Block = {
 	attributes: any; // eslint-disable-line @typescript-eslint/no-explicit-any
 	setAttributes: ( arg0: any ) => any; // eslint-disable-line @typescript-eslint/no-explicit-any
-}
+};

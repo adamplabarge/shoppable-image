@@ -8,9 +8,9 @@ import type { PostTypeMedia } from 'common/types';
 
 export type EditorBlockControlsProps = {
 	postId: number;
-	currentMedia: PostTypeMedia  | null;
+	currentMedia: PostTypeMedia | null;
 	handleOnSelectMedia: ( media: { id: number; url: string } ) => void;
-}
+};
 
 export const EditorBlockControls = ( {
 	postId,

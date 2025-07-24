@@ -5,12 +5,12 @@ type PlaceholderProps = {
 	label?: string;
 	icon?: ReactNode;
 	instructions?: ReactNode;
-}
+};
 
 /**
  * Placeholder component.
  * A custom placeholder component that doesn't complain if a ref is used in the children.
- * 
+ *
  * @since 1.0.4
  */
 export const Placeholder = forwardRef< HTMLDivElement, PlaceholderProps >(

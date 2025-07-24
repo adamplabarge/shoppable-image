@@ -1,6 +1,6 @@
 /**
  * The PopoverCard component.
- * 
+ *
  * This component is used to display a card in the popover Card component.
  */
 import Card from 'components/Card';
@@ -16,7 +16,7 @@ type PopoverCardProps = {
 	editable: boolean;
 	showNoProductDataMessage?: boolean;
 	postType: string;
-}
+};
 
 /**
  * The PopoverCard component.
@@ -29,22 +29,20 @@ const PopoverCard = ( {
 	showNoProductDataMessage = false,
 	postType,
 }: PopoverCardProps ) => {
-	
-	const { record, isResolving  } =
-		useEntityRecord( 'postType', postType, id );
-	
-	if (isResolving || !record) {
+	const { record, isResolving } = useEntityRecord( 'postType', postType, id );
+
+	if ( isResolving || ! record ) {
 		return <Spinner />;
 	}
 
 	return (
 		<Card
-			mediaId={(record as Post).featured_media as number}
-			title={getRawTitle(record as Post)}
-			onRemove={onRemove}
-			onChange={onChange}
-			editable={editable}
-			showNoProductDataMessage={showNoProductDataMessage}
+			mediaId={ ( record as Post ).featured_media as number }
+			title={ getRawTitle( record as Post ) }
+			onRemove={ onRemove }
+			onChange={ onChange }
+			editable={ editable }
+			showNoProductDataMessage={ showNoProductDataMessage }
 		/>
 	);
 };

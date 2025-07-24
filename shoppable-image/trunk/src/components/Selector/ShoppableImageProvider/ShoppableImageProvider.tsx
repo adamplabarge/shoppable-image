@@ -27,7 +27,13 @@ const ShoppableImageContext = createContext< iShoppableImageProvider >( {
  * @param root0.children
  */
 // eslint-disable-next-line camelcase
-const ShoppableImageProvider = ( { shoppable_image_post_id, children }: { shoppable_image_post_id: number, children: ReactNode} ) => {
+const ShoppableImageProvider = ( {
+	shoppable_image_post_id,
+	children,
+}: {
+	shoppable_image_post_id: number;
+	children: ReactNode;
+} ) => {
 	const { hasResolved, records } = useEntityRecords< iUseEntityRecords >(
 		'postType',
 		SHOPPABLE_IMAGE_POST_TYPE,
@@ -40,13 +46,14 @@ const ShoppableImageProvider = ( { shoppable_image_post_id, children }: { shoppa
 	const post =
 		Array.isArray( records ) && records.length ? records[ 0 ] : null;
 	const media = post ? getPostMedia( post ) : null;
-	const dots = post ? (parseFor( post?.content?.raw, 'dots' ) as Dot[]) : [] as Dot[];
-
+	const dots = post
+		? ( parseFor( post?.content?.raw, 'dots' ) as Dot[] )
+		: ( [] as Dot[] );
 
 	const postNotFound =
 		Array.isArray( records ) &&
 		records.length === 0 &&
-		Boolean(shoppable_image_post_id); // eslint-disable-line camelcase
+		Boolean( shoppable_image_post_id ); // eslint-disable-line camelcase
 
 	return (
 		<ShoppableImageContext.Provider
