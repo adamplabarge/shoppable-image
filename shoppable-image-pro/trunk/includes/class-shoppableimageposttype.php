@@ -1,0 +1,233 @@
+<?php
+/**
+ * Shoppable Image Post Type Class
+ *
+ * This class handles the registration and management of the shoppable image post type.
+ *
+ * @package WPPlugz\ShoppableImagePro
+ * @since 1.0.0
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
+/**
+ * Class ShoppableImagePostType
+ *
+ * This class registers the shoppable image post type, forces featured images on save,
+ * and sets up REST API query filters for products and product variations.
+ *
+ * @since 1.0.0
+ */
+class ShoppableImagePostType {
+
+	/**
+	 * The post type for shoppable images.
+	 *
+	 * @var string
+	 */
+	private $post_type = 'shoppable_image';
+
+	/**
+	 * Constructor for the Shoppable Image Post Type class.
+	 *
+	 * Initializes the post type, forces featured image on save, and sets up filters for REST API queries.
+	 *
+	 * @since 1.0.0
+	 */
+	public function __construct() {
+		add_action( 'init', array( $this, 'add_post_type' ) );
+		add_action( 'save_post', array( $this, 'force_featured_image' ) );
+		add_filter( 'post_thumbnail_html', array( $this, 'remove_shoppable_image_featured_image' ), 10, 3 );
+		add_filter( 'rest_product_query', array( $this, 'rest_meta_key_query' ), 10, 2 );
+		add_filter( 'rest_product_variation_query', array( $this, 'rest_meta_key_query' ), 10, 2 );
+		add_filter( 'template_include', array( $this, 'load_shoppable_image_template' ) );
+	}
+
+	/**
+	 * Loads the shoppable image template for single shoppable image posts.
+	 *
+	 * Checks if the current post is a shoppable image and returns the appropriate template.
+	 *
+	 * @param string $template The current template.
+	 * @return string The template to use for shoppable images.
+	 */
+	public function load_shoppable_image_template( $template ) {
+		if ( is_singular( 'shoppable_image' ) ) {
+			// Check if the theme has an override template.
+			$theme_template = locate_template( 'single-shoppable-image.php' );
+
+			if ( $theme_template ) {
+				// Use the theme template if it exists.
+				return $theme_template;
+			} else {
+				// Otherwise, use the plugin's default template.
+				return WPPLUGZ_SHOPPABLE_IMAGE_PRO_PLUGIN_DIR . 'templates/single-shoppable-image.php';
+			}
+		}
+
+		return $template;
+	}
+
+	/**
+	 * Checks if the current post is a shoppable image post.
+	 *
+	 * @param int|bool $id The post ID to check. If false, checks the current post.
+	 * @return bool True if the post is a shoppable image, false otherwise.
+	 */
+	public function get_is_shoppable_image_post( $id = false ) {
+		$post_type = $id ? get_post_type( $id ) : get_post_type( get_the_ID() );
+
+		return $post_type === $this->post_type;
+	}
+
+	/**
+	 * Removes the featured image HTML for shoppable image posts on single view.
+	 *
+	 * This prevents the featured image from being displayed in single shoppable image posts.
+	 *
+	 * @param string $html The HTML for the featured image.
+	 * @param int    $post_id The ID of the post.
+	 * @return string The modified HTML or empty string if it's a shoppable image post.
+	 */
+	public function remove_shoppable_image_featured_image( $html, $post_id ) {
+		$is_shoppable_image_post = $this->get_is_shoppable_image_post( $post_id );
+
+		return is_single() && $is_shoppable_image_post ? '' : $html;
+	}
+
+	/**
+	 * Modifies the REST API query arguments for products and product variations to include meta key queries.
+	 *
+	 * This allows searching products by a specific meta key and value, along with a search term.
+	 *
+	 * @param array           $args The query arguments.
+	 * @param WP_REST_Request $request The REST request object.
+	 * @return array Modified query arguments.
+	 */
+	public function rest_meta_key_query( $args, $request ) {
+		$search     = $request->get_param( 'search' );
+		$meta_key   = $request->get_param( 'meta_key' );
+		$meta_value = $request->get_param( 'meta_value' );
+
+		// If both search and meta_query are present.
+		if ( $search && $meta_key && $meta_value ) {
+			$args['post_type'] = array( 'product', 'product_variation' );
+			$args['s']         = $search; // Set the search parameter.
+			// phpcs:disable WordPress.DB.SlowDBQuery
+			$args['meta_query'] = array(
+				array(
+					'key'     => $meta_key,
+					'value'   => $meta_value,
+					'compare' => 'LIKE',
+				),
+			);
+			// phpcs:enable WordPress.DB.SlowDBQuery
+		} elseif ( $meta_key && $meta_value ) { // If only meta query.
+			$args['post_type'] = array( 'product', 'product_variation' );
+			// phpcs:disable WordPress.DB.SlowDBQuery
+			$args['meta_query'] = array(
+				array(
+					'key'     => $meta_key,
+					'value'   => $meta_value,
+					'compare' => 'LIKE',
+				),
+			);
+			// phpcs:enable WordPress.DB.SlowDBQuery
+		} elseif ( $search ) { // If only search.
+			$args['s'] = $search; // Set the search parameter.
+		}
+
+		return $args;
+	}
+
+	/**
+	 * Registers the shoppable image post type.
+	 *
+	 * This function sets up the labels and arguments for the shoppable image post type.
+	 *
+	 * @since 1.0.0
+	 */
+	public function add_post_type() {
+
+		// phpcs:ignore -- using base64_encode for benign SVG encoding
+		$menu_icon = base64_encode( '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><path fill="#a7aaad" d="M71.11,0h881.78c39.25,0,71.11,31.86,71.11,71.11v881.78c0,39.25-31.86,71.11-71.11,71.11H71.11c-39.25,0-71.11-31.86-71.11-71.11V71.11C0,31.86,31.86,0,71.11,0ZM910.22,910.22V113.78H113.78v796.44h796.44ZM426.67,284.44c0-46.93-38.4-85.33-85.33-85.33s-85.33,38.4-85.33,85.33,38.4,85.33,85.33,85.33,85.33-38.4,85.33-85.33ZM853.33,227.56v568.89c0,31.29-25.6,56.89-56.89,56.89H227.56c-31.29,0-56.89-25.6-56.89-56.89v-398.22c113.78,0,95.81,108.79,209.59,108.79s170.67-284.44,473.08-279.45ZM803.24,519.86c0-46.93-38.4-85.33-85.33-85.33s-85.33,38.4-85.33,85.33,38.4,85.33,85.33,85.33,85.33-38.4,85.33-85.33ZM632.57,690.53c0-46.93-38.4-85.33-85.33-85.33s-85.33,38.4-85.33,85.33,38.4,85.33,85.33,85.33,85.33-38.4,85.33-85.33Z"/></svg>' );
+
+		$labels = array(
+			'name'                  => _x( 'Shoppable Image', 'Post Type General Name', 'wpplugz-shoppable-image-pro' ),
+			'singular_name'         => _x( 'Shoppable Image', 'Post Type Singular Name', 'wpplugz-shoppable-image-pro' ),
+			'menu_name'             => __( 'Shoppable Image', 'wpplugz-shoppable-image-pro' ),
+			'name_admin_bar'        => __( 'Shoppable Image', 'wpplugz-shoppable-image-pro' ),
+			'archives'              => __( 'Shoppable Image Archives', 'wpplugz-shoppable-image-pro' ),
+			'attributes'            => __( 'Shoppable Image Attributes', 'wpplugz-shoppable-image-pro' ),
+			'parent_item_colon'     => __( 'Parent Shoppable Image:', 'wpplugz-shoppable-image-pro' ),
+			'all_items'             => __( 'All Shoppable Images', 'wpplugz-shoppable-image-pro' ),
+			'add_new_item'          => __( 'Add New Shoppable Image', 'wpplugz-shoppable-image-pro' ),
+			'add_new'               => __( 'Add New Shoppable Image', 'wpplugz-shoppable-image-pro' ),
+			'new_item'              => __( 'New Shoppable Image', 'wpplugz-shoppable-image-pro' ),
+			'edit_item'             => __( 'Edit Shoppable Image', 'wpplugz-shoppable-image-pro' ),
+			'update_item'           => __( 'Update Shoppable Image', 'wpplugz-shoppable-image-pro' ),
+			'view_item'             => __( 'View Shoppable Image', 'wpplugz-shoppable-image-pro' ),
+			'view_items'            => __( 'View Shoppable Images', 'wpplugz-shoppable-image-pro' ),
+			'search_items'          => __( 'Search Shoppable Image', 'wpplugz-shoppable-image-pro' ),
+			'not_found'             => __( 'Not found', 'wpplugz-shoppable-image-pro' ),
+			'not_found_in_trash'    => __( 'Not found in Trash', 'wpplugz-shoppable-image-pro' ),
+			'featured_image'        => __( 'Featured Image', 'wpplugz-shoppable-image-pro' ),
+			'set_featured_image'    => __( 'Set featured image', 'wpplugz-shoppable-image-pro' ),
+			'remove_featured_image' => __( 'Remove featured image', 'wpplugz-shoppable-image-pro' ),
+			'use_featured_image'    => __( 'Use as featured image', 'wpplugz-shoppable-image-pro' ),
+			'insert_into_item'      => __( 'Insert into item', 'wpplugz-shoppable-image-pro' ),
+			'uploaded_to_this_item' => __( 'Uploaded to this item', 'wpplugz-shoppable-image-pro' ),
+			'items_list'            => __( 'Shoppable Images list', 'wpplugz-shoppable-image-pro' ),
+			'items_list_navigation' => __( 'Shoppable Images list navigation', 'wpplugz-shoppable-image-pro' ),
+			'filter_items_list'     => __( 'Filter items list', 'wpplugz-shoppable-image-pro' ),
+		);
+		$args   = array(
+			'label'               => __( 'Shoppable Image', 'wpplugz-shoppable-image-pro' ),
+			'description'         => __( 'Shoppable Image Description', 'wpplugz-shoppable-image-pro' ),
+			'labels'              => $labels,
+			'hierarchical'        => false,
+			'public'              => true,
+			'show_ui'             => true,
+			'show_in_menu'        => true,
+			'menu_position'       => 30,
+			'menu_icon'           => 'data:image/svg+xml;base64,' . $menu_icon,
+			'show_in_admin_bar'   => true,
+			'show_in_nav_menus'   => true,
+			'can_export'          => true,
+			'has_archive'         => true,
+			'exclude_from_search' => false,
+			'publicly_queryable'  => true,
+			'capability_type'     => 'post',
+			'show_in_rest'        => true,
+			'template_lock'       => 'all',
+			'template'            => array(
+				array(
+					'wpplugz/editor-block',
+					array(
+						'placeholder' => 'Shoppable Image',
+					),
+				),
+			),
+		);
+
+		register_post_type( $this->post_type, $args );
+	}
+
+	/**
+	 * Forces the featured image to be set when saving a shoppable image post.
+	 *
+	 * This function reads the JSON body from the request and sets the featured media if it exists.
+	 *
+	 * @param int $post_id The ID of the post being saved.
+	 */
+	public function force_featured_image( $post_id ) {
+		$body = wp_kses_post( file_get_contents( 'php://input' ) );
+		$json = json_decode( sanitize_text_field( $body ) );
+
+		if ( null !== $json && property_exists( $json, 'featured_media' ) ) {
+			set_post_thumbnail( $post_id, $json->featured_media );
+		}
+	}
+}

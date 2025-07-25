@@ -21,7 +21,7 @@ class ShoppableImage {
 	 * @var string
 	 * @since 1.0.0
 	 */
-	public $version = '1.0.0';
+	public $version = '1.0.9';
 
 	/**
 	 * The single instance of the class.
@@ -577,6 +577,13 @@ class ShoppableImage {
 	 * @since 1.1.0
 	 */
 	public function maybe_initialize_defaults() {
+		/**
+		 * Check if the default options have been set.
+		 * If not, set them to their initial values.
+		 * This ensures that the plugin has a consistent starting point.
+		 * The options are set only once to avoid overwriting user settings.
+		 * This is a one-time initialization.
+		 */
 		if ( ! get_option( 'wpplugz_shoppable_image_defaults_set' ) ) {
 			// Only run this once.
 			update_option( 'wpplugz_shoppable_image_dot_global', 'circle' );
