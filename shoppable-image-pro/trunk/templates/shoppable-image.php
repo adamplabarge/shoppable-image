@@ -53,7 +53,7 @@ $shoppable_image_media_padding_bottom = ( ( $shoppable_image_media_height - $sho
 						$product_id = property_exists( $dot, 'product_id' ) ? $dot->product_id : null;
 						$x_pos      = property_exists( $dot, 'x' ) ? floatval( $dot->x ) * 100 : 0;
 						$y_pos      = property_exists( $dot, 'y' ) ? floatval( $dot->y ) * 100 : 0;
-
+						
 						// Using $dot properties or falling back to get_option.
 						$dot_type = 'shpimg__dot--' . (
 							property_exists( $dot, 'dot_type' )
@@ -61,8 +61,8 @@ $shoppable_image_media_padding_bottom = ( ( $shoppable_image_media_height - $sho
 							: get_option( 'wpplugz_shoppable_image_dot_global' )
 						);
 
-						$dot_color = property_exists( $dot, 'color' )
-							? $dot->color
+						$dot_color = property_exists( $dot, 'dot_color' )
+							? $dot->dot_color
 							: get_option( 'wpplugz_shoppable_image_dot_color_global' );
 
 						$dot_bg_color_css = 'background-color: ' . $dot_color . '; --dot-color: ' . $dot_color . ';';

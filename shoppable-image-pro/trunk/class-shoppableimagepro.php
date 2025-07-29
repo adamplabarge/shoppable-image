@@ -164,12 +164,12 @@ class ShoppableImagePro {
 	 * @since 1.0.0
 	 */
 	private function load_dependencies() {
-		require_once plugin_dir_path( __FILE__ ) . 'includes/classshoppableimageblock.php';
-		require_once plugin_dir_path( __FILE__ ) . 'includes/classshoppableimageposttype.php';
-		require_once plugin_dir_path( __FILE__ ) . 'includes/classshoppableimageadmin.php';
-		require_once plugin_dir_path( __FILE__ ) . 'includes/classshoppableimageshortcode.php';
-		require_once plugin_dir_path( __FILE__ ) . 'includes/classshoppableimagerestapi.php';
-		require_once plugin_dir_path( __FILE__ ) . 'includes/classshoppableimagesingletemplateproductlist.php';
-		require_once plugin_dir_path( __FILE__ ) . 'includes/classshoppableimagepostscolumns.php';
+		require_once plugin_dir_path( __FILE__ ) . 'includes/class-shoppableimageblock.php';
+		require_once plugin_dir_path( __FILE__ ) . 'includes/class-shoppableimageposttype.php';
+		require_once plugin_dir_path( __FILE__ ) . 'includes/class-shoppableimageadmin.php';
+		require_once plugin_dir_path( __FILE__ ) . 'includes/class-shoppableimageshortcode.php';
+		require_once plugin_dir_path( __FILE__ ) . 'includes/class-shoppableimagerestapi.php';
+		require_once plugin_dir_path( __FILE__ ) . 'includes/class-shoppableimagesingletemplateproductlist.php';
+		require_once plugin_dir_path( __FILE__ ) . 'includes/class-shoppableimagepostscolumns.php';
 	}
 }

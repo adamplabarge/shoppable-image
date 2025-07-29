@@ -1,14 +1,28 @@
 import { ClickXY } from 'common/types';
 import { ACTIONS, Action } from '../EditorContext/reducer';
+import {
+	LegacyRef,
+} from 'react';
 
 export function useImageCoordinates(
-	imgRef: React.RefObject< HTMLImageElement >,
+	imgRef: React.RefObject< HTMLImageElement > | LegacyRef< HTMLImageElement > | null,
 	dispatch: React.Dispatch< Action >
 ) {
 	const captureClickXY = (
 		e: React.MouseEvent< HTMLImageElement > | PointerEvent
 	) => {
-		const { current } = imgRef;
+		if ( !imgRef ) {
+			return;
+		}
+
+		let current: HTMLImageElement | null = null;
+		if (
+			imgRef &&
+			typeof imgRef === 'object' &&
+			'current' in imgRef
+		) {
+			current = (imgRef as React.RefObject<HTMLImageElement>).current;
+		}
 
 		if ( current ) {
 			const rect = current.getBoundingClientRect();

@@ -105,7 +105,10 @@ const Card = ( {
 							<FlexItem>
 								<Button
 									variant="secondary"
-									onClick={ onSelect }
+									onClick={ (e: React.MouseEvent<HTMLButtonElement>) => {
+										e.stopPropagation();
+										onSelect();
+									} }
 								>
 									{ __(
 										`Select`,
@@ -122,7 +125,10 @@ const Card = ( {
 							<FlexItem>
 								<Button
 									variant="secondary"
-									onClick={ onRemove }
+									onClick={ (e: React.MouseEvent<HTMLButtonElement>) => {
+										e.stopPropagation();
+										onRemove();
+									} }
 								>
 									{ __(
 										'Remove',
@@ -131,7 +137,10 @@ const Card = ( {
 								</Button>
 							</FlexItem>
 							<FlexItem>
-								<Button variant="secondary" onClick={ onEdit }>
+								<Button variant="secondary" onClick={ (e: React.MouseEvent<HTMLButtonElement>) => {
+									e.stopPropagation();
+									onEdit();
+								} }>
 									{ __(
 										'Edit Dot',
 										'wpplugz-shoppable-image-pro'

@@ -97,9 +97,6 @@ const PopoverDot = ( {
 		<li
 			onMouseEnter={ toggleVisible }
 			onMouseLeave={ toggleVisible }
-			ref={ setNodeRef }
-			{ ...listeners }
-			{ ...attributes }
 			className={ className }
 			style={ {
 				top: `calc(${ y * 100 }% - 1rem)`,
@@ -117,7 +114,16 @@ const PopoverDot = ( {
 					/>
 				</Popover>
 			) }
-			<Dot dotStyle={ dotStyle } transform={ transformStyle } />
+			<span	
+				ref={ setNodeRef }
+				{ ...listeners }
+				{ ...attributes }
+			>
+				<Dot
+					dotStyle={ dotStyle }
+					transform={ transformStyle }
+				/>
+			</span>
 		</li>
 	);
 };
