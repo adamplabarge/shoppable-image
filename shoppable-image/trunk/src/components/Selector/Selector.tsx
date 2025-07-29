@@ -11,7 +11,7 @@ import {
 	WOO_COMMERCE_POST_TYPE,
 } from 'common/constants';
 import { __ } from '@wordpress/i18n';
-import { Spinner, Flex, FlexItem } from '@wordpress/components';
+import { Spinner, Flex, FlexItem, Button } from '@wordpress/components';
 import SearchModal from '../SearchModal';
 import { ShoppableImageContext } from './ShoppableImageProvider';
 import { iShoppableImageProvider } from './ShoppableImageProvider/ShoppableImageProvider';
@@ -80,6 +80,9 @@ const Selector = ( { setAttributes, attributes }: SelectorProps ) => {
 		window.open( url, '_blank' );
 	};
 
+	// Check if the current media is set.
+	const hasCurrentMedia = Boolean( media );
+
 	// Get the block props from WrordPress.
 	const blockProps = useBlockProps( {
 		className:
@@ -120,7 +123,35 @@ const Selector = ( { setAttributes, attributes }: SelectorProps ) => {
 					</FlexItem>
 				</Flex>
 
-				{ ! hasResolved && <Spinner /> }
+				{ ! hasResolved ? (
+					<Spinner />
+				) : (
+					<>
+						<Flex>
+							<FlexItem style={ { flex: 1, paddingTop: 8 } }>
+								<Button
+									variant={
+										hasCurrentMedia
+											? 'secondary'
+											: 'primary'
+									}
+									className=""
+									onClick={ handleSelectShoppableImage }
+								>
+									{ hasCurrentMedia
+										? __(
+												'Replace Shoppable Image',
+												'wpplugz-shoppable-image'
+										  )
+										: __(
+												'Choose a Shoppable Image',
+												'wpplugz-shoppable-image'
+										  ) }
+								</Button>
+							</FlexItem>
+						</Flex>
+					</>
+				) }
 
 				{ showSearch && (
 					<SearchModal
