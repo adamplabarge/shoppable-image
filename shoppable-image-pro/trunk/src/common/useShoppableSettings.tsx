@@ -1,12 +1,14 @@
 import apiFetch from '@wordpress/api-fetch';
 import { useEffect, useState } from '@wordpress/element';
+import { Dot } from 'common/types';
 
 type NeededSettings = {
-	dot: string;
-	icon: string;
-	dotColor: string;
-	iconColor: string;
-	showProductImage: boolean;
+	dot: Dot[ 'dot_type' ];
+	icon: Dot[ 'icon_type' ];
+	dotColor: Dot[ 'dot_color' ];
+	iconColor: Dot[ 'icon_color' ];
+	showProductImage: Dot[ 'show_product_image' ];
+	showDotAnimation: Dot[ 'show_dot_animation' ];
 };
 
 const useShoppableSettings = (): {
@@ -31,6 +33,9 @@ const useShoppableSettings = (): {
 					showProductImage: Boolean(
 						full.wpplugz_shoppable_image_show_product_image_global
 					),
+					showDotAnimation: Boolean(
+						full.wpplugz_shoppable_image_show_dot_animation_global
+					)
 				} );
 			} )
 			.catch( ( err ) => {

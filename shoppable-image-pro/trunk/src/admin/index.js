@@ -49,6 +49,7 @@ const ShoppableImageAdminPage = () => {
 	const [ iconColor, setIconColor ] = useState( '#eb5128' );
 	const [ isLoading, setIsLoading ] = useState( false );
 	const [ showProductImage, setShowProductImage ] = useState( true );
+	const [ showDotAnimation, setShowDotAnimation ] = useState( true );
 
 	const getOptions = useCallback( () => {
 		setIsLoading( true );
@@ -65,6 +66,9 @@ const ShoppableImageAdminPage = () => {
 					res.wpplugz_shoppable_image_show_product_image_global
 				);
 				setIsLoading( false );
+				setShowDotAnimation(
+					res.wpplugz_shoppable_image_show_dot_animation_global
+				);
 			} )
 			.catch( ( err ) => {
 				console.error( 'Error fetching settings:', err );
@@ -85,6 +89,8 @@ const ShoppableImageAdminPage = () => {
 				wpplugz_shoppable_image_dot_icon_color_global: iconColor,
 				wpplugz_shoppable_image_show_product_image_global:
 					Boolean( showProductImage ),
+				wpplugz_shoppable_image_show_dot_animation_global:
+					Boolean( showDotAnimation ),
 			},
 		} )
 			.then( () => setIsSaving( false ) )
@@ -249,6 +255,25 @@ const ShoppableImageAdminPage = () => {
 							<div className="shoppable-image-plugin_control">
 								<h2>
 									{ __(
+										'Dot Options.',
+										'wpplugz-shoppable-image'
+									) }
+								</h2>
+								<CheckboxControl
+									label={ __(
+										'Show Dot Animation',
+										'wpplugz-shoppable-image-pro'
+									) }
+									checked={ showDotAnimation }
+									onChange={ setShowDotAnimation }
+								/>
+							</div>
+							
+						</div>
+						<div className="shoppable-image-plugin__settings">
+							<div className="shoppable-image-plugin_control">
+								<h2>
+									{ __(
 										'Tooltip Options.',
 										'wpplugz-shoppable-image'
 									) }
@@ -262,6 +287,7 @@ const ShoppableImageAdminPage = () => {
 									onChange={ setShowProductImage }
 								/>
 							</div>
+							
 						</div>
 						<div className="shoppable-image-plugin__footer">
 							<Button

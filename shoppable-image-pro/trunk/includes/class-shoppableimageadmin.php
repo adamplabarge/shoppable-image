@@ -102,6 +102,18 @@ class ShoppableImageAdmin {
 				'sanitize_callback' => array( $this, 'sanitize_boolean' ),
 			)
 		);
+
+		// @since 1.0.2
+		register_setting(
+			'wpplugz_shoppable_image_plugin_settings',
+			'wpplugz_shoppable_image_show_dot_animation_global',
+			array(
+				'default'           => true,
+				'show_in_rest'      => true,
+				'type'              => 'boolean',
+				'sanitize_callback' => array( $this, 'sanitize_boolean' ),
+			)
+		);
 	}
 
 	/**
@@ -139,6 +151,7 @@ class ShoppableImageAdmin {
 			update_option( 'wpplugz_shoppable_image_dot_color_global', '#ea5127' );
 			update_option( 'wpplugz_shoppable_image_dot_icon_color_global', '#ffffff' );
 			update_option( 'wpplugz_shoppable_image_show_product_image_global', true );
+			update_option( 'wpplugz_shoppable_image_show_dot_animation_global', true );
 
 			// Mark as initialized.
 			update_option( 'wpplugz_shoppable_image_defaults_set', true );

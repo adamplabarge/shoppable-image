@@ -95,6 +95,11 @@ $shoppable_image_media_padding_bottom = ( ( $shoppable_image_media_height - $sho
 						// @since 1.0.2.
 						$show_description = property_exists( $dot, 'show_description' ) ? $dot->show_description : false;
 
+
+						// Show dot animation.
+						// @since 1.0.2.
+						$show_dot_animation = property_exists( $dot, 'show_dot_animation' ) ? $dot->show_dot_animation : true;
+
 						// Custom description.
 						$description = property_exists( $dot, 'description' ) ? $dot->description : '';
 

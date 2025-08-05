@@ -2974,6 +2974,18 @@
   resolved "https://registry.yarnpkg.com/@polka/url/-/url-1.0.0-next.25.tgz#f077fdc0b5d0078d30893396ff4827a13f99e817"
   integrity sha512-j7P6Rgr3mmtdkeDGTe0E/aYyWEWVtc5yFXtHCRHs28/jptDEWfaVOc5T7cblqy1XKPPfCxJc/8DwQ5YgLOZOVQ==
 
+"@preact/signals-core@^1.7.0":
+  version "1.11.0"
+  resolved "https://registry.yarnpkg.com/@preact/signals-core/-/signals-core-1.11.0.tgz#9707b75684f009a9ee04541ae5c59d00fca40c82"
+  integrity sha512-jglbibeWHuFRzEWVFY/TT7wB1PppJxmcSfUHcK+2J9vBRtiooMfw6tAPttojNYrrpdGViqAYCbPpmWYlMm+eMQ==
+
+"@preact/signals@^1.3.0":
+  version "1.3.2"
+  resolved "https://registry.yarnpkg.com/@preact/signals/-/signals-1.3.2.tgz#5f20377cbea55f4d4514f45b9232cb4593e25013"
+  integrity sha512-naxcJgUJ6BTOROJ7C3QML7KvwKwCXQJYTc5L/b0eEsdYgPB6SxwoQ1vDGcS0Q7GVjAenVq/tXrybVdFShHYZWg==
+  dependencies:
+    "@preact/signals-core" "^1.7.0"
+
 "@prisma/instrumentation@6.11.1":
   version "6.11.1"
   resolved "https://registry.yarnpkg.com/@prisma/instrumentation/-/instrumentation-6.11.1.tgz#db3c40dbf325cf7a816504b8bc009ca3d4734c2f"
@@ -4424,6 +4436,55 @@
     react-easy-crop "^5.0.6"
     remove-accents "^0.5.0"
 
+"@wordpress/block-library@^9.27.0":
+  version "9.27.0"
+  resolved "https://registry.yarnpkg.com/@wordpress/block-library/-/block-library-9.27.0.tgz#19363bd2486d1cdec9a41845b97c80cb4d7e9b7c"
+  integrity sha512-kw2KFZrimFcpGCvoPIZl8pb/8fs3Jtcizw6XXJ3BI54OjEfMwFilCr7qDyvlT/WGiQ80Q8uLhNFebAL1FRahHw==
+  dependencies:
+    "@babel/runtime" "7.25.7"
+    "@wordpress/a11y" "^4.27.0"
+    "@wordpress/api-fetch" "^7.27.0"
+    "@wordpress/autop" "^4.27.0"
+    "@wordpress/blob" "^4.27.0"
+    "@wordpress/block-editor" "^15.0.0"
+    "@wordpress/blocks" "^15.0.0"
+    "@wordpress/components" "^30.0.0"
+    "@wordpress/compose" "^7.27.0"
+    "@wordpress/core-data" "^7.27.0"
+    "@wordpress/data" "^10.27.0"
+    "@wordpress/date" "^5.27.0"
+    "@wordpress/deprecated" "^4.27.0"
+    "@wordpress/dom" "^4.27.0"
+    "@wordpress/element" "^6.27.0"
+    "@wordpress/escape-html" "^3.27.0"
+    "@wordpress/hooks" "^4.27.0"
+    "@wordpress/html-entities" "^4.27.0"
+    "@wordpress/i18n" "^6.0.0"
+    "@wordpress/icons" "^10.27.0"
+    "@wordpress/interactivity" "^6.27.0"
+    "@wordpress/interactivity-router" "^2.27.0"
+    "@wordpress/keyboard-shortcuts" "^5.27.0"
+    "@wordpress/keycodes" "^4.27.0"
+    "@wordpress/notices" "^5.27.0"
+    "@wordpress/patterns" "^2.27.0"
+    "@wordpress/primitives" "^4.27.0"
+    "@wordpress/private-apis" "^1.27.0"
+    "@wordpress/reusable-blocks" "^5.27.0"
+    "@wordpress/rich-text" "^7.27.0"
+    "@wordpress/server-side-render" "^6.3.0"
+    "@wordpress/url" "^4.27.0"
+    "@wordpress/viewport" "^6.27.0"
+    "@wordpress/wordcount" "^4.27.0"
+    change-case "^4.1.2"
+    clsx "^2.1.1"
+    colord "^2.7.0"
+    escape-html "^1.0.3"
+    fast-average-color "^9.1.1"
+    fast-deep-equal "^3.1.3"
+    memize "^2.1.0"
+    remove-accents "^0.5.0"
+    uuid "^9.0.1"
+
 "@wordpress/block-serialization-default-parser@^5.27.0":
   version "5.27.0"
   resolved "https://registry.yarnpkg.com/@wordpress/block-serialization-default-parser/-/block-serialization-default-parser-5.27.0.tgz#7d2571b7caed0c7dfa132d65e4ff78cc7569d4b8"
@@ -4679,6 +4740,26 @@
     mousetrap "^1.6.5"
     use-memo-one "^1.1.1"
 
+"@wordpress/core-commands@^1.27.0":
+  version "1.27.0"
+  resolved "https://registry.yarnpkg.com/@wordpress/core-commands/-/core-commands-1.27.0.tgz#804711fdd89a3943d23df3cdf22bf70f2da5feb2"
+  integrity sha512-v+ROBUPdFgqvz25nNZrJzqpX0MIJDTJH00+B9gGKxBXCeKGi27ySzHOZ0Phg7ffgEXD/SrSNbCfWoeQf8eRPEg==
+  dependencies:
+    "@babel/runtime" "7.25.7"
+    "@wordpress/block-editor" "^15.0.0"
+    "@wordpress/commands" "^1.27.0"
+    "@wordpress/compose" "^7.27.0"
+    "@wordpress/core-data" "^7.27.0"
+    "@wordpress/data" "^10.27.0"
+    "@wordpress/element" "^6.27.0"
+    "@wordpress/html-entities" "^4.27.0"
+    "@wordpress/i18n" "^6.0.0"
+    "@wordpress/icons" "^10.27.0"
+    "@wordpress/notices" "^5.27.0"
+    "@wordpress/private-apis" "^1.27.0"
+    "@wordpress/router" "^1.27.0"
+    "@wordpress/url" "^4.27.0"
+
 "@wordpress/core-data@*", "@wordpress/core-data@^7.27.0":
   version "7.27.0"
   resolved "https://registry.yarnpkg.com/@wordpress/core-data/-/core-data-7.27.0.tgz#b2f42202ceb587ec2d56b38e56fd6c80285bb857"
@@ -4858,7 +4939,45 @@
     mime "^3.0.0"
     web-vitals "^4.2.1"
 
-"@wordpress/editor@*", "@wordpress/editor@^14.13.0":
+"@wordpress/edit-post@^8.27.0":
+  version "8.27.0"
+  resolved "https://registry.yarnpkg.com/@wordpress/edit-post/-/edit-post-8.27.0.tgz#aeb34dd7f70c38afc2482bdbb0d463025ede0556"
+  integrity sha512-xBqcUyKvhvQzd/vHJKN1bVEDzVFs0bmaNUzKPtNkEx5G1DX1OW81m6I7Wknh77IdGcLPXnYa/QbDw8z0eRho1w==
+  dependencies:
+    "@babel/runtime" "7.25.7"
+    "@wordpress/a11y" "^4.27.0"
+    "@wordpress/api-fetch" "^7.27.0"
+    "@wordpress/block-editor" "^15.0.0"
+    "@wordpress/block-library" "^9.27.0"
+    "@wordpress/blocks" "^15.0.0"
+    "@wordpress/commands" "^1.27.0"
+    "@wordpress/components" "^30.0.0"
+    "@wordpress/compose" "^7.27.0"
+    "@wordpress/core-commands" "^1.27.0"
+    "@wordpress/core-data" "^7.27.0"
+    "@wordpress/data" "^10.27.0"
+    "@wordpress/deprecated" "^4.27.0"
+    "@wordpress/dom" "^4.27.0"
+    "@wordpress/editor" "^14.27.0"
+    "@wordpress/element" "^6.27.0"
+    "@wordpress/hooks" "^4.27.0"
+    "@wordpress/html-entities" "^4.27.0"
+    "@wordpress/i18n" "^6.0.0"
+    "@wordpress/icons" "^10.27.0"
+    "@wordpress/keyboard-shortcuts" "^5.27.0"
+    "@wordpress/keycodes" "^4.27.0"
+    "@wordpress/notices" "^5.27.0"
+    "@wordpress/plugins" "^7.27.0"
+    "@wordpress/preferences" "^4.27.0"
+    "@wordpress/private-apis" "^1.27.0"
+    "@wordpress/url" "^4.27.0"
+    "@wordpress/viewport" "^6.27.0"
+    "@wordpress/warning" "^3.27.0"
+    "@wordpress/widgets" "^4.27.0"
+    clsx "^2.1.1"
+    memize "^2.1.0"
+
+"@wordpress/editor@*", "@wordpress/editor@^14.13.0", "@wordpress/editor@^14.27.0":
   version "14.27.0"
   resolved "https://registry.yarnpkg.com/@wordpress/editor/-/editor-14.27.0.tgz#a6c054021e00caa2fa4906ae0497802096b0f2dd"
   integrity sha512-KQ0uch7RKwC1qvXBMrjPJwtD5pqm6CZ7ue0ZjDWqycI9wGsvyQTVxSHVUYc5N4yXe5NodcDQt9mbV34fHk1Buw==
@@ -5079,6 +5198,23 @@
     "@babel/runtime" "^7.16.0"
     "@wordpress/element" "^5.35.0"
     "@wordpress/primitives" "^3.56.0"
+
+"@wordpress/interactivity-router@^2.27.0":
+  version "2.27.0"
+  resolved "https://registry.yarnpkg.com/@wordpress/interactivity-router/-/interactivity-router-2.27.0.tgz#fe00334a9595f7883e6f9f66e279d78072562dd7"
+  integrity sha512-snjS5mzmN70L8RLxtZYc5Hjlzu1xrjIZEjNCEANdPfW0ggmtBWpgIuvAl/qChMnsiiTFlPVkv21yfdYnGKX0tg==
+  dependencies:
+    "@wordpress/a11y" "^4.27.0"
+    "@wordpress/interactivity" "^6.27.0"
+    es-module-lexer "^1.5.4"
+
+"@wordpress/interactivity@^6.27.0":
+  version "6.27.0"
+  resolved "https://registry.yarnpkg.com/@wordpress/interactivity/-/interactivity-6.27.0.tgz#53d749ea1ac1520918092e261786456629ce87b6"
+  integrity sha512-8S8ZfGHEmHZYWv0cxHWY/6bpUIqcGe/cdPdTWrAntStD/7I2uBORL5lkzAU5y6KoiFfFzdoBXRX/miHC4ywkvw==
+  dependencies:
+    "@preact/signals" "^1.3.0"
+    preact "^10.24.2"
 
 "@wordpress/interface@^9.12.0":
   version "9.12.0"
@@ -5569,6 +5705,25 @@
   version "2.58.0"
   resolved "https://registry.yarnpkg.com/@wordpress/warning/-/warning-2.58.0.tgz#1f2f2cd10302daa4e6d391037a49f875e8d12fcc"
   integrity sha512-9bZlORhyMY2nbWozeyC5kqJsFzEPP4DCLhGmjtbv+YWGHttUrxUZEfrKdqO+rUODA8rP5zeIly1nCQOUnkw4Lg==
+
+"@wordpress/widgets@^4.27.0":
+  version "4.27.0"
+  resolved "https://registry.yarnpkg.com/@wordpress/widgets/-/widgets-4.27.0.tgz#b6e424a6238222d84ab0ee60607bec3ea045a8f6"
+  integrity sha512-stQjmAfxgZeuLVnDAalEbIMjd+l5cnvXde+yH7MWmOQeqwAq67TphLB5iapk/nYND7DQKcwYY+dfqpFmQLim5w==
+  dependencies:
+    "@babel/runtime" "7.25.7"
+    "@wordpress/api-fetch" "^7.27.0"
+    "@wordpress/block-editor" "^15.0.0"
+    "@wordpress/blocks" "^15.0.0"
+    "@wordpress/components" "^30.0.0"
+    "@wordpress/compose" "^7.27.0"
+    "@wordpress/core-data" "^7.27.0"
+    "@wordpress/data" "^10.27.0"
+    "@wordpress/element" "^6.27.0"
+    "@wordpress/i18n" "^6.0.0"
+    "@wordpress/icons" "^10.27.0"
+    "@wordpress/notices" "^5.27.0"
+    clsx "^2.1.1"
 
 "@wordpress/wordcount@^4.27.0":
   version "4.27.0"
@@ -7660,6 +7815,11 @@ es-module-lexer@^1.2.1:
   resolved "https://registry.yarnpkg.com/es-module-lexer/-/es-module-lexer-1.5.4.tgz#a8efec3a3da991e60efa6b633a7cad6ab8d26b78"
   integrity sha512-MVNK56NiMrOwitFB7cqDwq0CQutbw+0BvLshJSse0MUNU+y1FC3bUS/AQg7oUng+/wKrrki7JfmwtVHkVfPLlw==
 
+es-module-lexer@^1.5.4:
+  version "1.7.0"
+  resolved "https://registry.yarnpkg.com/es-module-lexer/-/es-module-lexer-1.7.0.tgz#9159601561880a85f2734560a9099b2c31e5372a"
+  integrity sha512-jEQoCwk8hyb2AZziIOLhDqpm5+2ww5uIE6lkO/6jcOCusfk6LhMHpXXfBLXTZ7Ydyt0j4VoUQv6uGNYbdW+kBA==
+
 es-object-atoms@^1.0.0:
   version "1.0.0"
   resolved "https://registry.yarnpkg.com/es-object-atoms/-/es-object-atoms-1.0.0.tgz#ddb55cd47ac2e240701260bc2a8e31ecb643d941"
@@ -7719,7 +7879,7 @@ escalade@^3.2.0:
   resolved "https://registry.yarnpkg.com/escalade/-/escalade-3.2.0.tgz#011a3f69856ba189dffa7dc8fcce99d2a87903e5"
   integrity sha512-WUj2qlxaQtO4g6Pq5c29GTcWGDyd8itL8zTlipgECz3JesAiiOKotd8JU6otB3PACgG6xkJUyVhboMS+bje/jA==
 
-escape-html@~1.0.3:
+escape-html@^1.0.3, escape-html@~1.0.3:
   version "1.0.3"
   resolved "https://registry.yarnpkg.com/escape-html/-/escape-html-1.0.3.tgz#0258eae4d3d0c0974de1c169188ef0051d1d1988"
   integrity sha512-NiSupZ4OeuGwr68lGIeym/ksIZMJodUGOSCZ/FSnTxcrekbvqrgdUxlJOMpijaKZVjAJrWrGs/6Jy8OMuyj9ow==
@@ -8106,6 +8266,11 @@ extract-zip@^2.0.1:
     yauzl "^2.10.0"
   optionalDependencies:
     "@types/yauzl" "^2.9.1"
+
+fast-average-color@^9.1.1:
+  version "9.5.0"
+  resolved "https://registry.yarnpkg.com/fast-average-color/-/fast-average-color-9.5.0.tgz#deade6bd998c0ea399a519ed1e2cd67ef673f112"
+  integrity sha512-nC6x2YIlJ9xxgkMFMd1BNoM1ctMjNoRKfRliPmiEWW3S6rLTHiQcy9g3pt/xiKv/D0NAAkhb9VyV+WJFvTqMGg==
 
 fast-deep-equal@^3.1.1, fast-deep-equal@^3.1.3:
   version "3.1.3"
@@ -11715,6 +11880,11 @@ postgres-interval@^1.1.0:
   integrity sha512-9ZhXKM/rw350N1ovuWHbGxnGh/SNJ4cnxHiM0rxE4VN41wsg8P8zWn9hv/buK00RP4WvlOyr/RBDiptyxVbkZQ==
   dependencies:
     xtend "^4.0.0"
+
+preact@^10.24.2:
+  version "10.27.0"
+  resolved "https://registry.yarnpkg.com/preact/-/preact-10.27.0.tgz#7e614fb651cc1f49275bfb7682e811d759a5364f"
+  integrity sha512-/DTYoB6mwwgPytiqQTh/7SFRL98ZdiD8Sk8zIUVOxtwq4oWcwrcd1uno9fE/zZmUaUrFNYzbH14CPebOz9tZQw==
 
 prelude-ls@^1.2.1:
   version "1.2.1"
