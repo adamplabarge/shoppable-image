@@ -1,4 +1,4 @@
-import { createContext, useState, useEffect, ReactNode } from 'react';
+import { createContext, useState, useEffect, ReactNode } from '@wordpress/element';
 
 // Define the type for the context
 export type CurrencyContextType = string | undefined;

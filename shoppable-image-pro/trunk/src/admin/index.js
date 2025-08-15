@@ -4,7 +4,7 @@
  * It uses the WordPress API to save the options to the database.
  */
 
-import React, { useCallback } from 'react';
+import React, { useCallback } from '@wordpress/element';
 import {
 	RadioControl,
 	Icon,

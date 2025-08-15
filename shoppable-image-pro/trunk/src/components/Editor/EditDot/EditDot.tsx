@@ -1,4 +1,4 @@
-import { useState, useContext } from 'react';
+import { useState, useContext } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import { Button, Flex, FlexItem } from '@wordpress/components';
 import { View } from 'components/View';

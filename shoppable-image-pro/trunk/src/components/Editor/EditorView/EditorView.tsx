@@ -1,4 +1,4 @@
-import { useContext } from 'react';
+import { useContext } from '@wordpress/element';
 import { WOO_COMMERCE_POST_TYPE } from 'common/constants';
 import { View } from '../../View';
 import { EditorContext, EditorContextProps } from '../EditorContext';

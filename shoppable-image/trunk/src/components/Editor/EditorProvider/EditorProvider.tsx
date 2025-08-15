@@ -5,7 +5,7 @@
  * It uses the useEntityRecords hook to get the records of the post type with _embed: true.
  * This gets the media from the post and sets the current media.
  */
-import { useState, useEffect, createContext, ReactNode } from 'react';
+import { useState, useEffect, createContext, ReactNode } from '@wordpress/element';
 import { useEntityRecords } from '@wordpress/core-data';
 import { getPostMedia } from 'common/utils';
 import { select } from '@wordpress/data';

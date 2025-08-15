@@ -1,4 +1,4 @@
-import { createContext, ReactNode } from 'react';
+import { createContext, ReactNode } from '@wordpress/element';
 import { useEntityRecords } from '@wordpress/core-data';
 import { getMediaFromPost, parseFor } from 'common/utils';
 import { SHOPPABLE_IMAGE_POST_TYPE } from 'common/constants';

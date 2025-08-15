@@ -3,7 +3,7 @@
  *
  * This component shows the selected Media and shoppale image dots.
  */
-import React, { LegacyRef, useContext } from 'react';
+import React, { LegacyRef, useContext } from '@wordpress/element';
 import PopoverDot from 'components/PopoverDot';
 import { Dot, PostTypeMedia } from 'common/types';
 import { DndContext, DragEndEvent } from '@dnd-kit/core';

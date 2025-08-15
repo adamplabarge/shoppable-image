@@ -3,7 +3,7 @@
  *
  * The SearchHandler component is used to fetch the records from the API.
  */
-import { useRef, useEffect, useState, useMemo } from 'react';
+import { useRef, useEffect, useState, useMemo } from '@wordpress/element';
 import { useEntityRecords } from '@wordpress/core-data';
 import { POSTS_PER_PAGE } from 'common/constants';
 import type { WP_REST_API_Posts } from 'wp-types';
@@ -13,7 +13,7 @@ import type { WP_REST_API_Posts } from 'wp-types';
  */
 
 export type Render = {
-	records: WP_REST_API_Posts;
+	records: WP_REST_API_Posts[] | never[];
 	status: string;
 	isResolving: boolean;
 	hasResolved: boolean;
@@ -41,21 +41,20 @@ export const SearchHandler = ( {
 
 	// The recordsRef is used to store the records from the API.
 	const [ allRecords, setAllRecords ] = useState<
-		WP_REST_API_Posts | never[]
+		WP_REST_API_Posts[] | never[]
 	>( [] );
 
-	// The previousSearchValue is used to store the previous search value.
-	const [ previousSearchValue, setPreviousSearchValue ] =
-		useState( searchValue );
+	// The prevSearch is used to store the previous search value.
+	const prevSearch = useRef( searchValue );
 
 	// The useEffect hook is used to reset the page and records when the search value changes.
 	useEffect( () => {
-		if ( searchValue !== previousSearchValue ) {
+		if ( searchValue !== prevSearch.current ) {
 			setPage( 1 );
 			setAllRecords( [] );
-			setPreviousSearchValue( searchValue );
+			prevSearch.current = searchValue;
 		}
-	}, [ searchValue, previousSearchValue ] );
+	}, [ searchValue, prevSearch.current ] );
 
 	// The query object is used to fetch the records from the API.
 	const query = useMemo( () => {
@@ -94,12 +93,22 @@ export const SearchHandler = ( {
 	// The useEffect hook is used to store the records from the API.
 	useEffect( () => {
 		if ( Array.isArray( records ) && records.length ) {
-			setAllRecords(
-				( prevRecords ) =>
-					[ ...prevRecords, ...records ] as WP_REST_API_Posts
-			);
+			if ( searchValue === '' ) {
+				setAllRecords( [] );
+				setPage( 1 );
+				prevSearch.current = searchValue;
+			} else if ( prevSearch.current !== searchValue ) {
+				setAllRecords( records );
+				prevSearch.current = searchValue;
+			} else {
+				// If the search value is the same, append the new records to the existing ones.
+				setAllRecords(
+					( prevRecords ) =>
+						[ ...prevRecords, ...records ] as WP_REST_API_Posts[]
+				);
+			}
 		}
-	}, [ records ] );
+	}, [ records, searchValue, prevSearch.current ] );
 
 	/**
 	 * The observer effect is used to trigger the search when the observer target is in view.

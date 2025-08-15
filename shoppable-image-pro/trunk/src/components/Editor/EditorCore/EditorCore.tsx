@@ -1,4 +1,4 @@
-import { useContext } from 'react';
+import { useContext } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import { Button, Flex, FlexItem, Notice } from '@wordpress/components';
 import CopyToClipboard from 'components/CopyToClipboard';

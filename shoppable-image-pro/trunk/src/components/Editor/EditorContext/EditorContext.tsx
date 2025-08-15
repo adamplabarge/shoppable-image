@@ -6,7 +6,7 @@ import {
 	MouseEvent,
 	useEffect,
 	useReducer,
-} from 'react';
+} from '@wordpress/element';
 import {
 	EditorMediaContext,
 	EditorMediaProviderProps,
