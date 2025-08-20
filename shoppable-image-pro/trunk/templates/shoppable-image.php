@@ -98,7 +98,12 @@ $shoppable_image_media_padding_bottom = ( ( $shoppable_image_media_height - $sho
 
 						// Show dot animation.
 						// @since 1.0.2.
-						$show_dot_animation = property_exists( $dot, 'show_dot_animation' ) ? $dot->show_dot_animation : true;
+						/* $show_dot_animation = property_exists( $dot, 'show_dot_animation' ) ? $dot->show_dot_animation : true; */
+						
+						$global_animation_setting = get_option('wpplugz_shoppable_image_show_dot_animation_global', false);
+						// Convert string '1'/'0' to boolean
+						$global_animation_setting = ($global_animation_setting === '1' || $global_animation_setting === true);
+						$show_dot_animation = property_exists( $dot, 'show_dot_animation' ) ? $dot->show_dot_animation : $global_animation_setting;
 
 						// Custom description.
 						$description = property_exists( $dot, 'description' ) ? $dot->description : '';
@@ -139,9 +144,12 @@ $shoppable_image_media_padding_bottom = ( ( $shoppable_image_media_height - $sho
 						$y_pos_calc = 'calc(' . $y_pos . '% - 1rem)';
 						$x_pos_calc = 'calc(' . $x_pos . '% - 1rem)';
 
+						// Animation control class based on dot setting.
+						$animation_class = $show_dot_animation ? 'shpimg--animations-enabled' : 'shpimg--animations-disabled';
+
 						?>
 						<li
-							class="shpimg__dot-wrap shpimg-img__dot--<?php echo esc_attr( $dot_id ); ?> <?php echo $pre_hovered ? 'shpimg__dot-wrap--active' : ''; ?>"
+							class="shpimg__dot-wrap shpimg-img__dot--<?php echo esc_attr( $dot_id ); ?> <?php echo $pre_hovered ? 'shpimg__dot-wrap--active' : ''; ?> <?php echo esc_attr( $animation_class ); ?>"
 							style="top: <?php echo esc_attr( $y_pos_calc ); ?>; left: <?php echo esc_attr( $x_pos_calc ); ?>">
 							<a href="" class="shpimg__dot <?php echo esc_attr( $dot_type ); ?>" style="<?php echo esc_attr( $dot_style_css ); ?>">
 								<div class="shpimg__dot--icon <?php echo esc_attr( $icon_type ); ?>" style="<?php echo esc_attr( $icon_style_css ); ?>"></div>

@@ -1,7 +1,7 @@
 /* Shoppable Image Dot Pulse Animation */
 
 /* Create the pulsing ring using ::after pseudo-element */
-.shpimg__dot::after {
+.shpimg--animations-enabled .shpimg__dot::after {
     content: '';
     position: absolute;
     top: 50%;
@@ -12,18 +12,18 @@
     border-radius: 50%;
     border: 2px solid var(--icon_color_no_alpha, #ffffff);
     opacity: 0;
-    animation: shpimg-ring-pulse-subtle 3s infinite ease-out;
+    animation: shpimg-ring-pulse-subtle 2s infinite ease-out;
     pointer-events: none;
 }
 
 /* Diamond dots need special handling for the ring */
 .shpimg__dot--diamond::after {
     border-radius: 4px;
-    animation: shpimg-ring-pulse-diamond 1s infinite ease-out;
+    /* animation: shpimg-ring-pulse-subtle 2s infinite ease-out; */
 }
 
 /* Ring pulse animation for circle and square dots */
-@keyframes shpimg-ring-pulse {
+/* @keyframes shpimg-ring-pulse {
     0% {
         transform: translate(-50%, -50%) scale(1);
         opacity: 0.8;
@@ -32,10 +32,10 @@
         transform: translate(-50%, -50%) scale(2);
         opacity: 0;
     }
-}
+} */
 
 /* Ring pulse animation for diamond dots (no rotation needed as it's applied to pseudo-element) */
-@keyframes shpimg-ring-pulse-diamond {
+/* @keyframes shpimg-ring-pulse-diamond {
     0% {
         transform: translate(-50%, -50%) scale(1);
         opacity: 0.8;
@@ -44,7 +44,7 @@
         transform: translate(-50%, -50%) scale(2);
         opacity: 0;
     }
-}
+} */
 
 /* Hide ring animation when dot is active (tooltip showing) */
 .shpimg__dot-wrap--active .shpimg__dot::after {
@@ -59,9 +59,9 @@
 }
 
 /* Subtle ring pulse variation */
-.shpimg__dot--pulse-subtle::after {
+/* .shpimg__dot--pulse-subtle::after {
     animation: shpimg-ring-pulse-subtle 3s infinite ease-out;
-}
+} */
 
 @keyframes shpimg-ring-pulse-subtle {
     0% {
@@ -80,14 +80,14 @@
 }
 
 /* Fast ring pulse variation */
-.shpimg__dot--pulse-fast::after {
+/* .shpimg__dot--pulse-fast::after {
     animation: shpimg-ring-pulse 1s infinite ease-out;
-}
+} */
 
 /* Slow ring pulse variation */
-.shpimg__dot--pulse-slow::after {
+/* .shpimg__dot--pulse-slow::after {
     animation: shpimg-ring-pulse 4s infinite ease-out;
-}
+} */
 
 /* Disable ring pulse animation */
 .shpimg__dot--no-pulse::after {
