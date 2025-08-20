@@ -98,12 +98,7 @@ $shoppable_image_media_padding_bottom = ( ( $shoppable_image_media_height - $sho
 
 						// Show dot animation.
 						// @since 1.0.2.
-						/* $show_dot_animation = property_exists( $dot, 'show_dot_animation' ) ? $dot->show_dot_animation : true; */
-						
-						$global_animation_setting = get_option('wpplugz_shoppable_image_show_dot_animation_global', false);
-						// Convert string '1'/'0' to boolean
-						$global_animation_setting = ($global_animation_setting === '1' || $global_animation_setting === true);
-						$show_dot_animation = property_exists( $dot, 'show_dot_animation' ) ? $dot->show_dot_animation : $global_animation_setting;
+						$show_dot_animation = property_exists( $dot, 'show_dot_animation' ) ? $dot->show_dot_animation : get_option('wpplugz_shoppable_image_show_dot_animation_global', true);
 
 						// Custom description.
 						$description = property_exists( $dot, 'description' ) ? $dot->description : '';
