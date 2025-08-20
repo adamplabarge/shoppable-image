@@ -53,6 +53,11 @@ $shoppable_image_media_padding_bottom = ( ( $shoppable_image_media_height - $sho
 						$product_id = property_exists( $dot, 'product_id' ) ? $dot->product_id : null;
 						$x_pos      = property_exists( $dot, 'x' ) ? floatval( $dot->x ) * 100 : 0;
 						$y_pos      = property_exists( $dot, 'y' ) ? floatval( $dot->y ) * 100 : 0;
+
+						// If no product id for dot, skip iteration.
+						if ( ! $product_id ) {
+							continue;
+						}
 						
 						// Using $dot properties or falling back to get_option.
 						$dot_type = 'shpimg__dot--' . (
@@ -105,11 +110,6 @@ $shoppable_image_media_padding_bottom = ( ( $shoppable_image_media_height - $sho
 
 						// Pre-hovered dot.
 						$pre_hovered = property_exists( $dot, 'pre_hovered' ) ? $dot->pre_hovered : false;
-
-						// If no product id for dot, skip iteration.
-						if ( ! $product_id ) {
-							continue;
-						}
 
 						// WooCommerce product.
 						$product = wc_get_product( $product_id );

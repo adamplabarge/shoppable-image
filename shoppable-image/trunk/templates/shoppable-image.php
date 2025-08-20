@@ -56,6 +56,11 @@ $shoppable_image_media_padding_bottom = ( ( $shoppable_image_media_height - $sho
 						$y_pos            = property_exists( $dot, 'y' ) ? floatval( $dot->y ) * 100 : 0;
 						$show_description = property_exists( $dot, 'show_description' ) ? $dot->show_description : false;
 
+						// If no product id for dot, skip iteration.
+						if ( ! $product_id ) {
+							continue;
+						}
+
 						$dot_type  = 'shpimg__dot--' . get_option( 'wpplugz_shoppable_image_dot_global' );
 						$icon_type = 'shpimg__dot--' . get_option( 'wpplugz_shoppable_image_dot_icon_global' );
 
@@ -76,11 +81,6 @@ $shoppable_image_media_padding_bottom = ( ( $shoppable_image_media_height - $sho
 						$icon_style_css = 'background-color: ' . $icon_color . ';';
 
 						$show_image = get_option( 'wpplugz_shoppable_image_show_product_image_global' );
-
-						// If no product id for dot, skip iteration.
-						if ( ! $product_id ) {
-							continue;
-						}
 
 						// WooCommerce product.
 						$product = wc_get_product( $product_id );
