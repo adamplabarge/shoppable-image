@@ -2,7 +2,7 @@ import { MediaUpload, MediaUploadCheck } from '@wordpress/block-editor';
 import { __ } from '@wordpress/i18n';
 import { Button, Flex, FlexItem } from '@wordpress/components';
 import { ALLOWED_MEDIA_TYPES } from 'common/constants';
-import { useContext } from '@wordpress/element';
+import { useContext } from 'react';
 import { EditorContext, EditorContextProps } from '../EditorContext';
 
 export const EditorMediaUploader = () => {

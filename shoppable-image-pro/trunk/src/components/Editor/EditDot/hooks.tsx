@@ -1,4 +1,4 @@
-import { useEffect } from '@wordpress/element';
+import { useEffect } from 'react';
 import { useEntityRecords } from '@wordpress/core-data';
 import { WOO_COMMERCE_POST_TYPE } from 'common/constants';
 import { Post, Dot } from 'common/types';

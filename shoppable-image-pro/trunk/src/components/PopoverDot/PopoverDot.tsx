@@ -3,7 +3,7 @@
  *
  *
  */
-import { useState } from '@wordpress/element';
+import { useState } from 'react';
 import { Popover } from '@wordpress/components';
 import PopoverCard from 'components/PopoverCard';
 import type { Dot as DotType, DotStyle } from 'common/types';

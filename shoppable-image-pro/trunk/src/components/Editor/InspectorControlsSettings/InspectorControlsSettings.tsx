@@ -1,4 +1,4 @@
-import React from '@wordpress/element';
+import React from 'react';
 import { InspectorControls } from '@wordpress/block-editor';
 import { PanelBody, CheckboxControl } from '@wordpress/components';
 import { EditorBlockAttributes } from '../../../editor-block';

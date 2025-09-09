@@ -1,4 +1,4 @@
-import { useContext } from '@wordpress/element';
+import { useContext } from 'react';
 import { CurrencyContext } from './CurrencyProvider';
 
 export const useCurrency = () => {

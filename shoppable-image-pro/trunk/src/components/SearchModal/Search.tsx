@@ -3,7 +3,7 @@
  *
  * The Search component is used to search for posts, products.
  */
-import { useState } from '@wordpress/element';
+import { useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { SearchControl, FlexItem, Flex, Spinner } from '@wordpress/components';
 import { useDebounce } from 'hooks/debounce';

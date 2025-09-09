@@ -4,7 +4,7 @@
  * This component is used to display a modal with a search input and a list of cards.
  * The user will use ths component to select something to add to something else.
  */
-import { memo } from '@wordpress/element';
+import { memo } from 'react';
 import { __ } from '@wordpress/i18n';
 import { Button, Flex, FlexItem } from '@wordpress/components';
 import { Post } from 'common/types';

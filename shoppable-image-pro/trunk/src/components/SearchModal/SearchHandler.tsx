@@ -3,7 +3,7 @@
  *
  * The SearchHandler component is used to fetch the records from the API.
  */
-import { useRef, useEffect, useState, useMemo } from '@wordpress/element';
+import { useRef, useEffect, useState, useMemo } from 'react';
 import { useEntityRecords } from '@wordpress/core-data';
 import { POSTS_PER_PAGE } from 'common/constants';
 import type { WP_REST_API_Posts } from 'wp-types';

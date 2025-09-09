@@ -2,7 +2,7 @@ import { ClickXY } from 'common/types';
 import { ACTIONS, Action } from '../EditorContext/reducer';
 import {
 	LegacyRef,
-} from '@wordpress/element';
+} from 'react';
 
 export function useImageCoordinates(
 	imgRef: React.RefObject< HTMLImageElement > | LegacyRef< HTMLImageElement > | null,

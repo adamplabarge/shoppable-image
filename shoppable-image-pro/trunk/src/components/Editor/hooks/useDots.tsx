@@ -1,4 +1,4 @@
-import { useCallback } from '@wordpress/element';
+import { useCallback } from 'react';
 import { DOT } from 'common/constants';
 import { Dots, Dot, ClickXY, Post } from 'common/types';
 
