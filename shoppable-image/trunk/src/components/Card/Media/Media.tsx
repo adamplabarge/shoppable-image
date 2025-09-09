@@ -3,7 +3,7 @@
  *
  * This component is used to display a media element.
  */
-import { useState, useEffect } from '@wordpress/element';
+import { useState, useEffect } from 'react';
 import { useSelect } from '@wordpress/data';
 import { store as coreDataStore } from '@wordpress/core-data';
 import { Spinner } from '@wordpress/components';

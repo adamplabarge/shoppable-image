@@ -4,7 +4,7 @@
  * This is the component that is used in a regular post, page or custom post type.
  * Here is where the user can select a published Shoppable Image to display in the post.
  */
-import { useState, useContext } from '@wordpress/element';
+import { useState, useContext } from 'react';
 import { useBlockProps } from '@wordpress/block-editor';
 import {
 	SHOPPABLE_IMAGE_POST_TYPE,

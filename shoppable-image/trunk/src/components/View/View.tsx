@@ -3,7 +3,7 @@
  *
  * This component shows the selected Media and shoppale image dots.
  */
-import React from '@wordpress/element';
+import React from 'react';
 import PopoverDot from 'components/PopoverDot';
 import { Dot, PostTypeMedia } from 'common/types';
 

@@ -2,7 +2,7 @@ import { copy } from '@wordpress/icons';
 import { ToolbarButton } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 import { copyTextToClipboard } from './copyTextToClipboard';
-import { useState } from '@wordpress/element';
+import { useState } from 'react';
 
 export const CopyShortCodeBlockControl = ( { postId }: { postId: number } ) => {
 	const [ copied, setCopied ] = useState( false );

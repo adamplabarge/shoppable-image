@@ -4,7 +4,7 @@
  * It uses the WordPress API to save the options to the database.
  */
 
-import React, { useCallback } from '@wordpress/element';
+import React, { useCallback } from 'react';
 import {
 	RadioControl,
 	Icon,
@@ -12,7 +12,7 @@ import {
 	Spinner,
 	CheckboxControl,
 } from '@wordpress/components';
-import { useState, useEffect } from '@wordpress/element';
+import { useState, useEffect } from 'react';
 import { __ } from '@wordpress/i18n';
 import apiFetch from '@wordpress/api-fetch';
 import './admin.scss';

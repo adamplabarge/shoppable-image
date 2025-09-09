@@ -1,4 +1,4 @@
-import { forwardRef, ReactNode } from '@wordpress/element';
+import { forwardRef, ReactNode } from 'react';
 
 type PlaceholderProps = {
 	children: ReactNode;

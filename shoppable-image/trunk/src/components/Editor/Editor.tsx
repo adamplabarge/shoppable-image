@@ -5,7 +5,7 @@
  * This is shown when editing a shoppable-image post.
  * The Editor component will allow the user to pick a media, add dots, and select products to add to the dots.
  */
-import { useState, useRef, useContext, MouseEvent } from '@wordpress/element';
+import { useState, useRef, useContext, MouseEvent } from 'react';
 import {
 	useBlockProps,
 	MediaUpload,
