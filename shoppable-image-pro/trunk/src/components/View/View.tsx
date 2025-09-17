@@ -136,7 +136,7 @@ export const View = React.forwardRef< HTMLImageElement, ViewProps >(
 							} }
 						>
 							<ul>
-								{ ! isHidePopovers &&
+								{ ! isHidePopovers && Array.isArray(dots) &&
 									dots.map( ( dot ) => (
 										<PopoverDot
 											key={ `${ dot.id }-${ dot.x }-${ dot.y }` }

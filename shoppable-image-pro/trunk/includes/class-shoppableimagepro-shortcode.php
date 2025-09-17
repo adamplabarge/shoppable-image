@@ -38,8 +38,7 @@ class ShoppableImagePro_Shortcode {
 	 */
 	public function __construct( $block_instance ) {
 		$this->block = $block_instance;
-
-		add_shortcode( 'wpplugz-shoppable-image-pro', array( $this, 'shoppable_image_shortcode' ) );
+		add_shortcode( 'wpplugz-shoppable-image', array( $this, 'shoppable_image_shortcode' ) );
 	}
 
 	/**
@@ -52,22 +51,41 @@ class ShoppableImagePro_Shortcode {
 	 * @return string The rendered shoppable image HTML.
 	 */
 	public function shoppable_image_shortcode( $atts ) {
+		// Extract shortcode attributes.
 		$atts = shortcode_atts(
 			array(
-				'id' => null,
+				'id' => null, // Default value if not provided.
 			),
 			$atts,
-			'wpplugz-shoppable-image-pro'
+			'wpplugz-shoppable-image'
 		);
 
+		// Get post ID from shortcode attribute.
 		$shoppable_image_post_id = $atts['id'];
 
+		// If post ID is not provided, return empty string.
 		if ( ! empty( $shoppable_image_post_id ) ) {
-			// Accessing the blocks methods through the $this->blocks instance.
-			$blocks = $this->block->get_shoppable_image_post_blocks( $shoppable_image_post_id );
 
-			// Use the new helper function.
-			return $this->block->render_shoppable_image( $blocks );
+			// Gutenberg block data from the shoppable image post.
+			$blocks = $this->block->get_shoppable_image_post_blocks_public( $shoppable_image_post_id );
+
+			// If Shoppable Image blocks are found.
+			if ( count( $blocks ) !== 0 ) {
+				// This is used in the 'templates/shoppable-image.php' file.
+				$editor_block_attributes = $this->block->get_the_block_attributes_public( $blocks );
+
+				if ( is_array( $editor_block_attributes ) ) {
+
+					// Load the template file.
+					ob_start(); // Start output buffering.
+
+					include plugin_dir_path( __FILE__ ) . '../templates/shoppable-image.php';
+
+					$output = ob_get_clean(); // Get the buffered content and clean the buffer.
+
+					return $output;
+				}
+			}
 		}
 
 		return '';

@@ -181,6 +181,16 @@ class ShoppableImagePro_Block {
 	}
 
 	/**
+	 * Public method to get block attributes for shortcode usage.
+	 *
+	 * @param array $blocks The blocks to get attributes from.
+	 * @return array The attributes of the first block, or an empty array if no blocks are found.
+	 */
+	public function get_the_block_attributes_public( $blocks ) {
+		return $this->get_the_block_attributes( $blocks );
+	}
+
+	/**
 	 * Recursively find blocks of a specific type in the block tree.
 	 *
 	 * @param array  $blocks The blocks to search through.
@@ -228,6 +238,16 @@ class ShoppableImagePro_Block {
 		}
 
 		return array();
+	}
+
+	/**
+	 * Public method to get blocks for shortcode usage.
+	 *
+	 * @param int $post_id The ID of the shoppable image post.
+	 * @return array The blocks found in the post content.
+	 */
+	public function get_shoppable_image_post_blocks_public( $post_id ) {
+    return $this->get_shoppable_image_post_blocks( $post_id );
 	}
 
 	/**

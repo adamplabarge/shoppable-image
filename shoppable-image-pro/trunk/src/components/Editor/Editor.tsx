@@ -45,7 +45,11 @@ export const Editor = ( { attributes, setAttributes, context } ) => {
 			<EditorBlockControls
 				postId={ postId }
 				currentMedia={ currentMedia }
-				handleOnSelectMedia={ onSelectMedia }
+				handleOnSelectMedia={ (args) => {
+										console.log('args', args)
+
+					onSelectMedia(args)
+				} }
 			/>
 
 			{ ! hasResolved && <Spinner /> }
