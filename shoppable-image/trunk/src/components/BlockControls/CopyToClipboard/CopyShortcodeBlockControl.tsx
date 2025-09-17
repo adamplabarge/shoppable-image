@@ -1,4 +1,4 @@
-import { copy } from '@wordpress/icons';
+import { shortcode as shortcodeIcon } from '@wordpress/icons';
 import { ToolbarButton } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 import { copyTextToClipboard } from './copyTextToClipboard';
@@ -19,7 +19,7 @@ export const CopyShortCodeBlockControl = ( { postId }: { postId: number } ) => {
 
 	return (
 		<ToolbarButton
-			icon={ copy }
+			icon={ shortcodeIcon }
 			label={
 				copied
 					? __( 'Copied!', 'wpplugz-shoppable-image' )

@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @package ShoppableImageBlock
  * @since 1.0.0
  */
-class ShoppableImageBlock {
+class ShoppableImagePro_Block {
 
 	/**
 	 * The post type for shoppable images.

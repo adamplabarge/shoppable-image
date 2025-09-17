@@ -2,14 +2,14 @@
 
 /**
  * Plugin Name:       WPPlugz Shoppable Image Pro
- * Description:           Add Shoppable Images Pro to your WooCommerce store.
+ * Description:       Add Shoppable Images Pro to your WooCommerce store.
  * Requires at least: 6.4.1
  * Requires PHP:      7.4
  * Version:           1.0.2
  * Author:            WP-Plugz, LLC
  * Author URI:        https://www.shoppableimageswc.com/
  * License:           GPL-3.0-or-later
- * License URI:           https://www.gnu.org/licenses/gpl-3.0.html
+ * License URI:       https://www.gnu.org/licenses/gpl-3.0.html
  * Text Domain:       wpplugz-shoppable-image-pro
  * Requires Plugins:  woocommerce
  *
@@ -19,29 +19,6 @@
 if (! defined('ABSPATH')) {
 	exit; // Exit if accessed directly.
 }
-
-/**
- * Prevent activation if free version is active.
- * 
- * @since 1.0.0
- */
-function wpplugz_pro_activation_check() {
-	// Include plugin.php to use is_plugin_active()
-	if ( ! function_exists( 'is_plugin_active' ) ) {
-		require_once ABSPATH . 'wp-admin/includes/plugin.php';
-	}
-
-	if ( is_plugin_active( 'wpplugz-shoppable-image/shoppable-image.php' ) ) {
-		deactivate_plugins( plugin_basename( __FILE__ ) );
-		wp_die(
-			'Shoppable Image Pro cannot be activated while the Free version is active. Please deactivate the Free version first.',
-			'Plugin Activation Error',
-			array( 'back_link' => true )
-		);
-	}
-}
-register_activation_hook( __FILE__, 'wpplugz_pro_activation_check' );
-
 
 // Define WPPLUGZ_SHOPPABLE_IMAGE_PRO_PLUGIN_FILE.
 if (! defined('WPPLUGZ_SHOPPABLE_IMAGE_PRO_PLUGIN_FILE')) {
@@ -96,6 +73,12 @@ if (! function_exists('wsip_fs')) {
 	wsip_fs();
 	// Signal that SDK was initiated.
 	do_action('wsip_fs_loaded');
+}
+
+// Include the conflict manager class.
+if (! class_exists('ShoppableImagePro_Conflict_Manager', false)) {
+	include_once WPPLUGZ_SHOPPABLE_IMAGE_PRO_PLUGIN_DIR . '/includes/class-shoppableimagepro-conflict-manager.php';
+	new ShoppableImagePro_Conflict_Manager( __FILE__ );
 }
 
 /**

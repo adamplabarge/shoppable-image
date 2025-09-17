@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @since 1.0.0
  */
-class ShoppableImagePostType {
+class ShoppableImagePro_PostType {
 
 	/**
 	 * The post type for shoppable images.

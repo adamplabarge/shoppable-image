@@ -24,59 +24,32 @@ if ( ! function_exists( 'is_plugin_active' ) ) {
 	require_once ABSPATH . '/wp-admin/includes/plugin.php';
 }
 
-/**
- * Deactivate self with a message.
- *
- * @since 1.0.0
- * @param string $message Message to user.
- * @return void
- */
-function wpplugz_deactivate_self( $message = '' ) {
-	deactivate_plugins( plugin_basename( __FILE__ ) );
-	if ( $message ) {
-		$button   = '<a href="' . esc_attr( network_admin_url( 'plugins.php' ) ) . '" rel="nofollow ugc">Return to Plugins</a>';
-		$message .= '<br />' . $button;
-		wp_die( wp_kses_post( $message ) );
-	}
+// Define WPPLUGZ_SHOPPABLE_IMAGE_PLUGIN_FILE.
+if ( ! defined( 'WPPLUGZ_SHOPPABLE_IMAGE_PLUGIN_FILE' ) ) {
+	define( 'WPPLUGZ_SHOPPABLE_IMAGE_PLUGIN_FILE', __FILE__ );
 }
 
-/**
- * Prevent activation if pro version is active.
- * 
- * @since 1.0.0
- */
-function wpplugz_pro_activation_check() {
-	// Include plugin.php to use is_plugin_active()
-	if ( ! function_exists( 'is_plugin_active' ) ) {
-		require_once ABSPATH . 'wp-admin/includes/plugin.php';
-	}
-
-	if ( is_plugin_active( 'wpplugz-shoppable-image-pro/shoppable-image.php' ) ) {
-		deactivate_plugins( plugin_basename( __FILE__ ) );
-		wp_die(
-			'Shoppable Image cannot be activated while the Pro version is active. Please deactivate the Pro version first.',
-			'Plugin Activation Error',
-			array( 'back_link' => true )
-		);
-	}
-}
-register_activation_hook( __FILE__, 'wpplugz_pro_activation_check' );
-
-
-// Define WPPLUGZ_PLUGIN_FILE.
-if ( ! defined( 'WPPLUGZ_PLUGIN_FILE' ) ) {
-	define( 'WPPLUGZ_PLUGIN_FILE', __FILE__ );
+// Define WPPLUGZ_SHOPPABLE_IMAGE_PLUGIN_DIR.
+if (! defined('WPPLUGZ_SHOPPABLE_IMAGE_PLUGIN_DIR')) {
+	define('WPPLUGZ_SHOPPABLE_IMAGE_PLUGIN_DIR', plugin_dir_path(WPPLUGZ_SHOPPABLE_IMAGE_PLUGIN_FILE));
 }
 
 // Include the main Shoppable Image class.
 if ( ! class_exists( 'ShoppableImage', false ) ) {
-	include_once dirname( WPPLUGZ_PLUGIN_FILE ) . '/class-shoppableimage.php';
+	include_once WPPLUGZ_SHOPPABLE_IMAGE_PLUGIN_DIR . '/class-shoppableimage.php';
+}
+
+// Include the conflict manager class.
+if (! class_exists('ShoppableImage_Conflict_Manager', false)) {
+	include_once WPPLUGZ_SHOPPABLE_IMAGE_PLUGIN_DIR . '/class-shoppableimage-conflict-manager.php';
+	new ShoppableImage_Conflict_Manager( __FILE__ );
 }
 
 /**
  * Initialize the Shoppable Image plugin.
  */
 function wpplugz_shoppable_image_activate() {
+	
 	// Check if Shoppable Image Pro is active.
 	$is_pro_active = is_plugin_active( 'shoppable-image-pro/shoppable-image.php' );
 	

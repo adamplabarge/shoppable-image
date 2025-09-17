@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @package ShoppableImagePro
  * @since 1.0.0
  */
-class ShoppableImageShortcode {
+class ShoppableImagePro_Shortcode {
 
 	/**
 	 * The instance of the ShoppableImageBlocks class.

@@ -147,13 +147,13 @@ class ShoppableImagePro {
 	 * @return void
 	 */
 	private function init() {
-		$this->block                        = new ShoppableImageBlock();
-		$this->post_type                    = new ShoppableImagePostType();
-		$this->admin                        = new ShoppableImageAdmin();
-		$this->shortcode                    = new ShoppableImageShortcode( $this->block );
-		$this->rest_api                     = new ShoppableImageRestApi();
-		$this->single_template_product_list = new ShoppableImageSingleTemplateProductList();
-		$this->posts_columns                = new ShoppableImagePostsColumns();
+		$this->block                        = new ShoppableImagePro_Block();
+		$this->post_type                    = new ShoppableImagePro_PostType();
+		$this->admin                        = new ShoppableImagePro_Admin();
+		$this->shortcode                    = new ShoppableImagePro_Shortcode( $this->block );
+		$this->rest_api                     = new ShoppableImagePro_Rest_Api();
+		$this->single_template_product_list = new ShoppableImagePro_Single_Template_Product_List();
+		$this->posts_columns                = new ShoppableImagePro_Posts_Columns();
 	}
 
 	/**
@@ -164,12 +164,12 @@ class ShoppableImagePro {
 	 * @since 1.0.0
 	 */
 	private function load_dependencies() {
-		require_once plugin_dir_path( __FILE__ ) . 'includes/class-shoppableimageblock.php';
-		require_once plugin_dir_path( __FILE__ ) . 'includes/class-shoppableimageposttype.php';
-		require_once plugin_dir_path( __FILE__ ) . 'includes/class-shoppableimageadmin.php';
-		require_once plugin_dir_path( __FILE__ ) . 'includes/class-shoppableimageshortcode.php';
-		require_once plugin_dir_path( __FILE__ ) . 'includes/class-shoppableimagerestapi.php';
-		require_once plugin_dir_path( __FILE__ ) . 'includes/class-shoppableimagesingletemplateproductlist.php';
-		require_once plugin_dir_path( __FILE__ ) . 'includes/class-shoppableimagepostscolumns.php';
+		require_once plugin_dir_path( __FILE__ ) . 'includes/class-shoppableimagepro-block.php';
+		require_once plugin_dir_path( __FILE__ ) . 'includes/class-shoppableimagepro-posttype.php';
+		require_once plugin_dir_path( __FILE__ ) . 'includes/class-shoppableimagepro-admin.php';
+		require_once plugin_dir_path( __FILE__ ) . 'includes/class-shoppableimagepro-shortcode.php';
+		require_once plugin_dir_path( __FILE__ ) . 'includes/class-shoppableimagepro-rest-api.php';
+		require_once plugin_dir_path( __FILE__ ) . 'includes/class-shoppableimagepro-single-template-product-list.php';
+		require_once plugin_dir_path( __FILE__ ) . 'includes/class-shoppableimagepro-posts-columns.php';
 	}
 }

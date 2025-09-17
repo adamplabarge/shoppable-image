@@ -24,7 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @package wpplugz-shoppable-image-pro
  * @since 1.0.0
  */
-class ShoppableImageAdmin {
+class ShoppableImagePro_Admin {
 	/**
 	 * Constructor for the Shoppable Image Admin class.
 	 *

@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @package ShoppableImagePro
  * @since 1.0.0
  */
-class ShoppableImagePostsColumns {
+class ShoppableImagePro_Posts_Columns {
 
 	/**
 	 * Constructor for the Shoppable Image Posts Columns class.

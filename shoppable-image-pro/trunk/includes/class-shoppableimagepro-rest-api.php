@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @package ShoppableImagePro
  * @since 1.0.0
  */
-class ShoppableImageRestApi {
+class ShoppableImagePro_Rest_Api {
 
 	/**
 	 * Constructor for the Shoppable Image REST API class.

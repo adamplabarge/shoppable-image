@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @package ShoppableImagePro
  * @since 1.0.0
  */
-class ShoppableImageSingleTemplateProductList {
+class ShoppableImagePro_Single_Template_Product_List {
 
 	/**
 	 * Constructor for the Shoppable Image Single Template Product List class.
