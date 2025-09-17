@@ -12,6 +12,9 @@ export const getPostMedia = (
 	post: PostTypeMedia,
 	index = 0
 ): FeaturedMedia | null => {
+	console.log( 'getPostMedia post:', post );
+	console.log( 'getPostMedia index:', index );
+	if ( ! post ) return null;
 	const _embedded = post?._embedded;
 	if ( _embedded ) {
 		if ( 'wp:featuredmedia' in _embedded ) {

@@ -39,6 +39,7 @@ class ShoppableImagePro_PostType {
 	public function __construct() {
 		add_action( 'init', array( $this, 'add_post_type' ) );
 		add_action( 'save_post', array( $this, 'force_featured_image' ) );
+		add_action( 'rest_prepare_shoppable_image', array( $this, 'prepare_embedded_media' ), 10, 3 );
 		add_filter( 'post_thumbnail_html', array( $this, 'remove_shoppable_image_featured_image' ), 10, 3 );
 		add_filter( 'rest_product_query', array( $this, 'rest_meta_key_query' ), 10, 2 );
 		add_filter( 'rest_product_variation_query', array( $this, 'rest_meta_key_query' ), 10, 2 );
@@ -202,6 +203,7 @@ class ShoppableImagePro_PostType {
 			'capability_type'     => 'post',
 			'show_in_rest'        => true,
 			'template_lock'       => 'all',
+			'supports'            => array( 'title', 'thumbnail', 'editor' ),
 			'template'            => array(
 				array(
 					'wpplugz/editor-block',
@@ -223,11 +225,41 @@ class ShoppableImagePro_PostType {
 	 * @param int $post_id The ID of the post being saved.
 	 */
 	public function force_featured_image( $post_id ) {
+		error_log( 'force_featured_image called' );
+		error_log( 'force_featured_image called for post ID: ' . $post_id );
+		error_log( 'Request body: ' . file_get_contents( 'php://input' ) );
 		$body = wp_kses_post( file_get_contents( 'php://input' ) );
 		$json = json_decode( sanitize_text_field( $body ) );
 
 		if ( null !== $json && property_exists( $json, 'featured_media' ) ) {
 			set_post_thumbnail( $post_id, $json->featured_media );
 		}
+	}
+
+	/**
+	 * Prepare the embedded media for the shoppable image post type.
+	 * @since 1.0.1
+	 */
+	public function prepare_embedded_media( $response, $post, $request ) {
+		$data = $response->get_data();
+
+    if ( $data['featured_media'] ) {
+        $media_id = $data['featured_media'];
+        $media_post = get_post( $media_id );
+        if ( $media_post ) {
+            $response->data['_embedded']['wp:featuredmedia'] = [
+                [
+                    'id'            => $media_post->ID,
+                    'source_url'    => wp_get_attachment_url( $media_post->ID ),
+                    'media_details' => wp_get_attachment_metadata( $media_post->ID ),
+                    'media_type'    => get_post_mime_type( $media_post->ID ),
+                    'title'         => [ 'rendered' => $media_post->post_title ],
+                    'caption'       => [ 'rendered' => $media_post->post_excerpt ],
+                ]
+            ];
+        }
+    }
+
+    return $response;
 	}
 }

@@ -260,6 +260,7 @@ const Editor = ( props: EditorProps ) => {
 		setCurrentMedia( media );
 
 		editPost( { featured_media: id } );
+		setAttributes( { featured_media: String( id ) } );
 		unlockPostSaving();
 	};
 

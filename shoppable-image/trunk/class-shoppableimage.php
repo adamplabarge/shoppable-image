@@ -69,6 +69,7 @@ class ShoppableImage {
 
 		// Create the shoppable-image custom post type and handle a Feature Media save.
 		add_action( 'init', array( $this, 'add_post_type' ) );
+		add_action( 'rest_prepare_shoppable_image', array( $this, 'prepare_embedded_media' ), 10, 3 );
 		add_action( 'save_post', array( $this, 'force_featured_image' ) );
 
 		// Util to add meta key and value to REST request.
@@ -418,6 +419,33 @@ class ShoppableImage {
 	}
 
 	/**
+	 * Prepare the embedded media for the shoppable image post type.
+	 * @since 1.0.9
+	 */
+	public function prepare_embedded_media( $response, $post, $request ) {
+		$data = $response->get_data();
+
+    if ( $data['featured_media'] ) {
+        $media_id = $data['featured_media'];
+        $media_post = get_post( $media_id );
+        if ( $media_post ) {
+            $response->data['_embedded']['wp:featuredmedia'] = [
+                [
+                    'id'            => $media_post->ID,
+                    'source_url'    => wp_get_attachment_url( $media_post->ID ),
+                    'media_details' => wp_get_attachment_metadata( $media_post->ID ),
+                    'media_type'    => get_post_mime_type( $media_post->ID ),
+                    'title'         => [ 'rendered' => $media_post->post_title ],
+                    'caption'       => [ 'rendered' => $media_post->post_excerpt ],
+                ]
+            ];
+        }
+    }
+
+    return $response;
+	}
+
+	/**
 	 * Add the Shoppable Image custom post type and it's configs.
 	 * Notice the template to force a template in the admin UI.
 	 *
@@ -474,6 +502,7 @@ class ShoppableImage {
 			'exclude_from_search' => false,
 			'publicly_queryable'  => true,
 			'capability_type'     => 'post',
+			'supports'            => array( 'title', 'thumbnail', 'editor' ),
 			'show_in_rest'        => true,
 			'template_lock'       => 'all',
 			'template'            => array(

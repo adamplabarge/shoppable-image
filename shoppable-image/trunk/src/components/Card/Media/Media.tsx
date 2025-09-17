@@ -53,6 +53,9 @@ const Media = ( { id = 0 }: MediaProps ) => {
 		[ id ]
 	);
 
+	console.log( 'Media component media:', media );
+	console.log( 'Media component id:', id );
+
 	// Set the loading state to false when the media is loaded.
 	useEffect( () => {
 		if ( media ) setIsLoading( false );

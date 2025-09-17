@@ -11,10 +11,13 @@ import { EditorCore } from './EditorCore';
 import { EditDot } from './EditDot';
 import { EditorSearch } from './EditorSearch';
 import { InspectorControlsSettings } from './InspectorControlsSettings/InspectorControlsSettings';
+import { EditorBlockControls } from 'components/BlockControls/EditorBlockControls';
 
 export type EditorProps = BlockEditProps< object >;
 
-export const Editor = ( { attributes, setAttributes } ) => {
+export const Editor = ( { attributes, setAttributes, context } ) => {
+
+	const { postId } = context;
 	const {
 		hasResolved,
 		currentMedia,
@@ -22,6 +25,7 @@ export const Editor = ( { attributes, setAttributes } ) => {
 		showEditModal,
 		showModal,
 		closeModal,
+		onSelectMedia
 	} = useContext( EditorContext as React.Context< EditorContextProps > );
 
 	const blockProps = useBlockProps( {
@@ -38,6 +42,12 @@ export const Editor = ( { attributes, setAttributes } ) => {
 			) }
 			icon={ <ShoppableImage style={ { width: 20, height: 20 } } /> }
 		>
+			<EditorBlockControls
+				postId={ postId }
+				currentMedia={ currentMedia }
+				handleOnSelectMedia={ onSelectMedia }
+			/>
+
 			{ ! hasResolved && <Spinner /> }
 
 			{ hasResolved && ! Boolean( currentMedia ) && (

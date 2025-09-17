@@ -24,6 +24,9 @@ const SearchResultItems = ( {
 	handleOnSelect,
 }: SearchResultItemsProps ) => (
 	<>
+		{
+			console.log( 'SearchResultItems records:', records )
+		}
 		{ records.map( ( record: Post ) => (
 			<FlexItem key={ record?.id } style={ { minHeight: '100%' } }>
 				<Card
