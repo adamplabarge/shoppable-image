@@ -93,7 +93,7 @@ export const SearchHandler = ( {
 	// The useEffect hook is used to store the records from the API.
 	useEffect( () => {
 		if ( Array.isArray( records ) && records.length ) {
-			if ( searchValue === '' ) {
+			if ( searchValue === '' && !autoload) {
 				setAllRecords( [] );
 				setPage( 1 );
 				prevSearch.current = searchValue;
