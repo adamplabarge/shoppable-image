@@ -1,6 +1,9 @@
 <?php
 /**
  * Handles plugin conflict prevention between Free and Pro versions.
+ * 
+ * @package ShoppableImage
+ * @since 1.0.9
  */
 class ShoppableImage_Conflict_Manager {
 

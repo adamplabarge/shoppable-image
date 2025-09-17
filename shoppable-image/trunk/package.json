@@ -35,6 +35,7 @@
 		"build",
 		"shoppable-image.php",
 		"class-shoppableimage.php",
+		"class-shoppableimage-conflict-manager.php",
 		"templates/shoppable-image.php"
 	],
 	"prettier": "@wordpress/prettier-config"
