@@ -59,9 +59,13 @@ if (! function_exists('wsip_fs')) {
 					'has_addons'      => false,
 					'has_paid_plans'  => true,
 					'menu'            => array(
-						'first-path' => 'edit.php?post_type=shoppable_image&page=shoppable_image_plugin',
-						'support'    => false,
+						'first-path' 		=> 'edit.php?post_type=shoppable_image&page=shoppable_image_plugin',
+						'support'    		=> false,
 					),
+					'trial'           => array(
+            'days'               => 30,
+            'is_require_payment' => true,
+          ),
 				)
 			);
 		}

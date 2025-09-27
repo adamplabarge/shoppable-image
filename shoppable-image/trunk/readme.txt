@@ -1,7 +1,7 @@
 === Shoppable Images by WP-Plugz -  Increase Engagement and Conversions ===
 Contributors:      wpplugz
 Donate link:       
-Tags:              Shoppable image, Lookbook, Image hotspots, Woocommerce, Ecommerce
+Tags:              Shoppable image, Lookbook, Image hotspots, Woocommerce, Ecommerce, Hotspots, Hotspot, Image Hotspot, Product Hotspot, WooCommerce Hotspot
 Requires at least: 6.4.1
 Tested up to:      6.8.2
 Requires PHP:      7.4
