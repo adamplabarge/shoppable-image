@@ -3,13 +3,13 @@
  *
  *
  */
-import { useState } from '@wordpress/element';
+import { useState } from 'react';
 import { Popover } from '@wordpress/components';
 import PopoverCard from 'components/PopoverCard';
 import type { Dot as DotType, DotStyle } from 'common/types';
 import { useEntityProp } from '@wordpress/core-data';
 import { useDraggable } from '@dnd-kit/core';
-import { Dot } from './Dot'
+import { Dot } from './Dot';
 
 type PopoverDotProps = {
 	onRemove: () => void;
@@ -114,12 +114,16 @@ const PopoverDot = ( {
 					/>
 				</Popover>
 			) }
-			<span
+			<span	
 				ref={ setNodeRef }
 				{ ...listeners }
 				{ ...attributes }
-			/>
-				<Dot dotStyle={ dotStyle } transform={transformStyle} />
+			>
+				<Dot
+					dotStyle={ dotStyle }
+					transform={ transformStyle }
+				/>
+			</span>
 		</li>
 	);
 };

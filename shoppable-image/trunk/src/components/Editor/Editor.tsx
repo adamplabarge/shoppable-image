@@ -260,6 +260,7 @@ const Editor = ( props: EditorProps ) => {
 		setCurrentMedia( media );
 
 		editPost( { featured_media: id } );
+		setAttributes( { featured_media: String( id ) } );
 		unlockPostSaving();
 	};
 
@@ -341,7 +342,7 @@ const Editor = ( props: EditorProps ) => {
 				currentMedia={ currentMedia }
 				handleOnSelectMedia={ handleOnSelectMedia }
 			/>
-		
+
 			<Placeholder
 				{ ...blockProps }
 				label={ __(
@@ -385,7 +386,7 @@ const Editor = ( props: EditorProps ) => {
 								align="center"
 								style={ { height: 50, marginBottom: 10 } }
 							>
-								<FlexItem style={{ width: '160px' }}>
+								<FlexItem style={ { width: '160px' } }>
 									<div style={ { paddingTop: 5 } }>
 										<Button
 											onClick={
@@ -403,11 +404,11 @@ const Editor = ( props: EditorProps ) => {
 												? __(
 														'Cancel Adding Dot',
 														'wpplugz-shoppable-image'
-													)
+												  )
 												: __(
 														'Add Dot',
 														'wpplugz-shoppable-image'
-													) }
+												  ) }
 										</Button>
 									</div>
 								</FlexItem>
@@ -430,14 +431,22 @@ const Editor = ( props: EditorProps ) => {
 								</FlexItem>
 								<FlexItem style={ { width: '220px' } }>
 									<div>
-										<p style={ { marginBottom: '4px'} }>{__( 'Want to be able to customize dots?', 'wpplugz-shoppable-image' )}</p>
+										<p style={ { marginBottom: '4px' } }>
+											{ __(
+												'Want to be able to customize dots?',
+												'wpplugz-shoppable-image'
+											) }
+										</p>
 										<a
 											href="https://www.shoppableimageswc.com/"
 											target="_blank"
 											rel="noopener noreferrer"
 											className="shoppable-image-plugin__support-link"
 										>
-											{ __( 'Check out Shoppable Images Pro.', 'wpplugz-shoppable-image' ) }
+											{ __(
+												'Check out Shoppable Images Pro.',
+												'wpplugz-shoppable-image'
+											) }
 										</a>
 									</div>
 								</FlexItem>
@@ -467,7 +476,10 @@ const Editor = ( props: EditorProps ) => {
 						onClose={ handleOnSearchClose }
 						onCancel={ handleCancelAddDot }
 						postType={ WOO_COMMERCE_POST_TYPE }
-						title={ __( 'Select Product', 'wpplugz-shoppable-image' ) }
+						title={ __(
+							'Select Product',
+							'wpplugz-shoppable-image'
+						) }
 						placeholder={ __(
 							'Start typeing to search for WooCommerce Product',
 							'wpplugz-shoppable-image'

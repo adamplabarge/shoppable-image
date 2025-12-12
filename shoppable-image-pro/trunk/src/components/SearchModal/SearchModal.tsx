@@ -6,9 +6,9 @@
  */
 import { memo } from 'react';
 import { __ } from '@wordpress/i18n';
-import { Button, Modal, Flex, FlexItem } from '@wordpress/components';
+import { Modal } from '@wordpress/components';
 import { Post } from 'common/types';
-import { Search, SearchProps } from './Search';
+import { SearchProps } from './Search';
 import { SearchWithControls } from './SearchWithControls';
 
 /**

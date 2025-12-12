@@ -1,7 +1,5 @@
 import { registerBlockType } from '@wordpress/blocks';
-import {
-	useBlockProps,
-} from '@wordpress/block-editor';
+import { useBlockProps } from '@wordpress/block-editor';
 import './style.scss';
 import './index.scss';
 import { SelectorProps } from 'components/Selector/Selector';

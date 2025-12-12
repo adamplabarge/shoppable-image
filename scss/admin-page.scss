@@ -5,7 +5,7 @@
   display: flex;
   justify-content: flex-start;
   align-items: flex-start;
-  margin-bottom: 20px;
+  margin-bottom: 0px;
   padding: 8px;
 }
 .shoppable-image-plugin__settings {
@@ -13,14 +13,14 @@
   flex-direction: row;
   gap: 20px;
   background-color: #f9f9f9;
-  margin: 8px;
+  margin: 0px;
   border-radius: 4px;
   padding: 8px;
   margin-bottom: 0;
 }
 
 .shoppable-image-plugin_control {
-  padding: 8px;
+  padding: 8px 8px 0 8px;
 
   h2 {
     margin: 0 0 8px 0;
@@ -29,7 +29,7 @@
 
 .shoppable-image-plugin__footer {
   background-color: #f9f9f9;
-  margin: 8px;
+  margin: 8px 0;
   border-radius: 4px;
   padding: 8px;
   display: flex;

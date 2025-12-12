@@ -263,6 +263,10 @@
                         }
                     }
 
+                    .shpimg__dot--diamond .shpimg__dot--icon {
+                        transform: translate(-50%, -50%) rotate(-45deg) !important;
+                    }
+
                     .shpimg__tooltip {
                         width: 288px !important;
                         position: absolute !important;
@@ -887,6 +891,9 @@
                             .shpimg__dot--icon {
                                 transform: translate(-50%, -50%) scale(0.85) !important;
                             }
+                        }
+                        .shpimg__dot--diamond .shpimg__dot--icon {
+                            transform: translate(-50%, -50%) rotate(-45deg) scale(0.85) !important;
                         }
                     }
                 }

@@ -42,16 +42,20 @@ export const EditDotForm = ( { dot, onDotChange }: EditDotProps ) => {
 		onDotChange( { ...dot, description } );
 	};
 
-	const toggleShowDescription = ( showDescription: boolean ) => {
+	const toggleShowDescription = ( showDescription: Dot[ 'show_description' ] ) => {
 		onDotChange( { ...dot, show_description: showDescription } );
 	};
 
-	const togglePreHovered = ( preHovered: boolean ) => {
+	const togglePreHovered = ( preHovered: Dot[ 'pre_hovered' ] ) => {
 		onDotChange( { ...dot, pre_hovered: preHovered } );
 	};
 
-	const toggleShowProductImage = ( showProductImage: boolean ) => {
+	const toggleShowProductImage = ( showProductImage: Dot[ 'show_product_image' ] ) => {
 		onDotChange( { ...dot, show_product_image: showProductImage } );
+	};
+
+	const toggleShowDotAnimation = ( showDotAnimation: Dot[ 'show_dot_animation' ] ) => {
+		onDotChange( { ...dot, show_dot_animation: showDotAnimation } );
 	};
 
 	return (
@@ -138,7 +142,7 @@ export const EditDotForm = ( { dot, onDotChange }: EditDotProps ) => {
 											colors={ themeColors }
 											value={
 												( dot.dot_color as string ) ||
-												settings?.dotColor ||
+												settings?.dotColor as string ||
 												'#ff6b00'
 											}
 											onChange={ updateDotColor }
@@ -208,7 +212,7 @@ export const EditDotForm = ( { dot, onDotChange }: EditDotProps ) => {
 											colors={ themeColors }
 											value={
 												( dot.icon_color as string ) ||
-												settings?.iconColor ||
+												settings?.iconColor as string ||
 												'#ffffff'
 											}
 											onChange={ updateIconColor }
@@ -217,6 +221,35 @@ export const EditDotForm = ( { dot, onDotChange }: EditDotProps ) => {
 											enableAlpha
 										/>
 									</div>
+								</div>
+							</div>
+							<div
+								className="form-container"
+								style={ { marginTop: '4px', flex: 1 } }
+							>
+								<div
+									className="form-section"
+									style={ {
+										padding: '16px',
+										border: '1px solid #ccc',
+										borderRadius: '4px',
+										flex: 1
+									} }
+								>
+									<h2 style={ { marginBottom: '2rem' } }>
+										{ __(
+											'Dot Animation',
+											'wpplugz-shoppable-image-pro'
+										) }
+									</h2>
+									<CheckboxControl
+										label={ __(
+											'Show Dot Animation',
+											'wpplugz-shoppable-image-pro'
+										) }
+										checked={ dot.show_dot_animation !== undefined ? dot.show_dot_animation : settings?.showDotAnimation }
+										onChange={ toggleShowDotAnimation }
+									/>
 								</div>
 							</div>
 						</div>
@@ -299,8 +332,7 @@ export const EditDotForm = ( { dot, onDotChange }: EditDotProps ) => {
 											'wpplugz-shoppable-image-pro'
 										) }
 										checked={
-											dot.show_product_image ||
-											settings?.showProductImage
+											dot.show_product_image !== undefined ? dot.show_product_image : settings?.showProductImage
 										}
 										onChange={ toggleShowProductImage }
 									/>

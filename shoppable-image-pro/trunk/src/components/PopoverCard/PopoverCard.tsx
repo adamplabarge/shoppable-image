@@ -38,7 +38,7 @@ const PopoverCard = ( {
 			onEdit={ onEdit }
 			editable={ editable }
 			meta={ ( record as Post ).meta }
-			postType={ postType }	
+			postType={ postType }
 		/>
 	);
 };

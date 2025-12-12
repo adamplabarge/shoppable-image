@@ -23,7 +23,7 @@ type CardProps = {
 	onSelect?: () => void;
 	editable: boolean;
 	showNoProductDataMessage?: boolean;
-}
+};
 
 /**
  * The Card component.
@@ -81,7 +81,7 @@ const Card = ( {
 					flexDirection: 'column',
 					height: '47%',
 					justifyContent: 'space-between',
-					padding: 0
+					padding: 0,
 				} }
 			>
 				<Flex>
@@ -105,7 +105,10 @@ const Card = ( {
 									variant="secondary"
 									onClick={ onSelect }
 								>
-									{ __( `Select`, 'wpplugz-shoppable-image' ) }
+									{ __(
+										`Select`,
+										'wpplugz-shoppable-image'
+									) }
 								</Button>
 							</FlexItem>
 						</Flex>
@@ -119,7 +122,10 @@ const Card = ( {
 									variant="secondary"
 									onClick={ onRemove }
 								>
-									{ __( 'Remove', 'wpplugz-shoppable-image' ) }
+									{ __(
+										'Remove',
+										'wpplugz-shoppable-image'
+									) }
 								</Button>
 							</FlexItem>
 							<span style={ { width: 8 } } />
@@ -128,7 +134,10 @@ const Card = ( {
 									variant="secondary"
 									onClick={ onChange }
 								>
-									{ __( 'Change', 'wpplugz-shoppable-image' ) }
+									{ __(
+										'Change',
+										'wpplugz-shoppable-image'
+									) }
 								</Button>
 							</FlexItem>
 						</Flex>

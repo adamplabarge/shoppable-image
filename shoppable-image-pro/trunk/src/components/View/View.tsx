@@ -45,8 +45,9 @@ export const View = React.forwardRef< HTMLImageElement, ViewProps >(
 		},
 		ref
 	) => {
-		const { captureDropEvent } =
-			useContext< EditorContextProps >( EditorContext as React.Context<EditorContextProps> );
+		const { captureDropEvent } = useContext< EditorContextProps >(
+			EditorContext as React.Context< EditorContextProps >
+		);
 
 		// If there is no media, return an empty fragment.
 		if ( ! media ) {
@@ -114,7 +115,7 @@ export const View = React.forwardRef< HTMLImageElement, ViewProps >(
 							style={ {
 								paddingBottom: `${ mediaPaddingBottom }%`,
 								overflow: 'hidden',
-								pointerEvents: 'initial'
+								pointerEvents: 'initial',
 							} }
 						>
 							<img
@@ -130,18 +131,22 @@ export const View = React.forwardRef< HTMLImageElement, ViewProps >(
 						</div>
 						<div
 							className="shpimg_aspect shpimg__dots-list"
-							style={ { paddingBottom: `${ mediaPaddingBottom }%` } }
+							style={ {
+								paddingBottom: `${ mediaPaddingBottom }%`,
+							} }
 						>
 							<ul>
-								{ ! isHidePopovers &&
+								{ ! isHidePopovers && Array.isArray(dots) &&
 									dots.map( ( dot ) => (
 										<PopoverDot
-											key={ `${dot.id}-${dot.x}-${dot.y}` }
+											key={ `${ dot.id }-${ dot.x }-${ dot.y }` }
 											{ ...dot }
 											onRemove={ () =>
 												handleOnRemove( dot.id )
 											}
-											onEdit={ () => handleOnEdit( dot.id ) }
+											onEdit={ () =>
+												handleOnEdit( dot.id )
+											}
 											editable={ editable }
 											postType={ postType }
 											draggable={ draggable }

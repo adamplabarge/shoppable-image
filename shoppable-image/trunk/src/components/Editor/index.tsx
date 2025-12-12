@@ -1,7 +1,7 @@
 /**
  * The Editor component.
- * 
- * This is the main component for the editor-block. 
+ *
+ * This is the main component for the editor-block.
  * It is also where the user interacts with the block when editing a shoppable-image post.
  * Here the Editor component is wrapped in the EditorProvider component.
  * This is done to provide the editor context to the Editor component.

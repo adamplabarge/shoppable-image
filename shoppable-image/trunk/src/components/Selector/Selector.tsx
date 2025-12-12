@@ -11,7 +11,7 @@ import {
 	WOO_COMMERCE_POST_TYPE,
 } from 'common/constants';
 import { __ } from '@wordpress/i18n';
-import { Spinner, Flex, FlexItem } from '@wordpress/components';
+import { Spinner, Flex, FlexItem, Button } from '@wordpress/components';
 import SearchModal from '../SearchModal';
 import { ShoppableImageContext } from './ShoppableImageProvider';
 import { iShoppableImageProvider } from './ShoppableImageProvider/ShoppableImageProvider';
@@ -34,7 +34,6 @@ export type SelectorProps = {
  * The Selector component.
  */
 const Selector = ( { setAttributes, attributes }: SelectorProps ) => {
-
 	// Get the Shoppable Image context.
 	const { hasResolved, media, dots, postNotFound } =
 		useContext< iShoppableImageProvider >( ShoppableImageContext );
@@ -77,9 +76,12 @@ const Selector = ( { setAttributes, attributes }: SelectorProps ) => {
 			return;
 		}
 
-		const url = `/wp-admin/post.php?post=${attributes.shoppable_image_post_id}&action=edit`;
-		window.open(url, '_blank');	
-	}
+		const url = `/wp-admin/post.php?post=${ attributes.shoppable_image_post_id }&action=edit`;
+		window.open( url, '_blank' );
+	};
+
+	// Check if the current media is set.
+	const hasCurrentMedia = Boolean( media );
 
 	// Get the block props from WrordPress.
 	const blockProps = useBlockProps( {
@@ -120,8 +122,36 @@ const Selector = ( { setAttributes, attributes }: SelectorProps ) => {
 						/>
 					</FlexItem>
 				</Flex>
-				
-				{ ! hasResolved && <Spinner /> }
+
+				{ ! hasResolved ? (
+					<Spinner />
+				) : (
+					<>
+						<Flex>
+							<FlexItem style={ { flex: 1, paddingTop: 8 } }>
+								<Button
+									variant={
+										hasCurrentMedia
+											? 'secondary'
+											: 'primary'
+									}
+									className=""
+									onClick={ handleSelectShoppableImage }
+								>
+									{ hasCurrentMedia
+										? __(
+												'Replace Shoppable Image',
+												'wpplugz-shoppable-image'
+										  )
+										: __(
+												'Choose a Shoppable Image',
+												'wpplugz-shoppable-image'
+										  ) }
+								</Button>
+							</FlexItem>
+						</Flex>
+					</>
+				) }
 
 				{ showSearch && (
 					<SearchModal

@@ -6,11 +6,9 @@ import { EditorContext, EditorContextProps } from '../EditorContext';
 import { EditorView } from '../EditorView';
 
 export const EditorCore = () => {
-	const {
-		isAddingDot,
-		postId,
-		addingDot,
-	} = useContext( EditorContext as React.Context<EditorContextProps> );
+	const { isAddingDot, postId, addingDot } = useContext(
+		EditorContext as React.Context< EditorContextProps >
+	);
 
 	const handleAddDot = () => {
 		addingDot( true );

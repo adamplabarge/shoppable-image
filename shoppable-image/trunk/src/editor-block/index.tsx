@@ -15,6 +15,10 @@ registerBlockType( metadata.name, {
 			type: 'array',
 			default: [],
 		},
+		featured_media: {
+			type: 'string', 
+			default: ''
+		},
 	},
 	icon: {
 		src: <ShoppableImage />,

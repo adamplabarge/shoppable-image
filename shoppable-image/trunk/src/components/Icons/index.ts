@@ -1,3 +1,3 @@
-import ShoppableImage from "./ShoppableImageIcon";
+import ShoppableImage from './ShoppableImageIcon';
 
 export { ShoppableImage };

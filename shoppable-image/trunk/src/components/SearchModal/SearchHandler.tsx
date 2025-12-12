@@ -1,6 +1,6 @@
 /**
  * SearchHandler component.
- * 
+ *
  * The SearchHandler component is used to fetch the records from the API.
  */
 import { useRef, useEffect, useState, useMemo } from 'react';
@@ -14,16 +14,16 @@ type SearchHandlerProps = {
 	searchValue: string;
 	render: ( arg0: any ) => any;
 	autoload?: boolean;
-}
+};
 
 /**
  * The SearchHandler component.
  */
-const SearchHandler = ( { 
-	postType, 
-	searchValue, 
-	render, 
-	autoload = false 
+const SearchHandler = ( {
+	postType,
+	searchValue,
+	render,
+	autoload = false,
 }: SearchHandlerProps ) => {
 	// The observer target is used to trigger the search when the observer target is in view.
 	const observerTarget = useRef( null );
@@ -34,18 +34,17 @@ const SearchHandler = ( {
 	// The recordsRef is used to store the records from the API.
 	const [ allRecords, setAllRecords ] = useState< unknown[] | never[] >( [] );
 
-	// The previousSearchValue is used to store the previous search value.
-	const [ previousSearchValue, setPreviousSearchValue ] =
-		useState( searchValue );
+	// The prevSearch is used to store the previous search value.
+	const prevSearch = useRef(searchValue);
 
 	// The useEffect hook is used to reset the page and records when the search value changes.
 	useEffect( () => {
-		if ( searchValue !== previousSearchValue ) {
+		if ( searchValue !== prevSearch.current ) {
 			setPage( 1 );
 			setAllRecords( [] );
-			setPreviousSearchValue( searchValue );
+			prevSearch.current = searchValue;
 		}
-	}, [ searchValue ] );
+	}, [ searchValue, prevSearch.current ] );
 
 	// The query object is used to fetch the records from the API.
 	const query = useMemo( () => {
@@ -78,9 +77,19 @@ const SearchHandler = ( {
 	// The useEffect hook is used to store the records from the API.
 	useEffect( () => {
 		if ( Array.isArray( records ) ) {
-			setAllRecords( [ ...allRecords, ...records ] );
+			if ( searchValue === '' && !autoload ) {
+				setAllRecords( [] );
+				setPage( 1 );
+				prevSearch.current = searchValue;
+			}
+			else if (prevSearch.current !== searchValue) {
+				setAllRecords( records );
+			} else {
+				// If the search value is the same, append the new records to the existing ones.
+				setAllRecords( ( prevRecords ) => [ ...prevRecords, ...records ] );
+			}
 		}
-	}, [ records ] );
+	}, [ records, searchValue, prevSearch.current ] );
 
 	/**
 	 * The observer effect is used to trigger the search when the observer target is in view.

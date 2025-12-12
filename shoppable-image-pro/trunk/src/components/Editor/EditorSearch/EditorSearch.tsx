@@ -8,8 +8,9 @@ import { WOO_COMMERCE_POST_TYPE } from 'common/constants';
 export type EditorProps = BlockEditProps< object >;
 
 export const EditorSearch = () => {
-	const { closeSearchModal, onSearchSelect } =
-		useContext( EditorContext as React.Context<EditorContextProps> );
+	const { closeSearchModal, onSearchSelect } = useContext(
+		EditorContext as React.Context< EditorContextProps >
+	);
 
 	return (
 		<SearchWithControls
