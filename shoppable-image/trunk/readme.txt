@@ -5,7 +5,7 @@ Tags:              Shoppable image, Lookbook, Image hotspots, Woocommerce, Ecomm
 Requires at least: 6.4.1
 Tested up to:      6.8.2
 Requires PHP:      7.4
-Stable tag:        1.0.7
+Stable tag:        1.0.10
 License:           GPL 3.0 or later
 License URI:       https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -79,8 +79,16 @@ Automatic updates should work smoothly, but we still recommend you back up your 
 
 == Changelog ==
 
+<<<<<<< HEAD
 = 1.0.9
 – Shoppable Image Admin – Add sanitization callback for text option inputs.
+=======
+= 1.0.10
+- Shoppable Image - On touch devices, the close all tooltip event, all CSS was being removed, causing elements to expand the document width.
+
+= 1.0.9
+- Shoppable Image Admin - Add sanitization callback for text option inputs.
+>>>>>>> main
 
 = 1.0.8
 - Shoppable Image - Description in tooltip now properly renders HTML.

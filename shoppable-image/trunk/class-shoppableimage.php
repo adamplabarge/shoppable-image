@@ -8,6 +8,10 @@
  * @version 1.0.0
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
 /**
  * Shoppable Image Class
  */
@@ -454,6 +458,8 @@ class ShoppableImage {
 	public function add_post_type() {
 
 		// phpcs:ignore -- using base64_encode for benign SVG encoding
+		// Encoding image string to use in a data URI.
+		// phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation.base64_encode
 		$menu_icon = base64_encode( '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><path fill="#a7aaad" d="M71.11,0h881.78c39.25,0,71.11,31.86,71.11,71.11v881.78c0,39.25-31.86,71.11-71.11,71.11H71.11c-39.25,0-71.11-31.86-71.11-71.11V71.11C0,31.86,31.86,0,71.11,0ZM910.22,910.22V113.78H113.78v796.44h796.44ZM426.67,284.44c0-46.93-38.4-85.33-85.33-85.33s-85.33,38.4-85.33,85.33,38.4,85.33,85.33,85.33,85.33-38.4,85.33-85.33ZM853.33,227.56v568.89c0,31.29-25.6,56.89-56.89,56.89H227.56c-31.29,0-56.89-25.6-56.89-56.89v-398.22c113.78,0,95.81,108.79,209.59,108.79s170.67-284.44,473.08-279.45ZM803.24,519.86c0-46.93-38.4-85.33-85.33-85.33s-85.33,38.4-85.33,85.33,38.4,85.33,85.33,85.33,85.33-38.4,85.33-85.33ZM632.57,690.53c0-46.93-38.4-85.33-85.33-85.33s-85.33,38.4-85.33,85.33,38.4,85.33,85.33,85.33,85.33-38.4,85.33-85.33Z"/></svg>' );
 
 		$labels = array(
