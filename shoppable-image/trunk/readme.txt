@@ -78,6 +78,9 @@ Automatic updates should work smoothly, but we still recommend you back up your 
 
 == Changelog ==
 
+= 1.0.9
+- Shoppable Image Admin - Add sanitization callback for text option inputs.
+
 = 1.0.8
 - Shoppable Image - Description in tooltip now properly renders HTML.
 - Shoppable Image - Changed classname 'shpble-img__dot-' to 'shpimg__dot' for naming consistency.

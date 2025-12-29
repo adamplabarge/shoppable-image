@@ -261,9 +261,6 @@ window.WPPlugzShoppableImage = ( function () {
 					this.dotWraps.forEach( function ( wrap ) {
 						wrap.classList.remove( 'shpimg__dot-wrap--active' );
 					} );
-					this.tooltips.forEach( function ( tooltip ) {
-						tooltip.style.cssText = '';
-					} );
 				}
 			} );
 		},
