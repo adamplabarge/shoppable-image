@@ -1,6 +1,8 @@
+// This CSS is only for the Pro version of the plugin.
+// It is shared in both the frontend and backend.
 @forward '_shpimg-sidebar.scss';
 @forward '_shpimg-modal.scss';
-@forward '_customize-dot.scss';
+@forward '_pro-dot-animations.scss';
 
 .shpimg__dot {
     transition: all 300ms;

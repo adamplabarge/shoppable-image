@@ -35,7 +35,7 @@ export type Post = {
 		raw?: string;
 	};
 	featured_media?: WPPostId;
-	meta?: Record<string, any>;
+	meta?: Record< string, any >;
 	content?: {
 		raw?: string;
 	};
@@ -80,6 +80,8 @@ export type Dot = {
 	description?: string;
 	show_description?: boolean;
 	pre_hovered?: boolean;
+	show_product_image?: boolean;
+	show_dot_animation?: boolean;
 };
 
 export type Dots = Dot[];

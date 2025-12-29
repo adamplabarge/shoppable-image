@@ -9,6 +9,7 @@ import { Dots } from '../common/types';
 export type EditorBlockAttributes = {
 	use_modal: boolean;
 	dots: Dots;
+	featured_media: string;
 };
 
 const editorBlockConfigs: BlockConfiguration< EditorBlockAttributes > =
@@ -26,6 +27,10 @@ const editorBlockConfigs: BlockConfiguration< EditorBlockAttributes > =
 			dots: {
 				type: 'array',
 				default: [],
+			},
+			featured_media: {
+				type: 'string', 
+				default: ''
 			},
 		},
 		icon: {

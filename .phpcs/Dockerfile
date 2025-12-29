@@ -2,7 +2,8 @@
 # docker build -t wpphpcs .
 
 # run container (from Power Shell if on windows)
-# docker run --name pphpcs -it --rm -v ${PWD}:/data wpphpcs /data/{file}.php
+# run at root of project
+# docker run --name pphpcs -it --rm -v ${PWD}:/data wpphpcs --standard=WordPress /data/{...path to file}.php
 
 ARG PHP_IMG_TAG=7.4-alpine
 

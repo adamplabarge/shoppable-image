@@ -1,6 +1,6 @@
 /**
  * The View component.
- * 
+ *
  * This component shows the selected Media and shoppale image dots.
  */
 import React from 'react';
@@ -34,13 +34,12 @@ const View = React.forwardRef< HTMLImageElement, ViewProps >(
 			onChange,
 			editable = false,
 			hidePopovers = false,
-			postType
+			postType,
 		},
 		ref
 	) => {
-
 		// If there is no media, return an empty fragment.
-		if (!media) return null;
+		if ( ! media ) return null;
 
 		// Get the media details and alt text.
 		const {
@@ -82,14 +81,10 @@ const View = React.forwardRef< HTMLImageElement, ViewProps >(
 		};
 
 		return (
-			<div
-				className="shpimg shpimg-editor shpimg-editor-view"
-			>
-				<span
-					className="shpimg__image"
-				>
-					<span
-						className="shpimg__aspect"
+			<div className="shpimg shpimg-editor shpimg-editor-view">
+				<div className="shpimg__wrapper">
+					<div
+						className="shpimg__aspect shpimg__image"
 						style={ {
 							paddingBottom: `${ mediaPaddingBottom }%`,
 							overflow: 'hidden',
@@ -109,26 +104,30 @@ const View = React.forwardRef< HTMLImageElement, ViewProps >(
 								pointerEvents: 'initial',
 							} }
 						/>
-					</span>
-				</span>
-				<div
-					className="shpimg__dots-list"
-					style={ { paddingBottom: `${ mediaPaddingBottom }%` } }
-				>
-					<ul>
-						{ ! hidePopovers && Array.isArray(dots) &&
-							dots.map( ( dot ) => (
-								<PopoverDot
-									key={ dot.id }
-									{ ...dot }
-									onRemove={ () => handleOnRemove( dot.id ) }
-									onChange={ () => handleOnChange( dot ) }
-									editable={ editable }
-									showNoProductDataMessage={ !editable }
-									postType={postType}
-								/>
-							) ) }
-					</ul>
+					</div>
+
+					<div
+						className="shpimg_aspect shpimg__dots-list"
+						style={ { paddingBottom: `${ mediaPaddingBottom }%` } }
+					>
+						<ul>
+							{ ! hidePopovers &&
+								Array.isArray( dots ) &&
+								dots.map( ( dot ) => (
+									<PopoverDot
+										key={ dot.id }
+										{ ...dot }
+										onRemove={ () =>
+											handleOnRemove( dot.id )
+										}
+										onChange={ () => handleOnChange( dot ) }
+										editable={ editable }
+										showNoProductDataMessage={ ! editable }
+										postType={ postType }
+									/>
+								) ) }
+						</ul>
+					</div>
 				</div>
 			</div>
 		);

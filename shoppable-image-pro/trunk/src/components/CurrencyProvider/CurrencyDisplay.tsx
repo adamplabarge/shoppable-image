@@ -1,9 +1,9 @@
 import { useCurrency } from './useCurrency';
 
 export const CurrencyDisplay = () => {
-    const currency = useCurrency();
+	const currency = useCurrency();
 
-    return currency;
+	return currency;
 };
 
 export default CurrencyDisplay;

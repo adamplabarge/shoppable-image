@@ -24,9 +24,9 @@ import { EditorContext } from './EditorProvider';
 import { Dot, Block, FeaturedMedia } from 'common/types';
 import { useDispatch } from '@wordpress/data';
 import { iEditorContentProvider } from './EditorProvider/EditorProvider';
-import CopyToClipboard from 'components/CopyToClipboard';
 import { ShoppableImage } from 'components/Icons';
 import Placeholder from 'components/Placeholder';
+import { EditorBlockControls } from 'components/BlockControls/EditorBlockControls';
 
 type TAddDotFnStep2 = ( arg0: Dot[ 'product_id' ] | null ) => void;
 type TAddDotFnStep1 = (
@@ -260,6 +260,7 @@ const Editor = ( props: EditorProps ) => {
 		setCurrentMedia( media );
 
 		editPost( { featured_media: id } );
+		setAttributes( { featured_media: String( id ) } );
 		unlockPostSaving();
 	};
 
@@ -335,165 +336,158 @@ const Editor = ( props: EditorProps ) => {
 	const showCurrentMedia = currentMedia && hasResolved;
 
 	return (
-		<Placeholder
-			{ ...blockProps }
-			label={ __(
-				'Shoppable Image - Editor',
-				'wpplugz-shoppable-image'
-			) }
-			icon={ <ShoppableImage style={ { width: 20, height: 20 } } /> }
-		>
-			<>{ showLoader && <Spinner /> }</>
+		<>
+			<EditorBlockControls
+				postId={ postId }
+				currentMedia={ currentMedia }
+				handleOnSelectMedia={ handleOnSelectMedia }
+			/>
 
-			<>
-				{ showMediaUpload && (
-					<Flex>
-						<FlexItem>
-							<MediaUploadCheck>
-								<MediaUpload
-									onSelect={ handleOnSelectMedia }
-									allowedTypes={ ALLOWED_MEDIA_TYPES }
-									render={ ( { open } ) => (
-										<Button
-											variant="primary"
-											onClick={ open }
-										>
-											{ __(
-												'Choose an image',
-												'wpplugz-shoppable-image'
-											) }
-										</Button>
-									) }
-								/>
-							</MediaUploadCheck>
-						</FlexItem>
-					</Flex>
+			<Placeholder
+				{ ...blockProps }
+				label={ __(
+					'Shoppable Image - Editor',
+					'wpplugz-shoppable-image'
 				) }
-			</>
-			<>
-				{ showCurrentMedia && (
-					<>
-						<Flex
-							justify="flex-start"
-							align="center"
-							style={ { height: 50, marginBottom: 10 } }
-						>
-							<FlexItem style={{ width: '160px' }}>
-								<div style={ { paddingTop: 5 } }>
-									<Button
-										onClick={
-											isAddingDot
-												? handleCancelAddDot
-												: handleAddDot
-										}
-										variant={
-											isAddingDot
-												? 'secondary'
-												: 'primary'
-										}
-									>
-										{ isAddingDot
-											? __(
-													'Cancel Adding Dot',
-													'wpplugz-shoppable-image'
-											  )
-											: __(
-													'Add Dot',
-													'wpplugz-shoppable-image'
-											  ) }
-									</Button>
-								</div>
-							</FlexItem>
-							<FlexItem style={ { width: '370px' } }>
-								<div>
-									{ isAddingDot && (
-										<>
-											<Notice
-												status="info"
-												isDismissible={ false }
+				icon={ <ShoppableImage style={ { width: 20, height: 20 } } /> }
+			>
+				<>{ showLoader && <Spinner /> }</>
+
+				<>
+					{ showMediaUpload && (
+						<Flex>
+							<FlexItem>
+								<MediaUploadCheck>
+									<MediaUpload
+										onSelect={ handleOnSelectMedia }
+										allowedTypes={ ALLOWED_MEDIA_TYPES }
+										render={ ( { open } ) => (
+											<Button
+												variant="primary"
+												onClick={ open }
 											>
 												{ __(
-													'Click on the image where the dot should be located.',
+													'Choose an image',
 													'wpplugz-shoppable-image'
 												) }
-											</Notice>
-										</>
-									) }
-								</div>
+											</Button>
+										) }
+									/>
+								</MediaUploadCheck>
 							</FlexItem>
 						</Flex>
-						<Flex>
-							<FlexItem style={ { flex: 1 } }>
-								<View
-									ref={ imgRef }
-									onClick={ handleAddNewDot }
-									media={ currentMedia }
-									dots={ dots }
-									onRemove={ handleOnRemove }
-									onChange={ handleOnChange }
-									hidePopovers={ showSearch }
-									postType={ WOO_COMMERCE_POST_TYPE }
-									editable
-								/>
-							</FlexItem>
-						</Flex>
-						<Flex>
-							<FlexItem>
-								<div style={ { paddingTop: 10 } }>
-									<MediaUploadCheck>
-										<MediaUpload
-											title={ __(
-												'Replace image',
-												'wpplugz-shoppable-image'
-											) }
-											value={ currentMedia?.id }
-											onSelect={ handleOnSelectMedia }
-											allowedTypes={ [ 'image' ] }
-											render={ ( { open } ) => (
-												<Button
-													onClick={ open }
-													variant="secondary"
+					) }
+				</>
+				<>
+					{ showCurrentMedia && (
+						<>
+							<Flex
+								justify="flex-start"
+								align="center"
+								style={ { height: 50, marginBottom: 10 } }
+							>
+								<FlexItem style={ { width: '160px' } }>
+									<div style={ { paddingTop: 5 } }>
+										<Button
+											onClick={
+												isAddingDot
+													? handleCancelAddDot
+													: handleAddDot
+											}
+											variant={
+												isAddingDot
+													? 'secondary'
+													: 'primary'
+											}
+										>
+											{ isAddingDot
+												? __(
+														'Cancel Adding Dot',
+														'wpplugz-shoppable-image'
+												  )
+												: __(
+														'Add Dot',
+														'wpplugz-shoppable-image'
+												  ) }
+										</Button>
+									</div>
+								</FlexItem>
+								<FlexItem style={ { width: '370px' } }>
+									<div>
+										{ isAddingDot && (
+											<>
+												<Notice
+													status="info"
+													isDismissible={ false }
 												>
 													{ __(
-														'Replace image',
+														'Click on the image where the dot should be located.',
 														'wpplugz-shoppable-image'
 													) }
-												</Button>
+												</Notice>
+											</>
+										) }
+									</div>
+								</FlexItem>
+								<FlexItem style={ { width: '220px' } }>
+									<div>
+										<p style={ { marginBottom: '4px' } }>
+											{ __(
+												'Want to be able to customize dots?',
+												'wpplugz-shoppable-image'
 											) }
-										/>
-									</MediaUploadCheck>
-								</div>
-							</FlexItem>
-							<FlexItem>
-								<span>
-									{ __(
-										'Shortcode: ',
-										'wpplugz-shoppable-image'
-									) }
-								</span>
-								<CopyToClipboard
-									text={ `[wpplugz-shoppable-image id="${ postId }"]` }
-								/>
-							</FlexItem>
-						</Flex>
-					</>
-				) }
-			</>
-			{ showSearch && (
-				<SearchModal
-					isOpen={ showSearch }
-					onSelect={ handleOnSearchSelect }
-					onClose={ handleOnSearchClose }
-					onCancel={ handleCancelAddDot }
-					postType={ WOO_COMMERCE_POST_TYPE }
-					title={ __( 'Select Product', 'wpplugz-shoppable-image' ) }
-					placeholder={ __(
-						'Start typeing to search for WooCommerce Product',
-						'wpplugz-shoppable-image'
+										</p>
+										<a
+											href="https://www.shoppableimageswc.com/"
+											target="_blank"
+											rel="noopener noreferrer"
+											className="shoppable-image-plugin__support-link"
+										>
+											{ __(
+												'Check out Shoppable Images Pro.',
+												'wpplugz-shoppable-image'
+											) }
+										</a>
+									</div>
+								</FlexItem>
+							</Flex>
+							<Flex>
+								<FlexItem style={ { flex: 1 } }>
+									<View
+										ref={ imgRef }
+										onClick={ handleAddNewDot }
+										media={ currentMedia }
+										dots={ dots }
+										onRemove={ handleOnRemove }
+										onChange={ handleOnChange }
+										hidePopovers={ showSearch }
+										postType={ WOO_COMMERCE_POST_TYPE }
+										editable
+									/>
+								</FlexItem>
+							</Flex>
+						</>
 					) }
-				/>
-			) }
-		</Placeholder>
+				</>
+				{ showSearch && (
+					<SearchModal
+						isOpen={ showSearch }
+						onSelect={ handleOnSearchSelect }
+						onClose={ handleOnSearchClose }
+						onCancel={ handleCancelAddDot }
+						postType={ WOO_COMMERCE_POST_TYPE }
+						title={ __(
+							'Select Product',
+							'wpplugz-shoppable-image'
+						) }
+						placeholder={ __(
+							'Start typeing to search for WooCommerce Product',
+							'wpplugz-shoppable-image'
+						) }
+					/>
+				) }
+			</Placeholder>
+		</>
 	);
 };
 

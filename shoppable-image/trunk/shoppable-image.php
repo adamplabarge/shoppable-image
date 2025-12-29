@@ -70,23 +70,36 @@ if ( ! function_exists( 'is_plugin_active' ) ) {
 	require_once ABSPATH . '/wp-admin/includes/plugin.php';
 }
 
-// Define WPPLUGZ_PLUGIN_FILE.
-if ( ! defined( 'WPPLUGZ_PLUGIN_FILE' ) ) {
-	define( 'WPPLUGZ_PLUGIN_FILE', __FILE__ );
+// Define WPPLUGZ_SHOPPABLE_IMAGE_PLUGIN_FILE.
+if ( ! defined( 'WPPLUGZ_SHOPPABLE_IMAGE_PLUGIN_FILE' ) ) {
+	define( 'WPPLUGZ_SHOPPABLE_IMAGE_PLUGIN_FILE', __FILE__ );
+}
+
+// Define WPPLUGZ_SHOPPABLE_IMAGE_PLUGIN_DIR.
+if (! defined('WPPLUGZ_SHOPPABLE_IMAGE_PLUGIN_DIR')) {
+	define('WPPLUGZ_SHOPPABLE_IMAGE_PLUGIN_DIR', plugin_dir_path(WPPLUGZ_SHOPPABLE_IMAGE_PLUGIN_FILE));
 }
 
 // Include the main Shoppable Image class.
 if ( ! class_exists( 'ShoppableImage', false ) ) {
-	include_once dirname( WPPLUGZ_PLUGIN_FILE ) . '/class-shoppableimage.php';
+	include_once WPPLUGZ_SHOPPABLE_IMAGE_PLUGIN_DIR . '/class-shoppableimage.php';
+}
+
+// Include the conflict manager class.
+if (! class_exists('ShoppableImage_Conflict_Manager', false)) {
+	include_once WPPLUGZ_SHOPPABLE_IMAGE_PLUGIN_DIR . '/class-shoppableimage-conflict-manager.php';
+	new ShoppableImage_Conflict_Manager( __FILE__ );
 }
 
 /**
  * Initialize the Shoppable Image plugin.
  */
 function wpplugz_shoppable_image_activate() {
-	// Check if WooCommerce is active.
-	$is_pro_active = is_plugin_active( 'shoppable-image-pro/shoppable-image.php' );
+	
 	// Check if Shoppable Image Pro is active.
+	$is_pro_active = is_plugin_active( 'shoppable-image-pro/shoppable-image.php' );
+	
+	// Check if WooCommerce is active.
 	$is_woo_commerce_active = is_plugin_active( 'woocommerce/woocommerce.php' );
 
 	// Initialize the plugin if WooCommerce is active and Shoppable Image Pro is not active.

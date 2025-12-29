@@ -47,36 +47,33 @@ export const SearchWithControls = memo( function SearchModal( {
 
 	return (
 		<>
-				<Search
-					postType={ postType }
-					placeholder={ placeholder }
-					onSelect={ handleOnSelect }
-					autoload={ autoload }
-				/>
+			<Search
+				postType={ postType }
+				placeholder={ placeholder }
+				onSelect={ handleOnSelect }
+				autoload={ autoload }
+			/>
 
-				<Flex style={ { flexDirection: 'column' } }>
-					<FlexItem
-						style={ {
-							position: 'fixed',
-							bottom: 0,
-							right: 0,
-							padding: '20px 40px',
-							backgroundColor: '#FFF',
-							borderTop: '1px solid #dddddd',
-							width: '100%',
-							textAlign: 'right',
-						} }
-					>
-						<FlexItem>
-							<Button variant="secondary" onClick={ onCancel }>
-								{ __(
-									'Cancel',
-									'wpplugz-shoppable-image-pro'
-								) }
-							</Button>
-						</FlexItem>
+			<Flex style={ { flexDirection: 'column' } }>
+				<FlexItem
+					style={ {
+						position: 'fixed',
+						bottom: 0,
+						right: 0,
+						padding: '20px 40px',
+						backgroundColor: '#FFF',
+						borderTop: '1px solid #dddddd',
+						width: '100%',
+						textAlign: 'right',
+					} }
+				>
+					<FlexItem>
+						<Button variant="secondary" onClick={ onCancel }>
+							{ __( 'Cancel', 'wpplugz-shoppable-image-pro' ) }
+						</Button>
 					</FlexItem>
-				</Flex>
+				</FlexItem>
+			</Flex>
 		</>
 	);
 } );

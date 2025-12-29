@@ -1,8 +1,9 @@
 # build container
-# docker build -t wpphpcbf .
+# docker build --no-cache -t wpphpcbf .
 
 # run container (from Power Shell if on windows)
-# docker run --name pphpcbf -it --rm -v ${PWD}:/data wpphpcbf /data/{file}.php
+# run at root of project
+# docker run --name pphpcbf -it --rm -v ${PWD}:/data wpphpcbf --standard=WordPress /data/{...path to file}.php
 
 ARG PHP_IMG_TAG=7.4-alpine
 

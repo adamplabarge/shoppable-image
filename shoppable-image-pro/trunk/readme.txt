@@ -1,20 +1,20 @@
-=== WooCommerce Shoppable Images Pro by WP-Plugz -  Increase Engagement and Conversions ===
+=== Shoppable Images Pro by WP-Plugz -  Increase Engagement and Conversions ===
 Contributors:      wpplugz
-Tags:              Shoppable image, Lookbook, Image hotspots, Woocommerce, Ecommerce
+Tags:              Shoppable image, Lookbook, Image hotspots, Woocommerce, Ecommerce, Hotspots, Hotspot, Image Hotspot, Product Hotspot, WooCommerce Hotspot
 Requires at least: 6.4.1
-Tested up to: 6.6
+Tested up to:      6.8.2
 Requires PHP:      7.4
-Stable tag:        1.0.1
+Stable tag:        1.0.3
 License:           GPL 3.0 or later
 License URI:       https://www.gnu.org/licenses/gpl-3.0.html
 
 == Description ==
 
-Introducing the Shoppable Images Pro plugin for WooCommerce! Turn stunning product visuals into interactive experiences that drive sales.
+Introducing the Shoppable Images Pro plugin for WordPress sites built with WooCommerce! Turn stunning product visuals into interactive experiences that drive sales.
 
 **What it does:**
 
-- Create beautiful shoppable images showcasing multiple products in a single look.
+- Create beautiful shoppable images showcasing multiple WooCommerce products in a single look.
 - Effortlessly tag products directly on your image.
 - Link each product tag to its individual product page for seamless purchasing.
 - Design engaging shoppable images for targeted product collections or promotions.
@@ -22,6 +22,14 @@ Introducing the Shoppable Images Pro plugin for WooCommerce! Turn stunning produ
 - Simplify product discovery with a visually captivating shopping experience.
 
 **Benefits:**
+
+- Pro: Individualize color and shape each Shoppable Image dot.
+- Pro: Drag and drop dots for perfect placement.
+- Pro: Custom product descriptions in tooltips.
+- Pro: Tag dots to automatically open tooltip on page load.
+- Pro: Product image links to customizable single shoppable_image post type template, or, open template in a modal.
+- Pro: Custom action hooks and filters on single shoppable_image post type template.
+- Pro: Override single shoppable_image post type template with your own. Just like you can in WooCommerce.
 
 - **Boost Sales**: Shorten the path to purchase with one-click access to products.
 - **Enhance Engagement**: Keep visitors captivated by interactive and visually appealing product displays.
@@ -67,6 +75,9 @@ Automatic updates should work smoothly, but we still recommend you back up your 
 == Frequently Asked Questions ==
 
 == Changelog ==
+
+= 1.0.2
+- Shoppable Image: Refactor layout CSS to work in more tile/mosaic like layouts.
 
 = 1.0.1
 - Shoppable Image Editor - Unable to click on image to add dot fixed.

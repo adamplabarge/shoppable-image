@@ -13,7 +13,7 @@ import type { WP_REST_API_Posts } from 'wp-types';
  */
 
 export type Render = {
-	records: WP_REST_API_Posts;
+	records: WP_REST_API_Posts[] | never[];
 	status: string;
 	isResolving: boolean;
 	hasResolved: boolean;
@@ -41,31 +41,21 @@ export const SearchHandler = ( {
 
 	// The recordsRef is used to store the records from the API.
 	const [ allRecords, setAllRecords ] = useState<
-		WP_REST_API_Posts | never[]
+		WP_REST_API_Posts[] | never[]
 	>( [] );
 
-	// The previousSearchValue is used to store the previous search value.
-	const [ previousSearchValue, setPreviousSearchValue ] =
-		useState( searchValue );
-
-	// The useEffect hook is used to reset the page and records when the search value changes.
-	useEffect( () => {
-		if ( searchValue !== previousSearchValue ) {
-			setPage( 1 );
-			setAllRecords( [] );
-			setPreviousSearchValue( searchValue );
-		}
-	}, [ searchValue, previousSearchValue ] );
+	// The prevSearch is used to store the previous search value.
+	const prevSearch = useRef( searchValue );
 
 	// The query object is used to fetch the records from the API.
 	const query = useMemo( () => {
 		if ( searchValue ) {
 			return {
-				// DON'T USE search param and search by name and sku seem to work fine.
-				// search: searchValue,
+				search: searchValue,
 				_embed: true,
 				per_page: POSTS_PER_PAGE,
 				page,
+				wpplugz_shoppable_images: true,
 				...( postType === 'product' && {
 					meta_key: '_sku',
 					meta_value: searchValue,
@@ -93,13 +83,36 @@ export const SearchHandler = ( {
 
 	// The useEffect hook is used to store the records from the API.
 	useEffect( () => {
-		if ( Array.isArray( records ) && records.length ) {
-			setAllRecords(
-				( prevRecords ) =>
-					[ ...prevRecords, ...records ] as WP_REST_API_Posts
-			);
+		if ( ! Array.isArray( records ) ) {
+			return;
 		}
-	}, [ records ] );
+
+		// 1. If searchValue is empty, reset everything.
+		if ( searchValue === '' && ! autoload ) {
+			setAllRecords( [] );
+			setPage( 1 );
+			prevSearch.current = '';
+			return;
+		}
+
+		// 2. If the search term changed (t → te → tes → test)
+		if ( prevSearch.current !== searchValue ) {
+			setPage( 1 ); // reset pagination
+			setAllRecords( records ); // fresh results
+			prevSearch.current = searchValue;
+			return;
+		}
+
+		// 3. If the searchValue is the same AND we are on page 1,
+		// just replace (don't append)
+		if ( page === 1 ) {
+			setAllRecords( records );
+			return;
+		}
+
+		// 4. If same searchValue AND page > 1, append results for infinite scroll
+		setAllRecords( ( prev ) => [ ...prev, ...records ] );
+	}, [ records, searchValue, page ] );
 
 	/**
 	 * The observer effect is used to trigger the search when the observer target is in view.

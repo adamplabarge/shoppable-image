@@ -18,13 +18,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 class ShoppableImage {
 
 
+
 	/**
 	 * Shoppable Image version.
 	 *
 	 * @var string
 	 * @since 1.0.0
 	 */
-	public $version = '1.0.0';
+	public $version = '1.0.9';
 
 	/**
 	 * The single instance of the class.
@@ -72,6 +73,7 @@ class ShoppableImage {
 
 		// Create the shoppable-image custom post type and handle a Feature Media save.
 		add_action( 'init', array( $this, 'add_post_type' ) );
+		add_action( 'rest_prepare_shoppable_image', array( $this, 'prepare_embedded_media' ), 10, 3 );
 		add_action( 'save_post', array( $this, 'force_featured_image' ) );
 
 		// Util to add meta key and value to REST request.
@@ -79,6 +81,7 @@ class ShoppableImage {
 
 		// Admin page actions and scripts.
 		add_action( 'init', array( $this, 'admin_register_settings' ), 10 );
+		add_action( 'admin_init', array( $this, 'maybe_initialize_defaults' ) );
 		add_action( 'rest_api_init', array( $this, 'admin_register_settings' ), 10 );
 		add_action( 'admin_menu', array( $this, 'admin_settings_page' ), 10 );
 		add_action( 'admin_enqueue_scripts', array( $this, 'admin_scripts' ), 10 );
@@ -95,6 +98,12 @@ class ShoppableImage {
 
 		// Add shortcode for shoppable image.
 		add_shortcode( 'wpplugz-shoppable-image', array( $this, 'shoppable_image_shortcode' ), 10, 1 );
+
+		// Add the shoppable image post type columns and styles.
+		add_filter( 'manage_shoppable_image_posts_columns', array( $this, 'add_featured_image_column' ) );
+		add_action( 'manage_shoppable_image_posts_custom_column', array( $this, 'show_featured_image_column' ), 10, 2 );
+		add_filter( 'manage_edit-shoppable_image_sortable_columns', array( $this, 'sortable_featured_image_column' ) );
+		add_action( 'admin_head', array( $this, 'shoppable_image_admin_column_style' ) );
 	}
 
 	/**
@@ -151,8 +160,10 @@ class ShoppableImage {
 	 * is used in the content area.
 	 *
 	 * @since 1.0.0
+	 *
 	 * @param string $html    The HTML for the featured image.
 	 * @param int    $post_id The post ID.
+	 * @return string         The HTML for the featured image, or empty string if shoppable image post.
 	 */
 	public function remove_shoppable_image_featured_image( $html, $post_id ) {
 		$is_shoppable_image_post = $this->get_is_shoppable_image_post( $post_id );
@@ -311,8 +322,7 @@ class ShoppableImage {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param mixed $block_attributes The post block attributes.
-	 *
+	 * @param (mixed) $block_attributes The post block attributes.
 	 * @return int
 	 */
 	private function get_shoppable_image_post_id( $block_attributes ) {
@@ -358,9 +368,8 @@ class ShoppableImage {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param mixed $blocks   The blocks from the post content.
-	 *
-	 * @return array    The block attributes array.
+	 * @param (mixed) $blocks   The blocks from the post content.
+	 * @return array            The block attributes array.
 	 */
 	private function get_the_block_attributes( $blocks ) {
 		// There has to be a better way to do all this type safety checking!
@@ -378,9 +387,9 @@ class ShoppableImage {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param array  $selector_block_attributes     From the Selector block.
-	 * @param string $content                               Output of render content.
-	 * @return string                                       The $content or template $output+$content.
+	 * @param array  $selector_block_attributes   The block attributes from the Selector block.
+	 * @param string $content                     Output of render content.
+	 * @return string                             The $content or template $output+$content.
 	 */
 	public function render_callback_dynamic( $selector_block_attributes, $content ) {
 		// The $shoppable_image_post_id is used in the 'templates/shoppable-image.php'.
@@ -414,12 +423,41 @@ class ShoppableImage {
 	}
 
 	/**
+	 * Prepare the embedded media for the shoppable image post type.
+	 * @since 1.0.9
+	 */
+	public function prepare_embedded_media( $response, $post, $request ) {
+		$data = $response->get_data();
+
+    if ( $data['featured_media'] ) {
+        $media_id = $data['featured_media'];
+        $media_post = get_post( $media_id );
+        if ( $media_post ) {
+            $response->data['_embedded']['wp:featuredmedia'] = [
+                [
+                    'id'            => $media_post->ID,
+                    'source_url'    => wp_get_attachment_url( $media_post->ID ),
+                    'media_details' => wp_get_attachment_metadata( $media_post->ID ),
+                    'media_type'    => get_post_mime_type( $media_post->ID ),
+                    'title'         => [ 'rendered' => $media_post->post_title ],
+                    'caption'       => [ 'rendered' => $media_post->post_excerpt ],
+                ]
+            ];
+        }
+    }
+
+    return $response;
+	}
+
+	/**
 	 * Add the Shoppable Image custom post type and it's configs.
 	 * Notice the template to force a template in the admin UI.
 	 *
 	 * @since 1.0.0
 	 */
 	public function add_post_type() {
+
+		// phpcs:ignore -- using base64_encode for benign SVG encoding
 		// Encoding image string to use in a data URI.
 		// phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation.base64_encode
 		$menu_icon = base64_encode( '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><path fill="#a7aaad" d="M71.11,0h881.78c39.25,0,71.11,31.86,71.11,71.11v881.78c0,39.25-31.86,71.11-71.11,71.11H71.11c-39.25,0-71.11-31.86-71.11-71.11V71.11C0,31.86,31.86,0,71.11,0ZM910.22,910.22V113.78H113.78v796.44h796.44ZM426.67,284.44c0-46.93-38.4-85.33-85.33-85.33s-85.33,38.4-85.33,85.33,38.4,85.33,85.33,85.33,85.33-38.4,85.33-85.33ZM853.33,227.56v568.89c0,31.29-25.6,56.89-56.89,56.89H227.56c-31.29,0-56.89-25.6-56.89-56.89v-398.22c113.78,0,95.81,108.79,209.59,108.79s170.67-284.44,473.08-279.45ZM803.24,519.86c0-46.93-38.4-85.33-85.33-85.33s-85.33,38.4-85.33,85.33,38.4,85.33,85.33,85.33,85.33-38.4,85.33-85.33ZM632.57,690.53c0-46.93-38.4-85.33-85.33-85.33s-85.33,38.4-85.33,85.33,38.4,85.33,85.33,85.33,85.33-38.4,85.33-85.33Z"/></svg>' );
@@ -470,6 +508,7 @@ class ShoppableImage {
 			'exclude_from_search' => false,
 			'publicly_queryable'  => true,
 			'capability_type'     => 'post',
+			'supports'            => array( 'title', 'thumbnail', 'editor' ),
 			'show_in_rest'        => true,
 			'template_lock'       => 'all',
 			'template'            => array(
@@ -498,10 +537,10 @@ class ShoppableImage {
 			'wpplugz_shoppable_image_plugin_settings',
 			'wpplugz_shoppable_image_dot_global',
 			array(
-				'default'      => 'circle',
-				'show_in_rest' => true,
-				'type'         => 'string',
-				'sanitize_callback' => 'sanitize_text_field'
+				'default'           => 'circle',
+				'show_in_rest'      => true,
+				'type'              => 'string',
+				'sanitize_callback' => 'sanitize_text_field',
 			)
 		);
 
@@ -509,10 +548,10 @@ class ShoppableImage {
 			'wpplugz_shoppable_image_plugin_settings',
 			'wpplugz_shoppable_image_dot_icon_global',
 			array(
-				'default'      => 'icon-point',
-				'show_in_rest' => true,
-				'type'         => 'string',
-				'sanitize_callback' => 'sanitize_text_field'
+				'default'           => 'icon-point',
+				'show_in_rest'      => true,
+				'type'              => 'string',
+				'sanitize_callback' => 'sanitize_text_field',
 			)
 		);
 
@@ -520,10 +559,10 @@ class ShoppableImage {
 			'wpplugz_shoppable_image_plugin_settings',
 			'wpplugz_shoppable_image_dot_color_global',
 			array(
-				'default'      => '#fff',
-				'show_in_rest' => true,
-				'type'         => 'string',
-				'sanitize_callback' => 'sanitize_text_field'
+				'default'           => '#fff',
+				'show_in_rest'      => true,
+				'type'              => 'string',
+				'sanitize_callback' => 'sanitize_text_field',
 			)
 		);
 
@@ -531,12 +570,66 @@ class ShoppableImage {
 			'wpplugz_shoppable_image_plugin_settings',
 			'wpplugz_shoppable_image_dot_icon_color_global',
 			array(
-				'default'      => '#000',
-				'show_in_rest' => true,
-				'type'         => 'string',
-				'sanitize_callback' => 'sanitize_text_field'
+				'default'           => '#eb5128',
+				'show_in_rest'      => true,
+				'type'              => 'string',
+				'sanitize_callback' => 'sanitize_text_field',
 			)
 		);
+
+		// @since 1.1.0
+		register_setting(
+			'wpplugz_shoppable_image_plugin_settings',
+			'wpplugz_shoppable_image_show_product_image_global',
+			array(
+				'default'           => true,
+				'show_in_rest'      => true,
+				'type'              => 'boolean',
+				'sanitize_callback' => array( $this, 'sanitize_boolean' ),
+			)
+		);
+	}
+
+	/**
+	 * Sanitizes boolean values for settings.
+	 *
+	 * This function is used to ensure that boolean settings are stored correctly.
+	 *
+	 * @since 1.1.0
+	 *
+	 * @param mixed $value The value to sanitize.
+	 * @return bool The sanitized boolean value.
+	 */
+	public function sanitize_boolean( $value ) {
+		return (bool) $value;
+	}
+
+	/**
+	 * Activates the Shoppable Image plugin by adding default options.
+	 *
+	 * This function is called when the plugin is activated.
+	 *
+	 * @since 1.1.0
+	 */
+	public function maybe_initialize_defaults() {
+		/**
+		 * Check if the default options have been set.
+		 * If not, set them to their initial values.
+		 * This ensures that the plugin has a consistent starting point.
+		 * The options are set only once to avoid overwriting user settings.
+		 * This is a one-time initialization.
+		 */
+		if ( ! get_option( 'wpplugz_shoppable_image_defaults_set' ) ) {
+			// Only run this once.
+			update_option( 'wpplugz_shoppable_image_dot_global', 'circle' );
+			update_option( 'wpplugz_shoppable_image_dot_icon_global', 'icon-point' );
+			update_option( 'wpplugz_shoppable_image_dot_color_global', '#ea5127' );
+			update_option( 'wpplugz_shoppable_image_dot_icon_color_global', '#ffffff' );
+			update_option( 'wpplugz_shoppable_image_show_product_image_global', true );
+
+			// Mark as initialized.
+			update_option( 'wpplugz_shoppable_image_defaults_set', true );
+		}
 	}
 
 	/**
@@ -562,6 +655,18 @@ class ShoppableImage {
 	}
 
 	/**
+	 * Check if the current admin page is the Shoppable Image settings page.
+	 *
+	 * @since 1.1.0
+	 *
+	 * @return bool
+	 */
+	private function is_shoppable_image_settings_page() {
+		// phpcs:ignore WordPress.Security.NonceVerification -- Just checking page slug, no form data processed
+		return isset( $_GET['page'] ) && sanitize_text_field( wp_unslash( $_GET['page'] ) ) === 'shoppable_image_plugin';
+	}
+
+	/**
 	 * Handle loading the built React app and CSS for Shoppable Image admin page.
 	 *
 	 * Admin Settings Page
@@ -569,6 +674,10 @@ class ShoppableImage {
 	 * @since 1.0.0
 	 */
 	public function admin_scripts() {
+		if ( ! $this->is_shoppable_image_settings_page() ) {
+			return;
+		}
+
 		$dir = __DIR__;
 
 		$script_asset_path = "$dir/build/admin.asset.php";
@@ -584,6 +693,20 @@ class ShoppableImage {
 			false
 		);
 
+		$editor_settings = wp_get_global_settings( array(), 'core/block-editor' );
+
+		$theme_colors = isset( $editor_settings['color']['palette']['theme'] )
+			? $editor_settings['color']['palette']['theme']
+			: array();
+
+		wp_localize_script(
+			'wpplugz-shoppable-image-plugin-admin-editor',
+			'WpplugzAdminData',
+			array(
+				'themeColors' => $theme_colors ?? array(),
+			)
+		);
+
 		$admin_css = 'build/admin.css';
 
 		wp_enqueue_style(
@@ -594,6 +717,8 @@ class ShoppableImage {
 		);
 
 		wp_dequeue_script( 'wpplugz-editor-block-script' );
+
+		wp_enqueue_style( 'generate-block-editor' );
 	}
 
 	/**
@@ -635,5 +760,73 @@ class ShoppableImage {
 		$actions = array_merge( $actions, $mylinks );
 
 		return $actions;
+	}
+
+	/**
+	 * Add a new column to the Shoppable Image post type admin list.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @param array $columns The existing columns.
+	 * @return array         The modified columns with the new featured image column.
+	 */
+	public function add_featured_image_column( $columns ) {
+		// Place the image column before the title.
+		$new_columns = array();
+
+		foreach ( $columns as $key => $value ) {
+			if ( 'cb' === $key ) {
+				$new_columns[ $key ]           = $value;
+				$new_columns['featured_image'] = __( 'Image', 'wpplugz-shoppable-image' );
+			} else {
+				$new_columns[ $key ] = $value;
+			}
+		}
+
+		return $new_columns;
+	}
+
+	/**
+	 * Show the featured image in the new column.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @param string $column   The column name.
+	 * @param int    $post_id  The post ID.
+	 */
+	public function show_featured_image_column( $column, $post_id ) {
+		if ( 'featured_image' === $column ) {
+			$thumbnail = get_the_post_thumbnail( $post_id, array( 60, 60 ) );
+			echo $thumbnail ? wp_kses_post( $thumbnail ) : '—';
+		}
+	}
+
+	/**
+	 * Make the featured image column sortable.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @param array $columns The existing sortable columns.
+	 * @return array         The modified sortable columns.
+	 */
+	public function sortable_featured_image_column( $columns ) {
+		// Not really sortable, but keeps consistent.
+		return $columns;
+	}
+
+	/**
+	 * Add custom styles for the featured image column in the admin list.
+	 *
+	 * @since 1.0.0
+	 */
+	public function shoppable_image_admin_column_style() {
+		$screen = get_current_screen();
+		if ( $screen && 'shoppable_image' === $screen->post_type ) {
+
+			echo '<style>
+  .column-featured_image { width: 70px; text-align: center; }
+  .column-featured_image img { border-radius: 4px; }
+</style>';
+		}
 	}
 }

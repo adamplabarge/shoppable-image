@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect } from 'react';
 
 /**
  *
@@ -7,29 +7,29 @@ import { useState, useEffect } from "react";
  * @returns The debounced function, which will run only if the debounced function has not been called in the last (delay) ms
  */
 
-export function useDebounce<T extends (...args: any[]) => void>(
-  func: T,
-  delay: number = 250
+export function useDebounce< T extends ( ...args: any[] ) => void >(
+	func: T,
+	delay: number = 250
 ): T {
-  const [timer, setTimer] = useState<NodeJS.Timeout | null>(null);
+	const [ timer, setTimer ] = useState< NodeJS.Timeout | null >( null );
 
-  const debouncedFunction = (...args: Parameters<T>) => {
-    if (timer) {
-      clearTimeout(timer);
-    }
-    const newTimer = setTimeout(() => {
-      func(...args);
-    }, delay);
-    setTimer(newTimer);
-  };
+	const debouncedFunction = ( ...args: Parameters< T > ) => {
+		if ( timer ) {
+			clearTimeout( timer );
+		}
+		const newTimer = setTimeout( () => {
+			func( ...args );
+		}, delay );
+		setTimer( newTimer );
+	};
 
-  useEffect(() => {
-    return () => {
-      if (timer) {
-        clearTimeout(timer);
-      }
-    };
-  }, [timer]);
+	useEffect( () => {
+		return () => {
+			if ( timer ) {
+				clearTimeout( timer );
+			}
+		};
+	}, [ timer ] );
 
-  return debouncedFunction as T;
+	return debouncedFunction as T;
 }

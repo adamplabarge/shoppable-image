@@ -13,7 +13,7 @@ export const useFetchProduct = (
 
 	const query = {
 		per_page: 1,
-		include: productId ? [ productId ] : [], 
+		include: productId ? [ productId ] : [],
 	};
 
 	const request = useEntityRecords< Post >(
@@ -24,12 +24,18 @@ export const useFetchProduct = (
 
 	// Check if we have a product record and update the updatedDot state
 	useEffect( () => {
-		if ( editingDot && ! selectedProduct && request.records && request.records.length > 0 ) {
+		if (
+			editingDot &&
+			! selectedProduct &&
+			request.records &&
+			request.records.length > 0
+		) {
 			const product = request.records[ 0 ];
-			setUpdatedDot({
-        ...editingDot!,
-        description: editingDot?.description || product?.excerpt?.raw || ''
-      });
+			setUpdatedDot( {
+				...editingDot!,
+				description:
+					editingDot?.description || product?.excerpt?.raw || '',
+			} );
 		}
 	}, [ selectedProduct, request.records, setUpdatedDot ] );
 };

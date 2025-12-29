@@ -19,7 +19,7 @@ import { reducer, initialState, State, ACTIONS } from './reducer';
 import { log } from 'common/utils';
 
 export type EditorContextProps = {
-	imgRef: LegacyRef< HTMLImageElement >;
+	imgRef: React.RefObject< HTMLImageElement > | LegacyRef< HTMLImageElement > | null;
 	dots: Dots;
 	postId: Post[ 'id' ];
 
@@ -63,7 +63,7 @@ const EditorProvider: React.FC< EditorProviderProps > = ( {
 	const { postId } = context;
 
 	// Create ref for image element.
-	const imgRef = useRef< HTMLImageElement >( null );
+	const imgRef = useRef<HTMLImageElement>(null);
 
 	// EditorMediaContext.
 	const { hasResolved, currentMedia, setCurrentMedia } =

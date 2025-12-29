@@ -4,7 +4,7 @@ import { View } from '../../View';
 import { EditorContext, EditorContextProps } from '../EditorContext';
 
 export const EditorView = () => {
-  const {
+	const {
 		imgRef,
 		currentMedia,
 		dots,
@@ -12,7 +12,7 @@ export const EditorView = () => {
 		onViewClick,
 		onRemoveDot,
 		onEditDot,
-	} = useContext( EditorContext as React.Context<EditorContextProps> );
+	} = useContext( EditorContext as React.Context< EditorContextProps > );
 
 	return (
 		<View

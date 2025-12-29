@@ -86,17 +86,18 @@ const Card = ( {
 					padding: 0,
 				} }
 			>
-				<Flex direction='column' justify='space-around'>
+				<Flex direction="column" justify="space-around">
 					<FlexItem style={ { width: '100%', textAlign: 'center' } }>
 						<Text style={ { marginBottom: 8 } }>{ title }</Text>
 					</FlexItem>
-					{
-						postType === WOO_COMMERCE_POST_TYPE && (
-							<FlexItem>
-								<ProductMetaData meta={ meta } productType={productType} />
-							</FlexItem>
-						)
-					}
+					{ postType === WOO_COMMERCE_POST_TYPE && (
+						<FlexItem>
+							<ProductMetaData
+								meta={ meta }
+								productType={ productType }
+							/>
+						</FlexItem>
+					) }
 				</Flex>
 				{ showSelectControls && (
 					<>
@@ -104,7 +105,10 @@ const Card = ( {
 							<FlexItem>
 								<Button
 									variant="secondary"
-									onClick={ onSelect }
+									onClick={ (e: React.MouseEvent<HTMLButtonElement>) => {
+										e.stopPropagation();
+										onSelect();
+									} }
 								>
 									{ __(
 										`Select`,
@@ -121,7 +125,10 @@ const Card = ( {
 							<FlexItem>
 								<Button
 									variant="secondary"
-									onClick={ onRemove }
+									onClick={ (e: React.MouseEvent<HTMLButtonElement>) => {
+										e.stopPropagation();
+										onRemove();
+									} }
 								>
 									{ __(
 										'Remove',
@@ -130,7 +137,10 @@ const Card = ( {
 								</Button>
 							</FlexItem>
 							<FlexItem>
-								<Button variant="secondary" onClick={ onEdit }>
+								<Button variant="secondary" onClick={ (e: React.MouseEvent<HTMLButtonElement>) => {
+									e.stopPropagation();
+									onEdit();
+								} }>
 									{ __(
 										'Edit Dot',
 										'wpplugz-shoppable-image-pro'
@@ -147,11 +157,19 @@ const Card = ( {
 
 export default Card;
 
-const ProductMetaData = ( { meta, productType }: { meta?: WooCommerceProductMeta, productType?: Post['product_type'] } ) => {
+const ProductMetaData = ( {
+	meta,
+	productType,
+}: {
+	meta?: WooCommerceProductMeta;
+	productType?: Post[ 'product_type' ];
+} ) => {
 	return (
 		<Flex style={ { padding: '0 10px 10px' } } justify="left">
 			<FlexItem style={ { flexDirection: 'column' } }>
-				<Text style={ { display: 'inline-block', fontWeight: "lighter" } }>
+				<Text
+					style={ { display: 'inline-block', fontWeight: 'lighter' } }
+				>
 					{ __( 'Price', 'wpplugz-shoppable-image-pro' ) }:{ ' ' }
 					{ (
 						<>
@@ -159,11 +177,21 @@ const ProductMetaData = ( { meta, productType }: { meta?: WooCommerceProductMeta
 						</>
 					) || 'N/A' }
 				</Text>
-				<Text style={ { display: 'inline-block', fontWeight: "lighter" } }>
-					{ __( 'SKU', 'wpplugz-shoppable-image-pro' ) }:{ ' ' }
-					{ meta?._sku || 'N/A' }
-				</Text>
-				<Text style={ { display: 'inline-block', fontWeight: "lighter" } }>
+				{ meta?._sku && (
+					<Text
+						style={ {
+							display: 'inline-block',
+							fontWeight: 'lighter',
+						} }
+					>
+						{ __( 'SKU', 'wpplugz-shoppable-image-pro' ) }:{ ' ' }
+						{ meta?._sku || 'N/A' }
+					</Text>
+				) }
+
+				<Text
+					style={ { display: 'inline-block', fontWeight: 'lighter' } }
+				>
 					{ __( 'Product Type', 'wpplugz-shoppable-image-pro' ) }:{ ' ' }
 					{ productType || 'N/A' }
 				</Text>
