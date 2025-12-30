@@ -40,6 +40,7 @@ class ShoppableImagePro_Block {
 	public function __construct() {
 		add_action( 'init', array( $this, 'block_init' ) );
 		add_action( 'enqueue_block_assets', array( $this, 'block_assets' ) );
+		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_thickbox' ) );
 		add_filter( 'init', array( $this, 'conditionally_deregister_block' ), 25, 2 );
 		add_action( 'wp_print_scripts', array( $this, 'reposition_scripts' ), 1 );
 	}
@@ -62,6 +63,20 @@ class ShoppableImagePro_Block {
 			filemtime( WPPLUGZ_SHOPPABLE_IMAGE_PRO_PLUGIN_DIR . $js ),
 			true
 		);
+	}
+
+	/**
+	 * Enqueue Thickbox scripts and styles.
+	 * 
+	 * @since 1.0.0
+	 */
+	public function enqueue_thickbox() {
+		if ( is_admin() ) {
+			return;
+		}
+		if ( function_exists( 'add_thickbox' ) ) {
+			add_thickbox();
+		}
 	}
 
 	/**
