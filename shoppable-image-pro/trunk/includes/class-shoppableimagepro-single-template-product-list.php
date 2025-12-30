@@ -143,7 +143,7 @@ class ShoppableImagePro_Single_Template_Product_List
 			return;
 		}
 
-		echo '<ul style="list-style: none; padding: 0; margin: 0 0 20px 0;">';
+		echo '<ul class="shpimg-product-list">';
 
 		foreach ($product_ids as $product_id) {
 			$product = wc_get_product($product_id);
@@ -155,40 +155,66 @@ class ShoppableImagePro_Single_Template_Product_List
 			$product_link  = $product->get_permalink();
 			$product_title = $product->get_name();
 
-			echo '<li style="display: flex; flex-direction: row; align-items: center;">';
+			echo '<li class="shpimg-product" style="display:flex; align-items:center; margin-bottom:20px;">';
 
-			// Product image (linked).
-			echo '<div style="margin-right: 15px;">';
+			// Product image (linked)
+			echo '<div class="shpimg-product-image" style="margin-right:15px;">';
 			echo '<a href="' . esc_url($product_link) . '">';
 			echo wp_kses_post($product->get_image());
 			echo '</a>';
 			echo '</div>';
 
-			// Product details.
-			echo '<div style="display: flex; flex-direction: column;">';
+			// Product details
+			echo '<div class="shpimg-product-details" style="flex:1; display:flex; flex-direction:column;">';
 
-			// Product title (linked).
-			echo '<h4 style="margin: 0;">';
+			// Product title (linked)
+			echo '<h4 class="shpimg-product-title" style="margin:0;">';
 			echo '<a href="' . esc_url($product_link) . '">';
 			echo esc_html($product_title);
 			echo '</a>';
 			echo '</h4>';
 
-			// Short description.
+			// Short description
 			if ($product->get_short_description()) {
-				echo '<p>' . wp_kses_post($product->get_short_description()) . '</p>';
+				echo '<p class="shpimg-product-description">';
+				echo wp_kses_post($product->get_short_description());
+				echo '</p>';
 			}
 
-			// Price.
-			echo '<p>' . wp_kses_post(wc_price($product->get_price())) . '</p>';
+			// Price
+			echo '<p class="shpimg-product-price">';
+			echo wp_kses_post(wc_price($product->get_price()));
+			echo '</p>';
 
-			echo '</div>'; // End product details.
+			// Add to Cart button
+			// Use WooCommerce template function to ensure AJAX compatibility
+			echo '<div class="shpimg-product-add-to-cart">';
+			echo apply_filters(
+				'woocommerce_loop_add_to_cart_link',
+				sprintf(
+					'<a href="%s" data-quantity="1" class="%s" %s>%s</a>',
+					esc_url($product->add_to_cart_url()),
+					esc_attr(implode(' ', array_filter(array(
+						'button',
+						'product_type_' . $product->get_type(),
+						'add_to_cart_button',
+						'ajax_add_to_cart'
+					)))),
+					WC()->ajax_add_to_cart_params ? 'data-product_id="' . esc_attr($product_id) . '"' : '',
+					esc_html($product->add_to_cart_text())
+				),
+				$product
+			);
+			echo '</div>';
+
+			echo '</div>'; // End product details
 
 			echo '</li>';
 		}
 
 		echo '</ul>';
 	}
+
 
 
 	/**
