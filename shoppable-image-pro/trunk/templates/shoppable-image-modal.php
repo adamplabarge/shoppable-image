@@ -27,13 +27,17 @@ foreach ( $dots as $dot ) {
 	 * @since 1.0.0
 	 */
 	$product_list_heading = apply_filters( 'shpimg_product_list_heading', __( 'Product List', 'shoppable-image' ) );
+
+	$modal_classes = apply_filters(
+		'shpimg_modal_classes',
+		'shpimg_modal shpimg-modal-thickbox'
+	);
 ?>
 
 <div class="shpimg_modal--<?php echo esc_attr( $shoppable_image_post_id ); ?>">
-	<div id="<?php echo 'shpimg__productModal--' . esc_attr( $shoppable_image_post_id ); ?>" class="shpimg_modal">
+	<div id="<?php echo 'shpimg__productModal--' . esc_attr( $shoppable_image_post_id ); ?>" class="<?php echo esc_attr( $modal_classes ); ?>" style="display:none;">
 		<div class="shpimg_modal-body">
 			<h2><?php echo esc_html( $product_list_heading ); ?></h2>
-			<span id="<?php echo 'shpimg__closeProductModal--' . esc_attr( $shoppable_image_post_id ); ?>" class="shpimg_modal-close">&times;</span>
 			<div class="shpimg_modal-content">
 				<div class="shpimg_img-clone--<?php echo esc_attr( $shoppable_image_post_id ); ?>"></div>
 				<div class="shpimg_modal-product-list">

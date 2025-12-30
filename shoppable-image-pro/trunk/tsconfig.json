@@ -1,40 +1,26 @@
 {
-	"compilerOptions": {
-		"outDir": "./build/",
-		"jsx": "react-jsx",
-		"module": "ESNext",
-		"target": "es2016",
-		"strict": true,
-		"allowSyntheticDefaultImports": true,
-		"moduleResolution": "node",
-		"noImplicitAny": false,
-		"strictNullChecks": true,
-		"lib": [ "dom", "dom.iterable", "ES2016" ],
-		"esModuleInterop": true,
-		"baseUrl": "src/",
-		"sourceMap": true,
-		"resolveJsonModule": true,
-		"typeRoots": [ "./node_modules/@types" ],
-		"types": [
-			"node",
-			"wordpress__shortcode",
-			"wordpress__blocks",
-			"wordpress__editor",
-			"wordpress__components",
-			"wordpress__data",
-			"wordpress__i18n",
-			"wordpress__element",
-			"wordpress__api-fetch",
-			"wordpress__hooks",
-			"wordpress__block-editor",
-			"wordpress__edit-post",
-			"wordpress__core-data"
-		]
-	},
-	"include": [
-		"src",
-		"src/selector-block/block.json",
-		"src/editor-block/block.json"
-	],
-	"exclude": [ "node_modules", "build" ]
+    "compilerOptions": {
+        "outDir": "./build/",
+        "jsx": "react-jsx",
+        "module": "ESNext",
+        "target": "es2016",
+        "strict": true,
+        "allowSyntheticDefaultImports": true,
+        "moduleResolution": "node",
+        "noImplicitAny": false,
+        "strictNullChecks": true,
+        "lib": [ "dom", "dom.iterable", "ES2016" ],
+        "esModuleInterop": true,
+        "baseUrl": "src/",
+        "sourceMap": true,
+        "resolveJsonModule": true,
+        "typeRoots": [ "./types" ],
+        "skipLibCheck": true
+    },
+    "include": [
+        "src",
+        "src/selector-block/block.json",    
+        "src/editor-block/block.json"
+    ],
+    "exclude": [ "node_modules", "build" ]
 }
