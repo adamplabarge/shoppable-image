@@ -176,7 +176,7 @@ class ShoppableImagePro_Single_Template_Product_List
 
 			// Short description.
 			if ($product->get_short_description()) {
-				echo '<p>' . esc_html($product->get_short_description()) . '</p>';
+				echo '<p>' . wp_kses_post($product->get_short_description()) . '</p>';
 			}
 
 			// Price.
