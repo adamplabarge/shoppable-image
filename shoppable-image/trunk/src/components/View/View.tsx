@@ -6,6 +6,7 @@
 import React from 'react';
 import PopoverDot from 'components/PopoverDot';
 import { Dot, PostTypeMedia } from 'common/types';
+import { getMediaDimensions } from './utils';
 
 interface ViewProps {
 	media: PostTypeMedia | null;
@@ -42,17 +43,10 @@ const View = React.forwardRef< HTMLImageElement, ViewProps >(
 		if ( ! media ) return null;
 
 		// Get the media details and alt text.
+		const { width, height } = getMediaDimensions(media);
 		const {
-			// eslint-disable-next-line camelcase
-			media_details = {
-				height: 1,
-				width: 1,
-			},
 			alt_text = '', // eslint-disable-line camelcase
 		} = media as PostTypeMedia;
-
-		// Get the height and width from the media details.
-		const { height, width } = media_details; // eslint-disable-line camelcase
 
 		// Calculate the media padding bottom.
 		const mediaPaddingBottom = ( ( height - width ) / width + 1 ) * 100;

@@ -11,6 +11,7 @@ import {
 	EditorContext,
 	EditorContextProps,
 } from 'components/Editor/EditorContext';
+import { getMediaDimensions } from './utils';
 
 export type ViewProps = {
 	media: PostTypeMedia | null;
@@ -55,17 +56,10 @@ export const View = React.forwardRef< HTMLImageElement, ViewProps >(
 		}
 
 		// Get the media details and alt text.
+		const { height, width } = getMediaDimensions(media);
 		const {
-			// eslint-disable-next-line camelcase
-			media_details = {
-				height: 1,
-				width: 1,
-			},
 			alt_text = '', // eslint-disable-line camelcase
 		} = media as PostTypeMedia;
-
-		// Get the height and width from the media details.
-		const { height, width } = media_details; // eslint-disable-line camelcase
 
 		// Calculate the media padding bottom.
 		const mediaPaddingBottom = ( ( height - width ) / width + 1 ) * 100;
