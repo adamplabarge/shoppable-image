@@ -42,6 +42,7 @@ class ShoppableImagePro_PostType
 	{
 		add_action('init', array($this, 'add_post_type'));
 		add_action('save_post', array($this, 'force_featured_image'));
+		add_action('save_post', [$this, 'generate_shoppable_thumbnails'], 20, 2);
 		add_action('rest_prepare_shoppable_image', array($this, 'prepare_embedded_media'), 10, 3);
 		add_filter('post_thumbnail_html', array($this, 'remove_shoppable_image_featured_image'), 10, 3);
 		add_filter('rest_product_query', array($this, 'rest_meta_key_query'), 10, 2);
@@ -117,9 +118,9 @@ class ShoppableImagePro_PostType
 	public function rest_meta_key_query($args, $request)
 	{
 		// Run ONLY if your plugin explicitly set the flag
-    if ( ! $request->get_param( 'wpplugz_shoppable_images' ) ) {
-        return $args;
-    }
+		if (! $request->get_param('wpplugz_shoppable_images')) {
+			return $args;
+		}
 
 		$search     = $request->get_param('search');
 		$meta_key   = $request->get_param('meta_key');
@@ -330,6 +331,153 @@ class ShoppableImagePro_PostType
 		if (null !== $json && property_exists($json, 'featured_media')) {
 			set_post_thumbnail($post_id, $json->featured_media);
 		}
+	}
+
+	/**
+	 * Generates shoppable thumbnails for products associated with the shoppable image post.
+	 *
+	 * This function reads the JSON body from the request to find product IDs and generates thumbnails for them.
+	 *
+	 * @param int      $post_id The ID of the post being saved.
+	 * @param \WP_Post $post    The post object being saved.
+	 */
+	public function generate_shoppable_thumbnails(int $post_id, \WP_Post $post): void
+	{
+		// Bail conditions
+		if (defined('DOING_AUTOSAVE') && DOING_AUTOSAVE) {
+			return;
+		}
+
+		if ($post->post_type !== 'shoppable_image') {
+			return;
+		}
+
+		if (wp_is_post_revision($post_id)) {
+			return;
+		}
+
+		$body = file_get_contents('php://input');
+		if (!$body) {
+			return;
+		}
+
+		$json = json_decode($body);
+		if (!$json || empty($json->dots)) {
+			return;
+		}
+
+		foreach ($json->dots as $dot) {
+			if (empty($dot->product_id)) {
+				continue;
+			}
+
+			$this->maybe_generate_product_thumbnail(
+				$post_id,
+				(int) $dot->product_id
+			);
+		}
+	}
+
+	/**
+	 * Generates a shoppable thumbnail for a product if it doesn't already exist.
+	 *
+	 * @param int $post_id    The ID of the shoppable image post.
+	 * @param int $product_id The ID of the product.
+	 */
+	private function maybe_generate_product_thumbnail(int $post_id, int $product_id): void
+	{
+		$product = wc_get_product($product_id);
+		if (!$product) {
+			return;
+		}
+
+		$attachment_id = $product->get_image_id();
+		if (!$attachment_id) {
+			return;
+		}
+
+		// Plugin-specific meta key (IMPORTANT)
+		$meta_key = '_wpplugz_shoppable_thumb';
+
+		$existing = get_post_meta($attachment_id, $meta_key, true);
+		if ($existing) {
+			return; // already generated
+		}
+
+		$thumb_id = $this->create_ratio_thumbnail($attachment_id);
+
+		if ($thumb_id) {
+			update_post_meta($attachment_id, $meta_key, $thumb_id);
+		}
+	}
+
+	/**
+	 * Creates a ratio-preserving thumbnail for the given attachment.
+	 *
+	 * @param int $attachment_id The ID of the attachment to create a thumbnail for.
+	 * @return int|null The ID of the new thumbnail attachment, or null on failure.
+	 */
+	private function create_ratio_thumbnail(int $attachment_id): ?int
+	{
+		$file = get_attached_file($attachment_id);
+		if (!$file || !file_exists($file)) {
+			return null;
+		}
+
+		require_once ABSPATH . 'wp-admin/includes/image.php';
+
+		$image = wp_get_image_editor($file);
+		if (is_wp_error($image)) {
+			return null;
+		}
+
+		// Desired bounding box
+		$max_width  = 600;
+		$max_height = 600;
+
+		// NO CROP
+		$image->resize($max_width, $max_height, false);
+
+		$upload_dir = wp_upload_dir();
+
+		$info = pathinfo($file);
+		$new_filename = sprintf(
+			'%s-wpplugz-%dx%d.%s',
+			$info['filename'],
+			$max_width,
+			$max_height,
+			$info['extension']
+		);
+
+		$new_path = trailingslashit($upload_dir['path']) . $new_filename;
+
+		$saved = $image->save($new_path);
+		if (is_wp_error($saved)) {
+			return null;
+		}
+
+		// Create attachment
+		$attachment = [
+			'post_mime_type' => $saved['mime-type'],
+			'post_title'     => sanitize_file_name($new_filename),
+			'post_status'    => 'inherit',
+		];
+
+		$new_attachment_id = wp_insert_attachment(
+			$attachment,
+			$new_path
+		);
+
+		if (!$new_attachment_id) {
+			return null;
+		}
+
+		wp_update_attachment_metadata(
+			$new_attachment_id,
+			wp_generate_attachment_metadata($new_attachment_id, $new_path)
+		);
+
+		return $new_attachment_id;
 	}
 
 	/**

@@ -160,7 +160,9 @@ class ShoppableImagePro_Single_Template_Product_List
 			// Product image (linked)
 			echo '<div class="shpimg-product-image" style="margin-right:15px;">';
 			echo '<a href="' . esc_url($product_link) . '">';
-			echo wp_kses_post($product->get_image());
+			echo wp_kses_post(
+				$this->get_shoppable_product_image_html($product)
+			);
 			echo '</a>';
 			echo '</div>';
 
@@ -215,6 +217,48 @@ class ShoppableImagePro_Single_Template_Product_List
 		echo '</ul>';
 	}
 
+	/**
+	 * Retrieves the shoppable product image HTML.
+	 *
+	 * This function checks for a custom shoppable thumbnail associated with the product's
+	 * main image. If found, it returns the HTML for that thumbnail; otherwise, it falls
+	 * back to the default WooCommerce product image.
+	 *
+	 * @param \WC_Product $product The WooCommerce product object.
+	 * @param string      $size    The image size to retrieve (default is 'full').
+	 * @return string The HTML for the product image.
+	 */
+	private function get_shoppable_product_image_html(
+		\WC_Product $product,
+		string $size = 'full'
+	): string {
+		$product_image_id = $product->get_image_id();
+
+		if (!$product_image_id) {
+			return $product->get_image($size);
+		}
+
+		$thumb_id = get_post_meta(
+			$product_image_id,
+			'_wpplugz_shoppable_thumb',
+			true
+		);
+
+		if ($thumb_id) {
+			return wp_get_attachment_image(
+				$thumb_id,
+				$size,
+				false,
+				[
+					'class' => 'wpplugz-shoppable-thumb',
+					'alt'   => esc_attr($product->get_name()),
+				]
+			);
+		}
+
+		// Fallback to default Woo image
+		return $product->get_image($size);
+	}
 
 
 	/**
