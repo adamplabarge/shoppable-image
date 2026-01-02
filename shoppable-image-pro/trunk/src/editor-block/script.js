@@ -323,33 +323,31 @@ window.WPPlugzShoppableImage = ( function () {
 		handleModalActions() {
 			this.contexts.forEach( function ( context ) {
 				const shpimgId = context.getAttribute( 'data-shpimg-id' );
-
-				const modalId = 'shpimg__productModal--' + shpimgId;
-				const modal = document.getElementById( modalId );
-
-				// Return if modal does not exist
-				if ( ! modal || typeof window.tb_show !== 'function' ) {
-					return;
-				}
-
-				const btn = document.getElementById(
-					'shpimg__productModalBtn--' + shpimgId
+				const modal = document.getElementById(
+					'shpimg__productModal--' + shpimgId
 				);
 
-				if ( ! btn ) {
-					return;
-				}
+				// Return if no modal
+				if ( ! modal ) return;
 
-				btn.onclick = function ( event ) {
-					event.preventDefault();
+				const source = document.querySelector(
+					'.shpimg_id--' + shpimgId
+				);
+				const target = document.querySelector(
+					'.shpimg_img-clone--' + shpimgId
+				);
 
-					window.tb_show(
-						'',
-						'#TB_inline?inlineId=' +
-							modalId +
-							'&width=600&height=550'
-					);
-				};
+				const clonedContent = source.cloneNode( true );
+
+				// Remove all elements with the class 'shpimg__tooltip' from the cloned content
+				const tooltips =
+					clonedContent.querySelectorAll( '.shpimg__tooltip' );
+				tooltips.forEach( ( tooltip ) => tooltip.remove() );
+
+				target.appendChild( clonedContent );
+
+				const contexts = utils.getContexts();
+				common.init( contexts );
 			} );
 		},
 
