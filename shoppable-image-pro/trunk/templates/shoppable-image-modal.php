@@ -30,7 +30,7 @@ foreach ( $dots as $dot ) {
 
 	$modal_classes = apply_filters(
 		'shpimg_modal_classes',
-		'shpimg_modal shpimg-modal-thickbox'
+		'shpimg_modal'
 	);
 ?>
 
