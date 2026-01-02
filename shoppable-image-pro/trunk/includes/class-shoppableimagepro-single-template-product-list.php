@@ -155,10 +155,10 @@ class ShoppableImagePro_Single_Template_Product_List
 			$product_link  = $product->get_permalink();
 			$product_title = $product->get_name();
 
-			echo '<li class="shpimg-product" style="display:flex; align-items:center; margin-bottom:20px;">';
+			echo '<li class="shpimg__product" style="display:flex; align-items:center; margin-bottom:20px;">';
 
 			// Product image (linked)
-			echo '<div class="shpimg-product-image" style="margin-right:15px;">';
+			echo '<div class="shpimg__product-image" style="margin-right:15px;">';
 			echo '<a href="' . esc_url($product_link) . '">';
 			echo wp_kses_post(
 				$this->get_shoppable_product_image_html($product)
@@ -167,10 +167,10 @@ class ShoppableImagePro_Single_Template_Product_List
 			echo '</div>';
 
 			// Product details
-			echo '<div class="shpimg-product-details" style="flex:1; display:flex; flex-direction:column;">';
+			echo '<div class="shpimg__product-details" style="flex:1; display:flex; flex-direction:column;">';
 
 			// Product title (linked)
-			echo '<h4 class="shpimg-product-title" style="margin:0;">';
+			echo '<h4 class="shpimg__product-title" style="margin:0;">';
 			echo '<a href="' . esc_url($product_link) . '">';
 			echo esc_html($product_title);
 			echo '</a>';
@@ -178,19 +178,19 @@ class ShoppableImagePro_Single_Template_Product_List
 
 			// Short description
 			if ($product->get_short_description()) {
-				echo '<p class="shpimg-product-description">';
+				echo '<p class="shpimg__product-description">';
 				echo wp_kses_post($product->get_short_description());
 				echo '</p>';
 			}
 
 			// Price
-			echo '<p class="shpimg-product-price">';
+			echo '<p class="shpimg__product-price">';
 			echo wp_kses_post(wc_price($product->get_price()));
 			echo '</p>';
 
 			// Add to Cart button
 			// Use WooCommerce template function to ensure AJAX compatibility
-			echo '<div class="shpimg-product-add-to-cart">';
+			echo '<div class="shpimg__product-add-to-cart">';
 			echo apply_filters(
 				'woocommerce_loop_add_to_cart_link',
 				sprintf(

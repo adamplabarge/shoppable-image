@@ -83,12 +83,13 @@ window.WPPlugzShoppableImage = ( function () {
 			this.contexts.forEach( ( context ) => {
 				const imgWidth = context.offsetWidth;
 
-				// Calc half imgWidth width to use for min tooltipWidth in clamp
-				const halfWidth = imgWidth / 2;
-
 				// Get each tooltip inside the shpimg
 				const shpimgTooltips =
 					context.querySelectorAll( '.shpimg__tooltip' );
+
+				if ( shpimgTooltips.length === 0 ) {
+					return;
+				}
 
 				shpimgTooltips.forEach( function ( tooltip ) {
 					// Get xPos and yPos from tooltip data attribute data-xPos
@@ -109,14 +110,6 @@ window.WPPlugzShoppableImage = ( function () {
 						tooltipWidth = imgWidth * ( xPos / 100 );
 					}
 					tooltipWidth = 0.8 * imgWidth;
-
-					// Set width to clamp for min, preferred, and max tooltipWidth
-					// tooltip.style.width =
-					// 	'clamp(calc(' +
-					// 	halfWidth +
-					// 	'px - 1.5rem), calc(' +
-					// 	tooltipWidth +
-					// 	'px - 1.5rem), 350px)';
 
 					// Set transform translate based on dot position
 					let translateX = '-' + xPos + '%';
@@ -158,7 +151,11 @@ window.WPPlugzShoppableImage = ( function () {
 			} );
 		},
 		addEventListeners() {
-			window.addEventListener( 'resize', this.updateTooltipWidth );
+			const self = this;
+			this.updateTooltipWidth = utils.debounce(
+				self.updateTooltipWidth.bind( self ),
+				250
+			);
 		},
 		preventDotClick() {
 			this.getDots();
@@ -323,6 +320,7 @@ window.WPPlugzShoppableImage = ( function () {
 		handleModalActions() {
 			this.contexts.forEach( function ( context ) {
 				const shpimgId = context.getAttribute( 'data-shpimg-id' );
+				
 				const modal = document.getElementById(
 					'shpimg__productModal--' + shpimgId
 				);
@@ -330,27 +328,27 @@ window.WPPlugzShoppableImage = ( function () {
 				// Return if no modal
 				if ( ! modal ) return;
 
-				const source = document.querySelector(
-					'.shpimg_id--' + shpimgId
-				);
-				const target = document.querySelector(
-					'.shpimg_img-clone--' + shpimgId
+				const btn = document.getElementById(
+					'shpimg__productModalBtn--' + shpimgId
 				);
 
-				const clonedContent = source.cloneNode( true );
+				btn.addEventListener( 'click', function () {
+					modal.style.display = 'block';
+				} );
 
-				// Remove all elements with the class 'shpimg__tooltip' from the cloned content
-				const tooltips =
-					clonedContent.querySelectorAll( '.shpimg__tooltip' );
-				tooltips.forEach( ( tooltip ) => tooltip.remove() );
+				const span = modal.querySelector( '.shpimg__modal-close' );	
 
-				target.appendChild( clonedContent );
+				span.addEventListener( 'click', function () {
+					modal.style.display = 'none';
+				} );
 
-				const contexts = utils.getContexts();
-				common.init( contexts );
+				window.addEventListener( 'click', function ( event ) {
+					if ( event.target === modal ) {
+						modal.style.display = 'none';
+					}
+				} );
 			} );
 		},
-
 		init( contexts ) {
 			this.contexts = contexts;
 			this.dotWraps = utils.getContextsElementsByClassName(

@@ -30,17 +30,20 @@ foreach ( $dots as $dot ) {
 
 	$modal_classes = apply_filters(
 		'shpimg_modal_classes',
-		'shpimg_modal'
+		'shpimg__modal'
 	);
 ?>
 
-<div class="shpimg_modal--<?php echo esc_attr( $shoppable_image_post_id ); ?>">
+<div class="shpimg__modal--<?php echo esc_attr( $shoppable_image_post_id ); ?>">
 	<div id="<?php echo 'shpimg__productModal--' . esc_attr( $shoppable_image_post_id ); ?>" class="<?php echo esc_attr( $modal_classes ); ?>" style="display:none;">
-		<div class="shpimg_modal-body">
-			<h2><?php echo esc_html( $product_list_heading ); ?></h2>
-			<div class="shpimg_modal-content">
-				<div class="shpimg_img-clone--<?php echo esc_attr( $shoppable_image_post_id ); ?>"></div>
-				<div class="shpimg_modal-product-list">
+		<div class="shpimg__modal-body">
+			<div class="shpimg__modal-header">
+				<h2><?php echo esc_html( $product_list_heading ); ?></h2>
+				<span class="shpimg__modal-close">&times;</span>
+			</div>
+			<div class="shpimg__modal-content">
+				<div class="shpimg__img-clone--<?php echo esc_attr( $shoppable_image_post_id ); ?>"></div>
+				<div class="shpimg__modal-product-list">
 					<?php
 						/**
 						 * Render the product list for the shoppable image.

@@ -1,4 +1,4 @@
-.shpimg_modal {
+.shpimg__modal {
   display: none;
   position: fixed;
   z-index: 999;
@@ -9,31 +9,43 @@
   height: 100%;
   overflow: auto;
   background-color: rgba(0, 0, 0, 0.4);
-}
 
-.shpimg_modal-body {
-  background-color: #fff;
-  margin: auto;
-  padding: 20px;
-  border: 1px solid #888;
-  width: 80%;
-}
+  .shpimg__modal-body {
+    background-color: #fff;
+    margin: auto;
+    border: 1px solid #888;
+    width: 80%;
 
-.shpimg_modal-close {
-  color: #aaa;
-  float: right;
-  font-size: 28px;
-  font-weight: bold;
-}
+    .shpimg__modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px 20px 20px;
+    }
 
-.shpimg_modal-close:hover, .shpimg-modal-close:focus {
-  color: black;
-  text-decoration: none;
-  cursor: pointer;
-}
+    .shpimg__modal-close {
+      color: #aaa;
+      float: right;
+      font-size: 28px;
+      font-weight: bold;
+    }
 
-.shpimg_modal-product-list {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
+    .shpimg__modal-close:hover,
+    .shpimg__modal-close:focus {
+      color: black;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .shpimg__modal-product-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+
+      .shpimg__product-image {
+        width: 300px;
+        margin-bottom: 20px;
+      }
+    }
+  }
 }
