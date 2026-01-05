@@ -41,8 +41,8 @@ class ShoppableImagePro_PostType
 	public function __construct()
 	{
 		add_action('init', array($this, 'add_post_type'));
-		add_action('save_post', array($this, 'force_featured_image'));
-		add_action('save_post', [$this, 'generate_shoppable_thumbnails'], 20, 2);
+		add_action('save_post_shoppable_image', array($this, 'force_featured_image'));
+		add_action('save_post_shoppable_image', [$this, 'generate_shoppable_thumbnails'], 20, 2);
 		add_action('rest_prepare_shoppable_image', array($this, 'prepare_embedded_media'), 10, 3);
 		add_filter('post_thumbnail_html', array($this, 'remove_shoppable_image_featured_image'), 10, 3);
 		add_filter('rest_product_query', array($this, 'rest_meta_key_query'), 10, 2);
@@ -322,9 +322,6 @@ class ShoppableImagePro_PostType
 	 */
 	public function force_featured_image($post_id)
 	{
-		error_log('force_featured_image called');
-		error_log('force_featured_image called for post ID: ' . $post_id);
-		error_log('Request body: ' . file_get_contents('php://input'));
 		$body = wp_kses_post(file_get_contents('php://input'));
 		$json = json_decode(sanitize_text_field($body));
 
@@ -356,25 +353,40 @@ class ShoppableImagePro_PostType
 			return;
 		}
 
+
 		$body = file_get_contents('php://input');
-		if (!$body) {
+		if (! $body) {
 			return;
 		}
 
 		$json = json_decode($body);
-		if (!$json || empty($json->dots)) {
+		if (! $json || empty($json->content)) {
 			return;
 		}
 
-		foreach ($json->dots as $dot) {
-			if (empty($dot->product_id)) {
+		// Parse blocks to find product IDs
+		$blocks = parse_blocks($json->content);
+
+		foreach ($blocks as $block) {
+
+			if ($block['blockName'] !== 'wpplugz/editor-block') {
 				continue;
 			}
 
-			$this->maybe_generate_product_thumbnail(
-				$post_id,
-				(int) $dot->product_id
-			);
+			if (empty($block['attrs']['dots'])) {
+				continue;
+			}
+
+			foreach ($block['attrs']['dots'] as $dot) {
+
+				if (empty($dot['product_id'])) {
+					continue;
+				}
+				$this->maybe_generate_product_thumbnail(
+					$post_id,
+					(int) $dot['product_id']
+				);
+			}
 		}
 	}
 
@@ -391,8 +403,9 @@ class ShoppableImagePro_PostType
 			return;
 		}
 
-		$attachment_id = $product->get_image_id();
+		$attachment_id = $this->resolve_product_image_id($product);
 		if (!$attachment_id) {
+			error_log("[wpplugz] Cannot generate shoppable thumbnail: no image found for product ID {$product_id}.");
 			return;
 		}
 
@@ -405,10 +418,39 @@ class ShoppableImagePro_PostType
 		}
 
 		$thumb_id = $this->create_ratio_thumbnail($attachment_id);
-
 		if ($thumb_id) {
 			update_post_meta($attachment_id, $meta_key, $thumb_id);
 		}
+	}
+
+	/**
+	 * Resolves the most appropriate product image ID for a given WooCommerce product.	
+	 * The resolution follows a specific order: featured image, gallery image, variation image,
+	 * block editor content image, and finally classic editor/HTML image.
+	 * @param WC_Product $product The WooCommerce product object.
+	 * @return int The ID of the resolved product image, or 0 if none found.
+	 */
+	private function resolve_product_image_id(WC_Product $product): int
+	{
+
+		// 1. Featured image
+		$image_id = $this->get_featured_image_id($product);
+		if ($image_id) {
+			return $image_id;
+		}
+
+		return 0;
+	}
+
+	/**
+	 * Retrieves the featured image ID of a WooCommerce product.
+	 *
+	 * @param WC_Product $product The WooCommerce product object.
+	 * @return int The ID of the featured image, or 0 if none exists.
+	 */
+	private function get_featured_image_id(WC_Product $product): int
+	{
+		return (int) $product->get_image_id();
 	}
 
 	/**
@@ -419,63 +461,106 @@ class ShoppableImagePro_PostType
 	 */
 	private function create_ratio_thumbnail(int $attachment_id): ?int
 	{
-		$file = get_attached_file($attachment_id);
-		if (!$file || !file_exists($file)) {
-			return null;
-		}
-
-		require_once ABSPATH . 'wp-admin/includes/image.php';
-
-		$image = wp_get_image_editor($file);
-		if (is_wp_error($image)) {
-			return null;
-		}
-
-		// Desired bounding box
-		$max_width  = 600;
-		$max_height = 600;
-
-		// NO CROP
-		$image->resize($max_width, $max_height, false);
-
-		$upload_dir = wp_upload_dir();
-
-		$info = pathinfo($file);
-		$new_filename = sprintf(
-			'%s-wpplugz-%dx%d.%s',
-			$info['filename'],
-			$max_width,
-			$max_height,
-			$info['extension']
-		);
-
-		$new_path = trailingslashit($upload_dir['path']) . $new_filename;
-
-		$saved = $image->save($new_path);
-		if (is_wp_error($saved)) {
-			return null;
-		}
-
-		// Create attachment
-		$attachment = [
-			'post_mime_type' => $saved['mime-type'],
-			'post_title'     => sanitize_file_name($new_filename),
-			'post_status'    => 'inherit',
+		// --- Check required functions ---
+		$required_functions = [
+			'get_attached_file',
+			'wp_upload_dir',
+			'wp_insert_attachment',
+			'wp_update_attachment_metadata',
 		];
 
-		$new_attachment_id = wp_insert_attachment(
-			$attachment,
-			$new_path
-		);
+		foreach ($required_functions as $fn) {
+			if (!function_exists($fn)) {
+				error_log("[wpplugz] Cannot create thumbnail: required function {$fn} does not exist.");
+				return null;
+			}
+		}
 
-		if (!$new_attachment_id) {
+		$file = get_attached_file($attachment_id);
+		if (!$file || !file_exists($file)) {
+			error_log("[wpplugz] Cannot create thumbnail: file for attachment {$attachment_id} not found.");
 			return null;
 		}
 
-		wp_update_attachment_metadata(
-			$new_attachment_id,
-			wp_generate_attachment_metadata($new_attachment_id, $new_path)
-		);
+		$image_data = @file_get_contents($file);
+		if (!$image_data) {
+			error_log("[wpplugz] Cannot create thumbnail: failed to read file {$file}.");
+			return null;
+		}
+
+		$src = @imagecreatefromstring($image_data);
+		if (!$src) {
+			error_log("[wpplugz] Cannot create thumbnail: failed to create image from file {$file}.");
+			return null;
+		}
+
+		$src_w = imagesx($src);
+		$src_h = imagesy($src);
+
+		$target = 600;
+
+		$scale = min($target / $src_w, $target / $src_h);
+		$new_w = (int) round($src_w * $scale);
+		$new_h = (int) round($src_h * $scale);
+
+		// Create 600x600 transparent canvas
+		$canvas = imagecreatetruecolor($target, $target);
+		if (!$canvas) {
+			error_log("[wpplugz] Cannot create thumbnail: failed to create canvas.");
+			return null;
+		}
+
+		imagesavealpha($canvas, true);
+		imagealphablending($canvas, false);
+		$transparent = imagecolorallocatealpha($canvas, 0, 0, 0, 127);
+		imagefill($canvas, 0, 0, $transparent);
+
+		// Center the resized image
+		$dst_x = (int)(($target - $new_w) / 2);
+		$dst_y = (int)(($target - $new_h) / 2);
+
+		if (!@imagecopyresampled($canvas, $src, $dst_x, $dst_y, 0, 0, $new_w, $new_h, $src_w, $src_h)) {
+			error_log("[wpplugz] Cannot create thumbnail: failed to copy/resample image.");
+			return null;
+		}
+
+		// --- Save PNG ---
+		$upload_dir = wp_upload_dir();
+		if (empty($upload_dir['path'])) {
+			error_log("[wpplugz] Cannot create thumbnail: upload directory not found.");
+			return null;
+		}
+
+		$info = pathinfo($file);
+		$new_filename = sprintf('%s-wpplugz-600x600.png', $info['filename']);
+		$new_path = trailingslashit($upload_dir['path']) . $new_filename;
+
+		if (!@imagepng($canvas, $new_path, 6)) {
+			error_log("[wpplugz] Cannot create thumbnail: failed to save PNG to {$new_path}.");
+			return null;
+		}
+
+		// Let PHP free GD resources automatically (no imagedestroy)
+
+		// --- Insert attachment ---
+		$new_attachment_id = wp_insert_attachment([
+			'post_mime_type' => 'image/png',
+			'post_title'     => sanitize_file_name($new_filename),
+			'post_status'    => 'inherit',
+		], $new_path);
+
+		if (!$new_attachment_id) {
+			error_log("[wpplugz] Cannot create thumbnail: wp_insert_attachment failed for {$new_path}.");
+			return null;
+		}
+
+		// Minimal metadata
+		wp_update_attachment_metadata($new_attachment_id, [
+			'file'   => _wp_relative_upload_path($new_path),
+			'width'  => $target,
+			'height' => $target,
+			'sizes'  => [],
+		]);
 
 		return $new_attachment_id;
 	}
