@@ -232,18 +232,17 @@ class ShoppableImagePro_Single_Template_Product_List
 		\WC_Product $product,
 		string $size = 'full'
 	): string {
-		$product_image_id = $product->get_image_id();
 
-		if (!$product_image_id) {
-			return $product->get_image($size);
-		}
+		// 1️⃣ Find the source image for this product
+		// Use the same logic you used when generating the thumbnail
+		$source_image_id = $this->resolve_product_image_id($product);
 
-		$thumb_id = get_post_meta(
-			$product_image_id,
-			'_wpplugz_shoppable_thumb',
-			true
-		);
+		// 2️⃣ Check for the generated shoppable thumbnail
+		$thumb_id = $source_image_id
+			? get_post_meta($source_image_id, '_wpplugz_shoppable_thumb', true)
+			: false;
 
+		// 3️⃣ Return the shoppable thumbnail if it exists
 		if ($thumb_id) {
 			return wp_get_attachment_image(
 				$thumb_id,
@@ -256,8 +255,61 @@ class ShoppableImagePro_Single_Template_Product_List
 			);
 		}
 
-		// Fallback to default Woo image
+		// 4️⃣ Fallback: WooCommerce product image (featured or first gallery image)
+		$default_image_id = $product->get_image_id();
+		if ($default_image_id) {
+			return wp_get_attachment_image(
+				$default_image_id,
+				$size,
+				false,
+				[
+					'class' => 'wpplugz-default-thumb',
+					'alt'   => esc_attr($product->get_name()),
+				]
+			);
+		}
+
+		// 5️⃣ Last resort: WooCommerce placeholder
 		return $product->get_image($size);
+	}
+
+	private function resolve_product_image_id(\WC_Product $product): int
+	{
+		// 1. Featured image
+		if ($product->get_image_id()) {
+			return (int) $product->get_image_id();
+		}
+
+		// 2. Gallery image
+		$gallery = $product->get_gallery_image_ids();
+		if (!empty($gallery)) {
+			return (int) $gallery[0];
+		}
+
+		// 3. Variation image
+		if ($product->is_type('variable')) {
+			foreach ($product->get_children() as $variation_id) {
+				$variation = wc_get_product($variation_id);
+				if ($variation && $variation->get_image_id()) {
+					return (int) $variation->get_image_id();
+				}
+			}
+		}
+
+		// 4. Content images (blocks or classic)
+		$blocks = parse_blocks($product->get_description());
+		foreach ($blocks as $block) {
+			if ($block['blockName'] === 'core/image' && !empty($block['attrs']['id'])) {
+				return (int) $block['attrs']['id'];
+			}
+		}
+
+		// Classic editor fallback
+		if (preg_match('/<img[^>]+wp-image-([0-9]+)/i', $product->get_description(), $matches)) {
+			return (int) $matches[1];
+		}
+
+		return 0; // no image
 	}
 
 
