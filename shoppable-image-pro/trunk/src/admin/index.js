@@ -136,7 +136,19 @@ const ShoppableImageAdminPage = () => {
 								<div className="shoppable-image-plugin_control">
 									<h2>
 										{ __(
-											'Dot type',
+											'Dot Options',
+											'wpplugz-shoppable-image'
+										) }
+									</h2>
+								</div>
+							</div>
+						</div>
+						<div className="shoppable-image-plugin__settings">
+							<div className="shoppable-image-plugin_controls">
+								<div className="shoppable-image-plugin_control">
+									<h2>
+										{ __(
+											'Dot Type',
 											'wpplugz-shoppable-image'
 										) }
 									</h2>
@@ -162,7 +174,7 @@ const ShoppableImageAdminPage = () => {
 								<div className="shoppable-image-plugin_control">
 									<h2>
 										{ __(
-											'Dot color',
+											'Dot Color',
 											'wpplugz-shoppable-image'
 										) }
 									</h2>
@@ -180,7 +192,7 @@ const ShoppableImageAdminPage = () => {
 								<div className="shoppable-image-plugin_control">
 									<h2>
 										{ __(
-											'Icon type',
+											'Icon Type',
 											'wpplugz-shoppable-image'
 										) }
 									</h2>
@@ -211,7 +223,7 @@ const ShoppableImageAdminPage = () => {
 								<div className="shoppable-image-plugin_control">
 									<h2>
 										{ __(
-											'Icon color',
+											'Icon Color',
 											'wpplugz-shoppable-image'
 										) }
 									</h2>
@@ -229,7 +241,7 @@ const ShoppableImageAdminPage = () => {
 								<div className="shoppable-image-plugin_control">
 									<h2>
 										{ __(
-											'Preview of the dot',
+											'Preview of the Dot',
 											'wpplugz-shoppable-image'
 										) }
 									</h2>
@@ -253,12 +265,6 @@ const ShoppableImageAdminPage = () => {
 						</div>
 						<div className="shoppable-image-plugin__settings">
 							<div className="shoppable-image-plugin_control">
-								<h2>
-									{ __(
-										'Dot Options.',
-										'wpplugz-shoppable-image'
-									) }
-								</h2>
 								<CheckboxControl
 									label={ __(
 										'Show Dot Animation',
@@ -268,26 +274,32 @@ const ShoppableImageAdminPage = () => {
 									onChange={ setShowDotAnimation }
 								/>
 							</div>
-							
 						</div>
 						<div className="shoppable-image-plugin__settings">
-							<div className="shoppable-image-plugin_control">
-								<h2>
-									{ __(
-										'Tooltip Options.',
-										'wpplugz-shoppable-image'
-									) }
-								</h2>
-								<CheckboxControl
-									label={ __(
-										'Show Product Image',
-										'wpplugz-shoppable-image-pro'
-									) }
-									checked={ showProductImage }
-									onChange={ setShowProductImage }
-								/>
+							<div className="shoppable-image-plugin_controls">
+								<div className="shoppable-image-plugin_control">
+									<h2>
+										{ __(
+											'Tooltip Options',
+											'wpplugz-shoppable-image'
+										) }
+									</h2>
+								</div>
 							</div>
-							
+						</div>
+						<div className="shoppable-image-plugin__settings">
+							<div className="shoppable-image-plugin_controls">
+								<div className="shoppable-image-plugin_control">
+									<CheckboxControl
+										label={ __(
+											'Show Product Image',
+											'wpplugz-shoppable-image-pro'
+										) }
+										checked={ showProductImage }
+										onChange={ setShowProductImage }
+									/>
+								</div>
+							</div>
 						</div>
 						<div className="shoppable-image-plugin__footer">
 							<Button
