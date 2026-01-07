@@ -7,3 +7,12 @@
 .shpimg__dot {
     transition: all 300ms;
 }
+
+.shpimg__dot--overlay {
+	z-index: 9999;
+	pointer-events: none;
+}
+
+.shpimg__dot--overlay span {
+	cursor: grabbing;
+}
