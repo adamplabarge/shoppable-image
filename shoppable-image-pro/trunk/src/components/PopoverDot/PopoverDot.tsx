@@ -3,20 +3,25 @@
  *
  *
  */
+/**
+ * The PopoverDot component.
+ */
 import { useState } from 'react';
 import { Popover } from '@wordpress/components';
 import PopoverCard from 'components/PopoverCard';
 import type { Dot as DotType, DotStyle } from 'common/types';
 import { useEntityProp } from '@wordpress/core-data';
 import { useDraggable } from '@dnd-kit/core';
+import { CSS } from '@dnd-kit/utilities';
 import { Dot } from './Dot';
 
 type PopoverDotProps = {
-	onRemove: () => void;
-	onEdit: () => void;
+	onRemove?: () => void;
+	onEdit?: () => void;
 	editable: boolean;
 	postType: string;
 	draggable?: boolean;
+	isOverlay?: boolean;
 } & DotType;
 
 const PopoverDot = ( {
@@ -33,96 +38,113 @@ const PopoverDot = ( {
 	dot_type,
 	icon_type,
 	draggable = false,
+	isOverlay = false,
 }: PopoverDotProps ) => {
-	// Get the global dot settings.
+	/**
+	 * Global dot settings
+	 */
 	const [ globalDotType ] = useEntityProp(
 		'root',
 		'site',
 		'wpplugz_shoppable_image_dot_global'
 	);
 
-	// Get the global dot icon.
-	const [ glabelDotIcon ] = useEntityProp(
+	const [ globalDotIcon ] = useEntityProp(
 		'root',
 		'site',
 		'wpplugz_shoppable_image_dot_icon_global'
 	);
 
-	// Get the global dot color.
 	const [ globalDotColor ] = useEntityProp(
 		'root',
 		'site',
 		'wpplugz_shoppable_image_dot_color_global'
 	);
 
-	// Get the global dot icon color.
 	const [ globalDotIconColor ] = useEntityProp(
 		'root',
 		'site',
 		'wpplugz_shoppable_image_dot_icon_color_global'
 	);
 
-	// Set the dot style.
 	const dotStyle: DotStyle = {
 		type: dot_type || globalDotType,
-		icon: icon_type || glabelDotIcon,
+		icon: icon_type || globalDotIcon,
 		color: dot_color || globalDotColor,
 		iconColor: icon_color || globalDotIconColor,
 	};
 
-	// Set the visibility state.
-	const [ isPopupVisible, setIsPopupVisiable ] = useState( false );
+	/**
+	 * Popover visibility
+	 */
+	const [ isPopupVisible, setIsPopupVisible ] = useState( false );
 
-	// Toggle the visibility.
 	const toggleVisible = () => {
-		setIsPopupVisiable( ( state ) => ! state );
+		if ( isDragging || isOverlay ) {
+			return;
+		}
+		setIsPopupVisible( ( state ) => ! state );
 	};
 
-	// Set the dot wrap class name with the id.
-	const className = `shpimg__dot-wrap shpimg-img__dot--${ id }`;
-
+	/**
+	 * dnd-kit draggable
+	 */
 	const { attributes, listeners, setNodeRef, transform, isDragging } =
 		useDraggable( {
-			disabled: ! draggable,
 			id: `draggable-${ id }`,
+			disabled: ! draggable || isOverlay,
 		} );
 
-	const transformStyle: React.CSSProperties = transform
-		? {
-				transform: `translate3d(${ transform.x }px, ${ transform.y }px, 0)`,
-		  }
-		: {};
+const containerStyle: React.CSSProperties = isOverlay
+  ? {
+      position: 'relative',
+      top: 0,
+      left: 0,
+    }
+  : {
+      position: 'absolute',
+      top: `calc(${y * 100}% - 1rem)`,
+      left: `calc(${x * 100}% - 1rem)`,
+    };
+
+
+	const className = [
+		'shpimg__dot-wrap',
+		`shpimg-img__dot--${ id }`,
+		isOverlay ? 'shpimg__dot--overlay' : '',
+	]
+		.filter( Boolean )
+		.join( ' ' );
 
 	return (
 		<li
 			onMouseEnter={ toggleVisible }
 			onMouseLeave={ toggleVisible }
 			className={ className }
-			style={ {
-				top: `calc(${ y * 100 }% - 1rem)`,
-				left: `calc(${ x * 100 }% - 1rem)`,
-			} }
+			style={containerStyle}
 		>
-			{ ! isDragging && isPopupVisible && (
+			{ ! isDragging && ! isOverlay && isPopupVisible && (
 				<Popover placement="top">
 					<PopoverCard
 						id={ product_id } // eslint-disable-line camelcase
-						onRemove={ onRemove }
-						onEdit={ onEdit }
+						{ ...( onRemove && { onRemove } ) }
+						{ ...( onEdit && { onEdit } ) }
 						editable={ editable }
 						postType={ postType }
 					/>
 				</Popover>
 			) }
-			<span	
+
+			<span
 				ref={ setNodeRef }
+				style={ {
+					cursor: draggable ? 'grab' : 'default',
+					opacity: isDragging ? 0.4 : 1,
+				} }
 				{ ...listeners }
 				{ ...attributes }
 			>
-				<Dot
-					dotStyle={ dotStyle }
-					transform={ transformStyle }
-				/>
+				<Dot dotStyle={ dotStyle } />
 			</span>
 		</li>
 	);

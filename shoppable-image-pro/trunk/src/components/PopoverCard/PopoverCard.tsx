@@ -11,8 +11,8 @@ import { Post } from 'common/types';
 
 type PopoverCardProps = {
 	id: number;
-	onRemove: () => void;
-	onEdit: () => void;
+	onRemove?: () => void;
+	onEdit?: () => void;
 	editable: boolean;
 	postType: string;
 };
