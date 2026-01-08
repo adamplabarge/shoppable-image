@@ -284,9 +284,15 @@ window.WPPlugzShoppableImage = ( function () {
 		 */
 		contexts: [],
 		activeHoverToggleBehavior() {
+			const self = this;
 			// Control toggle on desktop
 			Array.from( this.dotWraps ).forEach( function ( wrap ) {
 				wrap.addEventListener( 'mouseenter', function () {
+					// Remove active class from all other dot wraps
+					Array.from( self.dotWraps ).forEach( function ( otherWrap ) {
+						otherWrap.classList.remove( 'shpimg__dot-wrap--active' );
+					} );
+					// Add active class to this dot wrap
 					wrap.classList.add( 'shpimg__dot-wrap--active' );
 				} );
 				wrap.addEventListener( 'mouseleave', function () {
