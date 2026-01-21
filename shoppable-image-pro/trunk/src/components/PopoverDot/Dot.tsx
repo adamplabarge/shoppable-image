@@ -10,11 +10,11 @@ export const Dot = ( {
 		type: 'circle',
 		icon: 'circle',
 		color: '#FF6B00',
-		iconColor: '#fff',
+		iconColor: '#ffffff',
 	},
 }: DotProps ) => {
 	// 1. Ensure we have an iconColor
-	const iconColor = dotStyle.iconColor ?? '#fff';
+	const iconColor = dotStyle.iconColor ?? '#ffffff';
 
 	// 2. Remove alpha channel if present (take only first 6 hex chars)
 	const iconColorNoAlpha = '#' + iconColor.replace(/^#/, '').substring(0, 6);

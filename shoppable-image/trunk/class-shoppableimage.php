@@ -559,7 +559,7 @@ class ShoppableImage {
 			'wpplugz_shoppable_image_plugin_settings',
 			'wpplugz_shoppable_image_dot_color_global',
 			array(
-				'default'           => '#fff',
+				'default'           => '#ffffff',
 				'show_in_rest'      => true,
 				'type'              => 'string',
 				'sanitize_callback' => 'sanitize_text_field',
@@ -570,7 +570,7 @@ class ShoppableImage {
 			'wpplugz_shoppable_image_plugin_settings',
 			'wpplugz_shoppable_image_dot_icon_color_global',
 			array(
-				'default'           => '#eb5128',
+				'default'           => '#00000024',
 				'show_in_rest'      => true,
 				'type'              => 'string',
 				'sanitize_callback' => 'sanitize_text_field',

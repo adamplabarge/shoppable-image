@@ -45,8 +45,8 @@ const ShoppableImageAdminPage = () => {
 	const [ isSaving, setIsSaving ] = useState( false );
 	const [ dot, setDotOption ] = useState( 'one' );
 	const [ icon, setIconOption ] = useState( 'one' );
-	const [ dotColor, setDotColor ] = useState( '#fff' );
-	const [ iconColor, setIconColor ] = useState( '#eb5128' );
+	const [ dotColor, setDotColor ] = useState( '#ffffff' );
+	const [ iconColor, setIconColor ] = useState( '#00000024' );
 	const [ isLoading, setIsLoading ] = useState( false );
 	const [ showProductImage, setShowProductImage ] = useState( true );
 
