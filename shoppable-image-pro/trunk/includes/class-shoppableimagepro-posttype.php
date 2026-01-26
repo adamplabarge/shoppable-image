@@ -41,7 +41,8 @@ class ShoppableImagePro_PostType
 	public function __construct()
 	{
 		add_action('init', array($this, 'add_post_type'));
-		add_action('save_post', array($this, 'force_featured_image'));
+		add_action('save_post_shoppable_image', array($this, 'force_featured_image'));
+		add_action('save_post_shoppable_image', [$this, 'generate_shoppable_thumbnails'], 20, 2);
 		add_action('rest_prepare_shoppable_image', array($this, 'prepare_embedded_media'), 10, 3);
 		add_filter('post_thumbnail_html', array($this, 'remove_shoppable_image_featured_image'), 10, 3);
 		add_filter('rest_product_query', array($this, 'rest_meta_key_query'), 10, 2);
@@ -117,9 +118,9 @@ class ShoppableImagePro_PostType
 	public function rest_meta_key_query($args, $request)
 	{
 		// Run ONLY if your plugin explicitly set the flag
-    if ( ! $request->get_param( 'wpplugz_shoppable_images' ) ) {
-        return $args;
-    }
+		if (! $request->get_param('wpplugz_shoppable_images')) {
+			return $args;
+		}
 
 		$search     = $request->get_param('search');
 		$meta_key   = $request->get_param('meta_key');
@@ -321,15 +322,247 @@ class ShoppableImagePro_PostType
 	 */
 	public function force_featured_image($post_id)
 	{
-		error_log('force_featured_image called');
-		error_log('force_featured_image called for post ID: ' . $post_id);
-		error_log('Request body: ' . file_get_contents('php://input'));
 		$body = wp_kses_post(file_get_contents('php://input'));
 		$json = json_decode(sanitize_text_field($body));
 
 		if (null !== $json && property_exists($json, 'featured_media')) {
 			set_post_thumbnail($post_id, $json->featured_media);
 		}
+	}
+
+	/**
+	 * Generates shoppable thumbnails for products associated with the shoppable image post.
+	 *
+	 * This function reads the JSON body from the request to find product IDs and generates thumbnails for them.
+	 *
+	 * @param int      $post_id The ID of the post being saved.
+	 * @param \WP_Post $post    The post object being saved.
+	 */
+	public function generate_shoppable_thumbnails(int $post_id, \WP_Post $post): void
+	{
+		// Bail conditions
+		if (defined('DOING_AUTOSAVE') && DOING_AUTOSAVE) {
+			return;
+		}
+
+		if ($post->post_type !== 'shoppable_image') {
+			return;
+		}
+
+		if (wp_is_post_revision($post_id)) {
+			return;
+		}
+
+
+		$body = file_get_contents('php://input');
+		if (! $body) {
+			return;
+		}
+
+		$json = json_decode($body);
+		if (! $json || empty($json->content)) {
+			return;
+		}
+
+		// Parse blocks to find product IDs
+		$blocks = parse_blocks($json->content);
+
+		foreach ($blocks as $block) {
+
+			if ($block['blockName'] !== 'wpplugz/editor-block') {
+				continue;
+			}
+
+			if (empty($block['attrs']['dots'])) {
+				continue;
+			}
+
+			foreach ($block['attrs']['dots'] as $dot) {
+
+				if (empty($dot['product_id'])) {
+					continue;
+				}
+				$this->maybe_generate_product_thumbnail(
+					$post_id,
+					(int) $dot['product_id']
+				);
+			}
+		}
+	}
+
+	/**
+	 * Generates a shoppable thumbnail for a product if it doesn't already exist.
+	 *
+	 * @param int $post_id    The ID of the shoppable image post.
+	 * @param int $product_id The ID of the product.
+	 */
+	private function maybe_generate_product_thumbnail(int $post_id, int $product_id): void
+	{
+		$product = wc_get_product($product_id);
+		if (!$product) {
+			return;
+		}
+
+		$attachment_id = $this->resolve_product_image_id($product);
+		if (!$attachment_id) {
+			error_log("[wpplugz] Cannot generate shoppable thumbnail: no image found for product ID {$product_id}.");
+			return;
+		}
+
+		// Plugin-specific meta key (IMPORTANT)
+		$meta_key = '_wpplugz_shoppable_thumb';
+
+		$existing = get_post_meta($attachment_id, $meta_key, true);
+		if ($existing) {
+			return; // already generated
+		}
+
+		$thumb_id = $this->create_ratio_thumbnail($attachment_id);
+		if ($thumb_id) {
+			update_post_meta($attachment_id, $meta_key, $thumb_id);
+		}
+	}
+
+	/**
+	 * Resolves the most appropriate product image ID for a given WooCommerce product.	
+	 * The resolution follows a specific order: featured image, gallery image, variation image,
+	 * block editor content image, and finally classic editor/HTML image.
+	 * @param WC_Product $product The WooCommerce product object.
+	 * @return int The ID of the resolved product image, or 0 if none found.
+	 */
+	private function resolve_product_image_id(WC_Product $product): int
+	{
+
+		// 1. Featured image
+		$image_id = $this->get_featured_image_id($product);
+		if ($image_id) {
+			return $image_id;
+		}
+
+		return 0;
+	}
+
+	/**
+	 * Retrieves the featured image ID of a WooCommerce product.
+	 *
+	 * @param WC_Product $product The WooCommerce product object.
+	 * @return int The ID of the featured image, or 0 if none exists.
+	 */
+	private function get_featured_image_id(WC_Product $product): int
+	{
+		return (int) $product->get_image_id();
+	}
+
+	/**
+	 * Creates a ratio-preserving thumbnail for the given attachment.
+	 *
+	 * @param int $attachment_id The ID of the attachment to create a thumbnail for.
+	 * @return int|null The ID of the new thumbnail attachment, or null on failure.
+	 */
+	private function create_ratio_thumbnail(int $attachment_id): ?int
+	{
+		// --- Check required functions ---
+		$required_functions = [
+			'get_attached_file',
+			'wp_upload_dir',
+			'wp_insert_attachment',
+			'wp_update_attachment_metadata',
+		];
+
+		foreach ($required_functions as $fn) {
+			if (!function_exists($fn)) {
+				error_log("[wpplugz] Cannot create thumbnail: required function {$fn} does not exist.");
+				return null;
+			}
+		}
+
+		$file = get_attached_file($attachment_id);
+		if (!$file || !file_exists($file)) {
+			error_log("[wpplugz] Cannot create thumbnail: file for attachment {$attachment_id} not found.");
+			return null;
+		}
+
+		$image_data = @file_get_contents($file);
+		if (!$image_data) {
+			error_log("[wpplugz] Cannot create thumbnail: failed to read file {$file}.");
+			return null;
+		}
+
+		$src = @imagecreatefromstring($image_data);
+		if (!$src) {
+			error_log("[wpplugz] Cannot create thumbnail: failed to create image from file {$file}.");
+			return null;
+		}
+
+		$src_w = imagesx($src);
+		$src_h = imagesy($src);
+
+		$target = 600;
+
+		$scale = min($target / $src_w, $target / $src_h);
+		$new_w = (int) round($src_w * $scale);
+		$new_h = (int) round($src_h * $scale);
+
+		// Create 600x600 transparent canvas
+		$canvas = imagecreatetruecolor($target, $target);
+		if (!$canvas) {
+			error_log("[wpplugz] Cannot create thumbnail: failed to create canvas.");
+			return null;
+		}
+
+		imagesavealpha($canvas, true);
+		imagealphablending($canvas, false);
+		$transparent = imagecolorallocatealpha($canvas, 0, 0, 0, 127);
+		imagefill($canvas, 0, 0, $transparent);
+
+		// Center the resized image
+		$dst_x = (int)(($target - $new_w) / 2);
+		$dst_y = (int)(($target - $new_h) / 2);
+
+		if (!@imagecopyresampled($canvas, $src, $dst_x, $dst_y, 0, 0, $new_w, $new_h, $src_w, $src_h)) {
+			error_log("[wpplugz] Cannot create thumbnail: failed to copy/resample image.");
+			return null;
+		}
+
+		// --- Save PNG ---
+		$upload_dir = wp_upload_dir();
+		if (empty($upload_dir['path'])) {
+			error_log("[wpplugz] Cannot create thumbnail: upload directory not found.");
+			return null;
+		}
+
+		$info = pathinfo($file);
+		$new_filename = sprintf('%s-wpplugz-600x600.png', $info['filename']);
+		$new_path = trailingslashit($upload_dir['path']) . $new_filename;
+
+		if (!@imagepng($canvas, $new_path, 6)) {
+			error_log("[wpplugz] Cannot create thumbnail: failed to save PNG to {$new_path}.");
+			return null;
+		}
+
+		// Let PHP free GD resources automatically (no imagedestroy)
+
+		// --- Insert attachment ---
+		$new_attachment_id = wp_insert_attachment([
+			'post_mime_type' => 'image/png',
+			'post_title'     => sanitize_file_name($new_filename),
+			'post_status'    => 'inherit',
+		], $new_path);
+
+		if (!$new_attachment_id) {
+			error_log("[wpplugz] Cannot create thumbnail: wp_insert_attachment failed for {$new_path}.");
+			return null;
+		}
+
+		// Minimal metadata
+		wp_update_attachment_metadata($new_attachment_id, [
+			'file'   => _wp_relative_upload_path($new_path),
+			'width'  => $target,
+			'height' => $target,
+			'sizes'  => [],
+		]);
+
+		return $new_attachment_id;
 	}
 
 	/**

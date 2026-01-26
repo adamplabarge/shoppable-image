@@ -429,7 +429,7 @@ const Editor = ( props: EditorProps ) => {
 										) }
 									</div>
 								</FlexItem>
-								<FlexItem style={ { width: '220px' } }>
+								<FlexItem style={ { width: '230px', position: 'absolute', top: 10,  right: 0 } }>
 									<div>
 										<p style={ { marginBottom: '4px' } }>
 											{ __(

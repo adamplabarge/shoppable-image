@@ -75,7 +75,7 @@ const SearchModal: React.FC<SearchModalProps> = React.memo( function SearchModal
 								bottom: 0,
 								right: 0,
 								padding: '20px 40px',
-								backgroundColor: '#FFF',
+								backgroundColor: '#ffffff',
 								borderTop: '1px solid #dddddd',
 								width: '100%',
 								textAlign: 'right',

@@ -1,6 +1,6 @@
 {
   "name": "wpplugz-shoppable-image",
-  "version": "1.0.10",
+  "version": "1.0.11",
   "description": "Add Shoppable Images to your WooCommerce store.",
   "author": "WP Plugz, LLC",
   "license": "GPL-3.0-or-later",
@@ -15,22 +15,22 @@
     "version": "node update-version.mjs"
   },
   "devDependencies": {
-    "@types/react": "^18.3.3",
-    "@types/react-dom": "^18.3.0",
-    "@types/wordpress__block-editor": "^11.5.15",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "@types/wordpress__block-editor": "^14.21.8",
     "@types/wordpress__blocks": "^12.5.14",
-    "@wordpress/eslint-plugin": "^17.9.0",
-    "@wordpress/prettier-config": "^3.9.0",
-    "@wordpress/scripts": "^25.3.0",
-    "eslint-plugin-prettier": "3.0.0",
+    "@wordpress/eslint-plugin": "^23.0.0",
+    "@wordpress/prettier-config": "^4.37.0",
+    "@wordpress/scripts": "^31.2.0",
+    "eslint-plugin-prettier": "5.5.4",
     "replace-in-file": "^8.1.0",
     "ts-loader": "^9.5.1",
     "typescript": "^5.3.3"
   },
   "dependencies": {
-    "@wordpress/components": "^27.5.0",
-    "@wordpress/core-data": "^6.25.0",
-    "react": "^18.2.0"
+    "@wordpress/components": "^31.0.0",
+    "@wordpress/core-data": "^7.37.0",
+    "react": "^19.2.3"
   },
   "files": [
     "src",
