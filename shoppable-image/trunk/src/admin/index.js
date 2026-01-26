@@ -294,7 +294,7 @@ const ShoppableImageAdminPage = () => {
 							<div className="shoppable-image-plugin__footer-links">
 								<div className="shoppable-image-plugin__footer-link">
 									{ __(
-										'Looking for more features, like customize dots, custom descriptions and more?',
+										'Looking for more features, customize dots, descriptions and more?',
 										'wpplugz-shoppable-image'
 									) }{ ' ' }
 									<a

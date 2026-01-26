@@ -81,13 +81,13 @@ Automatic updates should work smoothly, but we still recommend you back up your 
 
 = 1.0.11
 – Shoppable Image Admin – Set default dot and icon images to correct colors.
+- Shoppable Image Editor - Fix image ratio on inital image selection load.
 
 = 1.0.10
 - Shoppable Image - On touch devices, the close all tooltip event, all CSS was being removed, causing elements to expand the document width.
 
 = 1.0.9
 - Shoppable Image Admin - Add sanitization callback for text option inputs.
->>>>>>> main
 
 = 1.0.8
 - Shoppable Image - Description in tooltip now properly renders HTML.

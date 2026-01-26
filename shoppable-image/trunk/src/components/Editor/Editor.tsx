@@ -433,7 +433,7 @@ const Editor = ( props: EditorProps ) => {
 									<div>
 										<p style={ { marginBottom: '4px' } }>
 											{ __(
-												'Want to be able to customize dots?',
+												'Want customized dots and more?',
 												'wpplugz-shoppable-image'
 											) }
 										</p>
