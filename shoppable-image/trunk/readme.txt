@@ -80,6 +80,11 @@ Automatic updates should work smoothly, but we still recommend you back up your 
 
 == Changelog ==
 
+= 1.1.0
+- Shoppable Image Settings - Hide/Show product image in Shoppable Image tooltip.
+- Shoppable Image Settings - Add promo for Shoppable Images Pro and link to support.
+- Shoppable Image Editor - Add promo for Shoppable Images Pro.
+
 = 1.0.11
 – Shoppable Image Admin – Set default dot and icon images to correct colors.
 - Shoppable Image Editor - Fix image ratio on inital image selection load.
