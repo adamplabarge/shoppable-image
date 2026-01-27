@@ -118,20 +118,14 @@ Automatic updates should work smoothly, but we still recommend you back up your 
 = 1.0.2
 - Shoppale Image Editor - Clicking on image would allow add dot, even if Add Dot button not activated.
 
-= 1.0.1 =
+= 1.0.1
 - Settings - Icon Shape radio selector list order, now start with default item point.
 - Shoppable Image Selector - Fix bug where loading Shoppable Image Selector block with a selected Shoppable Image that didn't have any dots would crash block.
 - Shoppable Image Editor - Fix bug where changing selected Product would create multiple dots.
 
-= 1.0.0 =
-* Initial release.
+= 1.0.0
+- Initial release.
 
 == Upgrade Notice ==
-
-= 1.0.0 =
-Initial release of WooCommerce Shoppable Images by WP-Plugz.
-
-* Known Issues:
- - Using a Shoppable Image without any dots will crash the block in the admin Post editor. But the Shoppable Image will work in the user facing front-end.
 
 == Screenshots ==
