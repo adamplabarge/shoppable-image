@@ -444,7 +444,7 @@ const Editor = ( props: EditorProps ) => {
 											className="shoppable-image-plugin__support-link"
 										>
 											{ __(
-												'Check out Shoppable Images Pro.',
+												'Check out Shoppable Images Pro',
 												'wpplugz-shoppable-image'
 											) }
 										</a>

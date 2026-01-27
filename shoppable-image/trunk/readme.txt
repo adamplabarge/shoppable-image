@@ -41,13 +41,14 @@ Introducing the Shoppable Images plugin for WordPress sites built with WooCommer
 
 **Looking for more features:**
 [Check out Shoppable Images Pro](https://www.shoppableimageswc.com/)
-- Customize color and design of each dot.
+- Customize individual dot colors and designs.
 - Drag to move existing dots into new locations.
 - Customized product descriptions in tooltip.
 - Customize Shoppable Image single-page template.
-- Choose between click to single-page template or display all dot product in modal.
+- Choose between click to Shoppable Image single-page template or display all dot product in modal.
 - Custom hooks and filters.
 - Custom support.
+- And more...
 
 **Documentation**
 Visit the [plugin documentation](https://www.shoppableimageswc.com/documentation/) for more information.
